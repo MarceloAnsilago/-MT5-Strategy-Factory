@@ -1,5 +1,97 @@
 # MT5 Strategy Factory
 
+## SF-O09 — Etapa 3B.3: recibo de compilação offline
+
+API: `strategy_factory.compile_receipt.validate_compile_receipt(package, receipt)`.
+Não compila nem executa arquivos. Primeiro reutiliza `validate_package`, depois
+valida o recibo schema `1.0`, tipo `offline_compilation_receipt`. Todos os campos
+do exemplo abaixo são obrigatórios, sem campos adicionais. `candidate` é o objeto
+completo do manifesto validado. Hashes são SHA-256 minúsculos dos bytes exatos.
+
+```json
+{
+  "schema_version": "1.0",
+  "artifact_type": "offline_compilation_receipt",
+  "package_manifest_sha256": "<hash do manifesto>",
+  "candidate": {
+    "candidate_id": "<id>",
+    "generator_version": "1.1.0",
+    "spec_sha256": "<hash>",
+    "source_sha256": "<hash>",
+    "template_sha256": "<hash>",
+    "source_file": "MT5SF_G_<id-curto>.mq5"
+  },
+  "expected_source_path": "C:\\exclusive-build\\MT5SF_G_<id-curto>.mq5",
+  "source": {"path": "MT5SF_G_<id-curto>.mq5", "sha256": "<hash>"},
+  "compiler": {
+    "name": "MetaEditor",
+    "version": "<versão/build capturado>",
+    "executable": {"path": "compiler.snapshot", "sha256": "<hash>"}
+  },
+  "dependencies": [
+    {"name": "Trade/Trade.mqh", "artifact": {"path": "trade.snapshot", "sha256": "<hash>"}}
+  ],
+  "exit_code": 0,
+  "log": {"path": "compile.log", "sha256": "<hash>"},
+  "ex5": {"path": "MT5SF_G_<id-curto>.ex5", "sha256": "<hash>"}
+}
+```
+
+O exemplo é um esquema ilustrativo; substitua todos os placeholders pelos valores
+capturados. Os artefatos devem estar junto ao recibo, em arquivos distintos e com
+nomes planos; subdiretórios, caminhos externos, streams, links e redirecionamentos
+são rejeitados pelas rotinas de caminho reutilizadas do validador de pacote.
+`expected_source_path` é identidade Windows absoluta para confronto com o log,
+nunca um caminho aberto pelo validador. O fonte local deve ter o mesmo nome e
+hash do pacote; o EX5 deve ter o nome correspondente e conteúdo não vazio.
+Compilador e dependências também exigem snapshots não vazios com hash conferido.
+A captura futura deve enumerar a cadeia completa de includes; este validador
+confere as referências fornecidas, sem descobrir dependências implicitamente.
+Nome/versão do compilador são declarações registradas, não extraídos do binário.
+
+O formato de log suportado explicitamente nesta versão é UTF-8 ou UTF-16 com BOM,
+com exatamente uma linha de compilação e um resultado final como:
+
+```text
+C:\exclusive-build\MT5SF_G_<id-curto>.mq5 : information: compiling 'MT5SF_G_<id-curto>.mq5'
+Result: 0 errors, 0 warnings, 123 msec elapsed
+```
+
+O caminho e nome devem coincidir exatamente com o recibo. Outros fontes, múltiplas
+compilações/resultados, erros, avisos ou resumo ausente são rejeitados. Formatos
+localizados/desconhecidos exigem futura extensão com fixtures; não são presumidos
+equivalentes. Os testes atuais usam log e EX5 sintéticos, sem certificação nativa.
+
+Reprodução para um pacote e snapshots locais já existentes:
+
+```powershell
+Set-Location C:\estrategia
+python -m strategy_factory.compile_receipt `
+  --package C:\caminho\pacote-preparado `
+  --receipt C:\caminho\snapshots\receipt.json
+```
+
+Sucesso coerente retorna `coherent_offline`. Exit code diferente de zero, inclusive
+o caso 1, com demais evidências coerentes retorna `review_required`, preserva
+`exit_code` e marca `exit_code_divergence=true`. Ambos retornam JSON e saída CLI 0;
+o consumidor deve inspecionar o estado. Recibo inválido retorna diagnóstico e
+saída 2. A resposta inclui hash do recibo, pacote, candidato e referências aos
+artefatos, sempre com `invocation_proven=false`, admissão bloqueada e sem
+autorização de compilação ou execução nativa.
+
+Hashes verificam coerência dos arquivos, não provam que o EX5 foi criado naquela
+invocação. Um binário antigo com hash declarado coerente não pode ser distinguido
+por esta etapa. Essa prova dependerá de captura futura em diretório exclusivo,
+inicialmente sem log nem EX5, registrando invocação, entradas, dependências e
+saídas. Não há admissão nativa, validação estrutural do EX5 ou assinatura de autoria.
+
+Testes offline: `python -m unittest discover -s tests -p <arquivo>` para
+`test_compile_receipt.py` (12), `test_generator.py` (19), `test_prepare.py` (7)
+e `test_validate_package.py` (13): 51 testes aprovados. Fixtures temporárias
+cobrem pacote/fonte/log/EX5 trocados, artefatos ausentes/vazios, erros, avisos,
+hashes de compilador/dependências, caminhos externos, schema incompleto e exit
+code divergente. Nenhum binário, log ou pacote de fixture integra o repositório.
+
 ## SF-O09 — Etapa 3B.2: telemetria vinculada à tentativa
 
 A preparação aceita `--generator-version 1.1.0`, variante de homologação
