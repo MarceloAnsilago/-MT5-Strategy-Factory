@@ -1,5 +1,74 @@
 # MT5 Strategy Factory
 
+## SF-O09 — Etapa 3C.2: log nativo e destino dedicado proposto
+
+`compile_receipt` mantém o recibo schema 1.0: o campo existente
+`expected_source_path` já registra o caminho absoluto do fonte da invocação.
+Além de `compiling 'nome.mq5'`, aceita agora `compiling C:\diretorio\nome.mq5`,
+observado no log histórico dedicado SF-O08. Nos dois formatos, o caminho à
+esquerda da linha deve coincidir com o caminho esperado; no formato nativo, o
+caminho à direita também deve coincidir integralmente. Usa `PureWindowsPath`,
+com equivalência de maiúsculas/minúsculas e separadores Windows; nunca abre
+esses caminhos extraídos do log. Mesmo nome em outro diretório, caminho relativo,
+travessia, stream NTFS, linha incompleta ou mais de uma compilação são rejeitados.
+As exigências de resumo único, zero erros e zero avisos permanecem.
+
+Fixture `tests/fixtures/compile_receipt/native_absolute.utf16.txt`: recriada com
+caminhos fictícios `C:\SANITIZED Factory`, UTF-16 LE com BOM e CRLF. Preserva a
+estrutura compilação/includes/geração/resumo, sem copiar o log original. A regra
+específica em `.gitattributes` impede conversão dos bytes da fixture.
+Testes executados:
+
+```powershell
+python -m unittest discover -s tests -p test_compile_receipt.py
+python -m unittest discover -s tests -p test_compile_capture.py
+python -m unittest discover -s tests -p test_validate_package.py
+```
+
+Resultados: 18 + 10 + 13 = 41 aprovados. Incluem regressão do formato anterior,
+formato absoluto UTF-16, equivalência Windows, diretório divergente em cada lado,
+logs mistos/duplicados/incompletos, erros/avisos e exit code 1 em review_required.
+
+O pacote da 3C.1 permaneceu disponível em
+`C:\Users\User\AppData\Local\Temp\sf-o09-3c1-0o718uhj\package` e foi revalidado,
+sem mudança nos quatro arquivos:
+
+- Candidato: `g1_7c8b8c987b584dbb`, gerador `1.1.0`.
+- Manifesto: `d33acf79c29d5bde5483b28f32494875742e78e157419dcd658d9c7afc169c35`.
+- Fonte: `1d2c22a8232b4fcd245c73fd0c1ea49fee2d2b635a1807f6d69a6b0b51564c67`.
+
+O cenário EURUSD/M5 continua proposto. O log histórico
+`AEF1...\MQL5\Experts\MT5StrategyFactory\SFO08\Homologacao_002\MT5SF_Homologacao_002.log`
+foi somente lido: comprova compilação dentro de Experts/MT5StrategyFactory e
+includes da árvore AEF1 dedicada. `origin.txt` aponta para
+`C:\estrategia\infra\mt5-factory`. O novo destino abaixo está dentro da mesma
+árvore, sem redirecionamento detectado nos ancestrais; não existia na inspeção
+e não foi criado. Esta disposição evita a incerteza do fonte fora da MQL5.
+
+**Proposta para autorização futura; não executada nesta etapa:**
+
+```powershell
+$editor = 'C:\estrategia\infra\mt5-factory\MetaEditor64.exe'
+$build = 'C:\Users\User\AppData\Roaming\MetaQuotes\Terminal\AEF1E6F57078EAB3775179FCBD94D671\MQL5\Experts\MT5StrategyFactory\SFO09\Compile_g1_7c8b8c987b584dbb_001'
+$fonte = Join-Path $build 'MT5SF_G_7c8b8c987b584dbb.mq5'
+$log = Join-Path $build 'MT5SF_G_7c8b8c987b584dbb.log'
+$ex5 = Join-Path $build 'MT5SF_G_7c8b8c987b584dbb.ex5'
+$processo = Start-Process -FilePath $editor `
+  -ArgumentList @("/compile:`"$fonte`"", '/log') `
+  -WorkingDirectory $build -WindowStyle Hidden -PassThru
+```
+
+Antes dessa chamada futura: autorização específica, diretório novo, cópia byte a
+byte do fonte validado, ausência de log/EX5 e conferência de identidade/hashes do
+compilador e dependências. Não se acrescenta `/inc` sem evidência de necessidade.
+O log novo deverá confirmar os includes efetivamente usados na raiz dedicada
+`AEF1...\MQL5\Include`; discrepância suspende a aprovação, sem fallback Rico.
+Consulta de processos e análise de eventual delegação a uma instância ativa ficam
+para a sessão autorizada. Encerramento do launcher sozinho não prova término se
+houver delegação. Timeout com término incerto preserva tudo e impede nova tentativa.
+EX5 novo/não vazio, log completo sem erros/avisos e recibo coerente são necessários;
+exit code real divergente mantém review_required. Nenhuma compilação ocorreu.
+
 ## SF-O09 — Etapa 3B.4: captura com backend simulado
 
 `strategy_factory.compile_capture.capture_compilation(package, output, backend=..., timeout=30)`
@@ -124,13 +193,17 @@ A captura futura deve enumerar a cadeia completa de includes; este validador
 confere as referências fornecidas, sem descobrir dependências implicitamente.
 Nome/versão do compilador são declarações registradas, não extraídos do binário.
 
-O formato de log suportado explicitamente nesta versão é UTF-8 ou UTF-16 com BOM,
-com exatamente uma linha de compilação e um resultado final como:
+Os formatos de log suportados são UTF-8 ou UTF-16 com BOM, com exatamente uma
+linha de compilação e um resultado final como:
 
 ```text
 C:\exclusive-build\MT5SF_G_<id-curto>.mq5 : information: compiling 'MT5SF_G_<id-curto>.mq5'
 Result: 0 errors, 0 warnings, 123 msec elapsed
 ```
+
+Também é aceita a forma nativa `caminho-absoluto : information: compiling
+caminho-absoluto`, com os dois caminhos integralmente vinculados ao
+`expected_source_path` usando semântica Windows (extensão da Etapa 3C.2).
 
 O caminho e nome devem coincidir exatamente com o recibo. Outros fontes, múltiplas
 compilações/resultados, erros, avisos ou resumo ausente são rejeitados. Formatos

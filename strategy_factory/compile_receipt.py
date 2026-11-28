@@ -30,6 +30,38 @@ def _artifact(root, reference):
     return data
 
 
+def _windows_source(value):
+    """Lexical Windows identity only; never resolve/open a log path on the host."""
+    _text(value, 'source log path')
+    path = PureWindowsPath(value)
+    if (not path.is_absolute() or '..' in path.parts or
+            any(c in value for c in '\"\'') or
+            any(part.endswith((' ', '.')) for part in path.parts[1:]) or
+            ':' in value[len(path.drive):]):
+        raise ValueError('invalid source log path')
+    return path
+
+
+def _validate_log_source(log, expected):
+    lines = [line.rstrip(' \t') for line in log.splitlines()
+             if re.search(r':\s*information:\s*compiling\b', line)]
+    if len(lines) != 1:
+        raise ValueError('log source path mismatch or ambiguous compilation')
+    match = re.fullmatch(r'(.+?) : information: compiling (.+)', lines[0])
+    if not match or _windows_source(match[1]) != expected:
+        raise ValueError('log source path mismatch or incomplete compilation')
+    target = match[2]
+    if target.startswith("'"):
+        # Legacy synthetic grammar: quoted filename, with full path on the left.
+        if not re.fullmatch(r"'[^'\r\n]+'", target) or PureWindowsPath(target[1:-1]).name != target[1:-1]:
+            raise ValueError('invalid quoted compilation target')
+        if PureWindowsPath(target[1:-1]) != PureWindowsPath(expected.name):
+            raise ValueError('log source filename mismatch')
+    elif _windows_source(target) != expected:
+        # Native grammar binds both sides to the full invocation path.
+        raise ValueError('log source path mismatch')
+
+
 def validate_compile_receipt(package, receipt):
     """Validate version 1.0 local snapshots, not provenance of an invocation.
 
@@ -49,9 +81,8 @@ def validate_compile_receipt(package, receipt):
     candidate = validated['candidate']
     expected = record['expected_source_path']
     _text(expected, 'expected_source_path')
-    winpath = PureWindowsPath(expected)
-    if (not winpath.is_absolute() or '..' in winpath.parts or
-            winpath.name != candidate['source_file'] or '"' in expected or "'" in expected):
+    winpath = _windows_source(expected)
+    if winpath.name != candidate['source_file']:
         raise ValueError('invalid expected source log path')
     if record['source']['path'] != candidate['source_file']:
         raise ValueError('staged source filename mismatch')
@@ -84,9 +115,7 @@ def validate_compile_receipt(package, receipt):
     log_bytes = _artifact(receipt.parent, record['log'])
     log = log_bytes.decode('utf-16' if log_bytes.startswith((b'\xff\xfe', b'\xfe\xff')) else 'utf-8-sig')
     # Explicit supported log grammar. Unknown/localized formats fail closed.
-    compiling = re.findall(r"^(.+?) : information: compiling '([^'\r\n]+)'\s*$", log, re.M)
-    if compiling != [(expected, winpath.name)]:
-        raise ValueError('log source path mismatch or ambiguous compilation')
+    _validate_log_source(log, winpath)
     summaries = re.findall(r'^Result: (\d+) errors, (\d+) warnings(?:, [^\r\n]+)?\s*$', log, re.M)
     if summaries != [('0', '0')] or re.search(r':\s*(?:error|warning)\b', log, re.I):
         raise ValueError('log must prove zero errors and zero warnings')

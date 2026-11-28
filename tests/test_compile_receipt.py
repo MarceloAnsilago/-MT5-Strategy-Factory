@@ -17,6 +17,7 @@ from strategy_factory.validate_package import validate_package
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / 'MQL5/Experts/MT5StrategyFactory/Generated/g1_ff2190c4549a31aa/spec.json'
 SCENARIO = ROOT / 'config/generator/offline_scenario.example.json'
+NATIVE_LOG = ROOT / 'tests/fixtures/compile_receipt/native_absolute.utf16.txt'
 
 
 class CompilationReceiptTests(unittest.TestCase):
@@ -166,6 +167,66 @@ class CompilationReceiptTests(unittest.TestCase):
             main(['--package', str(self.package), '--receipt', str(self.receipt)])
         self.assertEqual(error.exception.code, 2)
         self.assertIn('dependency snapshots required', stderr.getvalue())
+
+    def native_log(self):
+        raw = NATIVE_LOG.read_bytes()
+        self.assertTrue(raw.startswith(b'\xff\xfe'))
+        text = raw.decode('utf-16')
+        self.assertIn('\r\n', text)
+        return text.replace(r'C:\SANITIZED Factory\MQL5\Experts\Reviewed\Candidate.mq5', self.expected)
+
+    def test_sanitized_native_utf16_bom_log_is_accepted(self):
+        self.record['log'] = self.artifact('compile.log', self.native_log().encode('utf-16'))
+        self.assertEqual(self.validate()['status'], 'coherent_offline')
+        self.record['exit_code'] = 1
+        self.assertEqual(self.validate()['status'], 'review_required')
+
+    def test_windows_path_case_and_slash_semantics(self):
+        text = self.native_log().replace(self.expected, self.expected.upper().replace('\\', '/'))
+        self.record['log'] = self.artifact('compile.log', text.encode('utf-16'))
+        self.assertEqual(self.validate()['status'], 'coherent_offline')
+        text = self.log.replace(self.expected, self.expected.upper().replace('\\', '/'))
+        self.record['log'] = self.artifact('compile.log', text.encode())
+        self.assertEqual(self.validate()['status'], 'coherent_offline')
+
+    def test_native_same_name_in_other_directory_rejected_on_either_side(self):
+        text = self.native_log()
+        other = self.expected.replace('exclusive-build', 'other-directory')
+        for changed in (text.replace(self.expected, other),
+                        text.replace('compiling ' + self.expected, 'compiling ' + other),
+                        text.replace(self.expected + ' :', other + ' :', 1)):
+            self.record['log'] = self.artifact('compile.log', changed.encode('utf-16'))
+            with self.assertRaisesRegex(ValueError, 'path mismatch'):
+                self.validate()
+
+    def test_native_ambiguous_incomplete_and_mixed_logs(self):
+        text = self.native_log()
+        compile_line = next(line for line in text.splitlines() if 'compiling ' in line)
+        for changed in (text + compile_line + '\r\n', text + self.log,
+                        text.replace('compiling ' + self.expected, 'compiling'),
+                        text.replace(compile_line, ''),
+                        text.replace('compiling ' + self.expected, 'compiling ' + Path(self.expected.replace('\\', '/')).name),
+                        text.replace('Result: 0 errors, 0 warnings', 'Result:')):
+            self.record['log'] = self.artifact('compile.log', changed.encode('utf-16'))
+            with self.assertRaises(ValueError):
+                self.validate()
+
+    def test_native_errors_and_warnings_are_rejected(self):
+        text = self.native_log()
+        for changed in (text.replace('0 errors', '1 errors'), text.replace('0 warnings', '1 warnings'),
+                        text + self.expected + ' : error 1: synthetic\r\n',
+                        text + self.expected + ' : warning 1: synthetic\r\n'):
+            self.record['log'] = self.artifact('compile.log', changed.encode('utf-16'))
+            with self.assertRaisesRegex(ValueError, 'zero errors'):
+                self.validate()
+
+    def test_native_log_disallows_relative_paths_traversal_and_streams(self):
+        text = self.native_log()
+        for target in ('relative.mq5', 'C:relative.mq5', self.expected + ':stream',
+                       self.expected.replace('exclusive-build', 'exclusive-build\\..\\elsewhere')):
+            self.record['log'] = self.artifact('compile.log', text.replace('compiling ' + self.expected, 'compiling ' + target).encode('utf-16'))
+            with self.assertRaises(ValueError):
+                self.validate()
 
 
 if __name__ == '__main__':

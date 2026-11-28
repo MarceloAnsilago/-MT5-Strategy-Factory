@@ -185,6 +185,9 @@ logs/
 !/tests/fixtures/local_tester/terminal.txt
 !/tests/fixtures/local_tester/tester.txt
 !/tests/fixtures/local_tester/provenance.json
+!/tests/fixtures/compile_receipt/
+/tests/fixtures/compile_receipt/*
+!/tests/fixtures/compile_receipt/native_absolute.utf16.txt
 !/tests/test_homologation_002_sfo08.py
 !/tests/test_prepare.py
 !/tests/test_results.py
