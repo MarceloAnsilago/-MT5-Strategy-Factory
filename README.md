@@ -1,5 +1,71 @@
 # MT5 Strategy Factory
 
+## SF-O09 — Etapa 3D.1: preparação offline de um perfil compilado
+
+`strategy_factory.prepare_profile.prepare_profile(package, receipt, scenario)`
+prepara somente `g1_7c8b8c987b584dbb`, com hashes fixados de manifesto, fonte,
+recibo e EX5 e cenário exato EURUSD/M5 proposto na 3C.1. Reutiliza os validadores
+de pacote e recibo e `BacktestConfig`. Troca de pacote, recibo, EX5 ou cenário é
+rejeitada. Retorna registro `offline_profile_preparation`, sem criar arquivos,
+com caminho local do EX5, vínculos por hash e seletor `sfo09_telemetry_1_1`.
+
+O recibo específico é
+`7ed77d46507885712f4f6ff3eeeb4cdc6d88cba554fb81fbe671d724ad2d7d39`;
+o EX5 é `d2b277d3107b9f87ee96fa1eeef4eab82a33cfb3e067d50b4c0ed5a83c7230e1`.
+Preserva `compilation_exit_code=1`, `compilation_status=review_required` e
+`divergence_accepted=false`. `review_scope_receipt_sha256` identifica o único
+recibo ao qual eventual decisão futura deverá se referir. Não existe parâmetro
+para aceitar genericamente exit codes não zero, nem decisão de aceitação nesta
+etapa. O cenário continua `proposed`.
+
+Reprodução local, com evidências existentes (não versionadas):
+
+```powershell
+$pacote = 'C:\Users\User\AppData\Local\Temp\sf-o09-3c1-0o718uhj\package'
+$recibo = 'C:\Users\User\AppData\Roaming\MetaQuotes\Terminal\AEF1E6F57078EAB3775179FCBD94D671\MQL5\Experts\MT5StrategyFactory\SFO09\Compile_g1_7c8b8c987b584dbb_001\receipt.json'
+$cenario = 'C:\Users\User\AppData\Local\Temp\sf-o09-3c1-0o718uhj\proposed_scenario.json'
+python -m strategy_factory.prepare_profile --package $pacote --receipt $recibo --scenario $cenario
+```
+
+A revisão local conferiu pacote, invocation.json, process_result.json,
+preflight.json, validation.json, log, EX5 e recibo, incluindo concordância de PID,
+término, uma invocação, exit code 1 e includes dedicados registrados no log.
+Esses arquivos da máquina permanecem fora do GitHub. O validador de recibo continua
+com seu escopo de coerência; esta preparação não transforma suas limitações em
+prova independente de invocação.
+
+`simulate_profile(profile, package=..., receipt=..., scenario=..., run_id=...,
+backend=...)` revalida os vínculos e exige backend `simulated=True`. Passa bytes
+ASCII do SET com somente InpRunId, valida o SET devolvido pelo backend e seleciona
+explicitamente `read_telemetry` 1.1.0 com candidato/spec/run esperados. Faz uma
+chamada, sem repetição. O backend recebe apenas SET, ID e registro serializado;
+o teste produz journal sintético, sem simular preços ou executar um backtest.
+
+O registro não é um `ExecutionProfile` admitido: `checked_profile` o rejeita.
+`local_profiles.py`, `local_tester.py` e `local_process.py` não foram alterados;
+os perfis SF-O07/SF-O08 e seus avaliadores permanecem fechados e independentes.
+Mesmo com telemetria consistente, a resposta mantém execução nativa bloqueada e
+o estado de revisão da compilação. A preparação não instala SET ou binário.
+
+Testes: `python -m unittest discover -s tests -p <arquivo>` com
+`test_prepare_profile.py` (9), `test_local_tester.py` (40),
+`test_homologation_002_sfo08.py` (33), `test_compile_receipt.py` (18),
+`test_generated_telemetry.py` (14), `test_validate_package.py` (13),
+`test_prepare.py` (7) e `test_results.py` (9): 143 aprovados, sem skips locais.
+As fixtures de preparação usam pacote determinístico e captura sintética em
+temporários; somente os pins privados de recibo/binário são substituídos nos
+testes, sem parâmetro público para alterar a vinculação de produção.
+
+Lacuna de importação: `results.collect()` ainda exige audit_sha256.json e
+reanalysis.json históricos, `receipt_verification`, avaliação SF-O08 e comparação
+com a reanálise preservada; retorna candidate_id=None. Portanto, ainda não ingere
+uma tentativa nova 1.1.0. O próximo incremento deverá adicionar coletor separado
+que valide perfil/pacote/compilação/tentativa/relatório/telemetria, preserve o estado
+original e a ausência de reanálise e reutilize a transação de `persist()`. Não se
+deve fabricar reanálise SF-O08 ou atribuir aprovação funcional automaticamente.
+Também permanecem pendentes revisão explícita do recibo, confirmação do cenário
+dedicado e autorização separada para qualquer execução nativa futura.
+
 ## SF-O09 — Etapa 3C.2: log nativo e destino dedicado proposto
 
 `compile_receipt` mantém o recibo schema 1.0: o campo existente
