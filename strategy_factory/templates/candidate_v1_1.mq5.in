@@ -1,0 +1,201 @@
+#property strict
+#property version "1.10"
+#property description "Factory generated candidate: tester only, no optimization"
+#include <Trade/Trade.mqh>
+// Candidate: $candidate_id
+// Specification SHA256: $spec_sha256
+// Generator version: $generator_version
+// Indicators/signals use closed bars only: [0] is shift 2, [1] is shift 1.
+input string InpRunId="";
+const string SPEC_SHA256="$spec_sha256";
+const string CANDIDATE_ID="$candidate_id";
+const string SPEC_SYMBOL="$symbol";
+const ENUM_TIMEFRAMES SPEC_PERIOD=PERIOD_$timeframe;
+const ulong MAGIC=$magic;
+const double SL_PERCENT=$sl_percent;
+const double TP_PERCENT=$tp_percent;
+const double MAX_SPREAD_POINTS=$max_spread_points;
+const int MAX_ENTRIES=$max_entries;
+const int MAX_HOLDING_BARS=$max_holding_bars;
+const int WARMUP=$warmup;
+const ulong DEVIATION=$deviation_points;
+CTrade g_trade;
+datetime g_last_bar=0;
+bool g_halted=false;
+int g_entries=0,g_holding=0;
+int g_requests=0,g_rejected=0,g_errors=0,g_buys=0,g_sells=0,g_close_requests=0,g_closes=0;
+$handle_declarations
+
+bool ValidRunId()
+{
+   if(StringLen(InpRunId)!=38 || StringSubstr(InpRunId,0,6)!="local_") return false;
+   for(int i=6;i<38;i++)
+   {
+      ushort c=StringGetCharacter(InpRunId,i);
+      if(!((c>='0' && c<='9') || (c>='a' && c<='f'))) return false;
+   }
+   return true;
+}
+
+void Outcome(const string action,const bool sent,const bool confirmed)
+{
+   uint code=g_trade.ResultRetcode();
+   if(!sent || code!=TRADE_RETCODE_DONE) g_rejected++;
+   else if(!confirmed) g_errors++;
+   PrintFormat("SFO09 ORDER candidate=%s run=%s spec=%s action=%s sent=%d retcode=%u deal=%I64u order=%I64u confirmed=%d",
+               CANDIDATE_ID,InpRunId,SPEC_SHA256,action,(int)sent,code,g_trade.ResultDeal(),g_trade.ResultOrder(),(int)confirmed);
+}
+
+bool TesterOnly()
+{
+   return (bool)MQLInfoInteger(MQL_TESTER) && !MQLInfoInteger(MQL_OPTIMIZATION) && ValidRunId();
+}
+
+void Halt(const string reason)
+{
+   g_halted=true;
+   PrintFormat("SFO09 HALT candidate=%s run=%s spec=%s",CANDIDATE_ID,InpRunId,SPEC_SHA256);
+}
+
+int OnInit()
+{
+   // Guard before indicators or trading setup; failed initialization never trades.
+   if(!TesterOnly()) return INIT_FAILED;
+   if(_Symbol!=SPEC_SYMBOL || _Period!=SPEC_PERIOD) return INIT_PARAMETERS_INCORRECT;
+   if(PositionsTotal()!=0 || OrdersTotal()!=0) return INIT_FAILED;
+   long mode=SymbolInfoInteger(_Symbol,SYMBOL_TRADE_MODE);
+   if(($allow_long && mode!=SYMBOL_TRADE_MODE_FULL && mode!=SYMBOL_TRADE_MODE_LONGONLY) ||
+      ($allow_short && mode!=SYMBOL_TRADE_MODE_FULL && mode!=SYMBOL_TRADE_MODE_SHORTONLY)) return INIT_FAILED;
+   g_trade.SetExpertMagicNumber(MAGIC);
+   g_trade.SetDeviationInPoints(DEVIATION);
+   g_trade.SetAsyncMode(false);
+   if(!g_trade.SetTypeFillingBySymbol(_Symbol)) return INIT_FAILED;
+$handle_initializers
+   PrintFormat("SFO09 INIT candidate=%s run=%s spec=%s",CANDIDATE_ID,InpRunId,SPEC_SHA256);
+   return INIT_SUCCEEDED;
+}
+
+bool ClosedBuffer(const int handle,const int buffer,double &values[])
+{
+   if(BarsCalculated(handle)<WARMUP+3) return false;
+   if(CopyBuffer(handle,buffer,1,2,values)!=2) return false;
+   return MathIsValidNumber(values[0]) && MathIsValidNumber(values[1]) &&
+          MathAbs(values[0])<1e100 && MathAbs(values[1])<1e100;
+}
+
+bool CloseOwned(const ulong ticket)
+{
+   if(!TesterOnly() || !PositionSelectByTicket(ticket)) return false;
+   if(PositionGetString(POSITION_SYMBOL)!=_Symbol || (ulong)PositionGetInteger(POSITION_MAGIC)!=MAGIC) return false;
+   g_requests++; g_close_requests++;
+   bool sent=g_trade.PositionClose(ticket,DEVIATION);
+   bool confirmed=sent && g_trade.ResultRetcode()==TRADE_RETCODE_DONE &&
+                  g_trade.ResultDeal()>0 && g_trade.ResultOrder()>0 && PositionsTotal()==0 && OrdersTotal()==0;
+   Outcome("close",sent,confirmed);
+   if(confirmed) g_closes++;
+   return confirmed;
+}
+
+void Enter(const bool buy)
+{
+   // Every function that can send a trade request has its own tester guard.
+   if(!TesterOnly() || g_halted || g_entries>=MAX_ENTRIES || PositionsTotal()!=0 || OrdersTotal()!=0) return;
+   double volume=SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_MIN);
+   double step=SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_STEP);
+   double maximum=SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_MAX);
+   double size=SymbolInfoDouble(_Symbol,SYMBOL_TRADE_TICK_SIZE);
+   MqlTick tick;
+   if(volume<=0 || step<=0 || maximum<volume || size<=0 || _Point<=0 ||
+      MathAbs(volume/step-MathRound(volume/step))>0.000001 || !SymbolInfoTick(_Symbol,tick) ||
+      tick.bid<=0 || tick.ask<tick.bid)
+   { Halt("invalid symbol volume or quote"); return; }
+   if(MAX_SPREAD_POINTS>=0 && (tick.ask-tick.bid)/_Point>MAX_SPREAD_POINTS) return;
+   double price=buy ? tick.ask : tick.bid;
+   double sl=buy ? MathFloor(price*(1-SL_PERCENT/100)/size)*size : MathCeil(price*(1+SL_PERCENT/100)/size)*size;
+   double tp=buy ? MathCeil(price*(1+TP_PERCENT/100)/size)*size : MathFloor(price*(1-TP_PERCENT/100)/size)*size;
+   sl=NormalizeDouble(sl,_Digits);
+   tp=NormalizeDouble(tp,_Digits);
+   double minimum=SymbolInfoInteger(_Symbol,SYMBOL_TRADE_STOPS_LEVEL)*_Point;
+   if(sl<=0 || tp<=0 || (buy && (sl>=tick.bid || tp<=tick.ask || tick.bid-sl<minimum || tp-tick.bid<minimum)) ||
+      (!buy && (sl<=tick.ask || tp>=tick.bid || sl-tick.ask<minimum || tick.ask-tp<minimum)))
+   { Halt("SL/TP constraints incompatible"); return; }
+   double margin=0;
+   if(!OrderCalcMargin(buy ? ORDER_TYPE_BUY : ORDER_TYPE_SELL,_Symbol,volume,price,margin) ||
+      !MathIsValidNumber(margin) || margin<0 || margin>AccountInfoDouble(ACCOUNT_MARGIN_FREE))
+   { Halt("margin unavailable or insufficient"); return; }
+   if(!TesterOnly() || PositionsTotal()!=0 || OrdersTotal()!=0) return;
+   g_requests++;
+   bool sent=buy ? g_trade.Buy(volume,_Symbol,0,sl,tp,CANDIDATE_ID) : g_trade.Sell(volume,_Symbol,0,sl,tp,CANDIDATE_ID);
+   bool confirmed=sent && g_trade.ResultRetcode()==TRADE_RETCODE_DONE &&
+                  g_trade.ResultDeal()>0 && g_trade.ResultOrder()>0 && PositionsTotal()==1 && OrdersTotal()==0;
+   Outcome(buy ? "buy" : "sell",sent,confirmed);
+   if(!confirmed)
+   { Halt("entry not fully confirmed; no retries"); return; }
+   if(buy) g_buys++; else g_sells++;
+   g_entries++;
+   g_holding=0;
+}
+
+void OnTick()
+{
+   if(!TesterOnly() || g_halted) return;
+   datetime bar=iTime(_Symbol,_Period,0); // Only new-bar scheduling, never a signal.
+   if(bar==0 || bar==g_last_bar) return;
+   double close[2];
+   if(CopyClose(_Symbol,_Period,1,2,close)!=2) return;
+   if(!MathIsValidNumber(close[0]) || !MathIsValidNumber(close[1]) || close[0]<=0 || close[1]<=0) return;
+$buffer_readers
+   g_last_bar=bar;
+   if(OrdersTotal()!=0) { Halt("outstanding order"); return; }
+   bool enter_long=$enter_long;
+   bool enter_short=$enter_short;
+   bool exit_long=$exit_long;
+   bool exit_short=$exit_short;
+   if(PositionsTotal()>0)
+   {
+      if(PositionsTotal()!=1) { Halt("multiple positions"); return; }
+      ulong ticket=PositionGetTicket(0);
+      if(ticket==0 || PositionGetString(POSITION_SYMBOL)!=_Symbol ||
+         (ulong)PositionGetInteger(POSITION_MAGIC)!=MAGIC)
+      { Halt("position ownership mismatch"); return; }
+      long side=PositionGetInteger(POSITION_TYPE);
+      g_holding++;
+      if(g_holding>=MAX_HOLDING_BARS || (side==POSITION_TYPE_BUY && exit_long) || (side==POSITION_TYPE_SELL && exit_short))
+         if(!CloseOwned(ticket)) Halt("close not fully confirmed; no retries");
+      return; // No same-bar flip, averaging or pyramiding.
+   }
+   if(enter_long==enter_short) return; // Conflicting entries are skipped.
+   Enter(enter_long);
+}
+
+void OnDeinit(const int reason)
+{
+$handle_releases
+   // No trading in cleanup. A final close, if any, belongs to the Tester.
+}
+
+double Statistic(const ENUM_STATISTICS key)
+{
+   ResetLastError();
+   double value=TesterStatistics(key);
+   return GetLastError()==0 && MathIsValidNumber(value) && MathAbs(value)<1e100 ? value : DBL_MAX;
+}
+
+void Emit(const string key,const double value)
+{
+   if(!MathIsValidNumber(value) || MathAbs(value)>=1e100)
+      PrintFormat("SFO09 STAT candidate=%s run=%s spec=%s name=%s value=UNAVAILABLE",CANDIDATE_ID,InpRunId,SPEC_SHA256,key);
+   else PrintFormat("SFO09 STAT candidate=%s run=%s spec=%s name=%s value=%.10f",CANDIDATE_ID,InpRunId,SPEC_SHA256,key,value);
+}
+
+double OnTester()
+{
+   if(!TesterOnly()) return 0;
+   double result=Statistic(STAT_PROFIT);
+   Emit("net_profit",result);
+   Emit("trades",Statistic(STAT_TRADES));
+   Emit("deals",Statistic(STAT_DEALS));
+   PrintFormat("SFO09 END candidate=%s run=%s spec=%s requests=%u rejected=%u errors=%u buys=%u sells=%u close_requests=%u closes=%u halted=%d",
+               CANDIDATE_ID,InpRunId,SPEC_SHA256,g_requests,g_rejected,g_errors,g_buys,g_sells,g_close_requests,g_closes,(int)g_halted);
+   return MathAbs(result)<1e100 ? result : 0;
+}

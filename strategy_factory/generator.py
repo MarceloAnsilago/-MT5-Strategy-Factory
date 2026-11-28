@@ -19,6 +19,9 @@ MAX_CANDIDATES=32
 MAX_RULES=5
 MAX_HANDLES=16
 TEMPLATE=Path(__file__).parent/'templates/candidate_v1.mq5.in'
+TELEMETRY_VERSION='1.1.0'
+SUPPORTED_VERSIONS=(VERSION, TELEMETRY_VERSION)
+TELEMETRY_TEMPLATE=TEMPLATE.with_name('candidate_v1_1.mq5.in')
 RISK_KEYS={'volume_mode','sl_percent','tp_percent','max_spread_points','max_entries','max_holding_bars','deviation_points'}
 
 
@@ -192,7 +195,9 @@ def literal(value):
     return format(value,'.6f').rstrip('0').rstrip('.')+'.0' if float(value).is_integer() else format(value,'.6f').rstrip('0')
 
 
-def render(document):
+def render(document, *, version=VERSION):
+    if version not in SUPPORTED_VERSIONS:
+        raise ValueError("incompatible generator_version: " + str(version))
     spec=validate_spec(document)
     spec_hash=digest(spec)
     candidate_id='g1_'+spec_hash[:16]
@@ -219,7 +224,7 @@ def render(document):
         minimum=variable(key)+'>='+literal(rule['minimum'])
         if kind=='adx_strength':return '('+minimum+' && '+variable(key)+'<='+literal(rule['maximum'])+')'
         return '('+minimum+' && '+variable(key,1)+('>' if rule['direction']=='up' else '<')+variable(key,2)+')'
-    values=dict(candidate_id=candidate_id,spec_sha256=spec_hash,generator_version=VERSION,
+    values=dict(candidate_id=candidate_id,spec_sha256=spec_hash,generator_version=version,
         symbol=spec['symbol'],timeframe=spec['timeframe'],magic=int(spec_hash[:12],16),
         sl_percent=literal(spec['risk']['sl_percent']),tp_percent=literal(spec['risk']['tp_percent']),
         max_spread_points=literal(spec['risk']['max_spread_points']) if spec['risk']['max_spread_points'] is not None else '-1.0',
@@ -241,10 +246,10 @@ def render(document):
     for group,prefix in (('entries','enter'),('exits','exit')):
         for side in ('long','short'):
             values[prefix+'_'+side]=' && '.join(expression(r) for r in spec[group][side]) or 'false'
-    template=TEMPLATE.read_text(encoding='utf-8')
+    template=(TEMPLATE if version == VERSION else TELEMETRY_TEMPLATE).read_text(encoding='utf-8')
     source=Template(template).substitute(values)
     filename='MT5SF_G_'+spec_hash[:16]+'.mq5'
-    metadata=dict(schema_version='1.0',candidate_id=candidate_id,generator_version=VERSION,
+    metadata=dict(schema_version='1.0',candidate_id=candidate_id,generator_version=version,
         spec_sha256=spec_hash,source_sha256=hashlib.sha256(source.encode('utf-8')).hexdigest(),
         template_sha256=hashlib.sha256(template.encode('utf-8')).hexdigest(),source_file=filename,
         compiled_sha256=None,policy=dict(tester_only=True,optimization=False,live_execution_enabled=False),
@@ -254,8 +259,8 @@ def render(document):
 
 def verify_candidate(directory):
     root=Path(directory)
-    spec,source,expected=render(read_artifact(root/'spec.json'))
     metadata=read_artifact(root/'candidate.json')
+    spec,source,expected=render(read_artifact(root/'spec.json'), version=metadata['generator_version'])
     if metadata!=expected or (root/expected['source_file']).read_bytes()!=source.encode('utf-8'):
         raise ValueError('candidate artifacts changed or generator/template version differs')
     return deepcopy(metadata)
@@ -265,6 +270,21 @@ def audit_candidate(directory):
     """Static checklist, not behavioral certification. Verify bytes before compile."""
     metadata=verify_candidate(directory)
     source=(Path(directory)/metadata['source_file']).read_text(encoding='utf-8')
+    audit_source(source, version=metadata['generator_version'])
+    return dict(candidate_id=metadata['candidate_id'],source_sha256=metadata['source_sha256'],
+                static_check_passed=True,behavioral_validation=False,backtest_authorized=False)
+
+
+def audit_source(source, *, version=VERSION):
+    if version not in SUPPORTED_VERSIONS:
+        raise ValueError('incompatible generator_version')
+    if version == TELEMETRY_VERSION:
+        controlled = 'input string InpRunId="";'
+        if source.count(controlled) != 1 or '&& ValidRunId()' not in source:
+            raise ValueError('controlled run input/guard required')
+        source = source.replace(controlled, '')
+    if re.search(r'\b(input|sinput)\b', source):
+        raise ValueError('uncontrolled input')
     for forbidden in ('OrderSend(', 'OrderSendAsync(', 'WebRequest(', '#import', 'BuyLimit(', 'SellLimit(',
                       'BuyStop(', 'SellStop(', 'input '):
         if forbidden in source:
@@ -276,8 +296,7 @@ def audit_candidate(directory):
               'SYMBOL_VOLUME_MIN', 'PositionsTotal()!=0 || OrdersTotal()!=0')
     if not all(marker in source for marker in required):
         raise ValueError('missing generator safety guard')
-    return dict(candidate_id=metadata['candidate_id'],source_sha256=metadata['source_sha256'],
-                static_check_passed=True,behavioral_validation=False,backtest_authorized=False)
+    return True
 
 
 def generate_many(specifications,*,output_root,registry='runs/candidate_registry.sqlite',limit=16):

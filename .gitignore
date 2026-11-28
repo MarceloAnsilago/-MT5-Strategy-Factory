@@ -188,6 +188,8 @@ logs/
 !/tests/test_homologation_002_sfo08.py
 !/tests/test_prepare.py
 !/tests/test_results.py
+!/tests/test_validate_package.py
+!/tests/test_generated_telemetry.py
 !/config/generator/offline_scenario.example.json
 !/src/
 /src/*

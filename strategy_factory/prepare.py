@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 from .analysis import read_artifact
-from .generator import canonical, render, validate_spec
+from .generator import VERSION, SUPPORTED_VERSIONS, canonical, render, validate_spec
 from .tester import BacktestConfig
 
 
@@ -37,14 +37,14 @@ def _write(path, data):
         stream.write(data)
 
 
-def prepare(specification, scenario, *, output_root):
+def prepare(specification, scenario, *, output_root, generator_version=VERSION):
     """Validate everything before mkdir; manifest.json is the completion marker.
 
     Failed writes may leave an incomplete directory, never a completed manifest.
     No retry, deletion or overwrite of an existing destination is performed.
     """
     spec = validate_spec(specification)
-    spec, source, metadata = render(spec)
+    spec, source, metadata = render(spec, version=generator_version)
     if not isinstance(scenario, dict) or set(scenario) != SCENARIO_FIELDS:
         raise ValueError('scenario requires exactly the documented test fields')
     # BacktestConfig requires an absolute EX5 path. This validation-only placeholder
@@ -83,10 +83,11 @@ def main(argv=None):
     parser.add_argument('--spec', required=True, type=Path, help='one JSON specification object')
     parser.add_argument('--scenario', required=True, type=Path, help='explicit requested test scenario')
     parser.add_argument('--output', required=True, type=Path, help='new directory; parent must exist')
+    parser.add_argument('--generator-version', choices=SUPPORTED_VERSIONS, default=VERSION)
     args = parser.parse_args(argv)
     try:
         manifest = prepare(read_artifact(args.spec), read_artifact(args.scenario),
-                           output_root=args.output)
+                           output_root=args.output, generator_version=args.generator_version)
     except (OSError, ValueError, TypeError, KeyError, OverflowError) as error:
         parser.exit(2, f'preparation failed ({type(error).__name__}); no completed package published\n')
     print(canonical(manifest))

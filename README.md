@@ -1,5 +1,131 @@
 # MT5 Strategy Factory
 
+## SF-O09 — Etapa 3B.2: telemetria vinculada à tentativa
+
+A preparação aceita `--generator-version 1.1.0`, variante de homologação
+`candidate_v1_1.mq5.in`. O padrão continua `1.0.0`, com template anterior intacto.
+`render(spec, version=...)` e a validação selecionam a versão declarada;
+o manifesto mantém schema 1.0. Candidato/especificação podem ser iguais entre
+variantes: vincule também versão, hash do template, fonte e manifesto.
+
+```powershell
+$pacote = Join-Path $env:TEMP ("sf-o09-telemetry-" + [guid]::NewGuid().ToString('N'))
+python -m strategy_factory.prepare `
+  --spec .\MQL5\Experts\MT5StrategyFactory\Generated\g1_ff2190c4549a31aa\spec.json `
+  --scenario .\config\generator\offline_scenario.example.json `
+  --generator-version 1.1.0 --output $pacote
+python -m strategy_factory.validate_package --package $pacote
+```
+
+Nenhum fonte é editado depois de preparado. A variante exige a entrada exata
+`input string InpRunId="";`, com `local_` seguido de 32 hexadecimais minúsculos.
+`TesterOnly()` exige ID válido, Tester e ausência de otimização. OnInit e cada
+função que pode operar mantêm suas guardas. A auditoria permite somente essa
+entrada na versão nova, rejeitando outras entradas e `sinput`; a reprodução
+determinística continua obrigatória. A versão antiga não passa a aceitar inputs.
+
+`strategy_factory.telemetry.render_run_set(run_id)` retorna bytes ASCII
+`InpRunId=<run_id>\n`. `validate_run_set(text, run_id=...)` reutiliza `parse_set`
+e exige somente esse conteúdo, sem ranges, duplicatas ou outros inputs.
+O SET será artefato da tentativa, fora do pacote imutável. Nenhum perfil admitido
+ou `stage_inputs` nativo foi alterado; nenhum SET é instalado por esta API.
+
+Contrato SFO09, sempre com `candidate`, `run` e `spec`:
+
+| Marcador | Significado |
+|---|---|
+| INIT | Uma inicialização bem-sucedida após guardas e indicadores |
+| ORDER | Uma chamada Buy/Sell/PositionClose: action, sent, retcode, deal, order, confirmed |
+| HALT | Interrupção conservadora; não equivale a encerramento completo |
+| STAT | net_profit, trades e deals de TesterStatistics; falhas são UNAVAILABLE |
+| END | Um encerramento em OnTester, com contagens observadas pelo EA |
+
+`requests` conta chamadas do EA; `close_requests` conta chamadas de fechamento.
+`rejected` conta respostas não confirmadas por sent/DONE, incluindo parcial;
+não equivale necessariamente a rejeição formal pelo servidor. `errors` conta
+sent/DONE sem confirmação do estado/IDs exigidos. `buys`, `sells` e `closes`
+contam somente solicitações confirmadas. Falhas interrompem sem repetição.
+Essas contagens não substituem STAT_TRADES/STAT_DEALS nem contam SL/TP ou
+liquidação final como solicitações do EA. Liquidações finais ficam desconhecidas;
+não se infere sua quantidade pela diferença entre requisições e negócios.
+
+Exemplo ilustrativo (C, R e S representam identidades completas):
+
+```text
+SFO09 INIT candidate=C run=R spec=S
+SFO09 ORDER candidate=C run=R spec=S action=buy sent=1 retcode=10009 deal=1 order=2 confirmed=1
+SFO09 STAT candidate=C run=R spec=S name=net_profit value=-2.8200000000
+SFO09 STAT candidate=C run=R spec=S name=trades value=1.0000000000
+SFO09 STAT candidate=C run=R spec=S name=deals value=2.0000000000
+SFO09 END candidate=C run=R spec=S requests=1 rejected=0 errors=0 buys=1 sells=0 close_requests=0 closes=0 halted=0
+```
+
+`read_telemetry(journal, run_id=..., candidate_id=..., spec_sha256=...)` verifica
+identidade, sequência INIT/STAT/END única, resultados e contagens. Aceita prefixos
+de journal; arquivos podem ser lidos por `read_text_artifact`. O avaliador SF-O08
+permanece inalterado: seus marcadores e exigência positiva são específicos.
+Zero operações exige sequência completa, requests=0 e trades=0/deals=0 explícitos;
+ausência ou UNAVAILABLE nunca vira zero. O leitor não aprova execução nativa.
+
+Testes: `python -m unittest discover -s tests -p <arquivo>` com
+`test_generator.py` (19), `test_prepare.py` (7), `test_validate_package.py` (13),
+`test_generated_telemetry.py` (14), `test_homologation_002_sfo08.py` (33),
+`test_traceability.py` (21) e `test_results.py` (9): 116 aprovados.
+Compatibilidade fixa hashes do pacote 1.0.0 da Etapa 1 e compara bytes antes/depois;
+a variante nova é preparada em temporário e validada pela API da Etapa 3B.1.
+Fixtures cobrem IDs divergentes, END ausente/duplicado, rejeições/parciais,
+erro de estado e zero versus ausência. São verificações Python e estáticas MQL.
+Compilação, semântica nativa, transporte real do SET, retcodes, estatísticas e
+callbacks ainda dependem de homologação nativa separadamente autorizada.
+
+## SF-O09 — Etapa 3B.1: validar pacote preparado
+
+A API reutilizável `strategy_factory.validate_package.validate_package(directory)`
+e a CLI abaixo validam, somente por leitura, o manifesto existente de schema 1.0.
+O pacote deve ter `status=prepared_offline`, `native_admission=blocked`, os três
+artefatos obrigatórios e todos os hashes declarados corretos. A identidade completa
+do candidato é conferida contra `validate_spec` e `render`; o fonte é regenerado
+em memória e comparado byte a byte, inclusive quando seu hash declarado foi
+recalculado após uma alteração. Versão incompatível do gerador gera diagnóstico
+explícito. O cenário é validado por `BacktestConfig`, com símbolo/timeframe iguais
+aos da especificação e `spread=null`, conforme o pacote da Etapa 1.
+
+```powershell
+Set-Location C:\estrategia
+$pacote = Join-Path $env:TEMP ("sf-o09-validate-" + [guid]::NewGuid().ToString('N'))
+python -m strategy_factory.prepare `
+  --spec .\MQL5\Experts\MT5StrategyFactory\Generated\g1_ff2190c4549a31aa\spec.json `
+  --scenario .\config\generator\offline_scenario.example.json `
+  --output $pacote
+python -m strategy_factory.validate_package --package $pacote
+```
+
+Sucesso imprime JSON com `status=validated_offline`, candidato, cenário validado
+e `manifest_sha256`, calculado sobre os bytes exatos de `manifest.json`.
+Não modifica o pacote nem concede admissão, compilação ou execução nativa.
+Falhas retornam saída 2 e diagnóstico. São suportadas `1.0.0` (padrão) e
+`1.1.0` (telemetria opt-in); não se tenta reinterpretar outra versão.
+Os nomes de artefatos seguem o formato plano existente: caminhos absolutos,
+subdiretórios, travessias, streams NTFS e redirecionamentos são rejeitados.
+Arquivos adicionais não declarados não são lidos nem certificados. O hash do
+manifesto identifica conteúdo; não comprova autoria nem impede substituição
+integral por outro pacote válido. Nenhum perfil nativo ou template é alterado.
+
+Validação deste incremento:
+
+```powershell
+python -m unittest discover -s tests -p test_validate_package.py
+python -m unittest discover -s tests -p test_prepare.py
+python -m unittest discover -s tests -p test_results.py
+git diff --check
+```
+
+Resultados: 13 + 7 + 9 = 29 testes aprovados, sem skips locais. Incluem artefato
+ausente, hash divergente, caminho externo, versão incompatível, identidade trocada,
+fonte adulterado com hashes recalculados e cenário/especificação inválidos.
+As CLIs de preparação e validação também foram executadas sobre pacote temporário;
+os quatro arquivos mantiveram os mesmos hashes antes e depois da validação.
+
 ## SF-O09 — Etapa 2: resultados offline
 
 Importação da tentativa histórica, com catálogo explicitamente separado do gerador:
