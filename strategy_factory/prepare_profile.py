@@ -59,7 +59,7 @@ def prepare_profile(package, receipt, scenario):
                 evaluator='sfo09_telemetry_1_1')
 
 
-def simulate_profile(profile, *, package, receipt, scenario, run_id, backend):
+def simulate_profile(profile, *, package, receipt, scenario, run_id, backend, capture=None):
     """One trusted simulated-backend call; no terminal/backend-native routing."""
     if getattr(backend, 'simulated', None) is not True:
         raise ValueError('only simulated backend allowed')
@@ -69,6 +69,8 @@ def simulate_profile(profile, *, package, receipt, scenario, run_id, backend):
     inputs = render_run_set(run_id)
     validate_run_set(inputs.decode('ascii'), run_id=run_id)
     captured = backend.invoke(inputs_set=inputs, run_id=run_id, profile=canonical(expected))
+    if capture is not None:
+        capture(captured)
     validate_run_set(captured['inputs_set'], run_id=run_id)
     # Fixed selector for this one preparation; SF-O07/SF-O08 keep their evaluators.
     evaluated = read_telemetry(captured['journal'], run_id=run_id,

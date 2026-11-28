@@ -463,8 +463,30 @@ class LocalTesterExecutor:
         return directory
 
     @staticmethod
-    def _capture(directory, captured):
-        terminal, tester, report = (captured[k] for k in ('terminal', 'tester', 'report'))
+    def _capture(directory, captured, *, preserve_raw=False):
+        terminal, tester, report = ((captured.get(k) if preserve_raw else captured[k])
+                                   for k in ('terminal', 'tester', 'report'))
+        if preserve_raw:
+            # Opt-in synthetic adapter only; legacy/native capture stays unchanged.
+            if captured.get('evidence_kind') != 'synthetic':
+                raise ValueError('raw_capture_requires_synthetic_evidence')
+            raw = {key: value if isinstance(value, bytes) else value.encode('utf-8')
+                   for key, value in (('terminal', terminal), ('tester', tester), ('report', report))
+                   if value is not None}
+            for label in ('terminal', 'tester'):
+                if label in raw:
+                    with (directory / (label + '.journal.txt')).open('xb') as stream:
+                        stream.write(raw[label])
+            if report is not None:
+                with (directory / (directory.name + '.htm')).open('xb') as stream:
+                    stream.write(raw['report'])
+            write_artifact(directory / 'source_hashes.json', {
+                'evidence_kind': 'synthetic', 'raw_bytes': {key: sha(value) for key, value in raw.items()}})
+            if report is not None:
+                data = raw['report']
+                text = data.decode('utf-16' if data.startswith((b'\xff\xfe', b'\xfe\xff')) else 'utf-8-sig')
+                write_artifact(directory / 'report.json', dict(analyze_report(text), evidence_kind='synthetic'))
+            return
         for label, value in (('terminal', terminal), ('tester', tester)):
             (directory / (label + '.journal.txt')).write_text(sanitize_journal(value), encoding='utf-8')
         write_artifact(directory / 'source_hashes.json', {

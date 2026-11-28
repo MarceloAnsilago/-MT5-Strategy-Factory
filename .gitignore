@@ -197,6 +197,7 @@ logs/
 !/tests/test_compile_capture.py
 !/tests/test_prepare_profile.py
 !/tests/test_results_sfo09.py
+!/tests/test_capture_sfo09.py
 !/config/generator/offline_scenario.example.json
 !/src/
 /src/*

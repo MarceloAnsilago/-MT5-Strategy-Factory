@@ -13,15 +13,38 @@ from .telemetry import read_telemetry, validate_run_id, validate_run_set
 from .validate_package import _file, _json, _object
 
 
+OPTIONAL_ARTIFACTS = {'tester.ini', 'terminal.journal.txt', 'source_hashes.json',
+                      'report.json', 'profile.json', 'invocation.json', 'evaluation.json'}
+
+
+def render_attempt_ini(profile, run_id):
+    """Offline simulation INI; does not admit a profile or launch a terminal."""
+    validate_run_id(run_id)
+    s = profile['scenario']
+    settings = dict(Expert=profile['compiled_path'], ExpertParameters='inputs.set',
+        Symbol=s['symbol'], Period=s['timeframe'], FromDate=s['from_date'].replace('-', '.'),
+        ToDate=s['to_date'].replace('-', '.'), Model={'m1 ohlc': 1}[s['model']],
+        Deposit=s['deposit'], Currency=s['currency'], Leverage=f"1:{s['leverage']}",
+        ExecutionMode=s['execution_delay'], Optimization=0, ForwardMode=0, UseLocal=1,
+        UseRemote=0, UseCloud=0, Visual=0, Report=run_id+'.htm', ReplaceReport=0, ShutdownTerminal=1)
+    return ('; synthetic offline capture configuration\n[Experts]\nAllowLiveTrading=0\nAllowDllImport=0\nEnabled=0\n'
+            '[Tester]\n' + ''.join(f'{key}={value}\n' for key,value in settings.items()))
+
+
 def _text(data):
     return data.decode('utf-16' if data.startswith((b'\xff\xfe', b'\xfe\xff')) else 'utf-8-sig')
 
 
 def collect_sfo09(run, *, package, receipt):
     """Verify content links before persistence. Hashes are not native attestation."""
+    return _collect_sfo09(run, package=package, receipt=receipt, manifest_name='attempt.json')
+
+
+def _collect_sfo09(run, *, package, receipt, manifest_name):
+    """Also validate a pending completion marker before capture publishes it."""
     run = Path(run)
     rid = validate_run_id(run.name)
-    raw_manifest = _file(run, 'attempt.json')
+    raw_manifest = _file(run, manifest_name)
     manifest = _json(raw_manifest)
     _object(manifest, {'schema_version', 'artifact_type', 'run_id', 'evidence_kind',
                        'package_manifest_sha256', 'receipt_sha256', 'ex5_sha256',
@@ -31,7 +54,10 @@ def collect_sfo09(run, *, package, receipt):
         raise ValueError('invalid SFO09 attempt identity/type')
     report_name = rid + '.htm'
     names = {'inputs.set', 'tester.journal.txt', 'request.json', 'result.json', report_name}
-    _object(manifest['artifact_sha256'], names, 'attempt artifact hashes')
+    hashes = manifest['artifact_sha256']
+    if (not isinstance(hashes, dict) or not names <= set(hashes) or
+            set(hashes) - names - OPTIONAL_ARTIFACTS):
+        raise ValueError('attempt artifact hashes missing or unexpected')
     snapshots = {}
     for name, digest in manifest['artifact_sha256'].items():
         raw = _file(run, name)
@@ -40,6 +66,9 @@ def collect_sfo09(run, *, package, receipt):
         snapshots[name] = raw
     scenario = _json(snapshots['request.json'])
     profile = prepare_profile(package, receipt, scenario)
+    ini = _text(snapshots['tester.ini']) if 'tester.ini' in snapshots else None
+    if ini is not None and ini != render_attempt_ini(profile, rid):
+        raise ValueError('attempt INI/profile/run mismatch')
     expected = dict(package_manifest_sha256=profile['package_manifest_sha256'],
                     receipt_sha256=profile['receipt_sha256'], ex5_sha256=profile['ex5']['sha256'],
                     candidate_id=profile['candidate']['candidate_id'],
@@ -74,7 +103,7 @@ def collect_sfo09(run, *, package, receipt):
         if left is None or right is None or abs(left - right) > (0 if key != 'net_profit' else .0100000001):
             raise ValueError('report/telemetry metric missing or divergent: ' + key)
     summary = summarize_run(html, parameters=dict(scenario, expert=profile['compiled_path']),
-        run_id=rid, execution=result, inputs_set=inputs, journal=journal, journal_run_id=rid,
+        run_id=rid, execution=result, inputs_set=inputs, tester_ini=ini, journal=journal, journal_run_id=rid,
         native_reference={'statistics': telemetry['statistics']}, reference_run_id=rid,
         synthetic=manifest['evidence_kind'] == 'synthetic')
     if summary['reconciliation']['validation_status'] == 'divergent':

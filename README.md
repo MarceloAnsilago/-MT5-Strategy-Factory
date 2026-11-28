@@ -1,5 +1,90 @@
 # MT5 Strategy Factory
 
+## SF-O09 — Etapa 3D.3: captura sintética até o catálogo
+
+`python -m strategy_factory.capture_sfo09` executa uma captura exclusivamente
+sintética e importa sua saída, sem ajustes manuais, por `collect_sfo09` e
+`results.persist`. A API `capture_and_import(..., backend=...)` permite backend
+de teste confiável com `simulated=True`; a CLI usa apenas `SyntheticAttemptBackend`.
+Não há seleção de backend nativo, subprocesso ou modelo de preços/backtest.
+O backend fornece journal/HTML brutos com valores fixos de fixture.
+
+Comparação com a saída anterior do executor:
+
+| Saída de LocalTesterExecutor | Adaptação SF-O09 sintética |
+|---|---|
+| attempt.json registra consumo da tentativa | Consumo em invocation.json; attempt.json vira marcador final do coletor |
+| SET sf_o08_<id>.set | inputs.set, com InpRunId validado |
+| request/result contêm campos do executor | Cenário e resultado no contrato estrito da 3D.2 |
+| Journals sanitizados e report.json analisado | Preserva bytes dos journals e HTML, mantendo também report.json e hashes |
+| Perfis fechados e avaliações SF-O07/SF-O08 | Preparação 3D.1 e seletor de telemetria 1.1.0 somente por simulação |
+
+Reutiliza `LocalTesterExecutor._capture(..., preserve_raw=True)`, modo novo
+restrito a `evidence_kind=synthetic`; o padrão da captura anterior não muda.
+`simulate_profile` ganhou callback opcional de captura antes da avaliação para
+preservar evidência mesmo quando ela não passa na validação. Perfis, allowlist,
+backend nativo e avaliação dos perfis anteriores não foram alterados.
+
+O adaptador gera run_id, cria diretório local_<uuid> exclusivo e grava INI, SET,
+cenário, perfil e consumo da chamada. O INI é configuração de simulação offline,
+com expert vinculado ao perfil, Report=<run_id>.htm e ExpertParameters=inputs.set;
+não é instalado no terminal. Grava exatamente os bytes retornados para
+terminal.journal.txt, tester.journal.txt e <run_id>.htm (fixture usa UTF-16/BOM),
+além de source_hashes.json, report.json, evaluation.json e result.json.
+Confere que o journal bruto arquivado corresponde ao texto avaliado.
+
+O manifesto inclui hashes de todos esses arquivos e vínculos de pacote, candidato,
+spec, recibo e EX5. Primeiro grava `.attempt.pending.json`, valida pelo mesmo
+coletor e somente então renomeia para `attempt.json`. Se faltar relatório/journal,
+o relatório pertencer a outra tentativa ou houver interrupção, preserva os
+artefatos disponíveis e capture_failure.json, sem marcador final nem importação.
+Não há repetição automática. Um erro SQLite após captura válida pode deixar um
+manifesto completo para reimportação posterior, sem chamar o backend novamente.
+
+O coletor mantém compatibilidade com as cinco entradas da 3D.2 e aceita os
+artefatos adicionais conhecidos. Todos são hashados; se houver tester.ini, exige
+conteúdo idêntico ao INI esperado para o perfil/run. Reporta métricas do HTML e
+telemetria separadamente, cada uma com hash de origem, e mantém synthetic,
+review_required, exit code 1, divergence_accepted=false e bloqueio nativo.
+SET/cenário/INI têm seus formatos próprios; a marca sintética fica no manifesto
+e nos registros de captura, com avisos também no HTML e journal da fixture.
+
+Reprodução local com pacote e recibo existentes; todos os resultados ficam em
+temporários (a API também exige raiz e banco temporários):
+
+```powershell
+$raiz = Join-Path $env:TEMP ("sf-o09-capture-" + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $raiz | Out-Null
+$banco = Join-Path $raiz 'catalog.sqlite'
+$pacote = 'C:\Users\User\AppData\Local\Temp\sf-o09-3c1-0o718uhj\package'
+$recibo = 'C:\Users\User\AppData\Roaming\MetaQuotes\Terminal\AEF1E6F57078EAB3775179FCBD94D671\MQL5\Experts\MT5StrategyFactory\SFO09\Compile_g1_7c8b8c987b584dbb_001\receipt.json'
+$cenario = 'C:\Users\User\AppData\Local\Temp\sf-o09-3c1-0o718uhj\proposed_scenario.json'
+$captura = python -m strategy_factory.capture_sfo09 --package $pacote --receipt $recibo --scenario $cenario --output-root $raiz --database $banco | ConvertFrom-Json
+python -m strategy_factory.results_sfo09 --run $captura.run_directory --package $pacote --receipt $recibo --database $banco
+```
+
+A execução da CLI importou uma tentativa e a reimportação retornou already_imported.
+Consulta ao SQLite temporário confirmou uma única tentativa, 2 operações,
+4 negócios e líquido -2,82 (valores sintéticos), fonte report com hash do HTML,
+fonte telemetry com hash do journal e EX5 vinculado
+`d2b277d3107b9f87ee96fa1eeef4eab82a33cfb3e067d50b4c0ed5a83c7230e1`.
+
+Testes: `python -m unittest discover -s tests -p <arquivo>` com
+test_capture_sfo09.py (11), test_results_sfo09.py (12), test_prepare_profile.py (9),
+test_local_tester.py (40), test_homologation_002_sfo08.py (33), test_results.py (9),
+test_generated_telemetry.py (14), test_compile_capture.py (10),
+test_validate_package.py (13) e test_compile_receipt.py (18): 169 aprovados.
+Incluem entrada CLI, preservação byte a byte, INI trocado mesmo rehashado, ausência
+de relatório/journal, relatório de outro run, interrupção antes/depois da captura
+bruta, diretório existente, bloqueio de backend nativo e idempotência do catálogo.
+
+Para a primeira tentativa observada ainda faltam: decisão explícita referente ao
+recibo review_required, confirmação do cenário/ambiente, admissão fechada do perfil
+e rota nativa específica para INI/SET e captura bruta observada (o modo novo recusa
+observed), preflight e controle de tentativa/término/delegação, tratamento autorizado
+do bloqueio operacional existente e autorização separada para uma tentativa.
+Nada disso é concedido pelo fluxo sintético. Não houve consulta ou acesso à reserva.
+
 ## SF-O09 — Etapa 3D.2: importar tentativa com telemetria 1.1.0
 
 Entrada independente da importação histórica:
