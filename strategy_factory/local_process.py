@@ -38,6 +38,9 @@ class NativeLocalBackend:
             raise PermissionError('native_backend_requires_human_authorization')
         self._authorized = True
         self.profile = checked_profile(profile)
+        self._initialize()
+
+    def _initialize(self):
         if os.name != 'nt':
             raise RuntimeError('Windows_required')
         self.installation = regular_path(str(INSTALLATION))
@@ -142,13 +145,18 @@ class NativeLocalBackend:
         # Recheck immediately before launch under the executor's installation lock.
         if preflight(self.inspect(), profile=profile) is not None:
             raise PermissionError('prelaunch_identity_changed')
+        return self._launch_prepared(directory, timeout=timeout,
+            stage=(lambda: stage_inputs(directory, self.data)) if profile.positive_operations else None)
+
+    def _launch_prepared(self, directory, *, timeout, stage=None):
+        """Shared one-launch mechanics after a profile-specific locked gate."""
         report_name = directory.name + '.htm'
         require_fresh_report(self.data / report_name, self.installation / report_name)
         self._offsets = {p: p.stat().st_size for p in self._logs()}
         if self._identity() != self._account:
             raise PermissionError('demo_identity_changed')
-        if profile.positive_operations:
-            stage_inputs(directory, self.data)
+        if stage is not None:
+            stage()
         startup = subprocess.STARTUPINFO()
         startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
         startup.wShowWindow = 0
@@ -170,10 +178,11 @@ class NativeLocalBackend:
                 quiet_since = None
             time.sleep(0.5)
 
-    def collect(self, directory):
+    def collect(self, directory, *, preserve_raw=False):
         terminal, tester = [], []
         raw_hashes = {}
         journal_ranges = []
+        chunks = []
         for path in self._logs():
             previous = self._offsets.get(path, 0)
             size = path.stat().st_size
@@ -191,6 +200,8 @@ class NativeLocalBackend:
             raw_hashes[key] = sha(delta)
             journal_ranges.append({'source': key, 'offset': previous,
                                    'length': len(delta), 'sha256': sha(delta)})
+            if preserve_raw:
+                chunks.append(dict(source=key, offset=previous, data=delta))
             text = delta.decode('utf-16' if delta.startswith((b'\xff\xfe', b'\xfe\xff')) else 'utf-16le')
             if path.parent == self.data / 'logs' and re.fullmatch(r'20[0-9]{6}\.log', path.name):
                 terminal.append(text)
@@ -203,11 +214,15 @@ class NativeLocalBackend:
             raw_hashes['report'] = sha(report.read_bytes())
         # Common/main mode report location is fixed by the approved POC. No scan
         # of other installations, Common or arbitrary report paths.
-        return {'terminal': '\n'.join(terminal), 'tester': '\n'.join(tester),
-                'report': read_text(report) if report.exists() else None,
+        captured = {'terminal': '\n'.join(terminal), 'tester': '\n'.join(tester),
+                'report': (None if preserve_raw else read_text(report)) if report.exists() else None,
                 'raw_hashes': raw_hashes,
                 'journal_ranges': journal_ranges,
                 'quiescent': not self._busy() and self._identity() == self._account}
+        if preserve_raw:
+            captured['raw_journal_chunks'] = chunks
+            captured['raw_report'] = report.read_bytes() if report.exists() else None
+        return captured
 
 
 def stage_inputs(directory, data):

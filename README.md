@@ -1,5 +1,125 @@
 # MT5 Strategy Factory
 
+## SF-O09 — Etapa 3D.4: fronteira dedicada restrita (preparação offline)
+
+`dedicated_sfo09.RestrictedSFO09Executor` reutiliza `LocalTesterExecutor`, sua
+reserva/guarda, os checks de identidade/conclusão e a captura bruta da 3D.3.
+`NativeSFO09Backend` reutiliza inspeção, inventário de logs, lançamento e polling
+do backend dedicado. O caminho SF-O09 é separado: `checked_profile` e os caminhos
+SF-O07/SF-O08 continuam fechados. Não foi acrescentada CLI nativa ou opção observed.
+Nenhum backend Windows real foi inicializado ou lançado nesta etapa.
+
+`run_restricted` recebe pacote, recibo, cenário, perfil preparado e run_id explícito.
+Revalida os pins da 3D.1 antes da preparação e imediatamente antes do lançamento,
+sob guarda. Para o backend nativo, o EX5 deve estar exatamente em
+`AEF1...\MQL5\Experts\MT5StrategyFactory\SFO09\Compile_g1_7c8b8c987b584dbb_001`;
+saída e reserva são as dedicadas existentes. Simulação exige raiz e reserva em
+temporários; recusa o caminho operacional antes de abri-lo.
+
+São exigidos três registros explícitos, sem defaults permissivos:
+
+1. `authorization`: authorized=true, run_id, candidate_id, package_manifest_sha256,
+   receipt_sha256, ex5_sha256 e cenário completo, todos iguais ao escopo validado.
+2. `review_decision`: receipt_sha256 exato, exit_code=1 e
+   decision=accept_this_receipt_divergence. Não existe aceitação genérica de códigos
+   não zero. Nenhuma decisão real desse tipo foi emitida nesta etapa.
+3. `scenario_confirmation`: confirmed=true e cenário completo exato. A confirmação
+   real depende dos dados do ambiente; não é inferida do JSON proposto.
+
+O perfil e recibo originais permanecem review_required, exit code 1 e
+divergence_accepted=false. Uma eventual decisão separada fica registrada na
+invocation.json e não reescreve a compilação. Sem esses registros, a construção
+do backend nativo e a fronteira do executor recusam a tentativa. O backend também
+fica limitado ao run_id aprovado e a uma chamada, sem repetição.
+O próprio método launch exige a guarda da instalação em posse do executor,
+confere seu digest/run_id e cria backend_launch.json por escrita exclusiva antes
+de iniciar o processo; uma segunda chamada no mesmo diretório não reutiliza o ticket.
+
+Sob guarda, a rotina grava INI dedicado, inputs.set, cenário, perfil e
+launch_inputs.json com hashes desses insumos. Reconfere os hashes antes de chamar
+o backend. O SET é instalado futuramente como sf_o09_<id>.set, sem sobrescrita,
+e o INI referencia esse nome. A reserva inclui o hash do SET; o formato antigo
+permanece aceito. Reserva retida/guarda ocupada bloqueia sem lançar nem liberar.
+Os testes dessa condição usam exclusivamente arquivos temporários.
+
+O backend dedicado verifica novamente instalação/demo/build/EX5/fonte, ausência
+de terminal e de MetaEditor dedicado ou identidade de processo desconhecida,
+ausência do relatório nas duas raízes e inputs íntegros. Reutiliza offsets dos
+logs anteriores ao lançamento e captura os intervalos novos, com fonte, offset,
+tamanho e SHA-256. Arquiva cada intervalo em journal_range_<n>.bin, os journals
+decodificados, HTML bruto, INI/SET e source_hashes.json. O coletor reconstrói os
+journals a partir dos intervalos e confere a igualdade; não abre os caminhos de
+logs declarados ao importar. Fonte, cenário e relatório são ligados pelo perfil,
+INI, InpRunId, telemetria e contexto HTML, usando o coletor 3D.2.
+execution_before.json e execution_after.json preservam somente os campos seguros
+de identidade usados nos checks, sem login, servidor ou credenciais.
+
+`observed` é emitido apenas após `NativeSFO09Backend.collect` devolver envelope
+interno vinculado à chamada e ao run_id. Dicionário com evidence_kind=observed,
+backend simulado ou mera mudança de campo não ganha essa procedência. O executor
+força synthetic para qualquer backend simulado. A finalização compartilhada exige
+o envelope dedicado para observed e grava recibo independente em
+`<raiz>/receipts/<run_id>.sfo09.json`, ligando hash do manifesto e capture_origin.json.
+O importador exige essa origem e o recibo independente para dados observed, além
+de término do processo, relatório novo e intervalos íntegros. Alterar só o manifesto
+sintético ou falsificar sua origem sem o recibo correspondente é rejeitado.
+Esses hashes verificam coerência de evidências locais confiáveis; não são assinatura
+digital contra substituição deliberada de todo o conjunto por quem controla os arquivos.
+
+Conclusão exige Tester completo, modelo/cloud confirmados no journal, contexto
+do relatório, telemetria 1.1.0 íntegra, compras/vendas/fechamentos positivos e sem
+rejeições/erros/halt. Relatório reutilizado, ausente, incompleto ou de outro run
+não publica attempt.json. Falhas preservam artefatos e tentativa de coleta parcial,
+sem novo lançamento. Após lançamento inconclusivo a reserva fica retida; timeout
+não encerra processos nem autoriza repetição. Sucesso finaliza manifesto/recibo
+antes de liberar a reserva. O código não executa recuperação automática.
+
+Reprodução desta etapa exclusivamente offline:
+
+```powershell
+python -m unittest discover -s tests -p test_dedicated_sfo09.py
+python -m unittest discover -s tests -p test_local_tester.py
+python -m unittest discover -s tests -p test_homologation_002_sfo08.py
+python -m unittest discover -s tests -p test_capture_sfo09.py
+python -m unittest discover -s tests -p test_results_sfo09.py
+python -m unittest discover -s tests -p test_prepare_profile.py
+python -m unittest discover -s tests -p test_results.py
+python -m unittest discover -s tests -p test_generated_telemetry.py
+python -m unittest discover -s tests -p test_compile_capture.py
+python -m unittest discover -s tests -p test_validate_package.py
+python -m unittest discover -s tests -p test_compile_receipt.py
+```
+
+Contagens: 23 + 40 + 33 + 11 + 12 + 9 + 9 + 14 + 10 + 13 + 18 = 192 aprovados.
+O backend de teste fornece somente fixtures e usa reserva temporária. As decisões
+de revisão/escopo dos casos positivos se referem ao recibo sintético da fixture,
+nunca ao recibo real. Um teste do envelope substitui a coleta Windows por retorno
+mockado e lê apenas relatório temporário. Outro exercita a finalização observed
+com todas as fronteiras Windows e os caminhos de estado substituídos em memória;
+também não comprova execução observada nem produz evidência real da máquina.
+
+Roteiro para a primeira tentativa observada, com ações separadas:
+
+- **Revisão do recibo:** conferir novamente a cadeia local e decidir explicitamente
+  sobre `7ed77d46507885712f4f6ff3eeeb4cdc6d88cba554fb81fbe671d724ad2d7d39`;
+  manter o recibo e seu review_required originais intactos.
+- **Eventual recuperação da reserva:** somente em sessão autorizada, identificar
+  hash/contexto atuais, verificar inputs/evidências e ausência de executor ativo,
+  usando a guarda e o procedimento `recover_lock` existente com backend de identidade
+  dedicado revisado. Recuperar reserva não autoriza uma tentativa. A reserva real
+  não foi consultada nesta etapa.
+- **Autorização da tentativa:** escolher run_id novo e confirmar no Windows raiz
+  AEF1/origin, build/executáveis, hashes de fonte/EX5/recibo/pacote, conta demo recente,
+  serviços/startup, processos/delegação, histórico/aquecimento EURUSD/M5 no período,
+  modelo M1 OHLC, USD 10.000/1:1, volume mínimo, stops, margem/filling, diretório
+  Profiles/Tester e ausência de SET/HTML novos. Autorizar somente esse run_id e
+  cenário exato. Só então instanciar o adapter e chamar run_restricted uma vez.
+
+Ainda dependem de confirmação real o formato/layout do HTML/InpRunId, os intervalos
+e encoding dos logs desta execução, identidade demo/processos, transporte efetivo
+do SET, metadados do símbolo/histórico e término sem delegação pendente. O cenário
+continua proposto e a execução nativa continua sem autorização nesta entrega.
+
 ## SF-O09 — Etapa 3D.3: captura sintética até o catálogo
 
 `python -m strategy_factory.capture_sfo09` executa uma captura exclusivamente
@@ -19,8 +139,9 @@ Comparação com a saída anterior do executor:
 | Journals sanitizados e report.json analisado | Preserva bytes dos journals e HTML, mantendo também report.json e hashes |
 | Perfis fechados e avaliações SF-O07/SF-O08 | Preparação 3D.1 e seletor de telemetria 1.1.0 somente por simulação |
 
-Reutiliza `LocalTesterExecutor._capture(..., preserve_raw=True)`, modo novo
-restrito a `evidence_kind=synthetic`; o padrão da captura anterior não muda.
+Reutiliza `LocalTesterExecutor._capture(..., preserve_raw=True)`, inicialmente
+restrito a synthetic; a 3D.4 acrescenta somente o envelope dedicado descrito acima.
+O padrão da captura anterior não muda.
 `simulate_profile` ganhou callback opcional de captura antes da avaliação para
 preservar evidência mesmo quando ela não passa na validação. Perfis, allowlist,
 backend nativo e avaliação dos perfis anteriores não foram alterados.

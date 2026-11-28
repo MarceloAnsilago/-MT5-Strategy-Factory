@@ -15,7 +15,44 @@ from .prepare_profile import prepare_profile, simulate_profile
 from .results import persist, sha
 from .results_sfo09 import collect_sfo09, _collect_sfo09, render_attempt_ini, _text
 from .telemetry import render_run_set, validate_run_set
-from .validate_package import _unredirected
+from .validate_package import _unredirected, _file
+
+
+def finalize_attempt(directory, profile, *, package, receipt, evidence_kind='synthetic',
+                     dedicated=False, native_capture=None):
+    """Publish completion only after collection validates all required evidence."""
+    if evidence_kind != 'synthetic':
+        from .dedicated_sfo09 import _is_dedicated_capture
+        if (evidence_kind != 'observed' or not dedicated or not _is_dedicated_capture(native_capture) or
+                getattr(native_capture, '_run_id', None) != directory.name or
+                getattr(native_capture, '_directory', None) != directory):
+            raise PermissionError('observed_requires_dedicated_backend_capture')
+        origin = read_artifact(directory/'capture_origin.json')
+        if (native_capture.get('quiescent') is not True or native_capture.get('report_fresh') is not True or
+                native_capture.get('process_result',{}).get('terminated') is not True or
+                origin.get('process_result') != native_capture['process_result'] or
+                not isinstance(native_capture.get('report'),bytes) or
+                _file(directory,directory.name+'.htm') != native_capture['report'] or
+                _text(_file(directory,'tester.journal.txt')) != native_capture['tester'] or
+                _text(_file(directory,'terminal.journal.txt')) != native_capture['terminal']):
+            raise ValueError('dedicated_capture_does_not_match_archived_evidence')
+    manifest = dict(schema_version='1.0', artifact_type='sfo09_attempt', run_id=directory.name,
+        evidence_kind=evidence_kind, package_manifest_sha256=profile['package_manifest_sha256'],
+        receipt_sha256=profile['receipt_sha256'], ex5_sha256=profile['ex5']['sha256'],
+        candidate_id=profile['candidate']['candidate_id'], spec_sha256=profile['candidate']['spec_sha256'],
+        artifact_sha256={p.name: sha(p.read_bytes()) for p in directory.iterdir() if p.is_file()})
+    pending = directory / '.attempt.pending.json'
+    write_artifact(pending, manifest)
+    if dedicated:
+        receipts = directory.parent/'receipts'
+        _unredirected(receipts)
+        receipts.mkdir(exist_ok=True)
+        write_artifact(receipts/(directory.name+'.sfo09.json'),dict(run_id=directory.name,
+            evidence_kind=evidence_kind, producer='NativeSFO09Backend' if evidence_kind=='observed' else 'simulated_dedicated_backend',
+            attempt_sha256=sha(pending.read_bytes()),
+            capture_origin_sha256=sha((directory/'capture_origin.json').read_bytes())))
+    _collect_sfo09(directory, package=package, receipt=receipt, manifest_name=pending.name)
+    pending.rename(directory / 'attempt.json')
 
 
 class SyntheticAttemptBackend:
@@ -83,15 +120,7 @@ def capture_attempt(package, receipt, scenario, *, output_root, backend):
         write_artifact(directory / 'evaluation.json', dict(evaluated, evidence_kind='synthetic'))
         write_artifact(directory / 'result.json', dict(run_id=rid, status='simulated',
             reason='synthetic_capture_no_native_execution', evidence_kind='synthetic'))
-        manifest = dict(schema_version='1.0', artifact_type='sfo09_attempt', run_id=rid,
-            evidence_kind='synthetic', package_manifest_sha256=profile['package_manifest_sha256'],
-            receipt_sha256=profile['receipt_sha256'], ex5_sha256=profile['ex5']['sha256'],
-            candidate_id=profile['candidate']['candidate_id'], spec_sha256=profile['candidate']['spec_sha256'],
-            artifact_sha256={p.name: sha(p.read_bytes()) for p in directory.iterdir() if p.is_file()})
-        pending = directory / '.attempt.pending.json'
-        write_artifact(pending, manifest)
-        _collect_sfo09(directory, package=package, receipt=receipt, manifest_name=pending.name)
-        pending.rename(directory / 'attempt.json')
+        finalize_attempt(directory,profile,package=package,receipt=receipt)
         return directory
     except Exception as error:
         try:

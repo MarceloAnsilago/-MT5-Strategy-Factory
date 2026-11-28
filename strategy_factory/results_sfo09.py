@@ -1,7 +1,8 @@
 """Import run-bound SFO09 telemetry 1.1.0 offline, without historical reanalysis."""
 import argparse
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import sqlite3
+import re
 
 from .analysis import summarize_run
 from .generator import canonical
@@ -14,7 +15,9 @@ from .validate_package import _file, _json, _object
 
 
 OPTIONAL_ARTIFACTS = {'tester.ini', 'terminal.journal.txt', 'source_hashes.json',
-                      'report.json', 'profile.json', 'invocation.json', 'evaluation.json'}
+                      'report.json', 'profile.json', 'invocation.json', 'evaluation.json',
+                      'capture_origin.json', 'launch_inputs.json', 'execution_before.json','execution_after.json',
+                      'backend_launch.json'}
 
 
 def render_attempt_ini(profile, run_id):
@@ -56,7 +59,8 @@ def _collect_sfo09(run, *, package, receipt, manifest_name):
     names = {'inputs.set', 'tester.journal.txt', 'request.json', 'result.json', report_name}
     hashes = manifest['artifact_sha256']
     if (not isinstance(hashes, dict) or not names <= set(hashes) or
-            set(hashes) - names - OPTIONAL_ARTIFACTS):
+            any(name not in names | OPTIONAL_ARTIFACTS and
+                not re.fullmatch(r'journal_range_[0-9]{3}\.bin',name) for name in hashes)):
         raise ValueError('attempt artifact hashes missing or unexpected')
     snapshots = {}
     for name, digest in manifest['artifact_sha256'].items():
@@ -67,7 +71,72 @@ def _collect_sfo09(run, *, package, receipt, manifest_name):
     scenario = _json(snapshots['request.json'])
     profile = prepare_profile(package, receipt, scenario)
     ini = _text(snapshots['tester.ini']) if 'tester.ini' in snapshots else None
-    if ini is not None and ini != render_attempt_ini(profile, rid):
+    origin = _json(snapshots['capture_origin.json']) if 'capture_origin.json' in snapshots else None
+    if manifest['evidence_kind'] == 'observed':
+        if not origin or origin.get('producer') != 'NativeSFO09Backend' or origin.get('evidence_kind') != 'observed':
+            raise ValueError('observed evidence requires dedicated capture origin')
+        if 'backend_launch.json' not in snapshots:
+            raise ValueError('dedicated backend launch marker missing')
+        if _json(snapshots['backend_launch.json']) != dict(run_id=rid,producer='NativeSFO09Backend',
+                invocation_limit=1,consumed=True,launch_inputs_sha256=origin.get('launch_inputs_sha256')):
+            raise ValueError('dedicated backend launch marker mismatch')
+        independent = _json(_file(run.parent/'receipts',rid+'.sfo09.json'))
+        expected_receipt = dict(run_id=rid,evidence_kind='observed',producer='NativeSFO09Backend',
+            attempt_sha256=sha(raw_manifest),capture_origin_sha256=sha(snapshots['capture_origin.json']))
+        if independent != expected_receipt:
+            raise ValueError('independent dedicated capture receipt mismatch')
+        process = origin.get('process_result')
+        if not isinstance(process,dict) or process.get('terminated') is not True or origin.get('report_fresh') is not True:
+            raise ValueError('dedicated process/report completion unproven')
+    if origin is not None:
+        required = {'tester.ini','inputs.set','profile.json','launch_inputs.json','source_hashes.json',
+                    'terminal.journal.txt','invocation.json','evaluation.json','execution_before.json','execution_after.json'}
+        if not required <= set(snapshots) or origin.get('run_id') != rid or origin.get('evidence_kind') != manifest['evidence_kind']:
+            raise ValueError('dedicated capture inputs/origin missing or divergent')
+        if origin.get('launch_inputs_sha256') != sha(snapshots['launch_inputs.json']):
+            raise ValueError('launch input snapshot hash mismatch')
+        if _json(snapshots['launch_inputs.json']) != {name:sha(snapshots[name]) for name in ('tester.ini','inputs.set','profile.json','request.json')}:
+            raise ValueError('launch inputs changed')
+        source_hashes = _json(snapshots['source_hashes.json'])
+        if (source_hashes.get('evidence_kind') != manifest['evidence_kind'] or
+                source_hashes.get('raw_bytes') != {'terminal':sha(snapshots['terminal.journal.txt']),
+                    'tester':sha(snapshots['tester.journal.txt']), 'report':sha(snapshots[report_name])}):
+            raise ValueError('dedicated raw artifact hashes mismatch')
+        ranges = source_hashes.get('journal_ranges')
+        if not ranges:
+            raise ValueError('dedicated journal intervals missing')
+        decoded = {'logs': [], 'tester/logs': []}
+        for item in ranges:
+            data = snapshots.get(item['artifact'])
+            if (data is None or type(item['offset']) is not int or item['offset'] < 0 or
+                    type(item['length']) is not int or len(data) != item['length'] or sha(data) != item['sha256'] or
+                    PureWindowsPath(item['source']).is_absolute() or '..' in PureWindowsPath(item['source']).parts):
+                raise ValueError('journal interval integrity mismatch')
+            parent = PureWindowsPath(item['source']).parent.as_posix().casefold()
+            if parent in decoded:
+                decoded[parent].append(data.decode('utf-16' if data.startswith((b'\xff\xfe',b'\xfe\xff')) else 'utf-16le'))
+        if ('\n'.join(decoded['logs']) != _text(snapshots['terminal.journal.txt']) or
+                '\n'.join(decoded['tester/logs']) != _text(snapshots['tester.journal.txt'])):
+            raise ValueError('archived journals do not match captured intervals')
+        from .dedicated_sfo09 import render_restricted_ini, runtime_profile, validate_launch_gate
+        if _json(snapshots['profile.json']) != profile:
+            raise ValueError('dedicated captured profile mismatch')
+        invocation = _json(snapshots['invocation.json'])
+        if (invocation.get('run_id') != rid or invocation.get('consumed') is not True or
+                invocation.get('invocation_limit') != 1 or
+                invocation.get('simulation') is not (manifest['evidence_kind']=='synthetic')):
+            raise ValueError('dedicated invocation scope mismatch')
+        validate_launch_gate(profile,package=package,receipt=receipt,scenario=scenario,run_id=rid,
+            authorization=invocation.get('authorization'),review_decision=invocation.get('review_decision'),
+            scenario_confirmation=invocation.get('scenario_confirmation'))
+        from .local_tester import _preflight_snapshot
+        if any(_preflight_snapshot(_json(snapshots[name]),runtime_profile(profile)) is not None
+               for name in ('execution_before.json','execution_after.json')):
+            raise ValueError('dedicated execution identity mismatch')
+        expected_ini = render_restricted_ini(profile,rid)
+    else:
+        expected_ini = render_attempt_ini(profile,rid)
+    if ini is not None and ini != expected_ini:
         raise ValueError('attempt INI/profile/run mismatch')
     expected = dict(package_manifest_sha256=profile['package_manifest_sha256'],
                     receipt_sha256=profile['receipt_sha256'], ex5_sha256=profile['ex5']['sha256'],
@@ -122,7 +191,7 @@ def _collect_sfo09(run, *, package, receipt, manifest_name):
         report=parsed, telemetry=telemetry['statistics'], journal_counts=telemetry['counts'],
         telemetry_assessment=telemetry, traceability=summary['traceability'],
         financial_checks=summary['reconciliation']['checks'], artifacts=artifacts,
-        reanalysis=None, historical_references={})
+        capture_origin=origin, reanalysis=None, historical_references={})
 
 
 def main(argv=None):

@@ -64,7 +64,10 @@ class InstallationLock:
             return False
         return True
 
-    def acquire(self, directory):
+    def acquire(self, directory, *, input_names=None):
+        if input_names is not None and (len(input_names) != 4 or
+                set(input_names) != {'request.json','tester.ini','profile.json','inputs.set'}):
+            raise ValueError('unreviewed_lock_input_names')
         if not self.enter_guard():
             return False
         record = {'schema_version': 1, 'run_id': directory.name,
@@ -72,8 +75,9 @@ class InstallationLock:
                   'token': uuid.uuid4().hex,
                   'created_at_utc': datetime.now(timezone.utc).isoformat(),
                   'inputs': {name: sha((directory / name).read_bytes())
-                             for name in ('request.json', 'tester.ini', 'profile.json',
-                                          'sf_o08_' + directory.name[6:] + '.set')
+                             for name in (input_names if input_names is not None else
+                                          ('request.json', 'tester.ini', 'profile.json',
+                                           'sf_o08_' + directory.name[6:] + '.set'))
                              if (directory / name).exists()}}
         encoded = json.dumps(record, sort_keys=True).encode('utf-8')
         try:
@@ -132,7 +136,7 @@ def recover_lock(backend, directory, *, expected_lock_sha256, authorized=False):
                 record.get('installation') != str(INSTALLATION) or record.get('data') != str(DATA) or
                 not {'request.json', 'tester.ini'} <= set(record.get('inputs', {})) or
                 not set(record.get('inputs', {})) <= {'request.json', 'tester.ini', 'profile.json',
-                                                     'sf_o08_' + directory.name[6:] + '.set'}):
+                                                     'sf_o08_' + directory.name[6:] + '.set', 'inputs.set'}):
             raise ValueError('lock_context_mismatch')
         for name, expected in record['inputs'].items():
             if sha(regular_path(directory / name).read_bytes()) != expected:
@@ -235,7 +239,7 @@ def render_dedicated_ini(config, report_name, *, inputs_name=None):
             raise ValueError('canonical_ISO_date_required')
     if not re.fullmatch(r'local_[0-9a-f]{32}\.htm', report_name):
         raise ValueError('invalid_report_name')
-    if inputs_name is not None and not re.fullmatch(r'sf_o08_[0-9a-f]{32}\.set', inputs_name):
+    if inputs_name is not None and not re.fullmatch(r'sf_o0[89]_[0-9a-f]{32}\.set', inputs_name):
         raise ValueError('invalid_inputs_name')
     expert = path.relative_to(DATA / 'MQL5/Experts')
     settings = dict(Expert=str(expert), Symbol=config.symbol, Period=config.timeframe,
@@ -256,6 +260,11 @@ def render_dedicated_ini(config, report_name, *, inputs_name=None):
 def preflight(snapshot, *, profile=HOMOLOGATION_001):
     """Only fixed safe fields reach disk; account identifiers never leave backend."""
     checked_profile(profile)
+    return _preflight_snapshot(snapshot, profile)
+
+
+def _preflight_snapshot(snapshot, profile):
+    """Shared identity checks; caller must separately admit its closed profile."""
     if snapshot.get('installation') != str(INSTALLATION) or snapshot.get('data') != str(DATA):
         return 'installation_mismatch'
     if snapshot.get('origin_matches') is not True:
@@ -310,6 +319,13 @@ def evaluate(config, run_name, terminal, tester, report, *, final_snapshot, quie
              profile=HOMOLOGATION_001):
     """A report or launcher exit alone never proves a completed native run."""
     validate_request(config, checked_profile(profile).compiled_sha256, profile=profile)
+    return _evaluate_capture(config, run_name, terminal, tester, report,
+                             final_snapshot=final_snapshot, quiescent=quiescent, profile=profile)
+
+
+def _evaluate_capture(config, run_name, terminal, tester, report, *, final_snapshot, quiescent,
+                      profile, telemetry_evaluator=None):
+    """Shared completion evidence; an internal caller validates profile admission."""
     metrics = analyze_report(report)['metrics'] if report is not None else None
     result = {'status': 'inconclusive', 'reason': 'insufficient_evidence', 'metrics': metrics}
     if not quiescent or final_snapshot.get('busy') is not False:
@@ -353,6 +369,14 @@ def evaluate(config, run_name, terminal, tester, report, *, final_snapshot, quie
         return dict(result, reason='report_scenario_mismatch')
     if metrics['trades'] is None or metrics['deals'] is None:
         return dict(result, reason='trade_counts_unavailable')
+    if telemetry_evaluator is not None:
+        assessment = telemetry_evaluator(tester)
+        counts = assessment['counts']
+        if counts['halted'] or counts['rejected'] or counts['errors']:
+            return dict(result, status='failed', reason='sfo09_order_failure', assessment=assessment)
+        if not counts['buys'] or not counts['sells'] or not counts['closes'] or metrics['trades'] <= 0 or metrics['deals'] <= 0:
+            return dict(result, reason='sfo09_positive_coverage_missing', assessment=assessment)
+        return dict(result, status='completed', reason='dedicated_sfo09_completion_proven', assessment=assessment)
     if profile.positive_operations:
         from .homologation_002 import assess_evidence
         assessment = assess_evidence(report, tester, run_id=run_name, config=config)
@@ -468,8 +492,11 @@ class LocalTesterExecutor:
                                    for k in ('terminal', 'tester', 'report'))
         if preserve_raw:
             # Opt-in synthetic adapter only; legacy/native capture stays unchanged.
-            if captured.get('evidence_kind') != 'synthetic':
+            from .dedicated_sfo09 import _is_dedicated_capture
+            observed = _is_dedicated_capture(captured)
+            if captured.get('evidence_kind') != 'synthetic' and not observed:
                 raise ValueError('raw_capture_requires_synthetic_evidence')
+            kind = 'observed' if observed else 'synthetic'
             raw = {key: value if isinstance(value, bytes) else value.encode('utf-8')
                    for key, value in (('terminal', terminal), ('tester', tester), ('report', report))
                    if value is not None}
@@ -480,12 +507,20 @@ class LocalTesterExecutor:
             if report is not None:
                 with (directory / (directory.name + '.htm')).open('xb') as stream:
                     stream.write(raw['report'])
+            ranges = []
+            for index, chunk in enumerate(captured.get('raw_journal_chunks', [])):
+                name = f'journal_range_{index:03}.bin'
+                with (directory / name).open('xb') as stream:
+                    stream.write(chunk['data'])
+                ranges.append(dict(source=chunk['source'], offset=chunk['offset'],
+                                   length=len(chunk['data']), sha256=sha(chunk['data']), artifact=name))
             write_artifact(directory / 'source_hashes.json', {
-                'evidence_kind': 'synthetic', 'raw_bytes': {key: sha(value) for key, value in raw.items()}})
+                'evidence_kind': kind, 'raw_bytes': {key: sha(value) for key, value in raw.items()},
+                'journal_ranges': ranges})
             if report is not None:
                 data = raw['report']
                 text = data.decode('utf-16' if data.startswith((b'\xff\xfe', b'\xfe\xff')) else 'utf-8-sig')
-                write_artifact(directory / 'report.json', dict(analyze_report(text), evidence_kind='synthetic'))
+                write_artifact(directory / 'report.json', dict(analyze_report(text), evidence_kind=kind))
             return
         for label, value in (('terminal', terminal), ('tester', tester)):
             (directory / (label + '.journal.txt')).write_text(sanitize_journal(value), encoding='utf-8')
