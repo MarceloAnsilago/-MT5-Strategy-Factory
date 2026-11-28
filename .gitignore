@@ -191,6 +191,7 @@ logs/
 !/tests/test_validate_package.py
 !/tests/test_generated_telemetry.py
 !/tests/test_compile_receipt.py
+!/tests/test_compile_capture.py
 !/config/generator/offline_scenario.example.json
 !/src/
 /src/*

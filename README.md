@@ -1,5 +1,80 @@
 # MT5 Strategy Factory
 
+## SF-O09 — Etapa 3B.4: captura com backend simulado
+
+`strategy_factory.compile_capture.capture_compilation(package, output, backend=..., timeout=30)`
+valida o pacote, exige diretório de saída novo com pai existente e copia o fonte
+byte a byte, conferindo o hash. Saída dentro do pacote é rejeitada. O backend deve
+declarar `simulated=True`; não existe backend nativo, comando de compilador,
+seleção dinâmica de backend pela CLI ou rota para abrir MetaEditor.
+
+Contrato injetável: `backend.invoke(directory, source_name=..., log_name=...,
+ex5_name=..., expected_source_path=..., timeout=...)`. Recebe diretório exclusivo,
+fonte copiado e nomes fixados. Escreve snapshots sintéticos e retorna `exit_code`,
+`compiler` e `dependencies` no formato do recibo 1.0 da Etapa 3B.3. O backend é
+código de teste confiável, não um sandbox. Timeout é cooperativo: o backend deve
+respeitar o orçamento ou lançar `TimeoutError`; não há thread, processo ou
+interrupção forçada para executar backends arbitrários.
+
+Antes da chamada, a rotina verifica ausência de log, EX5 e recibos, e grava
+`invocation.json` com limite de uma chamada, consumo registrado, hashes, timeout
+e ausência inicial dos dois artefatos. Não há repetição automática. Após retorno,
+grava `backend_result.json`, confere novamente fonte e pacote, calcula hashes das
+saídas e valida `.receipt.pending.json` por `validate_compile_receipt`.
+Somente após validação grava `capture_result.json` e renomeia o recibo pendente
+para `receipt.json`. Exit code não zero com evidência coerente mantém
+`review_required`; não é convertido em sucesso sem ressalvas.
+
+Falhas preservam fonte, resultados e artefatos parciais disponíveis, incluindo
+eventual recibo pendente, e registram `capture_failure.json` com tipo de erro e
+contagem de chamadas. Nenhum recibo final é publicado pela rotina para captura
+inválida. Não há limpeza ou reaproveitamento de destino; uma nova tentativa exige
+outro diretório. Falhas de disco podem impedir até o diagnóstico adicional.
+
+Reprodução totalmente offline (arquivos gerados somente em temporários):
+
+```powershell
+Set-Location C:\estrategia
+$idCaptura = [guid]::NewGuid().ToString('N')
+$pacote = Join-Path $env:TEMP ("sf-o09-package-" + $idCaptura)
+$captura = Join-Path $env:TEMP ("sf-o09-capture-" + $idCaptura)
+python -m strategy_factory.prepare `
+  --spec .\MQL5\Experts\MT5StrategyFactory\Generated\g1_ff2190c4549a31aa\spec.json `
+  --scenario .\config\generator\offline_scenario.example.json `
+  --generator-version 1.1.0 --output $pacote
+python -m strategy_factory.compile_capture --package $pacote --output $captura
+python -m strategy_factory.compile_receipt --package $pacote --receipt (Join-Path $captura 'receipt.json')
+```
+
+A CLI usa exclusivamente `SimulatedCompilerBackend`, produzindo arquivos marcados
+como sintéticos, sem executar o snapshot de compilador. A identidade de caminho
+no log é lógica (`C:\SIMULATED_CAPTURE\...`), não uma instalação acessada.
+Retorna `simulation=true`, `invocation_count=1`, `invocation_proven=false` e
+admissão bloqueada. O recibo continua no formato 1.0; a natureza simulada também
+fica nos registros da captura e na identidade do compilador. Não use esses
+artefatos como prova de compilação real ou binário utilizável.
+
+Comandos de teste executados:
+
+```powershell
+python -m unittest discover -s tests -p test_compile_capture.py
+python -m unittest discover -s tests -p test_compile_receipt.py
+python -m unittest discover -s tests -p test_validate_package.py
+python -m unittest discover -s tests -p test_prepare.py
+```
+
+Resultados: 10 + 12 + 13 + 7 = 42 aprovados. Os testes verificam cópia intacta,
+uma chamada, destino existente, falha/timeout, log/EX5 ausentes, EX5 vazio,
+log incompatível, alteração do fonte e preservação de `review_required`.
+Arquivos do pacote são comparados antes/depois, inclusive nos casos de falha.
+
+Pendências para qualquer implementação futura com MetaEditor real: confirmar
+formato/codificação do log, identificar e conferir compilador/build e dependências
+realmente usadas, capturar invocação e término, e comprovar frescor do EX5 em
+diretório exclusivo inicialmente sem log/EX5. A simulação exercita esse protocolo,
+mas não comprova origem ou validade de um EX5 real. Nenhuma admissão nativa,
+compilação real, backtest ou recuperação de reserva faz parte desta etapa.
+
 ## SF-O09 — Etapa 3B.3: recibo de compilação offline
 
 API: `strategy_factory.compile_receipt.validate_compile_receipt(package, receipt)`.
