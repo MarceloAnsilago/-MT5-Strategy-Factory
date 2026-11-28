@@ -1,0 +1,11 @@
+{
+  "symbol": "PETR4",
+  "timeframe": "M5",
+  "from_date": "2026-11-16",
+  "to_date": "2026-11-18",
+  "deposit": 10000,
+  "currency": "BRL",
+  "model": "every tick",
+  "execution_delay": 0,
+  "leverage": 1
+}

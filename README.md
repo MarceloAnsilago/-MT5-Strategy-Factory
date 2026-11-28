@@ -1,5 +1,124 @@
 # MT5 Strategy Factory
 
+## SF-O09 — Etapa 2: resultados offline
+
+Importação da tentativa histórica, com catálogo explicitamente separado do gerador:
+
+```powershell
+Set-Location C:\estrategia
+$catalogo = Join-Path $env:TEMP ("sf-o09-" + [guid]::NewGuid().ToString('N') + ".sqlite")
+python -m strategy_factory.results `
+  --run .\runs\local_2fbcf19e8dd240fcbb248ac2090258c5 `
+  --audit .\artifacts\sf_o08_offline_audit_a9cb3428822246b799398cedf9b91d46 `
+  --report C:\Users\User\AppData\Roaming\MetaQuotes\Terminal\AEF1E6F57078EAB3775179FCBD94D671\local_2fbcf19e8dd240fcbb248ac2090258c5.htm `
+  --database $catalogo
+```
+
+Todos os argumentos são obrigatórios. `--report` é somente leitura e pode apontar
+para uma cópia offline byte a byte do HTML original. Nenhum caminho da instalação
+é descoberto implicitamente. Não use `runs/candidate_registry.sqlite`.
+Verifica recibo independente, manifesto original, hashes publicados pela reanálise
+dos artefatos locais usados, hash do HTML e hash do texto normalizado com LF.
+Reutiliza parser, avaliação SF-O08, validação financeira e rastreabilidade.
+Evidência ausente, hash divergente ou vínculo insuficiente gera diagnóstico e
+saída 2 antes de abrir o banco. Reserva e logs brutos da instalação não são abertos;
+suas referências históricas ficam separadas. Hashes não são assinaturas digitais.
+
+`offline_attempts` registra identidade real, estados, motivo, classificação,
+validação financeira e `payload_json` com especificação, cenário solicitado,
+rastreabilidade por campo, checks e hashes. `candidate_id` é NULL: não há vínculo
+com o pacote de preparação da Etapa 1. A especificação histórica é vinculada pelo
+marcador INIT validado pela avaliação; a rastreabilidade do cenário é parcial.
+`offline_metrics` guarda `run_id, source, name, value, availability, artifact_sha256`.
+Fontes `report`, `telemetry` e `journal_counts` permanecem separadas.
+Zero comprovado é `0/available`; ausência é `NULL/unavailable`.
+`period_results` permanece NULL no relatório em `payload_json`.
+
+Consulta reproduzível após a importação:
+
+```powershell
+@'
+import sqlite3, sys
+from contextlib import closing
+with closing(sqlite3.connect(sys.argv[1])) as db:
+    print(db.execute("SELECT original_status, original_reason, reanalysis_status, proposed_classification, financial_status FROM offline_attempts").fetchall())
+    for row in db.execute("SELECT source,name,value,availability,artifact_sha256 FROM offline_metrics WHERE (source='report' AND name IN ('trades','deals','net_profit','orders','positions','expected_payoff','final_balance')) OR (source='journal_counts' AND name IN ('buys','sells','rejected')) ORDER BY source,name"):
+        print(row)
+'@ | python - $catalogo
+```
+
+Resultado validado: 15 operações completas, 30 negócios, líquido -2,82 USD;
+journal com 8 compras, 7 vendas e 0 rejeições. Origem HTML SHA-256
+`f70a7abfcb8da971ca75b9e0524b2b899f58a5eb07f43d9d1a68fa1d7f52706b`;
+journal `36e2cc79c75968886e178f65e5aa254b14624c74535dcc60c10a0100a33bef6f`.
+`orders`, `positions`, `expected_payoff`, `final_balance` continuam indisponíveis
+no relatório. A telemetria registra 29 requisições em `orders`, separadamente.
+Preservados `inconclusive`, motivo `sf_o08_acceptance_not_met` e issue
+`balance_drawdown_relative_report_unavailable`; reanálise
+`offline_evidence_consistent`, proposta `APROVADO COM RESSALVAS`, financeiro
+`inconclusive`. Nenhuma conclusão de lucratividade é adicionada.
+
+A transação usa a identidade da tentativa como chave. Reimportação retorna
+`already_imported`; evidência diferente para a mesma identidade gera conflito sem
+sobrescrever. Outra identidade pode usar a mesma estratégia/cenário. Falhas de
+escrita revertem tentativa e métricas. Os testes usam bancos temporários e incluem
+rollback por trigger, conflito, reimportação, nova identidade, evidência ausente,
+hash divergente, vínculo ausente e zero versus ausência. A integração privada
+é explicitamente ignorada quando as evidências locais não estão disponíveis.
+
+Validação executada: `python -m unittest discover -s tests -p <arquivo>`, para
+`test_results.py` (9), `test_prepare.py` (7), `test_analysis.py` (25),
+`test_traceability.py` (21), `test_financial.py` (29), `test_report_contract.py`
+(11), `test_homologation_002_sfo08.py` (33), `test_local_tester.py` (40).
+Total: 175 aprovados, sem skips locais. `git diff --check` sem erros.
+
+## SF-O09 — preparação offline de uma estratégia
+
+Entrada independente do CLI MCP legado, usando somente Python 3.11+:
+
+```powershell
+Set-Location C:\estrategia
+python -m strategy_factory.prepare `
+  --spec .\MQL5\Experts\MT5StrategyFactory\Generated\g1_ff2190c4549a31aa\spec.json `
+  --scenario .\config\generator\offline_scenario.example.json `
+  --output .\artifacts\sf_o09_prepared_001
+```
+
+O diretório de saída deve ser novo, com pai já existente. `--spec` recebe
+exatamente um objeto de especificação, não uma lista. O cenário exige todos os
+campos do exemplo e deve coincidir com símbolo/timeframe da especificação.
+Datas usam o contrato de `BacktestConfig`; a data final delimita o fim do teste.
+O exemplo PETR4 é apenas preparação de dados, sem admissão ou teste autorizado.
+
+O pacote contém `spec.json` normalizado, `MT5SF_G_<hash>.mq5`, `scenario.json`
+e `manifest.json` (schema 1.0, tipo `offline_strategy_package`). O manifesto
+registra `prepared_offline`, `native_admission=blocked`, identidade do candidato,
+versão do gerador e hashes de especificação, fonte, template e arquivos do pacote.
+Os caminhos do pacote são relativos. Os hashes dos arquivos cobrem seus bytes;
+o manifesto não inclui hash de si próprio. `spec_sha256` mantém a semântica
+canônica do gerador. O cenário reutiliza `asdict(BacktestConfig)` sem `expert`,
+incluindo `spread=null`; o caminho EX5 exigido internamente para validação é
+somente um placeholder e não integra o pacote. Não há INI executável, EX5,
+compilação, tentativa de backtest ou resultado declarado.
+
+Todas as entradas são validadas e serializadas antes da criação da saída.
+`manifest.json` é publicado por renomeação somente após os demais arquivos e
+a escrita completa de `.manifest.pending`. Sem esse manifesto final, o pacote
+é incompleto. Falhas podem deixar um diretório parcial para inspeção; ele não
+é concluído, retomado, apagado ou sobrescrito automaticamente. Use outro destino.
+Preparações equivalentes em diretórios distintos produzem os mesmos bytes e
+identidades, sem SQLite, MCP, preflight ou backend nativo. O cenário solicitado
+não comprova configuração efetiva. INI e admissão nativa ficam para outra etapa;
+os perfis homologados existentes permanecem fechados.
+
+Verificação offline direcionada:
+
+```powershell
+python -m unittest discover -s tests -p test_prepare.py -v
+python -m unittest discover -s tests -p test_generator.py -v
+python -m unittest discover -s tests -p test_tester.py -v
+```
+
 Projeto experimental de estratégias MQL5 para o Strategy Tester do MetaTrader 5. O backup inicial e o dossiê histórico já foram publicados. A revisão v1.23 melhora exclusivamente os relatórios finais e teve sua validação controlada concluída.
 
 O fonte principal é [MT5SF_Estrategia_001.mq5](MQL5/Experts/MT5StrategyFactory/Estrategia_001/MT5SF_Estrategia_001.mq5), atualmente na revisão **1.23**, dedicada aos relatórios finais, compilada sem erros ou avisos e validada no cenário comparativo documentado. A v1.22 foi preservada byte a byte como `MT5SF_Estrategia_001.v1.22_pre_v1.23_001.mq5.bak`; quatro revisões anteriores também permanecem preservadas. Consulte [REVISAO_001_V123.md](REVISAO_001_V123.md) para escopo, verificações e pendências. A compilação da v1.23 requer o header `FinalReportTotals.mqh` ao lado do fonte.
