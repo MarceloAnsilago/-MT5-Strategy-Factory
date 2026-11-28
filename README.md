@@ -1,5 +1,98 @@
 # MT5 Strategy Factory
 
+## SF-O09 — Etapa 3D.2: importar tentativa com telemetria 1.1.0
+
+Entrada independente da importação histórica:
+`strategy_factory.results_sfo09.collect_sfo09(run, package=..., receipt=...)`.
+Valida primeiro todos os arquivos da tentativa, depois o pacote e o recibo pelo
+perfil fixado da 3D.1. Não exige audit_sha256.json nem reanalysis.json da SF-O08.
+O coletor histórico `results.collect()` e sua CLI continuam inalterados.
+
+O diretório da tentativa deve chamar-se `local_<32 hexadecimais minúsculos>`.
+Seu `attempt.json` tem contrato 1.0 com os campos exatos abaixo (placeholders
+devem ser substituídos pelos valores reais):
+
+```json
+{
+  "schema_version": "1.0",
+  "artifact_type": "sfo09_attempt",
+  "run_id": "<ID igual ao diretório>",
+  "evidence_kind": "synthetic",
+  "package_manifest_sha256": "<hash do pacote fixado>",
+  "receipt_sha256": "<hash do recibo de compilação fixado>",
+  "ex5_sha256": "<hash do EX5 fixado>",
+  "candidate_id": "g1_7c8b8c987b584dbb",
+  "spec_sha256": "<hash da especificação validada>",
+  "artifact_sha256": {
+    "inputs.set": "<hash dos bytes>",
+    "tester.journal.txt": "<hash dos bytes>",
+    "request.json": "<hash dos bytes>",
+    "result.json": "<hash dos bytes>",
+    "<run_id>.htm": "<hash dos bytes>"
+  }
+}
+```
+
+Não há caminhos livres nos nomes dos cinco artefatos: o contrato é plano e a
+leitura rejeita links/redirecionamentos pelos validadores existentes. `request.json`
+é o cenário completo fixado da 3D.1, sem expert (spread=null pode estar presente).
+`result.json` contém exatamente run_id, status, reason e evidence_kind. Estados
+originais aceitos: completed, failed, inconclusive e simulated; evidence_kind deve
+ser synthetic ou observed e concordar com o manifesto. Esses dados são preservados,
+sem converter inconclusive para unknown ou atribuir aprovação automaticamente.
+
+Vínculos exigidos antes de abrir o banco:
+
+- SET estrito com somente `InpRunId=<run_id>\n`.
+- Journal completo 1.1.0, com INIT/STAT/END e todas as identidades e contagens
+  conferidas pelo leitor existente.
+- HTML com expert correspondente ao fonte, símbolo/timeframe/período corretos e
+  exatamente uma célula de tabela `InpRunId=<run_id>`. ID em comentário ou apenas
+  no nome do arquivo não substitui essa evidência.
+- Trades, deals e net_profit explícitos tanto no relatório quanto na telemetria,
+  sem divergência (contagens exatas; líquido com tolerância de US$ 0,01).
+
+Hash recalculado após trocar SET, journal ou relatório não dispensa esses vínculos.
+O manifesto verifica coerência do conteúdo fornecido; não é assinatura nem prova
+independente de execução. `observed` é declaração de origem, não autorização
+nativa. O importador não abre terminal, realiza backtest ou cria uma tentativa.
+
+Reprodução com uma tentativa e evidências já disponíveis:
+
+```powershell
+$catalogo = Join-Path $env:TEMP ("sf-o09-results-" + [guid]::NewGuid().ToString('N') + '.sqlite')
+python -m strategy_factory.results_sfo09 `
+  --run C:\evidencias\local_<id> `
+  --package C:\evidencias\pacote `
+  --receipt C:\evidencias\compilacao\receipt.json `
+  --database $catalogo
+```
+
+Reutiliza parser, summarize_run/validação financeira/rastreabilidade e a transação
+SQLite de `results.persist()`, em catálogo explicitamente separado do gerador.
+Relatório, estatísticas e contagens do journal permanecem em fontes distintas
+com hash de origem; métrica ausente não recebe valor de referência. Reanálise fica
+`not_performed`, payload reanalysis=null, classificação proposta `not_assessed`.
+Compilação mantém exit code 1 e `review_required`, divergence_accepted=false,
+recibo específico e admissão bloqueada. Qualidade financeira pode permanecer
+inconclusive por campos ausentes. Zero explícito é distinto de métrica ausente.
+
+Reimportação retorna already_imported, sem duplicação. Outra evidência para o
+mesmo ID gera conflito sem sobrescrita; outro ID pode usar a mesma estratégia e
+cenário. Falha de gravação reverte tentativa e métricas. Nenhuma evidência inválida
+abre/cria catálogo pela CLI.
+
+Testes: `python -m unittest discover -s tests -p <arquivo>` com
+`test_results_sfo09.py` (12), `test_results.py` (9), `test_prepare_profile.py` (9),
+`test_generated_telemetry.py` (14), `test_validate_package.py` (13),
+`test_compile_receipt.py` (18), `test_local_tester.py` (40) e
+`test_homologation_002_sfo08.py` (33): 148 aprovados, sem skips locais.
+Consulta ao catálogo temporário da fixture confirma 2 operações, 4 negócios e
+-2,82 no relatório; são valores sintéticos, não resultado nativo SF-O09.
+As fixtures cobrem trocas mesmo com hashes recalculados, duplicidade de ID no
+HTML, métricas ausentes/divergentes, idempotência, conflito, outro ID e rollback.
+A integração histórica SF-O08 também foi executada sem alteração dos originais.
+
 ## SF-O09 — Etapa 3D.1: preparação offline de um perfil compilado
 
 `strategy_factory.prepare_profile.prepare_profile(package, receipt, scenario)`
@@ -56,7 +149,8 @@ As fixtures de preparação usam pacote determinístico e captura sintética em
 temporários; somente os pins privados de recibo/binário são substituídos nos
 testes, sem parâmetro público para alterar a vinculação de produção.
 
-Lacuna de importação: `results.collect()` ainda exige audit_sha256.json e
+Situação histórica na 3D.1 (resolvida pela entrada separada da 3D.2 acima):
+`results.collect()` ainda exige audit_sha256.json e
 reanalysis.json históricos, `receipt_verification`, avaliação SF-O08 e comparação
 com a reanálise preservada; retorna candidate_id=None. Portanto, ainda não ingere
 uma tentativa nova 1.1.0. O próximo incremento deverá adicionar coletor separado
