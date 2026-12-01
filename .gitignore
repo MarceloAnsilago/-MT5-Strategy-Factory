@@ -212,3 +212,5 @@ logs/
 !/src/mql5/Experts/SFO08/
 /src/mql5/Experts/SFO08/*
 !/src/mql5/Experts/SFO08/MT5SF_Homologacao_002.mq5
+
+!/tests/test_experiment_financial.py

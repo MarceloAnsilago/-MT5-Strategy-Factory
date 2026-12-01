@@ -69,7 +69,7 @@ esta atualização não ativa o supervisor, MCP, novas instalações ou execuç�
 | Etapa sucessora | Escopo aprovado | Aceitação |
 |---|---|---|
 | SF-O10.1 | Contratos offline candidato–cenário–tarefa; fila sequencial simulada | Reusar manifesto/ledger/cotas/cancelamento/retomada/comparação; isolar falhas definidas; nenhum resultado simulado ou parcial promovido a financeiro validado |
-| SF-O10.2 (proposta) | Matriz offline de múltiplos pacotes e cenários com dados sintéticos atribuídos | Proveniência de fonte/manifesto/EX5/recibo, custos/ordens/negócios/posições e comparabilidade verificáveis |
+| SF-O10.2 (offline concluída) | Atribuição financeira, comparabilidade e contratos de chamada nativa com mocks | Vínculos de conteúdo e fontes reprocessadas, exclusões explícitas e guardas preservadas; admissão/procedência nativa dos novos candidatos pendentes |
 | SF-O10 nativa (não autorizada) | Integração de múltiplos perfis com o executor dedicado | Nova aprovação por escopo, guardas atuais e aceitação de cada cenário; sem paralelização presumida |
 
 Componentes a reutilizar: `research/candidate_catalog.py` (geração/IDs),
@@ -131,3 +131,92 @@ comparabilidade entre cenários e pacotes, com fixtures completas/incompletas e
 custos distintos. Depois, somente sob autorização separada, estudar admissão
 sequencial de múltiplos perfis pelo executor dedicado já existente. SF-O09 não
 homologa automaticamente esses novos candidatos, cenários, modelos ou corretoras.
+
+## SF-O10 — Etapa 2: atribuição financeira e preparação nativa offline
+
+Validação: 236 testes aprovados, incluindo 12 novos testes de atribuição,
+comparabilidade e contrato de chamada, além das regressões financeiras, de lotes,
+captura e executor dedicado com backends sintéticos/limites Windows mockados.
+Evidências: `artifacts/offline/sf_o10_stage2_20261201/inspection.json`,
+`fixture_consolidations.json`, `native_request_preview.json` e `tests.json`.
+
+Implementação em `research/experiment_financial.py`. Reusa o envelope da etapa 1,
+`analysis.summarize_run`, `financial.validate_financial` (pela normalização),
+`reports.analyze_report`, `analysis.compare_runs` e a assinatura do
+`RestrictedSFO09Executor.run_restricted`. Nenhum transporte nativo foi habilitado.
+
+`task_identity` vincula lote/fingerprint, candidato/estratégia, manifesto, fonte,
+EX5/recibo, cenário, inputs, tarefa e tentativa. O recibo da fixture inclui o
+fingerprint canônico dessa identidade, relatório, referência e resumo. A importação
+recusa troca de identidade, duplicidade, mutação, cenário efetivo/inputs divergentes
+e métricas, qualidade ou reconciliação diferentes das fontes reprocessadas.
+Esses hashes são vínculos de conteúdo e declarações offline, sem assinatura de
+procedência nativa. A API de fixtures rejeita resultados `observed`.
+
+`consolidate_financial_fixtures` aceita capturas sintéticas normalizadas e estados
+sem captura (`pending`, `cancelled`, `failed`, `inconclusive`). Expõe planejadas,
+concluídas, falhas técnicas, canceladas, pendentes, inconclusivas e motivos por
+tarefa/par. Concluída descreve execução, enquanto inconclusiva descreve evidência;
+esses dois contadores podem se sobrepor. `fixture_eligible` e `fixture_comparable`
+não significam dinheiro validado: `financially_comparable` permanece zero nesta
+API offline. Ranking e seleção evolutiva não foram acrescentados.
+
+Regras de comparação:
+
+- Mesmos parâmetros, moeda/depósito/alavancagem, período, modelo/atraso, build,
+  histórico e custos efetivos, com rastreabilidade confirmada e reconciliação
+  verificada. Diferenças nos modelos de custos também bloqueiam deltas diretos.
+- Campos ausentes permanecem nulos. Zero só é preservado quando explícito;
+  profit factor indefinido e ausência de operações mantêm sua semântica original.
+- Retorno percentual é derivado explicitamente como `100 * net_profit /
+  initial_balance`, com saldo inicial positivo e ambos os operandos disponíveis;
+  não presume que variação de saldo seja lucro e não normaliza cenários distintos.
+- Comissão e swap vêm do histórico nativo completo quando disponível. Outros
+  custos ficam nulos. Drawdown absoluto, máximo e percentual e nível de margem
+  mantêm campos distintos; nível de margem não comprova margem monetária.
+- Falhas, simulações e evidências parciais/inconclusivas não ganham validação
+  financeira real. Fixtures completas podem comparar cálculos entre si, sempre
+  identificadas como sintéticas; evidências reais continuam no coletor selado.
+
+`native_request_preview` mantém a ordem e os namespaces individuais.
+`native_call_contract` prepara apenas argumentos, exige EX5/recibo e perfil
+coerentes com o vínculo, preserva inputs e timeout máximo de 600 segundos e deriva
+um run ID nativo determinístico por identidade/tentativa. Não emite decisões,
+não chama o executor, não reserva instalação e não lê seus diretórios. Autorizações
+recebidas são encaminhadas sem alteração; o executor continua responsável por
+verificar bytes, gate, demo recente, lock/reserva individual, timeout e captura.
+O namespace de lote é lógico; o executor preserva seu diretório dedicado por run ID.
+
+Os testes usam mocks da assinatura existente para sucesso seguido de falha e
+interrupção antes da terceira tarefa; os testes do ledger exercitam reservas
+sintéticas e interrupção ambígua. As regressões do executor dedicado usam suas
+fixtures temporárias existentes para integridade, reservas, captura e bloqueios.
+Isso prepara a conexão, mas não constitui um worker nativo de múltiplos perfis.
+
+### Proposta do primeiro lote real — pendente de aprovação e admissão
+
+Três variantes distintas da família EMA cross já existente: períodos 5/20,
+8/21 e 9/21, com regras/riscos explicitamente congelados antes da geração.
+Um cenário comum: EURUSD, M5, 01/11/2023 a 02/11/2023 exclusivo, M1 OHLC,
+USD 10.000, alavancagem 1:1, volume 0,01, atraso zero. Trata-se de proposta
+de parâmetros, sem novos IDs, pacotes ou compilações homologados nesta etapa.
+Não reaproveitar o run ID histórico da SF-O09.
+
+Limites propostos: três tarefas, uma tentativa cada, sequenciais, até 180 segundos
+por tarefa e 540 segundos no lote, sem retry automático, sem otimização;
+cota de artefatos 64 MiB por tarefa/192 MiB por lote e ao menos 1 GiB livre,
+a validar frente ao tamanho real dos relatórios antes de aprovar o manifesto.
+Parar o lote se ocorrer falha de pré-execução, reserva, integridade, captura
+ambígua ou cancelamento; preservar resultados anteriores, sem recuperar reservas.
+
+Antes da execução: gerar e revisar os três pacotes pela biblioteca atual, compilar
+e registrar recibos individualmente, admitir explicitamente cada perfil no fluxo
+existente e resolver o vínculo fixo de `prepare_profile._BINDING` e `NATIVE_EXPERT`
+sem afrouxar guardas ou duplicar o executor. Congelar manifesto/inputs/cenário,
+IDs, cotas e política de parada; revisar o contrato do worker sequencial e a coleta
+selada por tarefa; obter autorização individual, demo recente e pré-execução
+conforme mecanismos existentes. A aprovação do cenário da SF-O09 não homologa
+essas novas estratégias. Nenhuma dessas admissões foi efetuada nesta etapa.
+
+Próxima decisão: avaliar esta preparação offline e autorizar separadamente a
+admissão controlada dos perfis/worker antes de autorizar um lote nativo.
