@@ -37,6 +37,9 @@ class FakeBackend:
         self.before = snapshot(); self.after = snapshot()
         self.calls = 0; self.collected = None; self.quiescent = True
         self.terminal = (FIXTURE / 'terminal.txt').read_text(encoding='utf-8')
+        # Reuse historical evidence as a simulated journal for the active baseline.
+        # Never rewrite the on-disk 6361 fixture or its provenance hashes.
+        self.terminal = self.terminal.replace('build 6361 started', f'build {BUILD} started')
         self.tester = (FIXTURE / 'tester.txt').read_text(encoding='utf-8')
         self.report = (FIXTURE / 'report.htm').read_text(encoding='utf-8')
         self.fail = False
@@ -96,6 +99,19 @@ class LocalTesterTests(unittest.TestCase):
                 self.assertEqual(result['status'], 'blocked')
                 self.assertEqual(self.backend.calls, 0)
                 self.assertFalse(self.backend.lock_path.exists())
+
+    def test_6363_identity_approval_does_not_accept_other_versions_or_hashes(self):
+        from strategy_factory.local_tester import preflight
+        self.assertEqual(BUILD, 6363)
+        self.assertIsNone(preflight(snapshot()))
+        for changes in (
+            dict(build=6361, exe_sha256='f6d0c0eb61ae90a3849b72b5459a7bbce9a51ed42d7bee5c80629738a7c98b9c'),
+            dict(build=6364),
+            dict(exe_sha256='0' * 64),
+        ):
+            with self.subTest(changes=changes):
+                self.assertEqual(preflight(dict(snapshot(), **changes)),
+                                 'unreviewed_build_or_executable')
 
     def test_invalid_ini_requests_rejected_before_outputs(self):
         for kwargs in (dict(symbol='EURUSD\nLogin=123'), dict(timeframe='M0'),

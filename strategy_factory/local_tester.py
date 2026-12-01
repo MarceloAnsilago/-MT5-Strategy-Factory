@@ -23,8 +23,10 @@ DATA = PureWindowsPath('C:/Users/User/AppData/Roaming/MetaQuotes/Terminal/AEF1E6
 EXPERT = DATA / 'MQL5/Experts/MT5StrategyFactory/Homologacao_001/MT5SF_Homologacao_001.ex5'
 EA_SHA256 = '9ed2ebeb5b6803eb4698bbf49cec643f876623bed9005b4d5278d2655b142854'
 SOURCE_SHA256 = '78bd1d4b04ebe2805738081a193148df2a8bc2777820f27fc27b7a2eb3f6d22c'
-BUILD = 6361
-EXE_SHA256 = 'f6d0c0eb61ae90a3849b72b5459a7bbce9a51ed42d7bee5c80629738a7c98b9c'
+# SF-O09 3E.5: identity/integrity approval only; operational qualification pending.
+# See config/tester/sf_o09_mt5_6363.revalidation.json; historical 6361 evidence stays intact.
+BUILD = 6363
+EXE_SHA256 = 'ada78804166707edf9e215bf6ec28c189fa9aac5686cb4f216c2c594cd428bdb'
 MODELS = {'every tick': 0, 'm1 ohlc': 1, 'open prices': 2, 'real ticks': 4}
 
 

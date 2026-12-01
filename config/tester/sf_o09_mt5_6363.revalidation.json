@@ -1,0 +1,100 @@
+{
+  "schema_version": "sf-o09-terminal-integrity-approval-1",
+  "stage": "SF-O09 3E.5",
+  "recorded_at": "2026-12-01T15:49:24.359666-03:00",
+  "status": "identity_integrity_approved_operational_pending",
+  "authorization": {
+    "source": "Explicit user instruction: SF-O09 ? Etapa 3E.5",
+    "text": "Est? autorizada a atualiza??o controlada da homologa??o de identidade e integridade do MT5 dedicado para a build 6363, condicionada ? reconfirma??o das evid?ncias registradas.",
+    "conditions_reconfirmed": true,
+    "backtest_authorized": false,
+    "reservation_recovery_authorized": false
+  },
+  "installation": "C:/estrategia/infra/mt5-factory",
+  "previous": {
+    "build": 6361,
+    "terminal_sha256": "f6d0c0eb61ae90a3849b72b5459a7bbce9a51ed42d7bee5c80629738a7c98b9c",
+    "metaeditor_sha256": "41b34eacbac6525517e3ff04aebe5d4325519b311300f84109346167e099b9d4"
+  },
+  "approved": {
+    "build": 6363,
+    "binaries": [
+      {
+        "name": "terminal64.exe",
+        "sha256": "ada78804166707edf9e215bf6ec28c189fa9aac5686cb4f216c2c594cd428bdb",
+        "version": "5.0.0.6363",
+        "signature": "Valid",
+        "signer": "CN=MetaQuotes Ltd., O=MetaQuotes Ltd., S=Lemesos, C=CY",
+        "certificate_thumbprint": "5A64A7AED24C33DED342D01D01FA5286F06DA6DC",
+        "chain_valid": true
+      },
+      {
+        "name": "MetaEditor64.exe",
+        "sha256": "903471761004f637ff0b884aeb77edbe8aeceeaa4ea6782cf2d625e8ca183a05",
+        "version": "5.0.0.6363",
+        "signature": "Valid",
+        "signer": "CN=MetaQuotes Ltd., O=MetaQuotes Ltd., S=Lemesos, C=CY",
+        "certificate_thumbprint": "5A64A7AED24C33DED342D01D01FA5286F06DA6DC",
+        "chain_valid": true
+      },
+      {
+        "name": "metatester64.exe",
+        "sha256": "a77332071c31458964e3b93511965db2765515f24ee7e1d3764b38f7389ca4f2",
+        "version": "5.0.0.6363",
+        "signature": "Valid",
+        "signer": "CN=MetaQuotes Ltd., O=MetaQuotes Ltd., S=Lemesos, C=CY",
+        "certificate_thumbprint": "5A64A7AED24C33DED342D01D01FA5286F06DA6DC",
+        "chain_valid": true
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "path": "artifacts/sf_o09_3e4_20261201_154338/inspection.json",
+      "sha256": "ce452cd5c3eb5481a228e1125f9b52931f5da65025e8d1ccd383b42e3a1465d1"
+    },
+    {
+      "path": "artifacts/sf_o09_3e5_20261201/binaries.json",
+      "sha256": "94a41e557c9ce9e8b8a366034233bc7213ae47065e54fcaa0a0a6b838ec88fa3"
+    }
+  ],
+  "justification": "Official dedicated LiveUpdate provenance and exact binary integrity reconfirmed against 3E.4. Explicitly approved identity transition; no automatic trust or changed safety checks.",
+  "scope": {
+    "run_id": "local_0a9c4aa032ee47538bb2b1eaa4e4d24b",
+    "scenario": {
+      "symbol": "EURUSD",
+      "timeframe": "M5",
+      "from_date": "2023-11-01",
+      "to_date_exclusive": "2023-11-02",
+      "model": "m1 ohlc",
+      "deposit": 10000,
+      "currency": "USD",
+      "leverage": 1,
+      "execution_delay": 0
+    },
+    "strategy_changed": false
+  },
+  "validation": {
+    "test_files": [
+      "tests/test_local_tester.py",
+      "tests/test_dedicated_sfo09.py",
+      "tests/test_compile_receipt.py",
+      "tests/test_capture_sfo09.py",
+      "tests/test_homologation_002_sfo08.py"
+    ],
+    "results_artifact": "artifacts/sf_o09_3e5_20261201/inspection.json",
+    "full_offline_regression": {
+      "tests_run": 740,
+      "returncode": 0,
+      "status": "passed",
+      "command": "python -m unittest discover -s tests -p test_*.py"
+    }
+  },
+  "limits": [
+    "Operational compatibility has not been homologated by this record.",
+    "Only terminal BUILD/EXE_SHA256 are enforced by existing runtime gates; editor/tester signatures/hashes are point-in-time approval evidence, not new runtime checks.",
+    "Historical 6361 plans, fixtures, receipts and Git history are preserved.",
+    "M1/M5 history, symbol properties and margin checks remain separate.",
+    "Candidate receipt review, scenario confirmation, fresh demo proof, reservation handling and attempt authorization remain independent gates."
+  ]
+}
