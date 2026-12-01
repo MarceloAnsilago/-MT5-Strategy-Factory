@@ -278,12 +278,14 @@ class BatchController:
                 raise BatchBlocked('resume would duplicate or exceed an attempt')
         return deepcopy(selected)
 
-    def simulate(self,batch_id,*,outcomes=None,cancel_after=None,resume=None):
+    def simulate(self,batch_id,*,outcomes=None,cancel_after=None,resume=None,continue_on_failure=False):
         """Deterministic logical-time simulation, without sleeps, callbacks or MCP.
 
         outcomes[run_id] may specify status, duration_seconds and partial_note.
         No external runner/transport is accepted. Simulation consumes attempt IDs.
         """
+        if type(continue_on_failure) is not bool:
+            raise ValueError('explicit boolean failure policy required')
         outcomes=outcomes or {}
         with self._worker(batch_id):
             with self._db() as db:
@@ -366,15 +368,18 @@ class BatchController:
                             synthetic_start_requested=start_requested)
                         if ambiguous:
                             run['requires_reconciliation']=True
-                        if outcome_status in ('failed','interrupted'):
+                        if outcome_status=='interrupted' or (outcome_status=='failed' and not continue_on_failure):
                             state['status']=outcome_status
                         self._save(db,batch_id,state)
-                        if outcome_status in ('failed','interrupted'):
+                        if outcome_status=='interrupted' or (outcome_status=='failed' and not continue_on_failure):
                             return deepcopy(state) # Fail fast; no implicit next attempt.
                     finished+=1
                 with self._db() as db:
                     _,state=self._load(db,batch_id)
-                    state['status']='cancelled' if state['cancel_requested'] else ('simulated' if all(r['status']=='simulated' for r in state['runs'].values()) else 'paused')
+                    statuses={r['status'] for r in state['runs'].values()}
+                    state['status']=('cancelled' if state['cancel_requested'] else
+                        'simulated' if statuses=={'simulated'} else
+                        'failed' if continue_on_failure and statuses<={'failed','simulated'} else 'paused')
                     self._save(db,batch_id,state)
                     return deepcopy(state)
             except Exception as exc:

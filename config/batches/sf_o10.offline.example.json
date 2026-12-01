@@ -1,0 +1,148 @@
+{
+  "schema_version": "sf-o10-offline-1",
+  "manifest": {
+    "schema_version": "1.0",
+    "batch_id": "sfo10-stage1-example",
+    "revision": 1,
+    "policy": {
+      "simulation_default": true,
+      "environment": "strategy_tester",
+      "optimization": false,
+      "forward_mode": 0,
+      "local_agents_only": true,
+      "allow_live_trading": false,
+      "automatic_retries": false
+    },
+    "budget": {
+      "max_strategies": 2,
+      "max_backtests": 8,
+      "timeout_per_test_seconds": 180,
+      "timeout_batch_seconds": 1440,
+      "max_attempts_per_test": 2,
+      "max_concurrency": 1,
+      "max_artifact_bytes": 4194304,
+      "max_run_artifact_bytes": 1048576,
+      "min_free_disk_bytes": 0
+    },
+    "strategies": [
+      {
+        "strategy_id": "g1_a7e690b3b483dde0",
+        "version": "1.0.0",
+        "ea": {
+          "path": "C:\\OFFLINE_VALIDATION\\g1_a7e690b3b483dde0.ex5",
+          "source_sha256": "2341c37562b7887a49309d29018827ece9bc00efa46bb730fcc6af02735d1805",
+          "compiled_sha256": null
+        }
+      },
+      {
+        "strategy_id": "g1_d23d707c2b47bdaa",
+        "version": "1.0.0",
+        "ea": {
+          "path": "C:\\OFFLINE_VALIDATION\\g1_d23d707c2b47bdaa.ex5",
+          "source_sha256": "5080f8e1aa350d23c7fd91d615d29ba21e555cad96a36946966439e4747bf950",
+          "compiled_sha256": null
+        }
+      }
+    ],
+    "runs": [
+      {
+        "run_id": "task-0-0",
+        "strategy_id": "g1_a7e690b3b483dde0",
+        "parameters": {
+          "symbol": "PETR4",
+          "timeframe": "M5",
+          "from_date": "2026-11-03",
+          "to_date": "2026-11-07",
+          "deposit": 10000,
+          "currency": "BRL",
+          "leverage": 1,
+          "model": "every tick",
+          "execution_delay": 0
+        },
+        "inputs": {}
+      },
+      {
+        "run_id": "task-0-1",
+        "strategy_id": "g1_a7e690b3b483dde0",
+        "parameters": {
+          "symbol": "PETR4",
+          "timeframe": "M5",
+          "from_date": "2026-11-09",
+          "to_date": "2026-11-14",
+          "deposit": 10000,
+          "currency": "BRL",
+          "leverage": 1,
+          "model": "every tick",
+          "execution_delay": 0
+        },
+        "inputs": {}
+      },
+      {
+        "run_id": "task-1-0",
+        "strategy_id": "g1_d23d707c2b47bdaa",
+        "parameters": {
+          "symbol": "PETR4",
+          "timeframe": "M5",
+          "from_date": "2026-11-03",
+          "to_date": "2026-11-07",
+          "deposit": 10000,
+          "currency": "BRL",
+          "leverage": 1,
+          "model": "every tick",
+          "execution_delay": 0
+        },
+        "inputs": {}
+      },
+      {
+        "run_id": "task-1-1",
+        "strategy_id": "g1_d23d707c2b47bdaa",
+        "parameters": {
+          "symbol": "PETR4",
+          "timeframe": "M5",
+          "from_date": "2026-11-09",
+          "to_date": "2026-11-14",
+          "deposit": 10000,
+          "currency": "BRL",
+          "leverage": 1,
+          "model": "every tick",
+          "execution_delay": 0
+        },
+        "inputs": {}
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "run_id": "task-0-0",
+      "candidate_id": "g1_a7e690b3b483dde0",
+      "candidate_manifest_sha256": "056c486816a03bd946a6dff18269db9554d961c72a90f685a3ee49986a04a43f",
+      "receipt_sha256": null,
+      "scenario_id": "sc_df507de46e9efe6b",
+      "scenario_sha256": "df507de46e9efe6b59fd5bd8c205d62f4ea56cf2d41e13d3cffa9e2740e78b16"
+    },
+    {
+      "run_id": "task-0-1",
+      "candidate_id": "g1_a7e690b3b483dde0",
+      "candidate_manifest_sha256": "056c486816a03bd946a6dff18269db9554d961c72a90f685a3ee49986a04a43f",
+      "receipt_sha256": null,
+      "scenario_id": "sc_82445e40131905ce",
+      "scenario_sha256": "82445e40131905ce0dd3c161e9d5b30c0f3c3d8e1a4529ca0488844d31f14a10"
+    },
+    {
+      "run_id": "task-1-0",
+      "candidate_id": "g1_d23d707c2b47bdaa",
+      "candidate_manifest_sha256": "53dd2bb2351c5c885e79ddef13d6bd41fe2fad9532d7efad43dc041ba99a7151",
+      "receipt_sha256": null,
+      "scenario_id": "sc_df507de46e9efe6b",
+      "scenario_sha256": "df507de46e9efe6b59fd5bd8c205d62f4ea56cf2d41e13d3cffa9e2740e78b16"
+    },
+    {
+      "run_id": "task-1-1",
+      "candidate_id": "g1_d23d707c2b47bdaa",
+      "candidate_manifest_sha256": "53dd2bb2351c5c885e79ddef13d6bd41fe2fad9532d7efad43dc041ba99a7151",
+      "receipt_sha256": null,
+      "scenario_id": "sc_82445e40131905ce",
+      "scenario_sha256": "82445e40131905ce0dd3c161e9d5b30c0f3c3d8e1a4529ca0488844d31f14a10"
+    }
+  ]
+}

@@ -78,3 +78,56 @@ exclusivo, reserva de tentativa, cancelamento/retomada), `analysis.compare_runs`
 `research/experiment_comparison.py` (comparação conservadora), `reports.py`,
 `financial.py` e `results_sfo09.py` (contratos de evidência). Não criar outro agendador
 ou sistema de autorizações. A etapa inicial não migra ledgers históricos.
+
+## SF-O10 — Etapa 1: contratos implementados offline
+
+Branch: `sf-o10-offline`, criada a partir do encerramento da `sf-o09-offline`.
+Implementação: `research/experiment_batch.py`, sobre `BatchController` existente.
+O exemplo versionado é `config/batches/sf_o10.offline.example.json`; os hashes de
+fonte/pacote são de preparação offline, sem EX5 ou recibo quando não disponíveis.
+
+| Contrato | Identidade e comportamento |
+|---|---|
+| Lote | Envelope `sf-o10-offline-1` contém manifesto 1.0 e um vínculo por tarefa; ID imutável e fingerprint persistido junto ao ledger existente |
+| Candidato | `strategy_id == candidate_id`; versão do gerador, SHA da fonte e SHA do manifesto; EX5/recibo explicitamente nulos ou ambos declarados; nenhum hash declarado certifica bytes ou procedência em runtime |
+| Cenário | Parâmetros estritos do manifesto; ID `sc_` + prefixo do SHA completo dos parâmetros, reutilizado entre candidatos; inputs vinculados separadamente |
+| Tarefa/fila | `run_id` único no lote; ordem da lista `manifest.runs`; rejeita tarefa duplicada, candidato desconhecido ou alias do mesmo manifesto; deduplicação e consumo de tentativas no lote, sem prometer deduplicação global entre novos lotes intencionais |
+| Estados | Reusa `pending`, `simulating`, `simulated`, `failed`, `interrupted`, `cancelled`; `simulated` nunca significa backtest real concluído |
+| Falha definida | Somente na simulação SF-O10, `failed`/timeout conhecido permite processar a próxima tarefa independente; resultados válidos ficam preservados. O lote termina `failed` se houver falha, sem apagar sucessos individuais |
+| Falha global | Hash/contrato/armazenamento/cota inválidos ou resultado ambíguo interrompem; nada contorna essas condições para continuar |
+| Cancelamento | Cooperativo entre tarefas. Pendentes viram `cancelled`; resultados anteriores persistem. Não existe processo nativo a interromper nesta etapa |
+| Retomada | Plano explícito do ledger escolhe tarefa/tentativa seguinte. Não repete sucesso, nem tentativa consumida; uma ambiguidade exige reconciliação sintética explícita antes de nova seleção |
+| Exclusividade | Reusa `simulation.lock`, transações SQLite e reservas antes dos resultados; `max_concurrency=1`; raízes novas em artefatos offline ou temporários, sem migrar ledgers históricos |
+| Recursos | Reusa orçamento de tentativas, tempo lógico/parede, tamanho por tarefa/lote e espaço livre. Até 32 candidatos e 128 tarefas nesta etapa, para limitar inclusive a comparação quadrática. Não mede nem promete isolamento de CPU/memória do MT5 |
+| Resultados | `batch/runs/run_id/attempt_N`, vínculos no contexto do resumo e fingerprint no ledger; consolidação recusa adulteração e chama `analysis.compare_runs` |
+| Comparação | Mantém motivos de exclusão/incompatibilidade/contexto incompleto; sem ranking ou total de portfólio. Todo resultado desta etapa é simulado e não financeiramente validado |
+
+Uma extensão opt-in de `BatchController.simulate` permite continuar após falha
+definida; o comportamento histórico padrão de parar na primeira falha permanece.
+O envelope acrescenta apenas vínculos e verificação de snapshots à persistência
+existente, não um segundo agendador. Não aceita callback/adaptador operacional,
+não emite aprovação nativa e `execute()` continua bloqueado.
+
+Nesta etapa os limites de timeout dos trabalhos são exercitados com duração
+sintética finita; não há garantia de interrupção de um executável externo.
+As cotas de artefatos não incluem o banco de controle, conforme a política e os
+avisos do controlador existente; limites de CPU/memória nativos ficam pendentes.
+Os SHA de pacote, fonte, EX5 e recibo são declarações rastreáveis; conferir seus bytes
+e a coerência dos artefatos é requisito antes de qualquer futura admissão nativa.
+
+Validação da etapa: 121 testes aprovados, incluindo 14 testes do novo contrato,
+além das regressões de lotes, segurança, integração simulada e análise.
+Evidências locais: `artifacts/offline/sf_o10_stage1_20261201_165558/inspection.json`.
+O exemplo foi preparado pelo catálogo e preparador existentes, com dois candidatos
+e dois cenários, sem compilação ou execução nativa.
+
+Uso offline pela API: carregar o JSON de exemplo com `analysis.read_artifact`,
+criar `ExperimentBatchController` em uma nova raiz `artifacts/offline/<id>/ledger`,
+chamar `plan(document)`, `simulate(batch_id)` e `consolidate(batch_id)`.
+Cancelamento e planos explícitos de retomada usam os métodos herdados do controlador.
+
+Próxima etapa proposta: ampliar os testes offline de atribuição financeira e de
+comparabilidade entre cenários e pacotes, com fixtures completas/incompletas e
+custos distintos. Depois, somente sob autorização separada, estudar admissão
+sequencial de múltiplos perfis pelo executor dedicado já existente. SF-O09 não
+homologa automaticamente esses novos candidatos, cenários, modelos ou corretoras.

@@ -200,6 +200,8 @@ logs/
 !/tests/test_capture_sfo09.py
 !/tests/test_dedicated_sfo09.py
 !/tests/test_native_history_financial.py
+!/tests/test_experiment_batch.py
+!/config/batches/sf_o10.offline.example.json
 !/config/generator/offline_scenario.example.json
 !/src/
 /src/*
