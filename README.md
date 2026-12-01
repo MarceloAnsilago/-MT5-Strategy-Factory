@@ -1,5 +1,13 @@
 # MT5 Strategy Factory
 
+SF-O09: encerramento técnico com ressalvas aprovado em 01/12/2026. O sucesso
+operacional da build 6363 está restrito ao cenário executado; a reconciliação global
+continua limitada pelas fontes disponíveis. Consulte
+[roadmap atualizado](docs/SF_SUCCESSOR_PLAN.md) e
+[registro de encerramento](config/tester/sf_o09.closure.json).
+A sucessora SF-O10 começa com contratos e execução sequencial simulada offline.
+
+
 ## SF-O09 — Etapa 3D.4: fronteira dedicada restrita (preparação offline)
 
 `dedicated_sfo09.RestrictedSFO09Executor` reutiliza `LocalTesterExecutor`, sua

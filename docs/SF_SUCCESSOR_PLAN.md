@@ -48,3 +48,33 @@ Depois disso, o proprietário usa **AutoDev - Iniciar**, seleciona limites e con
 Proposta: 480 minutos, 50 chamadas acumuladas, uma correção por tarefa, 500.000 tokens novos/10.000.000 cache/100.000 saída, timeout 420s. Incluir três chamadas, 391,875s e o consumo histórico registrado; zero reinicialização de contadores. Credenciais e saldo monetário não são inferidos desses números. Sem compra de créditos.
 
 Ao terminar o bloco, consolidar módulos/fontes novos, testes, artefatos sintéticos rastreáveis, commits locais e pendências. Planejamento posterior pode avançar arquitetura e estratégias dentro da fronteira aprovada, com critérios verificáveis e orçamento. Não transformar autonomia permanente em autorização financeira, de rede ou de autoconfiguração de segurança.
+
+
+## Atualização aprovada — encerramento SF-O09 e sucessão SF-O10 (01/12/2026)
+
+A SF-O09 está tecnicamente encerrada com ressalvas por aprovação explícita do usuário.
+O registro formal está em `config/tester/sf_o09.closure.json`, apoiado pela consolidação
+3F.3 e pelo registro operacional `sf_o09_mt5_6363.operational.json`. O ciclo real foi
+executado uma vez pelo worker local e executor integrado. A homologação se restringe
+ao candidato e cenário EURUSD/M5/M1 OHLC de 01/11/2023 a 02/11/2023 exclusivo,
+USD 10.000, alavancagem 1:1, 0,01 lote, atraso zero, build 6363. Não há reservas
+pendentes no estado final registrado. Não há autorização para execuções futuras.
+
+Os campos financeiros disponíveis são consistentes; a reconciliação global mantém
+`inconclusive` por limitações documentadas de posições, margem monetária, outros
+custos, curva de patrimônio e agregações por período. Não se certifica robustez
+financeira ou condições não testadas. Os planos anteriores acima permanecem históricos;
+esta atualização não ativa o supervisor, MCP, novas instalações ou execução nativa.
+
+| Etapa sucessora | Escopo aprovado | Aceitação |
+|---|---|---|
+| SF-O10.1 | Contratos offline candidato–cenário–tarefa; fila sequencial simulada | Reusar manifesto/ledger/cotas/cancelamento/retomada/comparação; isolar falhas definidas; nenhum resultado simulado ou parcial promovido a financeiro validado |
+| SF-O10.2 (proposta) | Matriz offline de múltiplos pacotes e cenários com dados sintéticos atribuídos | Proveniência de fonte/manifesto/EX5/recibo, custos/ordens/negócios/posições e comparabilidade verificáveis |
+| SF-O10 nativa (não autorizada) | Integração de múltiplos perfis com o executor dedicado | Nova aprovação por escopo, guardas atuais e aceitação de cada cenário; sem paralelização presumida |
+
+Componentes a reutilizar: `research/candidate_catalog.py` (geração/IDs),
+`batch_manifest.py` (manifesto/cotas/deduplicação), `batch_control.py` (ledger, worker
+exclusivo, reserva de tentativa, cancelamento/retomada), `analysis.compare_runs` e
+`research/experiment_comparison.py` (comparação conservadora), `reports.py`,
+`financial.py` e `results_sfo09.py` (contratos de evidência). Não criar outro agendador
+ou sistema de autorizações. A etapa inicial não migra ledgers históricos.

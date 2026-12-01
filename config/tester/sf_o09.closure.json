@@ -1,0 +1,64 @@
+{
+  "schema_version": "sf-o09-closure-1",
+  "status": "technically_closed_with_qualifications",
+  "approved_by": "explicit_user_instruction",
+  "approval_scope": "Encerramento tecnico da SF-O09 com ressalvas",
+  "recorded_at": "2026-12-01T16:37:39.579639-03:00",
+  "source_commit": "4bfae82307b9e43a0afb20b175bf9e77713afdb0",
+  "evidence": {
+    "path": "artifacts\\sf_o09_3f3_20261201_162232\\inspection.json",
+    "sha256": "ad115d0d12e58e841335fedb7c1873815984df4cd8ab85a5b579a0f098b3b56f"
+  },
+  "run_id": "local_0a9c4aa032ee47538bb2b1eaa4e4d24b",
+  "integrated_cycle_success": true,
+  "worker": "one-shot local Python worker -> RestrictedSFO09Executor -> NativeSFO09Backend",
+  "operational_scope": {
+    "symbol": "EURUSD",
+    "timeframe": "M5",
+    "from_date": "2023-11-01",
+    "to_date": "2023-11-02",
+    "deposit": 10000,
+    "currency": "USD",
+    "model": "m1 ohlc",
+    "execution_delay": 0,
+    "leverage": 1,
+    "spread": null,
+    "to_date_semantics": "exclusive",
+    "volume_lots": 0.01,
+    "server": "MetaQuotes-Demo",
+    "candidate_id": "g1_7c8b8c987b584dbb",
+    "spec_sha256": "7c8b8c987b584dbb23ece1eafbb489054344c33ab75fd674b4515daf3b28206e"
+  },
+  "global_admission": false,
+  "future_execution_authorized": false,
+  "financial": {
+    "status": "available_fields_reconciled_with_source_limitations",
+    "canonical_engine_status": "inconclusive",
+    "check_counts": {
+      "match": 23,
+      "unavailable": 29
+    },
+    "divergences": []
+  },
+  "remaining_debt": [
+    "No explicit number/identifiers of positions; trades, orders and deals retain distinct semantics.",
+    "No monetary required/used margin per order; margin level cannot be inverted without simultaneous equity.",
+    "Other costs not separately reported; commission and swap explicitly zero in captured deal columns. Spread embedded in prices is not a separately confirmed fee.",
+    "No intratest equity series to independently reconstruct equity drawdown.",
+    "No period-attributed aggregation or independent reference for every report statistic; global reconciliation remains inconclusive."
+  ],
+  "final_environment": {
+    "terminal_opened": false,
+    "additional_backtests": 0,
+    "mcp_called": false,
+    "mcp_project_and_internal_disabled": true,
+    "rico_accessed": false,
+    "reservation_exists": false,
+    "strategy_changed": false,
+    "original_artifacts_modified": false,
+    "dedicated_terminal_editor_tester_process_count": 0,
+    "basis": "Recorded final state of 3F.3; no terminal or backtest reopened for closure."
+  },
+  "pending_reservations": false,
+  "successor": "SF-O10 stage 1: offline contracts and sequential simulated tasks using existing batch components"
+}
