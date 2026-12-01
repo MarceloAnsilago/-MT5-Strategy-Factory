@@ -133,7 +133,8 @@ def summarize_run(report, *, parameters, run_id=None, local_run_id=None, inputs=
                   execution=None, journal=None, journal_run_id=None,
                   native_reference=None, reference_run_id=None, data_context=None,
                   synthetic=False, tester_ini=None, inputs_set=None,
-                  history_snapshot=None, symbol_snapshot=None, execution_evidence=None):
+                  history_snapshot=None, symbol_snapshot=None, execution_evidence=None,
+                  legacy_report=False):
     """Keep all source candidates. Conflicting values are never silently selected.
 
     Parameters describe the requested scenario, not verified remote INI contents.
@@ -167,7 +168,7 @@ def summarize_run(report, *, parameters, run_id=None, local_run_id=None, inputs=
     warnings.extend(context_warnings)
     validation = validate_financial(report, journal=journal, run_id=run_id,
                        journal_run_id=journal_run_id, native_reference=native_reference,
-                       reference_run_id=reference_run_id)
+                       reference_run_id=reference_run_id, legacy_report=legacy_report)
     traceability=build_traceability(parameters=parameters,inputs=strategy_inputs,report=report,
         run_id=run_id,journal=journal,journal_run_id=journal_run_id,tester_ini=tester_ini,
         inputs_set=inputs_set,history_snapshot=history_snapshot,symbol_snapshot=symbol_snapshot)

@@ -160,11 +160,11 @@ class ReferenceSession:
         return action
 
 
-def assess_evidence(report, journal, *, run_id, config=None):
+def assess_evidence(report, journal, *, run_id, config=None, legacy_report=False):
     """Offline assessment of run-bound telemetry; not native execution approval."""
     if not re.fullmatch(r'local_[0-9a-f]{32}', run_id):
         raise ValueError('invalid_run_id')
-    parsed = analyze_report(report)
+    parsed = analyze_report(report, legacy=legacy_report)
     from_date = config.from_date if config else '2023-11-01'
     to_date = config.to_date if config else '2023-11-02'
     stats, ending, orders, issues = {}, [], [], []
@@ -234,7 +234,8 @@ def assess_evidence(report, journal, *, run_id, config=None):
             parsed['metrics']['trades'] <= 0 or parsed['metrics']['deals'] <= 0):
         issues.append('positive_trade_counts_required')
     reference = {'statistics': {key: value for key, value in stats.items() if value is not None}}
-    comparison = validate_financial(report, run_id=run_id, native_reference=reference, reference_run_id=run_id)
+    comparison = validate_financial(report, run_id=run_id, native_reference=reference, reference_run_id=run_id,
+                                    legacy_report=legacy_report)
     if comparison['status'] == 'divergent': issues.append('financial_evidence_diverges')
     for key in ('trades','deals','net_profit','orders','balance_drawdown_relative','equity_drawdown_relative'):
         if stats.get(key) is None: issues.append(key + '_telemetry_unavailable')

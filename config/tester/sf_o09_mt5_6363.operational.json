@@ -1,0 +1,110 @@
+{
+  "schema_version": "sf-o09-scoped-operational-record-1",
+  "stage": "SF-O09 3F.3",
+  "status": "operational_success_recorded_for_tested_scope",
+  "base_commit": "ba5887f5d65b46b66adb890fa70b21756be41924",
+  "run_id": "local_0a9c4aa032ee47538bb2b1eaa4e4d24b",
+  "build": 6363,
+  "terminal_sha256": "ada78804166707edf9e215bf6ec28c189fa9aac5686cb4f216c2c594cd428bdb",
+  "integrity_approval": "config/tester/sf_o09_mt5_6363.revalidation.json",
+  "integrity_approval_sha256": "6d95a22283bf975d9c89d4dfaacfb25b02daf7cc469e42134082e093c08de1e2",
+  "scope": {
+    "symbol": "EURUSD",
+    "timeframe": "M5",
+    "from_date": "2023-11-01",
+    "to_date": "2023-11-02",
+    "deposit": 10000,
+    "currency": "USD",
+    "model": "m1 ohlc",
+    "execution_delay": 0,
+    "leverage": 1,
+    "spread": null,
+    "to_date_semantics": "exclusive",
+    "volume_lots": 0.01,
+    "server": "MetaQuotes-Demo",
+    "candidate_id": "g1_7c8b8c987b584dbb",
+    "spec_sha256": "7c8b8c987b584dbb23ece1eafbb489054344c33ab75fd674b4515daf3b28206e"
+  },
+  "flow": [
+    "Explicit exact-reservation recovery through recover_lock; old evidence preserved.",
+    "One-shot local Python worker invokes NativeSFO09Backend and RestrictedSFO09Executor.run_restricted.",
+    "Dedicated identity/demo/guard, candidate/receipt/scenario and fresh-output gates.",
+    "One native launch, normal exit 0, observed provenance-bound capture and completion.",
+    "collect_sfo09 validates hashes, scenario/run, report and telemetry; offline reprocessing only in 3F.3."
+  ],
+  "original_evidence": {
+    "runs/local_0a9c4aa032ee47538bb2b1eaa4e4d24b/attempt.json": "068f9656f028bbbe054fa30aa1fa97b0ef74a07acf06330073fb7fb24412a6d5",
+    "runs/local_0a9c4aa032ee47538bb2b1eaa4e4d24b/capture_origin.json": "06c8e3882107037c93cbd4108db21f222d5445bc5b929f54e4de90e576ceb6f5",
+    "runs/local_0a9c4aa032ee47538bb2b1eaa4e4d24b/local_0a9c4aa032ee47538bb2b1eaa4e4d24b.htm": "6d0c5738e2cfcde3ebe84ef76b9e021285ebedc38b754b6204872e9b5afb088e",
+    "runs/local_0a9c4aa032ee47538bb2b1eaa4e4d24b/tester.journal.txt": "44df510d12c5ab256fb218bdd3cee3ead8ae8ea1e855deddbf9a1232ba52b113",
+    "artifacts/sf_o09_3f2_20261201_161316/worker_intent.json": "6a854cd7f225c837e6669d8cdc68ffd2c6f00487bc3959358106a7e0717f4ae0",
+    "artifacts/sf_o09_3f2_20261201_161316/worker.py": "5e826cddaade531cd0c063c9ef9806e191ad94a27117edfb8bb5a6825f8479c6"
+  },
+  "confirmed_metrics": {
+    "initial_balance_usd": 10000,
+    "final_balance_usd": 10001.5,
+    "net_profit_usd": 1.5,
+    "gross_profit_usd": 6.5,
+    "gross_loss_usd": -5,
+    "profit_factor": 1.3,
+    "trades": 11,
+    "orders": 22,
+    "market_deals": 22,
+    "winning_trades": 7,
+    "losing_trades": 4,
+    "commission_usd": 0,
+    "swap_usd": 0,
+    "expected_payoff_usd": 0.14,
+    "balance_drawdown_absolute_usd": 1.03,
+    "balance_drawdown_maximal_usd": 2.98,
+    "balance_drawdown_relative_pct": 0.03,
+    "equity_drawdown_absolute_usd": 1.83,
+    "equity_drawdown_maximal_usd": 4.7,
+    "equity_drawdown_relative_pct": 0.05,
+    "margin_level_pct": 945.38
+  },
+  "financial": {
+    "available_evidence": "consistent; no divergent check",
+    "engine_status": "inconclusive",
+    "limitations": [
+      "No explicit number/identifiers of positions; trades, orders and deals retain distinct semantics.",
+      "No monetary required/used margin per order; margin level cannot be inverted without simultaneous equity.",
+      "Other costs not separately reported; commission and swap explicitly zero in captured deal columns. Spread embedded in prices is not a separately confirmed fee.",
+      "No intratest equity series to independently reconstruct equity drawdown.",
+      "No period-attributed aggregation or independent reference for every report statistic; global reconciliation remains inconclusive."
+    ]
+  },
+  "qualification": {
+    "operational_success": true,
+    "financial_profitability_or_robustness_approved": false,
+    "global_native_admission_changed": false,
+    "authorizes_future_runs": false,
+    "not_generalized_to": [
+      "Other strategies/candidates",
+      "Other assets/timeframes/dates/tick models",
+      "Other brokers/accounts/leverages/builds"
+    ]
+  },
+  "closure_recommendation": {
+    "recommendation": "Technical SF-O09 closure with explicit financial-source qualifications after human evaluation.",
+    "requirements": [
+      "Accept this bounded operational record and source-limited reconciliation.",
+      "Review parser changes and passing compatibility/regression evidence.",
+      "Preserve original immutable run evidence and separate new reprocessed evidence.",
+      "Do not declare full financial verification or global runtime admission."
+    ]
+  },
+  "future_development_requirements": [
+    "Reuse existing profiles, execution guard, capture and offline catalog; bind a manifest and authorization to every new scenario.",
+    "Offline matrix for multiple candidate/scenario bindings, stale/cross-run evidence and hash conflicts.",
+    "Keep native runs sequential under existing reservation until concurrency isolation is separately reviewed.",
+    "Establish deal/order/position attribution, partial fills, reversals, costs and margin provenance before broad financial certification.",
+    "Qualify each additional model, asset, broker and build through its own explicit acceptance; no inheritance from this one-day run."
+  ],
+  "reprocessing_artifacts": "artifacts/sf_o09_3f3_20261201_162232",
+  "tests": {
+    "tests_run": 195,
+    "passed": true,
+    "native_backtests_started_in_3f3": 0
+  }
+}

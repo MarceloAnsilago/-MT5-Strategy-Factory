@@ -3,6 +3,8 @@ import json
 import math
 import re
 import unicodedata
+from datetime import datetime
+from decimal import Decimal
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -21,7 +23,7 @@ ALIASES = {
     'equity_drawdown_relative': ('equity drawdown relative', 'rebaixamento relativo do capital liquido'),
     'trades': ('total trades', 'total de negociacoes'),
     'win_rate': ('profit trades (% of total)', 'negociacoes com lucro (% do total)'),
-    'expected_payoff': ('expected payoff', 'retorno esperado'),
+    'expected_payoff': ('expected payoff', 'retorno esperado', 'retorno esperado (payoff)'),
     'initial_balance': ('initial deposit', 'deposito inicial'),
     'final_balance': ('final balance', 'saldo final'),
     'gross_profit': ('gross profit', 'lucro bruto'),
@@ -79,8 +81,132 @@ def number(value):
     return result
 
 
-def analyze_report(source):
-    """Absent/ambiguous statistics stay None; never infer wins from deals."""
+def _html_history(rows):
+    """Read complete native MT5 order/deal tables; never equate their counts to trades.
+
+    The supported layout has explicit column headers, a closing deal totals row,
+    and a separate order section. Unknown, duplicate or truncated layouts stay absent.
+    """
+    order_headers = [i for i, r in enumerate(rows) if len(r) == 11 and
+                     normalized(r[1]) in ('order', 'ordem') and
+                     normalized(r[3]) in ('type', 'tipo') and normalized(r[4]) == 'volume']
+    deal_headers = [i for i, r in enumerate(rows) if len(r) == 13 and
+                    normalized(r[1]) in ('deal', 'oferta') and
+                    normalized(r[4]) in ('direction', 'direcao') and
+                    normalized(r[8]) in ('commission', 'comissao') and normalized(r[9]) == 'swap' and
+                    normalized(r[10]) in ('profit', 'lucro') and normalized(r[11]) in ('balance', 'saldo')]
+    if not order_headers and not deal_headers:
+        return {'status': 'unavailable', 'statistics': {}, 'issues': []}
+    try:
+        if len(order_headers) != 1 or len(deal_headers) != 1 or order_headers[0] >= deal_headers[0]:
+            raise ValueError('ambiguous native history headers')
+
+        def money(text):
+            n = number(text)
+            if abs(n) >= 1e100:
+                raise ValueError('invalid history money')
+            return Decimal(str(n))
+
+        def ticket(text):
+            if not re.fullmatch(r'[1-9]\d*', text):
+                raise ValueError('invalid history ticket')
+            return text  # preserve exact large identifiers, never float-cast tickets
+
+        orders = []
+        for row in rows[order_headers[0]+1:deal_headers[0]]:
+            if not any(row) or (len(row) == 1 and normalized(row[0]) in ('deals', 'transacoes')):
+                continue
+            if len(row) != 11:
+                raise ValueError('malformed native order row')
+            datetime.strptime(row[0], '%Y.%m.%d %H:%M:%S')
+            orders.append(ticket(row[1]))
+        if len(set(orders)) != len(orders):
+            raise ValueError('duplicate native order ticket')
+        deals, totals = [], None
+        for row in rows[deal_headers[0]+1:]:
+            if not any(row):
+                continue
+            if len(row) == 6 and row[0] == '' and totals is None:
+                totals = dict(zip(('commission', 'swap', 'profit', 'final_balance'),
+                                  (money(x) for x in row[1:5])))
+                continue
+            if totals is not None or len(row) != 13:
+                raise ValueError('malformed or trailing native deal row')
+            datetime.strptime(row[0], '%Y.%m.%d %H:%M:%S')
+            kind = row[3].lower()
+            if kind not in ('buy', 'sell', 'balance'):
+                raise ValueError('unsupported financial deal type')
+            market = kind in ('buy', 'sell')
+            if market and (row[4].lower() not in ('in', 'out', 'in/out', 'out by') or money(row[5]) <= 0):
+                raise ValueError('invalid native market deal')
+            deals.append(dict(ticket=ticket(row[1]), time=row[0], type=kind, direction=row[4].lower(),
+                order=ticket(row[7]) if market else None,
+                **{k: money(row[i]) for k, i in [('commission', 8), ('swap', 9), ('profit', 10), ('balance', 11)]}))
+        if totals is None or not deals or len({r['ticket'] for r in deals}) != len(deals):
+            raise ValueError('incomplete or duplicate native deals')
+        if [r['time'] for r in deals] != sorted(r['time'] for r in deals):
+            raise ValueError('unordered native deals')
+        market = [r for r in deals if r['type'] in ('buy', 'sell')]
+        funding = [r for r in deals if r['type'] == 'balance']
+        linked = all(r['order'] in orders for r in market)
+        flows = [abs(r['balance'] - (deals[i-1]['balance'] if i else Decimal(0)) -
+                     r['profit'] - r['commission'] - r['swap']) for i, r in enumerate(deals)]
+        sums = {k: sum((r[k] for r in market), Decimal(0)) for k in ('commission', 'swap', 'profit')}
+        total_costs = {k: sum((r[k] for r in deals), Decimal(0)) for k in ('commission', 'swap')}
+        return {'status': 'complete', 'issues': [],
+                'statistics': {'orders': len(orders), 'final_balance': float(totals['final_balance'])},
+                'market_deals': len(market), 'funding_records': len(funding),
+                'cash_flows': float(sum((r['profit']+r['commission']+r['swap'] for r in funding), Decimal(0))),
+                'market_totals': {k: float(v) for k, v in sums.items()},
+                'all_record_costs': {k: float(v) for k, v in total_costs.items()},
+                'native_totals_row': {k: float(v) for k, v in totals.items()},
+                'last_deal_balance': float(deals[-1]['balance']),
+                'maximum_balance_flow_residual': float(max(flows)), 'all_market_orders_linked': linked,
+                'other_costs': None, 'position_count': None,
+                'count_semantics': 'Orders are unique explicit order rows; market deals exclude funding. Trades and positions are never inferred.'}
+    except (ValueError, TypeError):
+        return {'status': 'inconclusive', 'statistics': {}, 'issues': ['native history incomplete, ambiguous or unsupported']}
+
+
+def _additional_html_metrics(rows):
+    labels = {'balance_drawdown_maximal': ('balance drawdown maximal', 'rebaixamento maximo do saldo'),
+              'equity_drawdown_maximal': ('equity drawdown maximal', 'rebaixamento maximo do capital liquido'),
+              'margin_level': ('margin level', 'nivel de margem')}
+    found = {key: [] for key in labels}
+    for row in rows:
+        for i, cell in enumerate(row[:-1]):
+            for key, aliases in labels.items():
+                if normalized(cell) in aliases:
+                    found[key].append(row[i+1])
+    result = {}
+    for key, values in found.items():
+        if len(values) != 1:
+            continue
+        raw = values[0]
+        pattern = r'([\d., ]+)\s*%' if key == 'margin_level' else r'([\d., ]+)\s*\(([\d., ]+)\s*%\)'
+        match = re.fullmatch(pattern, raw.strip())
+        if match:
+            try:
+                value = number(match[1])
+                if value < 0 or value >= 1e100:
+                    continue
+                item = {'value': value, 'unit': 'percent' if key == 'margin_level' else 'account_currency', 'raw': raw}
+                if key != 'margin_level':
+                    item['percent'] = number(match[2])
+                    if item['percent'] < 0 or item['percent'] >= 1e100:
+                        continue
+                result[key] = item
+            except ValueError:
+                pass
+    return result
+
+
+def analyze_report(source, *, legacy=False):
+    """Absent/ambiguous statistics stay None; never infer wins from deals.
+
+    legacy reproduces the sealed SF-O08 analysis contract, used only by its
+    historical importer. New analyses use corrected mappings by default.
+    """
     raw = source
     if isinstance(source, Path):
         data = source.read_bytes()
@@ -90,6 +216,8 @@ def analyze_report(source):
     found = {}
     native_mapping = {}
     derived_metrics = {}
+    history = {'status': 'unavailable', 'statistics': {}, 'issues': []}
+    additional_metrics = {}
     if isinstance(raw, dict):
         # Rico's native backtest JSON uses profit for total test profit.
         # Require its identifying fields; do not reinterpret arbitrary profit objects.
@@ -150,8 +278,18 @@ def analyze_report(source):
         for row in parser.rows:
             for i, cell in enumerate(row[:-1]):
                 for key, labels in ALIASES.items():
+                    if legacy and key == 'expected_payoff':
+                        labels = tuple(label for label in labels if label != 'retorno esperado (payoff)')
                     if normalized(cell) in labels:
                         found.setdefault(key, []).append(row[i + 1])
+        if not legacy:
+            history = _html_history(parser.rows)
+            additional_metrics = _additional_html_metrics(parser.rows)
+        for key, value in history['statistics'].items():
+            if not found.get(key):
+                found[key] = [value]
+                native_mapping[key] = {'field': 'native_history.'+key, 'raw': str(value),
+                                       'operation': 'explicit totals row' if key == 'final_balance' else 'count unique complete order rows'}
     metrics, issues, availability = {}, [], {}
     for key in ALIASES:
         values = found.get(key, [])
@@ -233,8 +371,15 @@ def analyze_report(source):
         issues.append('period_results: indisponivel; requer historico atribuido por periodo')
     if isinstance(raw, dict) and (raw.get('complete') is False or raw.get('ok') is False):
         issues.append('report: fonte declarou resultado incompleto ou falha')
-    return {'status': 'complete' if not issues else 'inconclusive', 'metrics': metrics,
+    result = {'status': 'complete' if not issues else 'inconclusive', 'metrics': metrics,
             'availability': availability,
             'native_mapping': native_mapping, 'derived_metrics':derived_metrics,
             'source_values': {key:[str(value) for value in values] for key,values in found.items()},
             'period_results': periods, 'issues': issues}
+    # Preserve the exact legacy serialized analysis when these optional native
+    # sections do not exist; historical import hashes/equality checks stay intact.
+    if history['status'] != 'unavailable':
+        result['history'] = history
+    if additional_metrics:
+        result['additional_metrics'] = additional_metrics
+    return result

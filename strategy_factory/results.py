@@ -61,8 +61,10 @@ def collect(run, audit, report):
     request = read_artifact(run / 'request.json')
     config = BacktestConfig(**request)
     journal = read_text_artifact(run / 'tester.journal.txt')
-    assessment = assess_evidence(html, journal, run_id=rid, config=config)
-    parsed = analyze_report(html)
+    # This importer reproduces a hash-pinned SF-O08 historical analysis exactly.
+    # New parser mappings must not silently reinterpret that preserved record.
+    assessment = assess_evidence(html, journal, run_id=rid, config=config, legacy_report=True)
+    parsed = analyze_report(html, legacy=True)
     if assessment != reanalysis['assessment'] or parsed != reanalysis['report']:
         raise ValueError('preserved reanalysis differs from current evaluation')
     result = read_artifact(run / 'result.json')
@@ -74,7 +76,8 @@ def collect(run, audit, report):
     summary = summarize_run(html, parameters=request, run_id=rid, execution=result,
         journal=journal, journal_run_id=rid, tester_ini=read_text_artifact(run / 'tester.ini'),
         inputs_set=read_text_artifact(sets[0]),
-        native_reference={'statistics': assessment['telemetry']}, reference_run_id=rid)
+        native_reference={'statistics': assessment['telemetry']}, reference_run_id=rid,
+        legacy_report=True)
     # Keep report availability at the import boundary: summary may select references.
     return dict(run_id=rid, original_status=result['status'], original_reason=result['reason'],
         original_issues=result['assessment']['issues'], reanalysis_status=assessment['status'],
