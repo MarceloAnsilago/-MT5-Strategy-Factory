@@ -467,3 +467,29 @@ Relatório: [SF_O11_3B_EXECUTION.md](SF_O11_3B_EXECUTION.md). Uma retomada depen
 de avaliação explícita do estado preservado e novo congelamento/aceitação, sem
 contornar a namespace ou os ledgers. Não se propõe encerramento técnico da SF-O11,
 pois os critérios nativos não foram demonstrados. SF-O12 não iniciada.
+
+
+## SF-O11.3B.1 — Retomada controlada concluída (02/12/2026)
+
+A parada anterior foi aceita e a sucessora finita foi expressamente autorizada.
+Origem `192502f`; implementação `d252ee4`. Namespace predecessora integralmente
+preservada: 82 arquivos iguais, zero reservas/consumos/compilações/backtests.
+Os 201 arquivos históricos permanecem íntegros. Pacote novo materializado pelo
+preparador oficial, preflight completo CAS antes da nova autoridade e 25 testes
+pertinentes aprovados (nove de readmissão e dezesseis do adaptador).
+
+Canário integrado concluído em 86,046 s de 900 s: uma compilação fresca
+autenticada e um backtest pelo worker/executor oficiais, uma tentativa, sem retry.
+Consumo único e fechamento duráveis; captura selada, demo renovada e CAS validado
+após encerrar a visão temporária. Código original do compilador 1 preservado.
+Oito objetos CAS mantidos, referências 8 → 16; incremento lógico real 8.087 bytes.
+Pico conservador amostrado 213.367.808 bytes, abaixo de 512 MiB; CAS abaixo de
+256 MiB. A medição complementar inclui captura/recibo externos omitidos pelo
+rastreador original; não se afirma pico contínuo nem incremento físico exato.
+
+Métricas observadas iguais à SF-O10, com comparação condicional e reconciliação
+inconclusiva preservadas. Não há certificação financeira ou produção geral.
+Propõe-se encerramento técnico da SF-O11 para avaliação do usuário, limitado
+ao escopo demonstrado e às ressalvas documentadas. Zero processos dedicados e
+reservas operacionais pendentes. SF-O12 não iniciada. Relatório e proposta:
+[SF_O11_3B_1_EXECUTION.md](SF_O11_3B_1_EXECUTION.md).
