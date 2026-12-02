@@ -205,3 +205,10 @@ explícito e nenhuma ampliação de limites nativos ou execução paralela impl�
 Zero backtests reais, compilações nativas, abertura de MT5/MetaEditor, habilitação
 de MCP, subagentes, mudanças em Rico/GeraSet/Uni.mql5 ou interface gráfica.
 Entrega da Etapa 1 permanece offline, opt-in e aguardando avaliação.
+
+## Atualização posterior — SF-O11.2
+
+SF-O11.1 foi aprovada offline com ressalva de desempenho. O índice incremental,
+novos ensaios e contratos da etapa seguinte estão em
+[SF_O11_2_SCALE.md](SF_O11_2_SCALE.md). Os números e limitações acima permanecem
+como registro histórico da Etapa 1; não descrevem o caminho incremental atual.

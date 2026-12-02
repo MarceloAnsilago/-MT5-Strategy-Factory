@@ -84,11 +84,19 @@ def measure(count):
             if store.read(ref) != inputs[index % 2]:
                 raise ValueError('CAS corruption')
         cas_read = time.perf_counter() - start
+        scans = store.reconciliation_count
+        start = time.perf_counter()
+        reconciliation = store.reconcile()
+        reconciliation_seconds = time.perf_counter() - start
         b, c = inventory(baseline), inventory(store.root)
+        store.close()
         return dict(candidates=count, baseline=b, cas=c,
             allocated_saving_percent=100*(1-c['allocated_file_bytes']/b['allocated_file_bytes']),
             baseline_write_seconds=baseline_write, baseline_read_seconds=baseline_read,
-            cas_write_seconds=cas_write, cas_verified_read_seconds=cas_read)
+            cas_write_seconds=cas_write, cas_verified_read_seconds=cas_read,
+            full_scans_before_explicit_audit=scans,
+            explicit_reconciliation_seconds=reconciliation_seconds,
+            reconciled_logical_bytes=reconciliation['logical_bytes'])
 
 
 def main():
@@ -100,7 +108,7 @@ def main():
         result = measure(count)
         results.append(result)
         print(json.dumps(result), flush=True)
-    report = dict(schema_version='sf-o11-storage-measurement-1', synthetic=True,
+    report = dict(schema_version='sf-o11-storage-measurement-2', synthetic=True,
         native_homologation=False, platform=platform.platform(), python=platform.python_version(),
         fixture_bytes=dict(compiler=256*1024, dependency=16*1024), results=results,
         allocation_method='GetFileInformationByHandleEx/FileStandardInfo.AllocationSize' if os.name == 'nt' else 'st_blocks',

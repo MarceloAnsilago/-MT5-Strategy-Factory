@@ -119,7 +119,14 @@ class ContentStoreTests(unittest.TestCase):
         code = '''import os,sys
 from strategy_factory.content_store import ContentStore
 s=ContentStore(sys.argv[1],opt_in=True,min_free_bytes=0)
-os.fsync=lambda fd: os._exit(73)
+sync=os.fsync
+count=0
+def interrupt(fd):
+    global count
+    count+=1
+    if count==2: os._exit(73)
+    sync(fd)
+os.fsync=interrupt
 s.put(b'interrupted',candidate_id='c',compilation_id='i',role='compiler_snapshot',name='compiler')
 '''
         result = subprocess.run([sys.executable, '-c', code, str(self.root)], timeout=20)

@@ -382,3 +382,26 @@ regressões, ressalvas de desempenho e critérios futuros estão em
 homologa execução massiva. Limites nativos e resultados financeiros permanecem
 inalterados. SF-O11.2 é apenas proposta: índice incremental auditável e estudo
 offline de novo contrato explícito, mediante avaliação e nova autorização.
+
+## SF-O11.2 — Escala e eficiência operacional offline (02/12/2026)
+
+SF-O11.1 aprovada pelo usuário no âmbito offline com ressalva de desempenho.
+SF-O11.2 autorizada a partir de `9270b63`, na mesma branch `sf-o11-offline`.
+
+Entregas: índice CAS incremental auditável com reconciliação e verificação dos
+bytes utilizados; envelope versionado opt-in `sf-compilation-cas-2`, reutilizando
+captura/validador/política existentes; tiers 32/100/1.000 apenas offline sobre o
+controlador atual; orçamento de tentativas, controle e refresh demo com TTL 900 s;
+agrupamento e comparação conservadora com saída limitada e hashes no ledger.
+Nenhum recibo 1.0, produtor autenticado, gate, âncora ou ledger histórico foi alterado.
+
+Medições 32/100/1.000 e testes estão em [SF_O11_2_SCALE.md](SF_O11_2_SCALE.md).
+A economia física permanece; as varreduras quadráticas do CAS foram removidas
+do fluxo estável Windows. Auditorias completas continuam na abertura/alteração.
+Limites nativos, catálogo e contrato SF-O10 permanecem inalterados. Zero execução
+nativa, MCPs ou subagentes; fixtures bloqueadas preservadas.
+
+SF-O11.3 não iniciada: proposta de revisão independente, testes de interrupção e
+energia/notificações, medições reais de tamanho/P95 e eventual canário mínimo,
+somente com autorização específica, invocação fresca e gates atuais preservados.
+SF-O12 não iniciada. Entrega aguarda avaliação.

@@ -15,7 +15,7 @@ import uuid
 
 from .batch_manifest import identifier
 from .local_tester import InstallationLock
-from .validate_package import _file, _object, _unredirected
+from .validate_package import _file, _object
 
 VERSION = 'sf-cas-reference-1'
 FIELDS = {'schema_version', 'algorithm', 'sha256', 'size_bytes',
@@ -23,15 +23,14 @@ FIELDS = {'schema_version', 'algorithm', 'sha256', 'size_bytes',
 
 
 def _safe(path):
-    _unredirected(path)
-    # Existing validator uses stat(), which follows NTFS junctions. Supplement
-    # with lstat here without changing historical verifier code/pins.
+    # One lstat per ancestor covers both symlinks and Windows junctions. The
+    # historical validator/pins remain unchanged; no repeated stat-follow pass.
     for part in (path, *path.parents):
         try:
             info = part.lstat()
         except FileNotFoundError:
             continue
-        if getattr(info, 'st_file_attributes', 0) & 0x400:
+        if stat.S_ISLNK(info.st_mode) or getattr(info, 'st_file_attributes', 0) & 0x400:
             raise ValueError('CAS reparse point rejected')
 
 
@@ -54,7 +53,7 @@ def _encoded(ref):
     return json.dumps(ref, sort_keys=True, separators=(',', ':')).encode('utf-8')
 
 
-class ContentStore:
+class LegacyContentStore:
     """Single writer OS guard; busy writers fail closed without scheduling/retry.
 
     Quota covers all files, including staging, references and guard. Callers must
@@ -223,3 +222,12 @@ class ContentStore:
             refs.append(self.put(data, candidate_id=result['candidate']['candidate_id'],
                 compilation_id=compilation_id, role=role, name=name))
         return refs
+
+
+# The v1 reference/store contracts remain unchanged. New roots and explicit
+# reopens use the audited incremental implementation; historical files stay put.
+from .content_index import IndexedStoreMixin
+
+
+class ContentStore(IndexedStoreMixin, LegacyContentStore):
+    pass

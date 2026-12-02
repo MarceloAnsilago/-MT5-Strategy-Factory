@@ -1,0 +1,130 @@
+{
+  "schema_version": "sf-o11-storage-measurement-2",
+  "synthetic": true,
+  "native_homologation": false,
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9",
+  "fixture_bytes": {
+    "compiler": 262144,
+    "dependency": 16384
+  },
+  "results": [
+    {
+      "candidates": 32,
+      "baseline": {
+        "files": 64,
+        "logical_bytes": 8912896,
+        "allocated_file_bytes": 8912896
+      },
+      "cas": {
+        "files": 69,
+        "logical_bytes": 342112,
+        "allocated_file_bytes": 344192
+      },
+      "allocated_saving_percent": 96.13826976102942,
+      "baseline_write_seconds": 0.060795399999960864,
+      "baseline_read_seconds": 0.21973580000008042,
+      "cas_write_seconds": 0.9597080000000915,
+      "cas_verified_read_seconds": 0.5406127000001106,
+      "full_scans_before_explicit_audit": 3,
+      "explicit_reconciliation_seconds": 0.13984719999984918,
+      "reconciled_logical_bytes": 342112
+    },
+    {
+      "candidates": 100,
+      "baseline": {
+        "files": 200,
+        "logical_bytes": 27852800,
+        "allocated_file_bytes": 27852800
+      },
+      "cas": {
+        "files": 205,
+        "logical_bytes": 473692,
+        "allocated_file_bytes": 477312
+      },
+      "allocated_saving_percent": 98.28630514705883,
+      "baseline_write_seconds": 0.18897340000012264,
+      "baseline_read_seconds": 0.6828801000001476,
+      "cas_write_seconds": 2.9061733999999433,
+      "cas_verified_read_seconds": 1.6475024999999732,
+      "full_scans_before_explicit_audit": 3,
+      "explicit_reconciliation_seconds": 0.394407099999853,
+      "reconciled_logical_bytes": 473692
+    },
+    {
+      "candidates": 1000,
+      "baseline": {
+        "files": 2000,
+        "logical_bytes": 278528000,
+        "allocated_file_bytes": 278528000
+      },
+      "cas": {
+        "files": 2005,
+        "logical_bytes": 2221798,
+        "allocated_file_bytes": 2228352
+      },
+      "allocated_saving_percent": 99.19995404411765,
+      "baseline_write_seconds": 1.8819879000000128,
+      "baseline_read_seconds": 6.668775900000128,
+      "cas_write_seconds": 29.54195219999997,
+      "cas_verified_read_seconds": 16.574226199999885,
+      "full_scans_before_explicit_audit": 3,
+      "explicit_reconciliation_seconds": 3.92080390000001,
+      "reconciled_logical_bytes": 2221798
+    }
+  ],
+  "allocation_method": "GetFileInformationByHandleEx/FileStandardInfo.AllocationSize",
+  "limitations": [
+    "warm cache; one sequential sample per size",
+    "allocation includes file streams; excludes directory/MFT metadata",
+    "baseline read compares bytes; CAS read also verifies binding and SHA-256",
+    "scaled synthetic snapshots; no EX5, logs or native workload"
+  ],
+  "date": "2026-12-02",
+  "source_commit": "9270b63fe76909abcfce803940efeb5131bdadeb",
+  "measured_code_sha256": {
+    "strategy_factory/content_store.py": "1937bf7d8c553cc5f3397054a94441d6e7d155870fabc2b3bb93958732fdc106",
+    "strategy_factory/content_index.py": "265df23518056dedc07b619a174123d0ea43e402d7395ba171b54c7846aad37c",
+    "strategy_factory/content_store_benchmark.py": "d11740ece32aea58de664872ba9eb643db89331d367f6908c47c0182bb967dcc"
+  },
+  "historical_baseline": {
+    "path": "docs/SF_O11_STORAGE_MEASUREMENTS.json",
+    "sha256": "6844190965e4b9ee63a7e54156d92687e6bd8158a418c1a014ab597724da681f",
+    "note": "Measured during development before the final explicit directory-identity check, existing-object size precheck, and foreign-root pre-guard validation. Final storage tests passed after these hardenings; timing is observational, not a certified benchmark of the final commit."
+  },
+  "before_after": [
+    {
+      "candidates": 32,
+      "before_write_seconds": 1.1514455000000225,
+      "after_write_seconds": 0.9597080000000915,
+      "before_read_seconds": 0.9565677000000505,
+      "after_read_seconds": 0.5406127000001106,
+      "write_speedup": 1.1997873311464662,
+      "read_speedup": 1.7694140370728524,
+      "combined_speedup": 1.405041735410162,
+      "combined_latency_reduction_percent": 28.82773694205757
+    },
+    {
+      "candidates": 100,
+      "before_write_seconds": 4.14368589999998,
+      "after_write_seconds": 2.9061733999999433,
+      "before_read_seconds": 4.1576102999999875,
+      "after_read_seconds": 1.6475024999999732,
+      "write_speedup": 1.4258219760734376,
+      "read_speedup": 2.523583606094713,
+      "combined_speedup": 1.822987929378136,
+      "combined_latency_reduction_percent": 45.14500157216491
+    },
+    {
+      "candidates": 1000,
+      "before_write_seconds": 131.63752769999996,
+      "after_write_seconds": 29.54195219999997,
+      "before_read_seconds": 226.2840099,
+      "after_read_seconds": 16.574226199999885,
+      "write_speedup": 4.455952227151736,
+      "read_speedup": 13.652764670244549,
+      "combined_speedup": 7.761300914734971,
+      "combined_latency_reduction_percent": 87.115562056079
+    }
+  ]
+}

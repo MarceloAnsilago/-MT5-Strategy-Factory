@@ -239,3 +239,7 @@ logs/
 !/docs/SF_O11_STORAGE.md
 !/docs/SF_O11_STORAGE_MEASUREMENTS.json
 !/docs/SF_O11_STORAGE_VALIDATION.json
+!/tests/test_operational_scale.py
+!/docs/SF_O11_2_SCALE.md
+!/docs/SF_O11_2_MEASUREMENTS.json
+!/docs/SF_O11_2_VALIDATION.json

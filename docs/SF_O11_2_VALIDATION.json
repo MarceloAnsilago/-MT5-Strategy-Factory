@@ -1,0 +1,75 @@
+{
+  "schema_version": "sf-o11-2-validation-1",
+  "date": "2026-12-02",
+  "source_commit": "9270b63fe76909abcfce803940efeb5131bdadeb",
+  "historical_files_verified": 201,
+  "historical_anchor": "docs/SF_O11_STORAGE_VALIDATION.json",
+  "tests": {
+    "distinct_passed": 245,
+    "integrated_passed": 244,
+    "integrated_seconds": 24.876,
+    "new_cases": 18,
+    "final_new_suite_passed": 18,
+    "final_new_suite_seconds": 5.732,
+    "final_legacy_cas_suite_passed": 18,
+    "final_legacy_cas_suite_seconds": 1.536,
+    "unchanged_regression_cases_not_repeated": 209
+  },
+  "offline_scale_plans": [
+    {
+      "tier": "pilot",
+      "candidates": 32,
+      "tasks": 32,
+      "status": "planned",
+      "native_execution_authorized": false,
+      "manifest_sha256": "258b960083082d64459cd95209c60d2a0f003c7a1e38bc6527168efc0a41395a",
+      "budget_sha256": "e7397671f4ef81661a0f832a2bba318f561a7f9eb3f0b57188f2f9f9ffc1e104",
+      "attempts_reserved": 32,
+      "required_seconds": 6720,
+      "batch_seconds": 8960,
+      "demo_renewals": 8,
+      "demo_ttl_seconds": 900
+    },
+    {
+      "tier": "expanded",
+      "candidates": 100,
+      "tasks": 100,
+      "status": "planned",
+      "native_execution_authorized": false,
+      "manifest_sha256": "b8b27209aa802d7511a13dab4f386d50e27c065ccd6d856dd639555f78067585",
+      "budget_sha256": "a3d8131db6638c426e96251e4e7ccceaad601907d12e422a7ce8df151c44fbdd",
+      "attempts_reserved": 100,
+      "required_seconds": 21000,
+      "batch_seconds": 28000,
+      "demo_renewals": 25,
+      "demo_ttl_seconds": 900
+    },
+    {
+      "tier": "large",
+      "candidates": 1000,
+      "tasks": 1000,
+      "status": "planned",
+      "native_execution_authorized": false,
+      "manifest_sha256": "ceefc95a736b01d751e935eecf1b945ce23e57e96956d81011833d5e80694379",
+      "budget_sha256": "cc280e7961a6f5174a740a10e970d86086e60f9f97228e1cc88b94bfdba0ffaa",
+      "attempts_reserved": 1000,
+      "required_seconds": 210000,
+      "batch_seconds": 280000,
+      "demo_renewals": 250,
+      "demo_ttl_seconds": 900
+    }
+  ],
+  "real_backtests": 0,
+  "native_compilations": 0,
+  "mt5_metaeditor_opened": false,
+  "mcps_used": false,
+  "ai_subagents": 0,
+  "blocked_fixtures_deleted": false,
+  "native_limits_changed": false,
+  "limitations": [
+    "synthetic fixtures and mocks; not native homologation",
+    "historical baseline has its original revision limitation",
+    "linear audit on opening/external change; append-only journal grows",
+    "physical file-stream allocation excludes directory/MFT metadata"
+  ]
+}
