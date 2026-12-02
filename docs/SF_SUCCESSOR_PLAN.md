@@ -72,7 +72,7 @@ esta atualização não ativa o supervisor, MCP, novas instalações ou execuç�
 | SF-O10.2 (offline concluída) | Atribuição financeira, comparabilidade e contratos de chamada nativa com mocks | Vínculos de conteúdo e fontes reprocessadas, exclusões explícitas e guardas preservadas; admissão/procedência nativa dos novos candidatos pendentes |
 | SF-O10.3 (primeiro lote nativo executado) | Três perfis EMA pelo worker sequencial e executor dedicado | 3/3 concluídas, uma tentativa cada; capturas seladas verificadas, ressalvas financeiras preservadas; próxima fase aguarda avaliação |
 | SF-O10 consolidação (offline concluída) | Política determinística opt-in de compilação, correções de mapeamento e projeção de escala | Sem produção automática, sem backtests adicionais; homologação de procedência e limites depende de avaliação e novo escopo |
-| SF-O10 produtor/política (piloto parcial) | Produtor nativo com âncora independente, decisão autenticada e vínculo único ao worker | 1 compilação validada; 0 backtests, bloqueio pré-despacho por orçamento sem folga; fechamento integral aguarda avaliação/readmissão autorizada |
+| SF-O10 produtor/política e canário sucessor (encerramento técnico) | Compilação autenticada reutilizada por vínculo sucessor imutável, worker e executor oficiais | Canário concluído, consumo único, orçamento 180/300, zero novas compilações; fechamento com ressalvas financeiras e de escala |
 
 Componentes a reutilizar: `research/candidate_catalog.py` (geração/IDs),
 `batch_manifest.py` (manifesto/cotas/deduplicação), `batch_control.py` (ledger, worker
@@ -333,3 +333,33 @@ ou execução e não dispensam as pendências da SF-O10:
 - Renovação automatizada da evidência demo preservando identidade, TTL e guardas.
 - Agrupamento eficiente por contexto e comparação com saída limitada, mantendo
   exclusões e ressalvas financeiras; evidências ainda ausentes permanecem dívida.
+
+## SF-O10 — Canário final e encerramento técnico (02/12/2026)
+
+Readmissão sucessora explicitamente autorizada pelo usuário e orçamento corrigido
+compatível com os contratos existentes: uma tarefa, uma tentativa, 180 s individual,
+300 s de lote e zero retries. EX5, recibo, captura e âncora do produtor foram reutilizados
+sem recompilação. O novo ledger independente vincula o sucessor ao piloto bloqueado;
+manifesto, vínculo e ledgers anteriores foram preservados byte a byte.
+
+O canário `local_fc898f391cf48050e630c05ef19a2850` concluiu pelo worker e backend
+oficiais em 15,562 s, com consumo único da decisão autenticada e saída normal 0.
+Captura selada e atribuição ao ledger verificadas; 169 arquivos históricos/anteriores
+permaneceram intactos. Nenhum processo dedicado ativo ou reserva operativa pendente.
+
+11 operações, 22 ordens/negócios, líquido +USD 1,50, retorno 0,015%, PF 1,30,
+DD máximo saldo/equity USD 2,98/4,70. Métricas coincidem com a referência anterior;
+comparabilidade continua `conditional`, reconciliação `inconclusive` com 23 checks
+coincidentes e 29 indisponíveis, sem divergências. Não se presume igualdade de
+histórico/custos não comprovados ou robustez financeira.
+
+62 testes pertinentes passaram, incluindo sete novos testes da readmissão.
+Pelos critérios operacionais atendidos e pela autorização condicional do usuário,
+**SF-O10 tecnicamente encerrada com ressalvas**, conforme
+[sf_o10.closure.json](../config/tester/sf_o10.closure.json) e
+[SF_O10_FINAL_CANARY.md](SF_O10_FINAL_CANARY.md). As dívidas financeiras e de escala
+registradas acima permanecem não bloqueantes para este encerramento limitado.
+
+Não há autorização genérica de produção nem mais backtests neste escopo.
+SF-O11 não iniciada: seu backlog proposto acima depende de nova avaliação e
+planejamento explícito antes de qualquer implementação ou execução.

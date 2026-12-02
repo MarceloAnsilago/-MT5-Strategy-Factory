@@ -154,7 +154,7 @@ class ProducerTests(unittest.TestCase):
         args=dict(package='unused',receipt='unused',scenario={},run_id=rid,
             authorization=dict(_scope(p,rid),authorized=True),scenario_confirmation={'confirmed':True,'scenario':{}})
         decision={'decision':'accept_authenticated_pilot_policy','attestation':{'scope':'synthetic'}}
-        with patch('strategy_factory.dedicated_sfo09.prepare_profile',return_value=p),patch('strategy_factory.compile_producer.verify_pilot_review') as verify:
+        with patch('strategy_factory.dedicated_sfo09.prepare_profile',return_value=p),patch('strategy_factory.compile_successor.verify_review') as verify:
             self.assertEqual(validate_launch_gate(p,**args,review_decision=decision),p)
             verify.assert_called_once_with(p,rid,decision)
             verify.side_effect=PermissionError('forged')
@@ -170,7 +170,7 @@ class ProducerTests(unittest.TestCase):
         def verify(profile,rid,decision,*,consume=False):
             if consume:
                 self.assertEqual(f.backend.call_count,len(consumed));consumed.append(rid)
-        with patch('strategy_factory.compile_producer.verify_pilot_review',side_effect=verify):
+        with patch('strategy_factory.compile_successor.verify_review',side_effect=verify):
             self.assertEqual(f.worker.execute(f.batch,f.tasks)['status'],'completed')
         self.assertEqual(len(consumed),3)
 

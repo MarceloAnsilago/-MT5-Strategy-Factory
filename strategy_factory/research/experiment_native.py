@@ -124,9 +124,9 @@ class NativeExperimentWorker(BatchController):
                         task['attempts'].append(dict(attempt=1,status='executing',native_run_id=call['run_id'],
                             identity=task_identity(plan,key),simulation_only=False))
                         self._save(db,batch_id,state); active=key
-                    if (call.get('review_decision') or {}).get('decision')=='accept_authenticated_pilot_policy':
-                        from ..compile_producer import verify_pilot_review
-                        verify_pilot_review(call['profile'],call['run_id'],call['review_decision'],consume=True)
+                    if (call.get('review_decision') or {}).get('decision') in ('accept_authenticated_pilot_policy','accept_authenticated_successor_policy'):
+                        from ..compile_successor import verify_review
+                        verify_review(call['profile'],call['run_id'],call['review_decision'],consume=True)
                     backend = NativeSFO09Backend(**{k:v for k,v in call.items() if k not in ('timeout','state_root')})
                     directory = RestrictedSFO09Executor(backend).run_restricted(**call)
                     record = collect_sfo09(directory,package=call['package'],receipt=call['receipt'])

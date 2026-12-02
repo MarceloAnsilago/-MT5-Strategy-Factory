@@ -231,3 +231,7 @@ logs/
 !/config/batches/sf_o10.authenticated_pilot.json
 !/docs/SF_O10_PRODUCER_PILOT.md
 !/docs/SF_O10_PRODUCER_PILOT.json
+!/tests/test_compile_successor.py
+!/config/batches/sf_o10.final_canary.json
+!/docs/SF_O10_FINAL_CANARY.md
+!/docs/SF_O10_FINAL_CANARY.json

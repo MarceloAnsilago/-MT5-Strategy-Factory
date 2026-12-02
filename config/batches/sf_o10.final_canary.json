@@ -1,0 +1,67 @@
+{
+  "schema_version": "sf-o10-offline-1",
+  "manifest": {
+    "schema_version": "1.0",
+    "batch_id": "sfo10-final-canary-successor",
+    "revision": 1,
+    "policy": {
+      "simulation_default": true,
+      "environment": "strategy_tester",
+      "optimization": false,
+      "forward_mode": 0,
+      "local_agents_only": true,
+      "allow_live_trading": false,
+      "automatic_retries": false
+    },
+    "budget": {
+      "max_strategies": 1,
+      "max_backtests": 1,
+      "timeout_per_test_seconds": 180,
+      "timeout_batch_seconds": 300,
+      "max_attempts_per_test": 1,
+      "max_concurrency": 1,
+      "max_artifact_bytes": 67108864,
+      "max_run_artifact_bytes": 67108864,
+      "min_free_disk_bytes": 1073741824
+    },
+    "strategies": [
+      {
+        "strategy_id": "g1_7c8b8c987b584dbb",
+        "version": "1.1.0",
+        "ea": {
+          "path": "C:\\Users\\User\\AppData\\Roaming\\MetaQuotes\\Terminal\\AEF1E6F57078EAB3775179FCBD94D671\\MQL5\\Experts\\MT5StrategyFactory\\SFO10Pilot\\Compile_90a3cf9d481146f39ca0e1745939d404\\MT5SF_G_7c8b8c987b584dbb.ex5",
+          "source_sha256": "1d2c22a8232b4fcd245c73fd0c1ea49fee2d2b635a1807f6d69a6b0b51564c67",
+          "compiled_sha256": "b22d310bd1eaf3cc9a65084e5ce31c0fdfa4800663fb4bd287358b85abf92f80"
+        }
+      }
+    ],
+    "runs": [
+      {
+        "run_id": "ema-5-20-canary",
+        "strategy_id": "g1_7c8b8c987b584dbb",
+        "parameters": {
+          "symbol": "EURUSD",
+          "timeframe": "M5",
+          "from_date": "2023-11-01",
+          "to_date": "2023-11-02",
+          "model": "m1 ohlc",
+          "deposit": 10000,
+          "currency": "USD",
+          "leverage": 1,
+          "execution_delay": 0
+        },
+        "inputs": {}
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "run_id": "ema-5-20-canary",
+      "candidate_id": "g1_7c8b8c987b584dbb",
+      "candidate_manifest_sha256": "d33acf79c29d5bde5483b28f32494875742e78e157419dcd658d9c7afc169c35",
+      "receipt_sha256": "1482f2008193b8d77194e568acc641dca033f07f261ebeff0f1f16fc13abb1dc",
+      "scenario_id": "sc_0f553ceaa0847f9c",
+      "scenario_sha256": "0f553ceaa0847f9c0b43269547c48b090ce01356d5f130e80c221aa346a5c74f"
+    }
+  ]
+}

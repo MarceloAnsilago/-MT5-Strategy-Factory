@@ -14,6 +14,10 @@ bloqueada para essa política e a SF-O11 não foi iniciada.
 O [piloto do produtor autenticado](docs/SF_O10_PRODUCER_PILOT.md) validou uma
 compilação e a decisão restrita da política; o worker bloqueou antes do backtest
 por falta de margem no orçamento do lote. Não houve retry ou aprovação genérica.
+O [canário sucessor](docs/SF_O10_FINAL_CANARY.md) concluiu a execução ponta a ponta,
+com consumo único e sem recompilar. A SF-O10 está tecnicamente encerrada com
+ressalvas; [registro formal](config/tester/sf_o10.closure.json). SF-O11 permanece
+somente proposta, sem autorização de início.
 
 
 ## SF-O09 — Etapa 3D.4: fronteira dedicada restrita (preparação offline)
