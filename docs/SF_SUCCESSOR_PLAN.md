@@ -70,7 +70,7 @@ esta atualização não ativa o supervisor, MCP, novas instalações ou execuç�
 |---|---|---|
 | SF-O10.1 | Contratos offline candidato–cenário–tarefa; fila sequencial simulada | Reusar manifesto/ledger/cotas/cancelamento/retomada/comparação; isolar falhas definidas; nenhum resultado simulado ou parcial promovido a financeiro validado |
 | SF-O10.2 (offline concluída) | Atribuição financeira, comparabilidade e contratos de chamada nativa com mocks | Vínculos de conteúdo e fontes reprocessadas, exclusões explícitas e guardas preservadas; admissão/procedência nativa dos novos candidatos pendentes |
-| SF-O10 nativa (não autorizada) | Integração de múltiplos perfis com o executor dedicado | Nova aprovação por escopo, guardas atuais e aceitação de cada cenário; sem paralelização presumida |
+| SF-O10.3 (autorizada condicionalmente; lote pendente) | Integração de múltiplos perfis com o executor dedicado | Nova aprovação por escopo, guardas atuais e aceitação de cada cenário; sem paralelização presumida |
 
 Componentes a reutilizar: `research/candidate_catalog.py` (geração/IDs),
 `batch_manifest.py` (manifesto/cotas/deduplicação), `batch_control.py` (ledger, worker
@@ -220,3 +220,12 @@ essas novas estratégias. Nenhuma dessas admissões foi efetuada nesta etapa.
 
 Próxima decisão: avaliar esta preparação offline e autorizar separadamente a
 admissão controlada dos perfis/worker antes de autorizar um lote nativo.
+
+## SF-O10 — Etapa 3: retomada em 02/12/2026
+
+Integração com três perfis e worker sequencial verificada offline. Três compilações
+com zero erros/avisos, todas com código 1 e revisão explícita pendente por recibo.
+Zero despachos e zero backtests. Relatório e decisões necessárias em
+[SF_O10_STAGE3.md](SF_O10_STAGE3.md), com evidência estruturada em
+[SF_O10_STAGE3_INSPECTION.json](SF_O10_STAGE3_INSPECTION.json). A autorização
+condicional desta etapa sucede a proposta da etapa 2, preservando todos os gates.

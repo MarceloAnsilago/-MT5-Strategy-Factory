@@ -1,0 +1,191 @@
+{
+  "stage": "SF-O10.3",
+  "date": "2026-12-02",
+  "source_commit": "c8863db3ccecc7a194fa571f7b1829c58515415f",
+  "status": "integration_tested_native_batch_blocked_before_dispatch",
+  "authorization": "One first sequential batch, at most three backtests, one attempt each; no receipt-specific divergence decision supplied",
+  "preserved": {
+    "original_preparation": "artifacts/sf_o10_stage3_20261201_173836/preparation.json",
+    "original_packages_unchanged": true,
+    "historical_ex5_and_receipts_unchanged": true
+  },
+  "scenario": {
+    "symbol": "EURUSD",
+    "timeframe": "M5",
+    "from_date": "2023-11-01",
+    "to_date": "2023-11-02",
+    "model": "m1 ohlc",
+    "deposit": 10000,
+    "currency": "USD",
+    "leverage": 1,
+    "execution_delay": 0
+  },
+  "limits": {
+    "max_strategies": 3,
+    "max_backtests": 3,
+    "timeout_per_test_seconds": 180,
+    "timeout_batch_seconds": 540,
+    "max_attempts_per_test": 1,
+    "max_concurrency": 1,
+    "max_artifact_bytes": 201326592,
+    "max_run_artifact_bytes": 67108864,
+    "min_free_disk_bytes": 1073741824
+  },
+  "candidates": [
+    {
+      "candidate_id": "g1_7c8b8c987b584dbb",
+      "ema": "5/20",
+      "operational_status": "not_dispatched_receipt_review_required",
+      "compilation": {
+        "exit_code": 1,
+        "errors": 0,
+        "warnings": 0,
+        "status": "review_required",
+        "receipt_sha256": "a6cea4c7bdc3ab89c1a399671520340c21c06c78da82adeae76a8b4aa65917ec",
+        "ex5_sha256": "539f763fc93183e54d8274fe26388ad2f86bf7f9bbc9f3b73bb6432195dd8f76"
+      },
+      "attempts": 0,
+      "trades": null,
+      "net_profit": null,
+      "return_percent": null,
+      "profit_factor": null,
+      "drawdown_money": null,
+      "drawdown_percent": null,
+      "commission": null,
+      "swap": null,
+      "other_costs": null,
+      "reconciliation": "not_available_no_execution",
+      "eligible_for_comparison": false
+    },
+    {
+      "candidate_id": "g1_3921eca6715ddfb7",
+      "ema": "8/21",
+      "operational_status": "not_dispatched_receipt_review_required",
+      "compilation": {
+        "exit_code": 1,
+        "errors": 0,
+        "warnings": 0,
+        "status": "review_required",
+        "receipt_sha256": "f807fdc84765ced02a3ae8369653d673fefa31eb10ac0386eb181ed23a859cae",
+        "ex5_sha256": "74b4373e620be8a3ecdb8de2a87233f8240b786063da361f59ac568787863cf1"
+      },
+      "attempts": 0,
+      "trades": null,
+      "net_profit": null,
+      "return_percent": null,
+      "profit_factor": null,
+      "drawdown_money": null,
+      "drawdown_percent": null,
+      "commission": null,
+      "swap": null,
+      "other_costs": null,
+      "reconciliation": "not_available_no_execution",
+      "eligible_for_comparison": false
+    },
+    {
+      "candidate_id": "g1_8065c5a6a62584ab",
+      "ema": "9/21",
+      "operational_status": "not_dispatched_receipt_review_required",
+      "compilation": {
+        "exit_code": 1,
+        "errors": 0,
+        "warnings": 0,
+        "status": "review_required",
+        "receipt_sha256": "c1369a4245e5610121e4d89bb05ee88a41b08a49beb3183ec1b0168670b73c15",
+        "ex5_sha256": "58cbebb5cd627538f285e2b081a42e1a29ff7cd90e45899ee953e52167eddf6a"
+      },
+      "attempts": 0,
+      "trades": null,
+      "net_profit": null,
+      "return_percent": null,
+      "profit_factor": null,
+      "drawdown_money": null,
+      "drawdown_percent": null,
+      "commission": null,
+      "swap": null,
+      "other_costs": null,
+      "reconciliation": "not_available_no_execution",
+      "eligible_for_comparison": false
+    }
+  ],
+  "counts": {
+    "planned": 3,
+    "compiled": 3,
+    "dispatches_reserved": 0,
+    "backtests_started": 0,
+    "completed": 0,
+    "failed_backtests": 0,
+    "pending": 3,
+    "financially_comparable": 0
+  },
+  "tests": {
+    "initial_tests_run": 170,
+    "initial_passes": 169,
+    "initial_errors": 1,
+    "initial_error": "New regeneration test included canonical spread=null in prepare API input; fixture corrected by removing that optional field",
+    "corrected_suite_tests": 7,
+    "corrected_suite_failures": 0,
+    "corrected_suite_errors": 0,
+    "effective_passed_tests": 170,
+    "unchanged_passing_tests_not_repeated": 163,
+    "native_test_evidence": "Mocks only; no claim of operational qualification"
+  },
+  "gate": {
+    "status": "blocked_before_dispatch",
+    "reason": "compilation_receipt_still_pending_explicit_review",
+    "backtests_started": 0,
+    "dispatches_reserved": 0,
+    "receipt_review_decisions_supplied": false
+  },
+  "environment": {
+    "terminal_build": 6363,
+    "terminal_sha256": "ada78804166707edf9e215bf6ec28c189fa9aac5686cb4f216c2c594cd428bdb",
+    "compiler_sha256": "903471761004f637ff0b884aeb77edbe8aeceeaa4ea6782cf2d625e8ca183a05",
+    "terminal_opened": false,
+    "active_mt5_editor_tester_processes": 0,
+    "reservation_exists": false,
+    "guard_file_preserved": true,
+    "demo_freshness": "not_obtained; remains mandatory immediately before native dispatch",
+    "MCP_enabled": false,
+    "MCP_used": false,
+    "subagents_used": false,
+    "Rico_accessed": false,
+    "real_trading": false,
+    "reservations_recovered": false
+  },
+  "limitations": [
+    "Each receipt remains review_required (native compiler exit 1 despite zero errors/warnings). Existing explicit per-receipt review decision was not fabricated.",
+    "No observed batch capture exists; all financial fields remain null.",
+    "Worker is verified offline; actual multi-profile operation is unqualified.",
+    "Worker stops conservatively on any exception; no automatic retry or continuation after uncertain failure.",
+    "Native original artifacts and local ledger are private and excluded from Git."
+  ],
+  "next_required": "Explicit approval of the three exact receipt divergences in candidates, then fresh demo and all existing runtime gates; preserve current packages and batch ID; at most three backtests total.",
+  "ranking": null,
+  "evidence": [
+    {
+      "path": "config/tester/sf_o10.profiles.json",
+      "sha256": "d4b6b7163aa5e8a90056424ab64b54695a9dd9c49628b2f212360b0eb0e3d5eb"
+    },
+    {
+      "path": "config/batches/sf_o10.stage3.native.json",
+      "sha256": "3eb5ba833252f4acc3c83ff5f1189fc24f223cb1d87f46b5a2127c3a4ddae6d8"
+    },
+    {
+      "path": "artifacts/sf_o10_stage3_20261201_173836/preparation.json",
+      "sha256": "598afa635b176421fc52db498586e6d147f0e91fa901ffde49cfc59aa848a327"
+    },
+    {
+      "path": "artifacts/sf_o10_stage3_20261201_173836/compilations.json",
+      "sha256": "bec48820315788882d8a7163e712467af36a43119680eb3106e09267723e645d"
+    },
+    {
+      "path": "artifacts/sf_o10_stage3_20261201_173836/gate_result.json",
+      "sha256": "6742fa39dcff45571b7d9e0deeee0542617b162e1cd145db8d262d81770c68ac"
+    },
+    {
+      "path": "artifacts/sf_o10_stage3_20261201_173836/native_ledger_state.json",
+      "sha256": "e5d4865cc32315701080ccc605526b904ec5165f79fdcab003dd95f65c5ffada"
+    }
+  ]
+}

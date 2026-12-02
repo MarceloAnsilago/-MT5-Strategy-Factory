@@ -20,13 +20,17 @@ class BatchBlocked(RuntimeError):
 
 # Legacy state names remain stable for existing ledgers and consumers.
 RUN_TRANSITIONS = {
-    'pending': {'simulating', 'cancelled'},
+    'pending': {'simulating', 'executing', 'cancelled'},
+    'executing': {'completed', 'failed', 'interrupted'},
+    'completed': set(),
     'simulating': {'simulated', 'failed', 'interrupted'},
     'failed': {'simulating'}, 'interrupted': {'simulating'},
     'cancelled': {'simulating'}, 'simulated': set(),
 }
 BATCH_TRANSITIONS = {
-    'planned': {'simulating', 'cancelled'},
+    'planned': {'simulating', 'executing', 'cancelled'},
+    'executing': {'completed', 'blocked', 'interrupted', 'cancel_requested'},
+    'completed': set(),
     'simulating': {'simulated', 'failed', 'blocked', 'interrupted', 'paused', 'cancel_requested', 'cancelled'},
     'cancel_requested': {'cancelled', 'failed', 'blocked', 'interrupted'},
     'failed': {'simulating', 'cancelled'}, 'blocked': {'simulating', 'cancelled'},
@@ -146,11 +150,11 @@ class BatchController:
         with self._db() as db:
             # Cancellation must remain recordable even if the external snapshot changed.
             _,state=self._load(db,batch_id,verify_snapshot=False)
-            if state['status']=='simulated' or state['cancel_requested']:
+            if state['status'] in ('simulated','completed') or state['cancel_requested']:
                 return deepcopy(state)
             state['cancel_requested']=True
             db.execute("INSERT OR IGNORE INTO revocations SELECT id, 'batch_cancelled' FROM approvals WHERE batch=?",(batch_id,))
-            active=any(r['status']=='simulating' for r in state['runs'].values())
+            active=any(r['status'] in ('simulating','executing') for r in state['runs'].values())
             state['status']='cancel_requested' if active else 'cancelled'
             for run in state['runs'].values():
                 if run['status']=='pending':

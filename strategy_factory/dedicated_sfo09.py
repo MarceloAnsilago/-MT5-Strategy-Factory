@@ -9,7 +9,7 @@ from .local_profiles import ExecutionProfile
 from .local_tester import (DATA, LocalTesterExecutor, InstallationLock, regular_path,
                           render_dedicated_ini, _preflight_snapshot, _evaluate_capture)
 from .prepare import _destination, _write
-from .prepare_profile import prepare_profile
+from .prepare_profile import prepare_profile, native_expert
 from .results import sha
 from .results_sfo09 import _text
 from .telemetry import read_telemetry, render_run_set, validate_run_id, validate_run_set
@@ -54,13 +54,13 @@ def validate_launch_gate(profile, *, package, receipt, scenario, run_id,
 
 
 def runtime_profile(profile):
-    return ExecutionProfile('restricted_sfo09_telemetry_1_1', NATIVE_EXPERT,
+    return ExecutionProfile('restricted_sfo09_telemetry_1_1', native_expert(profile),
                             profile['source_sha256'], profile['ex5']['sha256'], True)
 
 
 def render_restricted_ini(profile, run_id):
     from .tester import BacktestConfig
-    return render_dedicated_ini(BacktestConfig(expert=str(NATIVE_EXPERT), **profile['scenario']),
+    return render_dedicated_ini(BacktestConfig(expert=str(native_expert(profile)), **profile['scenario']),
         run_id+'.htm', inputs_name='sf_o09_'+run_id[6:]+'.set')
 
 
@@ -92,7 +92,7 @@ class NativeSFO09Backend(NativeLocalBackend):
         self._binding = validate_launch_gate(profile, package=package, receipt=receipt,
             scenario=scenario, run_id=run_id, authorization=authorization,
             review_decision=review_decision, scenario_confirmation=scenario_confirmation)
-        if PureWindowsPath(profile['compiled_path']) != NATIVE_EXPERT:
+        if PureWindowsPath(profile['compiled_path']) != native_expert(profile):
             raise ValueError('native_binary_outside_exact_reviewed_destination')
         self.profile = runtime_profile(profile)
         self._authorized = True
@@ -226,7 +226,7 @@ class RestrictedSFO09Executor(LocalTesterExecutor):
             if captured.get('report_fresh') is not True or not captured.get('raw_journal_chunks'):
                 raise ValueError('fresh_report_and_journal_intervals_required')
             from .tester import BacktestConfig
-            config = BacktestConfig(expert=str(NATIVE_EXPERT),**profile['scenario'])
+            config = BacktestConfig(expert=str(native_expert(profile)),**profile['scenario'])
             report = _text(captured['report']) if isinstance(captured['report'],bytes) else captured['report']
             after = self.backend.inspect()
             write_artifact(directory/'execution_after.json',_safe_snapshot(after))

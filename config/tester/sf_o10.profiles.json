@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "scope": "SF-O10.3 exact compiled profiles; receipt review and attempt authorization remain independent gates",
+  "profiles": [
+    {
+      "candidate_id": "g1_7c8b8c987b584dbb",
+      "generator_version": "1.1.0",
+      "manifest_sha256": "d33acf79c29d5bde5483b28f32494875742e78e157419dcd658d9c7afc169c35",
+      "source_sha256": "1d2c22a8232b4fcd245c73fd0c1ea49fee2d2b635a1807f6d69a6b0b51564c67",
+      "receipt_sha256": "a6cea4c7bdc3ab89c1a399671520340c21c06c78da82adeae76a8b4aa65917ec",
+      "ex5_sha256": "539f763fc93183e54d8274fe26388ad2f86bf7f9bbc9f3b73bb6432195dd8f76",
+      "scenario": {
+        "currency": "USD",
+        "deposit": 10000,
+        "execution_delay": 0,
+        "from_date": "2023-11-01",
+        "leverage": 1,
+        "model": "m1 ohlc",
+        "spread": null,
+        "symbol": "EURUSD",
+        "timeframe": "M5",
+        "to_date": "2023-11-02"
+      },
+      "compiled_path": "C:\\Users\\User\\AppData\\Roaming\\MetaQuotes\\Terminal\\AEF1E6F57078EAB3775179FCBD94D671\\MQL5\\Experts\\MT5StrategyFactory\\SFO10\\Compile_g1_7c8b8c987b584dbb_001\\MT5SF_G_7c8b8c987b584dbb.ex5"
+    },
+    {
+      "candidate_id": "g1_3921eca6715ddfb7",
+      "generator_version": "1.1.0",
+      "manifest_sha256": "4f50264826d6e1e78674ecf4a9dbc473bcf4e126fab5c2d734e2a971233b8e78",
+      "source_sha256": "56e7b60c2d01f481b7f1cbbad3badddf3bb1d59ae59188948a5e46442af75382",
+      "receipt_sha256": "f807fdc84765ced02a3ae8369653d673fefa31eb10ac0386eb181ed23a859cae",
+      "ex5_sha256": "74b4373e620be8a3ecdb8de2a87233f8240b786063da361f59ac568787863cf1",
+      "scenario": {
+        "currency": "USD",
+        "deposit": 10000,
+        "execution_delay": 0,
+        "from_date": "2023-11-01",
+        "leverage": 1,
+        "model": "m1 ohlc",
+        "spread": null,
+        "symbol": "EURUSD",
+        "timeframe": "M5",
+        "to_date": "2023-11-02"
+      },
+      "compiled_path": "C:\\Users\\User\\AppData\\Roaming\\MetaQuotes\\Terminal\\AEF1E6F57078EAB3775179FCBD94D671\\MQL5\\Experts\\MT5StrategyFactory\\SFO10\\Compile_g1_3921eca6715ddfb7_001\\MT5SF_G_3921eca6715ddfb7.ex5"
+    },
+    {
+      "candidate_id": "g1_8065c5a6a62584ab",
+      "generator_version": "1.1.0",
+      "manifest_sha256": "b2c4cfc6a2bb27078a4e1fb0f52980a08e9343cbbf7a3b858c83710d4059a9f1",
+      "source_sha256": "e401a14f3ca3ced41b92b4ed29c534626bd5adde78cb487829f07b82944b9905",
+      "receipt_sha256": "c1369a4245e5610121e4d89bb05ee88a41b08a49beb3183ec1b0168670b73c15",
+      "ex5_sha256": "58cbebb5cd627538f285e2b081a42e1a29ff7cd90e45899ee953e52167eddf6a",
+      "scenario": {
+        "currency": "USD",
+        "deposit": 10000,
+        "execution_delay": 0,
+        "from_date": "2023-11-01",
+        "leverage": 1,
+        "model": "m1 ohlc",
+        "spread": null,
+        "symbol": "EURUSD",
+        "timeframe": "M5",
+        "to_date": "2023-11-02"
+      },
+      "compiled_path": "C:\\Users\\User\\AppData\\Roaming\\MetaQuotes\\Terminal\\AEF1E6F57078EAB3775179FCBD94D671\\MQL5\\Experts\\MT5StrategyFactory\\SFO10\\Compile_g1_8065c5a6a62584ab_001\\MT5SF_G_8065c5a6a62584ab.ex5"
+    }
+  ]
+}

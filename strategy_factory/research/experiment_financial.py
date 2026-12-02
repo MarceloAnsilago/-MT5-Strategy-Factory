@@ -172,7 +172,7 @@ def native_call_contract(document, run_id, *, profile, package, receipt, state_r
     binding = identity['binding']; ea = identity['strategy']['ea']
     if ea['compiled_sha256'] is None or binding['receipt_sha256'] is None:
         raise ValueError('compiled package and receipt required for handoff contract')
-    if profile.get('candidate', {}).get('manifest_inputs') != identity['inputs']:
+    if profile.get('candidate', {}).get('manifest_inputs', {}) != identity['inputs']:
         raise ValueError('task inputs cannot be dropped or substituted during handoff')
     timeout = document['manifest']['budget']['timeout_per_test_seconds']
     if timeout > 600:

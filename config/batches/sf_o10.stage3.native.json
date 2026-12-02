@@ -1,0 +1,133 @@
+{
+  "schema_version": "sf-o10-offline-1",
+  "manifest": {
+    "schema_version": "1.0",
+    "batch_id": "sfo10-stage3-first-native",
+    "revision": 1,
+    "policy": {
+      "simulation_default": true,
+      "environment": "strategy_tester",
+      "optimization": false,
+      "forward_mode": 0,
+      "local_agents_only": true,
+      "allow_live_trading": false,
+      "automatic_retries": false
+    },
+    "budget": {
+      "max_strategies": 3,
+      "max_backtests": 3,
+      "timeout_per_test_seconds": 180,
+      "timeout_batch_seconds": 540,
+      "max_attempts_per_test": 1,
+      "max_concurrency": 1,
+      "max_artifact_bytes": 201326592,
+      "max_run_artifact_bytes": 67108864,
+      "min_free_disk_bytes": 1073741824
+    },
+    "strategies": [
+      {
+        "strategy_id": "g1_7c8b8c987b584dbb",
+        "version": "1.1.0",
+        "ea": {
+          "path": "C:\\Users\\User\\AppData\\Roaming\\MetaQuotes\\Terminal\\AEF1E6F57078EAB3775179FCBD94D671\\MQL5\\Experts\\MT5StrategyFactory\\SFO10\\Compile_g1_7c8b8c987b584dbb_001\\MT5SF_G_7c8b8c987b584dbb.ex5",
+          "source_sha256": "1d2c22a8232b4fcd245c73fd0c1ea49fee2d2b635a1807f6d69a6b0b51564c67",
+          "compiled_sha256": "539f763fc93183e54d8274fe26388ad2f86bf7f9bbc9f3b73bb6432195dd8f76"
+        }
+      },
+      {
+        "strategy_id": "g1_3921eca6715ddfb7",
+        "version": "1.1.0",
+        "ea": {
+          "path": "C:\\Users\\User\\AppData\\Roaming\\MetaQuotes\\Terminal\\AEF1E6F57078EAB3775179FCBD94D671\\MQL5\\Experts\\MT5StrategyFactory\\SFO10\\Compile_g1_3921eca6715ddfb7_001\\MT5SF_G_3921eca6715ddfb7.ex5",
+          "source_sha256": "56e7b60c2d01f481b7f1cbbad3badddf3bb1d59ae59188948a5e46442af75382",
+          "compiled_sha256": "74b4373e620be8a3ecdb8de2a87233f8240b786063da361f59ac568787863cf1"
+        }
+      },
+      {
+        "strategy_id": "g1_8065c5a6a62584ab",
+        "version": "1.1.0",
+        "ea": {
+          "path": "C:\\Users\\User\\AppData\\Roaming\\MetaQuotes\\Terminal\\AEF1E6F57078EAB3775179FCBD94D671\\MQL5\\Experts\\MT5StrategyFactory\\SFO10\\Compile_g1_8065c5a6a62584ab_001\\MT5SF_G_8065c5a6a62584ab.ex5",
+          "source_sha256": "e401a14f3ca3ced41b92b4ed29c534626bd5adde78cb487829f07b82944b9905",
+          "compiled_sha256": "58cbebb5cd627538f285e2b081a42e1a29ff7cd90e45899ee953e52167eddf6a"
+        }
+      }
+    ],
+    "runs": [
+      {
+        "run_id": "ema-5-20",
+        "strategy_id": "g1_7c8b8c987b584dbb",
+        "parameters": {
+          "symbol": "EURUSD",
+          "timeframe": "M5",
+          "from_date": "2023-11-01",
+          "to_date": "2023-11-02",
+          "model": "m1 ohlc",
+          "deposit": 10000,
+          "currency": "USD",
+          "leverage": 1,
+          "execution_delay": 0
+        },
+        "inputs": {}
+      },
+      {
+        "run_id": "ema-8-21",
+        "strategy_id": "g1_3921eca6715ddfb7",
+        "parameters": {
+          "symbol": "EURUSD",
+          "timeframe": "M5",
+          "from_date": "2023-11-01",
+          "to_date": "2023-11-02",
+          "model": "m1 ohlc",
+          "deposit": 10000,
+          "currency": "USD",
+          "leverage": 1,
+          "execution_delay": 0
+        },
+        "inputs": {}
+      },
+      {
+        "run_id": "ema-9-21",
+        "strategy_id": "g1_8065c5a6a62584ab",
+        "parameters": {
+          "symbol": "EURUSD",
+          "timeframe": "M5",
+          "from_date": "2023-11-01",
+          "to_date": "2023-11-02",
+          "model": "m1 ohlc",
+          "deposit": 10000,
+          "currency": "USD",
+          "leverage": 1,
+          "execution_delay": 0
+        },
+        "inputs": {}
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "run_id": "ema-5-20",
+      "candidate_id": "g1_7c8b8c987b584dbb",
+      "candidate_manifest_sha256": "d33acf79c29d5bde5483b28f32494875742e78e157419dcd658d9c7afc169c35",
+      "receipt_sha256": "a6cea4c7bdc3ab89c1a399671520340c21c06c78da82adeae76a8b4aa65917ec",
+      "scenario_id": "sc_0f553ceaa0847f9c",
+      "scenario_sha256": "0f553ceaa0847f9c0b43269547c48b090ce01356d5f130e80c221aa346a5c74f"
+    },
+    {
+      "run_id": "ema-8-21",
+      "candidate_id": "g1_3921eca6715ddfb7",
+      "candidate_manifest_sha256": "4f50264826d6e1e78674ecf4a9dbc473bcf4e126fab5c2d734e2a971233b8e78",
+      "receipt_sha256": "f807fdc84765ced02a3ae8369653d673fefa31eb10ac0386eb181ed23a859cae",
+      "scenario_id": "sc_0f553ceaa0847f9c",
+      "scenario_sha256": "0f553ceaa0847f9c0b43269547c48b090ce01356d5f130e80c221aa346a5c74f"
+    },
+    {
+      "run_id": "ema-9-21",
+      "candidate_id": "g1_8065c5a6a62584ab",
+      "candidate_manifest_sha256": "b2c4cfc6a2bb27078a4e1fb0f52980a08e9343cbbf7a3b858c83710d4059a9f1",
+      "receipt_sha256": "c1369a4245e5610121e4d89bb05ee88a41b08a49beb3183ec1b0168670b73c15",
+      "scenario_id": "sc_0f553ceaa0847f9c",
+      "scenario_sha256": "0f553ceaa0847f9c0b43269547c48b090ce01356d5f130e80c221aa346a5c74f"
+    }
+  ]
+}

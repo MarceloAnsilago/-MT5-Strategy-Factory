@@ -1,4 +1,4 @@
-"""Prepare one pinned SF-O09 profile offline; no native allowlist admission."""
+"""Prepare finite pinned profiles offline; launch decisions remain independent."""
 import argparse
 from dataclasses import asdict
 from pathlib import Path
@@ -23,11 +23,32 @@ _BINDING = dict(
                   leverage=1, spread=None))
 
 
+def admitted_bindings():
+    """Finite reviewed content identities; never accepts caller supplied bindings."""
+    record = read_artifact(Path(__file__).resolve().parents[1] / 'config/tester/sf_o10.profiles.json')
+    return record['profiles']
+
+
+def native_expert(profile):
+    from .local_tester import DATA
+    from pathlib import PureWindowsPath
+    for binding in admitted_bindings():
+        if (profile['candidate']['candidate_id'] == binding['candidate_id'] and
+                profile['receipt_sha256'] == binding['receipt_sha256']):
+            path = PureWindowsPath(binding['compiled_path'])
+            expected = DATA / ('MQL5/Experts/MT5StrategyFactory/SFO10/Compile_' +
+                binding['candidate_id'] + '_001') / profile['ex5']['path']
+            if path != expected:
+                raise ValueError('profile admission destination changed')
+            return path
+    return DATA / 'MQL5/Experts/MT5StrategyFactory/SFO09/Compile_g1_7c8b8c987b584dbb_001/MT5SF_G_7c8b8c987b584dbb.ex5'
+
+
 def prepare_profile(package, receipt, scenario):
     """Read and verify artifacts, preserve the exact receipt's pending review.
 
     This record is intentionally not an ExecutionProfile accepted by native code.
-    There is no parameter to accept nonzero exit codes or widen the binding.
+    There is no parameter to accept nonzero exit codes or supply a new binding.
     """
     valid = validate_package(package)
     compilation = validate_compile_receipt(package, receipt)
@@ -41,7 +62,9 @@ def prepare_profile(package, receipt, scenario):
                   manifest_sha256=valid['manifest_sha256'], source_sha256=valid['candidate']['source_sha256'],
                   receipt_sha256=compilation['receipt_sha256'], ex5_sha256=compilation['ex5']['sha256'],
                   scenario=valid['scenario'])
-    if actual != _BINDING or normalized != _BINDING['scenario']:
+    bindings = [_BINDING] + [{k:v for k,v in b.items() if k != 'compiled_path'}
+                              for b in admitted_bindings()]
+    if actual not in bindings or normalized != actual['scenario']:
         raise ValueError('candidate package/receipt/binary/scenario not pinned for this preparation')
     if compilation['exit_code'] != 1 or compilation['status'] != 'review_required':
         raise ValueError('expected original compilation review state')

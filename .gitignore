@@ -214,3 +214,10 @@ logs/
 !/src/mql5/Experts/SFO08/MT5SF_Homologacao_002.mq5
 
 !/tests/test_experiment_financial.py
+!/tests/test_experiment_native.py
+!/config/batches/sf_o10.stage3.native.json
+!/config/generator/sf_o10_stage3/
+!/docs/
+/docs/*
+!/docs/SF_O10_STAGE3_INSPECTION.json
+!/docs/SF_O10_STAGE3.md
