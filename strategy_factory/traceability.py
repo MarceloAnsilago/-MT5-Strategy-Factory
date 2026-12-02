@@ -125,9 +125,18 @@ def parse_ini(text):
             if section.get(source) is not None}
 
 
+def native_message(message):
+    """Remove native framing, preserving indentation of effective input records."""
+    fields = message.split('\t', 4)
+    if len(fields) == 5 and fields[1] in ('0', '1', '2', '3'):
+        message = fields[4]
+    return re.sub(r'^\d{4}\.\d{2}\.\d{2} \d{2}:\d{2}:\d{2} ', '', message)
+
+
 def build_traceability(*,parameters,inputs=None,report=None,run_id=None,journal=None,
                        journal_run_id=None,tester_ini=None,inputs_set=None,
-                       history_snapshot=None,symbol_snapshot=None):
+                       history_snapshot=None,symbol_snapshot=None,
+                       native_journal=False,terminal_journal=None):
     """A matched ID / bounded journal is caller-asserted provenance, not authentication.
 
     Optional report inputs/tester_settings/costs/history are an explicit export
@@ -231,6 +240,8 @@ def build_traceability(*,parameters,inputs=None,report=None,run_id=None,journal=
             warnings.append('journal_incomplete')
     elif isinstance(journal,str):
         messages=journal.splitlines()
+    if native_journal:
+        messages=[native_message(m) for m in messages]
     starts=sum('started with inputs:' in message for message in messages)
     if starts>1:
         journal_bound=False
@@ -259,7 +270,9 @@ def build_traceability(*,parameters,inputs=None,report=None,run_id=None,journal=
                         add('inputs',key,value.strip(),'journal',location,checksum)
                     else:
                         in_inputs=False
-                match=re.search(r'^([^,\s]+),([A-Z0-9]+) \([^)]*\): testing of (.+?\.ex5) from (\d{4}\.\d{2}\.\d{2}) \d\d:\d\d to (\d{4}\.\d{2}\.\d{2}) \d\d:\d\d',message)
+                prefix=r'^([^,\s]+),([A-Z0-9]+)'
+                prefix+=r'(?: \([^)]*\))?: ' if native_journal else r' \([^)]*\): '
+                match=re.search(prefix+r'testing of (.+?\.ex5) from (\d{4}\.\d{2}\.\d{2}) \d\d:\d\d to (\d{4}\.\d{2}\.\d{2}) \d\d:\d\d',message)
                 if match:
                     for key,value in zip(('symbol','timeframe','expert','from_date','to_date'),match.groups()):
                         add('parameters',key,value,'journal',location,checksum)
@@ -267,6 +280,8 @@ def build_traceability(*,parameters,inputs=None,report=None,run_id=None,journal=
                 if match:
                     for key,value in zip(('deposit','currency','leverage'),match.groups()):
                         add('parameters',key,value,'journal',location,checksum)
+                    if native_journal:
+                        add('costs','currency',match[2],'journal',location,checksum)
                 for text,model in (('every tick generating','every tick'),('1 minutes OHLC ticks generating','m1 ohlc'),
                                    ('open prices only','open prices'),('real ticks generating','real ticks')):
                     if re.fullmatch(r'[^,\s]+,[A-Z0-9]+(?: \([^)]*\))?: '+re.escape(text),message):
@@ -290,6 +305,30 @@ def build_traceability(*,parameters,inputs=None,report=None,run_id=None,journal=
             if in_inputs:
                 input_block_complete=False
                 warnings.append('unterminated_input_block')
+    if native_journal and journal_bound:
+        if terminal_journal is not None:
+            if not isinstance(terminal_journal,str):
+                raise ValueError('terminal journal must be text')
+            terminal_hash=artifact('terminal_journal',terminal_journal,'caller_scoped_run')
+            for index,line in enumerate(terminal_journal.splitlines()):
+                fields=line.split('\t',4)
+                if len(fields)==5 and fields[1] in ('0','1','2','3') and fields[3]=='Terminal':
+                    match=re.fullmatch(r'MetaTrader 5 x64 build (\d+) started for MetaQuotes Ltd\.',fields[4])
+                    if match:
+                        add('tester_settings','terminal_build',match[1],'terminal_journal',
+                            'records['+str(index)+'].message',terminal_hash)
+        if isinstance(report,str):
+            from .reports import TableCells, analyze_report
+            parser=TableCells();parser.feed(report)
+            ids=[cell.strip() for row in parser.rows for cell in row if cell.strip().startswith('InpRunId=')]
+            if ids==['InpRunId='+str(run_id)]:
+                report_hash=artifact('native_html',report,'matching_report_input_run_id')
+                parsed=analyze_report(report)
+                history=parsed.get('history',{})
+                if history.get('status')=='complete':
+                    for name in ('commission','swap'):
+                        add('costs',name+'_total',history['all_record_costs'][name],
+                            'native_html','complete_deal_history.'+name,report_hash)
     def ledger(keys,group,requests):
         result={}
         for key in sorted(set(keys)|set(candidates[group])|set(requests)):

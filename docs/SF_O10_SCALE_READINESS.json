@@ -1,0 +1,584 @@
+{
+  "schema_version": "sf-o10-offline-scale-readiness-1",
+  "date": "2026-12-02",
+  "source_commit": "d69c33aea5191af7865dbcf68ac19d90e5e2324e",
+  "scope": "SF-O10 consolidation only; SF-O11 not started",
+  "stage3_operational_status": "completed_accepted_with_documented_financial_qualifications",
+  "policy": {
+    "module": "strategy_factory/compile_policy.py",
+    "mode": "offline_only_opt_in",
+    "version": "sf-o10-code1-offline-1",
+    "production_approved": false,
+    "native_gate_changed": false,
+    "default_receipt_parser_changed": false,
+    "original_exit_code_preserved": true,
+    "original_classification_preserved": true,
+    "eligible_assessment_cannot_authorize_native_execution": true,
+    "provenance": "Content anchored to caller supplied capture digest; not producer authentication",
+    "historical_assessments": [
+      {
+        "task": "ema-5-20",
+        "assessment": {
+          "schema_version": "sf-o10-code1-offline-1",
+          "mode": "offline_only",
+          "assessment": "rejected_offline",
+          "reasons": [
+            "ValueError"
+          ],
+          "original_exit_code": 1,
+          "original_status": "review_required",
+          "receipt_sha256": "a6cea4c7bdc3ab89c1a399671520340c21c06c78da82adeae76a8b4aa65917ec",
+          "policy_sha256": "4ce6fa1f598f32d1a3dca88dd8382a7d236fa6dd5cb1be573de521e544b582e4",
+          "capture_sha256": "3a8c5d3c648bdc8179b779ff0a633183ff64d48ce9f661f2316655a50a6dcbd8",
+          "native_admission": "blocked",
+          "native_execution_authorized": false,
+          "production_approved": false,
+          "invocation_authenticated": false,
+          "evidence_kind": null,
+          "limitations": [
+            "capture_claims_require_independent_authenticated_producer",
+            "offline_assessment_is_not_accept_this_receipt_divergence"
+          ]
+        },
+        "missing_capture_fields": [
+          "candidate_id",
+          "compiler",
+          "compiler_after",
+          "compiler_before",
+          "dependencies_after",
+          "dependencies_before",
+          "directory_created_exclusively",
+          "evidence_kind",
+          "ex5_absent_before",
+          "ex5_mtime_ns",
+          "ex5_sha256",
+          "exit_code",
+          "expected_source_path",
+          "finished_ns",
+          "include_root",
+          "invocation_id",
+          "launch_count",
+          "log_absent_before",
+          "log_complete",
+          "log_mtime_ns",
+          "log_sha256",
+          "log_size_bytes",
+          "package_manifest_sha256",
+          "process_terminated",
+          "receipt_sha256",
+          "schema_version",
+          "source_after",
+          "source_before",
+          "started_ns",
+          "timed_out",
+          "timeout_seconds"
+        ]
+      },
+      {
+        "task": "ema-8-21",
+        "assessment": {
+          "schema_version": "sf-o10-code1-offline-1",
+          "mode": "offline_only",
+          "assessment": "rejected_offline",
+          "reasons": [
+            "ValueError"
+          ],
+          "original_exit_code": 1,
+          "original_status": "review_required",
+          "receipt_sha256": "f807fdc84765ced02a3ae8369653d673fefa31eb10ac0386eb181ed23a859cae",
+          "policy_sha256": "4ce6fa1f598f32d1a3dca88dd8382a7d236fa6dd5cb1be573de521e544b582e4",
+          "capture_sha256": "915e511680863fa07386d22895c55d251c1af17a5510f78dfcc64cfb641951b7",
+          "native_admission": "blocked",
+          "native_execution_authorized": false,
+          "production_approved": false,
+          "invocation_authenticated": false,
+          "evidence_kind": null,
+          "limitations": [
+            "capture_claims_require_independent_authenticated_producer",
+            "offline_assessment_is_not_accept_this_receipt_divergence"
+          ]
+        },
+        "missing_capture_fields": [
+          "candidate_id",
+          "compiler",
+          "compiler_after",
+          "compiler_before",
+          "dependencies_after",
+          "dependencies_before",
+          "directory_created_exclusively",
+          "evidence_kind",
+          "ex5_absent_before",
+          "ex5_mtime_ns",
+          "ex5_sha256",
+          "exit_code",
+          "expected_source_path",
+          "finished_ns",
+          "include_root",
+          "invocation_id",
+          "launch_count",
+          "log_absent_before",
+          "log_complete",
+          "log_mtime_ns",
+          "log_sha256",
+          "log_size_bytes",
+          "package_manifest_sha256",
+          "process_terminated",
+          "receipt_sha256",
+          "schema_version",
+          "source_after",
+          "source_before",
+          "started_ns",
+          "timed_out",
+          "timeout_seconds"
+        ]
+      },
+      {
+        "task": "ema-9-21",
+        "assessment": {
+          "schema_version": "sf-o10-code1-offline-1",
+          "mode": "offline_only",
+          "assessment": "rejected_offline",
+          "reasons": [
+            "ValueError"
+          ],
+          "original_exit_code": 1,
+          "original_status": "review_required",
+          "receipt_sha256": "c1369a4245e5610121e4d89bb05ee88a41b08a49beb3183ec1b0168670b73c15",
+          "policy_sha256": "4ce6fa1f598f32d1a3dca88dd8382a7d236fa6dd5cb1be573de521e544b582e4",
+          "capture_sha256": "c54ccc5ef1811ff9f40878d84b5cf5017418137e45d945385c15b13349596982",
+          "native_admission": "blocked",
+          "native_execution_authorized": false,
+          "production_approved": false,
+          "invocation_authenticated": false,
+          "evidence_kind": null,
+          "limitations": [
+            "capture_claims_require_independent_authenticated_producer",
+            "offline_assessment_is_not_accept_this_receipt_divergence"
+          ]
+        },
+        "missing_capture_fields": [
+          "candidate_id",
+          "compiler",
+          "compiler_after",
+          "compiler_before",
+          "dependencies_after",
+          "dependencies_before",
+          "directory_created_exclusively",
+          "evidence_kind",
+          "ex5_absent_before",
+          "ex5_mtime_ns",
+          "ex5_sha256",
+          "exit_code",
+          "expected_source_path",
+          "finished_ns",
+          "include_root",
+          "invocation_id",
+          "launch_count",
+          "log_absent_before",
+          "log_complete",
+          "log_mtime_ns",
+          "log_sha256",
+          "log_size_bytes",
+          "package_manifest_sha256",
+          "process_terminated",
+          "receipt_sha256",
+          "schema_version",
+          "source_after",
+          "source_before",
+          "started_ns",
+          "timed_out",
+          "timeout_seconds"
+        ]
+      }
+    ]
+  },
+  "reprocessing": {
+    "module": "results_sfo09.reanalyze_native_sfo09",
+    "legacy_default_unchanged": true,
+    "rows": [
+      {
+        "run_id": "local_b6233b9fc01f2aefe07beec256fc4baa",
+        "parameters": {
+          "currency": "confirmed",
+          "deposit": "confirmed",
+          "execution_delay": "unverifiable",
+          "expert": "confirmed",
+          "from_date": "confirmed",
+          "leverage": "confirmed",
+          "model": "confirmed",
+          "symbol": "confirmed",
+          "timeframe": "confirmed",
+          "to_date": "confirmed"
+        },
+        "inputs_confirmed": true,
+        "tester_settings": {
+          "agent_build": 6363,
+          "forward_mode": null,
+          "local_agent_observed": true,
+          "optimization": null,
+          "terminal_build": 6363,
+          "use_cloud": false,
+          "use_local": null,
+          "use_remote": null,
+          "visual": null
+        },
+        "costs": {
+          "commission_model": null,
+          "commission_total": 0,
+          "configuration_sha256": null,
+          "currency": "USD",
+          "fee_model": null,
+          "fees_total": null,
+          "slippage_total": null,
+          "spread_model": null,
+          "spread_points": null,
+          "swap_model": null,
+          "swap_total": 0
+        },
+        "history_fingerprint": null,
+        "data_context": {
+          "terminal_build": 6363,
+          "history_fingerprint": null,
+          "costs_fingerprint": null,
+          "agents": null
+        },
+        "reconciliation": "inconclusive",
+        "checks": {
+          "match": 23,
+          "unavailable": 29
+        },
+        "metrics_changed": false
+      },
+      {
+        "run_id": "local_6459b20693a299990e08a851b092d0e0",
+        "parameters": {
+          "currency": "confirmed",
+          "deposit": "confirmed",
+          "execution_delay": "unverifiable",
+          "expert": "confirmed",
+          "from_date": "confirmed",
+          "leverage": "confirmed",
+          "model": "confirmed",
+          "symbol": "confirmed",
+          "timeframe": "confirmed",
+          "to_date": "confirmed"
+        },
+        "inputs_confirmed": true,
+        "tester_settings": {
+          "agent_build": 6363,
+          "forward_mode": null,
+          "local_agent_observed": true,
+          "optimization": null,
+          "terminal_build": 6363,
+          "use_cloud": false,
+          "use_local": null,
+          "use_remote": null,
+          "visual": null
+        },
+        "costs": {
+          "commission_model": null,
+          "commission_total": 0,
+          "configuration_sha256": null,
+          "currency": "USD",
+          "fee_model": null,
+          "fees_total": null,
+          "slippage_total": null,
+          "spread_model": null,
+          "spread_points": null,
+          "swap_model": null,
+          "swap_total": 0
+        },
+        "history_fingerprint": null,
+        "data_context": {
+          "terminal_build": 6363,
+          "history_fingerprint": null,
+          "costs_fingerprint": null,
+          "agents": null
+        },
+        "reconciliation": "inconclusive",
+        "checks": {
+          "match": 23,
+          "unavailable": 29
+        },
+        "metrics_changed": false
+      },
+      {
+        "run_id": "local_405e1fb4daf2854d37eea85c614b04a1",
+        "parameters": {
+          "currency": "confirmed",
+          "deposit": "confirmed",
+          "execution_delay": "unverifiable",
+          "expert": "confirmed",
+          "from_date": "confirmed",
+          "leverage": "confirmed",
+          "model": "confirmed",
+          "symbol": "confirmed",
+          "timeframe": "confirmed",
+          "to_date": "confirmed"
+        },
+        "inputs_confirmed": true,
+        "tester_settings": {
+          "agent_build": 6363,
+          "forward_mode": null,
+          "local_agent_observed": true,
+          "optimization": null,
+          "terminal_build": 6363,
+          "use_cloud": false,
+          "use_local": null,
+          "use_remote": null,
+          "visual": null
+        },
+        "costs": {
+          "commission_model": null,
+          "commission_total": 0,
+          "configuration_sha256": null,
+          "currency": "USD",
+          "fee_model": null,
+          "fees_total": null,
+          "slippage_total": null,
+          "spread_model": null,
+          "spread_points": null,
+          "swap_model": null,
+          "swap_total": 0
+        },
+        "history_fingerprint": null,
+        "data_context": {
+          "terminal_build": 6363,
+          "history_fingerprint": null,
+          "costs_fingerprint": null,
+          "agents": null
+        },
+        "reconciliation": "inconclusive",
+        "checks": {
+          "match": 23,
+          "unavailable": 29
+        },
+        "metrics_changed": false
+      }
+    ],
+    "removed_comparison_reasons": [
+      "missing_context:terminal_build",
+      "unverified_effective_context:currency",
+      "unverified_effective_context:terminal_build"
+    ],
+    "remaining_comparison_reasons": [
+      "effective_agents_not_fully_confirmed",
+      "effective_configuration_or_history_or_costs_unverified",
+      "missing_context:agents",
+      "missing_context:costs_fingerprint",
+      "missing_context:history_fingerprint",
+      "partial_or_unreconciled_evidence",
+      "unverified_effective_context:configuration_sha256",
+      "unverified_effective_context:content_sha256"
+    ],
+    "pair_classifications": [
+      "conditional",
+      "conditional",
+      "conditional"
+    ],
+    "monetary_metrics_and_reconciliation_unchanged": true
+  },
+  "scale_projection": {
+    "32": {
+      "worst_case": {
+        "mode": "offline_projection",
+        "task_count": 32,
+        "tasks_per_proof_window": 4,
+        "proof_windows": 8,
+        "task_seconds": 6240,
+        "renewal_seconds": 480,
+        "total_seconds": 6720,
+        "parallelism": 1,
+        "native_execution_authorized": false,
+        "limitations": [
+          "duration_inputs_are_assumptions_not_runtime_admission",
+          "existing_per_attempt_demo_identity_and_freshness_gates_remain_required"
+        ]
+      },
+      "observed_average_only": {
+        "mode": "offline_projection",
+        "task_count": 32,
+        "tasks_per_proof_window": 64,
+        "proof_windows": 1,
+        "task_seconds": 417.3333333333333,
+        "renewal_seconds": 60,
+        "total_seconds": 477.3333333333333,
+        "parallelism": 1,
+        "native_execution_authorized": false,
+        "limitations": [
+          "duration_inputs_are_assumptions_not_runtime_admission",
+          "existing_per_attempt_demo_identity_and_freshness_gates_remain_required"
+        ]
+      }
+    },
+    "100": {
+      "worst_case": {
+        "mode": "offline_projection",
+        "task_count": 100,
+        "tasks_per_proof_window": 4,
+        "proof_windows": 25,
+        "task_seconds": 19500,
+        "renewal_seconds": 1500,
+        "total_seconds": 21000,
+        "parallelism": 1,
+        "native_execution_authorized": false,
+        "limitations": [
+          "duration_inputs_are_assumptions_not_runtime_admission",
+          "existing_per_attempt_demo_identity_and_freshness_gates_remain_required"
+        ]
+      },
+      "observed_average_only": {
+        "mode": "offline_projection",
+        "task_count": 100,
+        "tasks_per_proof_window": 64,
+        "proof_windows": 2,
+        "task_seconds": 1304.1666666666665,
+        "renewal_seconds": 120,
+        "total_seconds": 1424.1666666666665,
+        "parallelism": 1,
+        "native_execution_authorized": false,
+        "limitations": [
+          "duration_inputs_are_assumptions_not_runtime_admission",
+          "existing_per_attempt_demo_identity_and_freshness_gates_remain_required"
+        ]
+      }
+    },
+    "1000": {
+      "worst_case": {
+        "mode": "offline_projection",
+        "task_count": 1000,
+        "tasks_per_proof_window": 4,
+        "proof_windows": 250,
+        "task_seconds": 195000,
+        "renewal_seconds": 15000,
+        "total_seconds": 210000,
+        "parallelism": 1,
+        "native_execution_authorized": false,
+        "limitations": [
+          "duration_inputs_are_assumptions_not_runtime_admission",
+          "existing_per_attempt_demo_identity_and_freshness_gates_remain_required"
+        ]
+      },
+      "observed_average_only": {
+        "mode": "offline_projection",
+        "task_count": 1000,
+        "tasks_per_proof_window": 64,
+        "proof_windows": 16,
+        "task_seconds": 13041.666666666666,
+        "renewal_seconds": 960,
+        "total_seconds": 14001.666666666666,
+        "parallelism": 1,
+        "native_execution_authorized": false,
+        "limitations": [
+          "duration_inputs_are_assumptions_not_runtime_admission",
+          "existing_per_attempt_demo_identity_and_freshness_gates_remain_required"
+        ]
+      }
+    }
+  },
+  "storage": {
+    "compiler_snapshot_bytes": 70224264,
+    "compiler_copies_100_bytes": 7022426400,
+    "existing_flat_receipt_layout_does_not_support_content_addressed_external_references": true
+  },
+  "tests": {
+    "integrated": {
+      "patterns": [
+        "test_compile_policy.py",
+        "test_native_traceability.py",
+        "test_compile_receipt.py",
+        "test_compile_capture.py",
+        "test_traceability.py",
+        "test_analysis.py",
+        "test_financial.py",
+        "test_native_history_financial.py",
+        "test_prepare_profile.py",
+        "test_results_sfo09.py",
+        "test_capture_sfo09.py",
+        "test_dedicated_sfo09.py",
+        "test_experiment_financial.py",
+        "test_experiment_native.py",
+        "test_experiment_batch.py",
+        "test_batch.py",
+        "test_batch_safety.py",
+        "test_batch_integration.py",
+        "test_execution_audit.py",
+        "test_local_tester.py"
+      ],
+      "tests_run": 377,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true,
+      "seconds": 22.187999999999874
+    },
+    "final_policy": {
+      "tests_run": 11,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "seconds": 1.280999999999949
+    },
+    "distinct_passing_cases": 378,
+    "note": "377 integrated cases; final policy suite 11 passes after hardening, replacing its 10 previous cases; other passing cases unchanged"
+  },
+  "environment": {
+    "new_backtests": 0,
+    "new_compilations": 0,
+    "terminal_opened": false,
+    "active_dedicated_processes": 0,
+    "reservation_exists": false,
+    "reservations_recovered": false,
+    "MCP_used": false,
+    "MCP_enabled": false,
+    "Rico_accessed": false,
+    "GeraSet_Uni_modified": false,
+    "historical_files_changed": 0,
+    "protected_files_verified": 150
+  },
+  "risks": [
+    "Capture claims and SHA256 do not authenticate EX5 invocation provenance; trusted producer evidence is prerequisite to production homologation.",
+    "Filesystem times and log completion flags require trusted capture and bounded clocks; cannot be reconstructed from old output files.",
+    "Native journal grammar is deliberately narrow; other builds/formats must fail closed.",
+    "Local agent observation does not prove remote/cloud exclusion or all effective settings.",
+    "Same cache file or 100% reported quality does not identify the exact history consumed.",
+    "Explicit zero commission/swap does not establish cost models or absence of other costs.",
+    "Current native worker remains capped at three tasks; generator 32 candidates and offline experiment 128 tasks; no mass execution has been enabled.",
+    "Quadratic pair comparison and repeated compiler snapshots require planned storage/output limits before hundreds of strategies."
+  ],
+  "homologation_criteria": [
+    "Independent reviewed capture producer records exclusive directory, pre-absence, complete log bytes, source/compiler/dependencies before-after, EX5 creation times and one terminated bounded invocation.",
+    "Protect the capture anchor independently of candidate-controlled files; evaluate forged/rehash/replay/substitution, interrupted producer and simultaneous compile attempts.",
+    "Freeze reviewed policy/compiler identities and exact applicability; preserve manual review and fail-closed fallback on any drift.",
+    "Demonstrate offline acceptance against quarantined native compilation evidence without fabricating missing legacy fields.",
+    "Obtain explicit authorization before any production gate integration or controlled native canary; do not waive demo, identity, artifact or reservation gates.",
+    "Capture authenticated effective history/cost/settings/agent evidence and independent monetary/equity/margin references before broad financial comparability."
+  ],
+  "next_recommended": "Within SF-O10: review offline consolidation, then separately authorize capture-producer homologation and controlled sequential canary/gradual limits. SF-O11 remains unstarted.",
+  "evidence": [
+    {
+      "path": "artifacts/offline/sf_o10_scale_20261202/tests.json",
+      "sha256": "d5d73c09ac0ceabb8c7ead8b173928863ab37ab776d92f5a51e1717cbc23e673"
+    },
+    {
+      "path": "artifacts/offline/sf_o10_scale_20261202/policy_final_tests.json",
+      "sha256": "c2e684cb02372c87a6456126b174ab4e4e99e11d368776fb79c00b7c12514ec7"
+    },
+    {
+      "path": "artifacts/offline/sf_o10_scale_20261202/historical_policy_assessments.json",
+      "sha256": "9da133f4bd28f3cbdbe839d42e49f801398d7327413da958bab86fdbe1a5a3c9"
+    },
+    {
+      "path": "artifacts/offline/sf_o10_scale_20261202/comparison_reprocessed.json",
+      "sha256": "81fc597e8fc73af98dfaaedfc137ef5d759faabba2238114107832156ccd07fe"
+    },
+    {
+      "path": "artifacts/offline/sf_o10_scale_20261202/summaries_reprocessed.json",
+      "sha256": "c4174c2203e7b543c33de7107b5751b68faa200629d1074dc3c116bb23da5045"
+    },
+    {
+      "path": "artifacts/offline/sf_o10_scale_20261202/protected_before.json",
+      "sha256": "4e70817ffecfbbed7bed1d033783cc7b24c20246988c07ebacacc3f3be80be1a"
+    }
+  ]
+}

@@ -223,3 +223,7 @@ logs/
 !/docs/SF_O10_STAGE3.md
 !/docs/SF_O10_STAGE3_EXECUTION.md
 !/docs/SF_O10_STAGE3_EXECUTION.json
+!/tests/test_compile_policy.py
+!/tests/test_native_traceability.py
+!/docs/SF_O10_SCALE_READINESS.md
+!/docs/SF_O10_SCALE_READINESS.json

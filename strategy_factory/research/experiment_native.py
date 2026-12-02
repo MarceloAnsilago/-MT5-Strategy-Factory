@@ -2,6 +2,7 @@
 from copy import deepcopy
 from pathlib import Path
 import time
+import math
 
 from ..analysis import read_artifact
 from ..batch_control import BatchController, BatchBlocked
@@ -11,6 +12,31 @@ from ..prepare_profile import prepare_profile
 from ..results_sfo09 import collect_sfo09
 from .experiment_batch import validate_experiment
 from .experiment_financial import native_call_contract, task_identity
+
+
+def project_demo_budget(task_count, *, seconds_per_task=195, proof_ttl_seconds=900,
+                        safety_seconds=60, refresh_seconds=60):
+    """Offline capacity arithmetic, not a scheduler, lease or native permission.
+
+    seconds_per_task must include launch, guard, timeout and capture allowances.
+    Observed averages are useful for cost estimates, never safety admission.
+    """
+    if type(task_count) is not int or not 1 <= task_count <= 10000:
+        raise ValueError('invalid projected task count')
+    for value in (seconds_per_task,proof_ttl_seconds,safety_seconds,refresh_seconds):
+        if type(value) not in (int,float) or not math.isfinite(value) or value <= 0:
+            raise ValueError('invalid demo budget duration')
+    capacity=math.floor((proof_ttl_seconds-safety_seconds)/seconds_per_task)
+    if capacity < 1:
+        raise ValueError('no task fits the proof validity envelope')
+    windows=math.ceil(task_count/capacity)
+    return dict(mode='offline_projection',task_count=task_count,tasks_per_proof_window=capacity,
+        proof_windows=windows,task_seconds=task_count*seconds_per_task,
+        renewal_seconds=windows*refresh_seconds,
+        total_seconds=task_count*seconds_per_task+windows*refresh_seconds,
+        parallelism=1,native_execution_authorized=False,
+        limitations=['duration_inputs_are_assumptions_not_runtime_admission',
+                     'existing_per_attempt_demo_identity_and_freshness_gates_remain_required'])
 
 
 class NativeExperimentWorker(BatchController):

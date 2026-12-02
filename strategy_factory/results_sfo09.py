@@ -43,6 +43,29 @@ def collect_sfo09(run, *, package, receipt):
     return _collect_sfo09(run, package=package, receipt=receipt, manifest_name='attempt.json')
 
 
+def reanalyze_native_sfo09(run, *, package, receipt):
+    """Read-only opt-in mapping; never change sealed originals or legacy imports."""
+    record=collect_sfo09(run,package=package,receipt=receipt)
+    if record['evidence_kind']!='observed' or not record.get('capture_origin'):
+        raise ValueError('validated_native_capture_required')
+    run=Path(run)
+    def snapshot(name):
+        raw=_file(run,name)
+        if sha(raw)!=record['artifacts'].get(name):
+            raise ValueError('native_snapshot_changed_during_reanalysis')
+        return raw
+    profile=_json(snapshot('profile.json'))
+    before=_json(snapshot('execution_before.json'))
+    result=_json(snapshot('result.json'))
+    return summarize_run(_text(snapshot(run.name+'.htm')),
+        parameters=dict(record['scenario'],expert=profile['compiled_path']),
+        run_id=run.name,execution=result,inputs_set=_text(snapshot('inputs.set')),
+        tester_ini=_text(snapshot('tester.ini')),journal=_text(snapshot('tester.journal.txt')),
+        journal_run_id=run.name,native_reference={'statistics':record['telemetry']},
+        reference_run_id=run.name,data_context={'terminal_build':before['build']},
+        native_journal=True,terminal_journal=_text(snapshot('terminal.journal.txt')))
+
+
 def _collect_sfo09(run, *, package, receipt, manifest_name):
     """Also validate a pending completion marker before capture publishes it."""
     run = Path(run)

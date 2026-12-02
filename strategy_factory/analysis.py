@@ -134,7 +134,7 @@ def summarize_run(report, *, parameters, run_id=None, local_run_id=None, inputs=
                   native_reference=None, reference_run_id=None, data_context=None,
                   synthetic=False, tester_ini=None, inputs_set=None,
                   history_snapshot=None, symbol_snapshot=None, execution_evidence=None,
-                  legacy_report=False):
+                  legacy_report=False,native_journal=False,terminal_journal=None):
     """Keep all source candidates. Conflicting values are never silently selected.
 
     Parameters describe the requested scenario, not verified remote INI contents.
@@ -171,7 +171,8 @@ def summarize_run(report, *, parameters, run_id=None, local_run_id=None, inputs=
                        reference_run_id=reference_run_id, legacy_report=legacy_report)
     traceability=build_traceability(parameters=parameters,inputs=strategy_inputs,report=report,
         run_id=run_id,journal=journal,journal_run_id=journal_run_id,tester_ini=tester_ini,
-        inputs_set=inputs_set,history_snapshot=history_snapshot,symbol_snapshot=symbol_snapshot)
+        inputs_set=inputs_set,history_snapshot=history_snapshot,symbol_snapshot=symbol_snapshot,
+        native_journal=native_journal,terminal_journal=terminal_journal)
     warnings.extend('traceability:'+w for w in traceability['warnings'])
     checks = validation['checks']
     conflicts = {check['metric'] for check in checks if check['status'] == 'divergent'}

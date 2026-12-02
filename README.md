@@ -8,6 +8,9 @@ continua limitada pelas fontes disponíveis. Consulte
 A SF-O10 concluiu seu primeiro lote nativo sequencial em 02/12/2026: três tarefas,
 uma tentativa cada, com sucesso operacional e ressalvas de reconciliação financeira.
 Consulte o [relatório do lote](docs/SF_O10_STAGE3_EXECUTION.md).
+Consolidação posterior: [preparação offline para escala](docs/SF_O10_SCALE_READINESS.md),
+com política opt-in de compilação e reanálise de evidências; produção permanece
+bloqueada para essa política e a SF-O11 não foi iniciada.
 
 
 ## SF-O09 — Etapa 3D.4: fronteira dedicada restrita (preparação offline)

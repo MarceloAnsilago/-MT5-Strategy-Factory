@@ -71,6 +71,7 @@ esta atualização não ativa o supervisor, MCP, novas instalações ou execuç�
 | SF-O10.1 | Contratos offline candidato–cenário–tarefa; fila sequencial simulada | Reusar manifesto/ledger/cotas/cancelamento/retomada/comparação; isolar falhas definidas; nenhum resultado simulado ou parcial promovido a financeiro validado |
 | SF-O10.2 (offline concluída) | Atribuição financeira, comparabilidade e contratos de chamada nativa com mocks | Vínculos de conteúdo e fontes reprocessadas, exclusões explícitas e guardas preservadas; admissão/procedência nativa dos novos candidatos pendentes |
 | SF-O10.3 (primeiro lote nativo executado) | Três perfis EMA pelo worker sequencial e executor dedicado | 3/3 concluídas, uma tentativa cada; capturas seladas verificadas, ressalvas financeiras preservadas; próxima fase aguarda avaliação |
+| SF-O10 consolidação (offline concluída) | Política determinística opt-in de compilação, correções de mapeamento e projeção de escala | Sem produção automática, sem backtests adicionais; homologação de procedência e limites depende de avaliação e novo escopo |
 
 Componentes a reutilizar: `research/candidate_catalog.py` (geração/IDs),
 `batch_manifest.py` (manifesto/cotas/deduplicação), `batch_control.py` (ledger, worker
@@ -254,3 +255,38 @@ de robustez. Relatório: [SF_O10_STAGE3_EXECUTION.md](SF_O10_STAGE3_EXECUTION.md
 Próxima decisão: avaliar este lote e as limitações de contexto efetivo, custos,
 posições, margem e trajetória de equity antes de definir uma nova etapa.
 Nenhuma execução adicional ou próxima fase está autorizada por este registro.
+
+## SF-O10 — Consolidação e preparação para escala (02/12/2026)
+
+O usuário considerou a Etapa 3 operacionalmente concluída, preservando as ressalvas
+financeiras. A consolidação implementou `compile_policy.assess_code1` somente offline
+e opt-in, reutilizando o validador de recibos. Exige compilador/build/hash aprovado,
+vínculos de fonte/pacote/dependências/EX5, evidência de invocação única e fresca,
+log completo e inequívoco e âncora de captura. Preserva código/classificação originais.
+Uma avaliação favorável não é decisão de revisão nem autoriza o executor.
+
+A API opt-in `reanalyze_native_sfo09` verifica o coletor selado e corrige o mapeamento
+de journals nativos sem reescrever originais. As três capturas passaram a confirmar
+9/10 parâmetros, inputs, builds, agente local observado, cloud desligada e totais
+explícitos de comissão/swap. Três motivos de restrição foram eliminados; comparações
+continuam `conditional`, reconciliações `inconclusive`, métricas/checks monetários
+inalterados. Histórico consumido, modelos de custos, algumas configurações efetivas,
+posições, margem monetária e série independente de equity continuam pendentes.
+
+`project_demo_budget` é uma projeção offline, sem novo scheduler, renovação real ou
+ampliação dos limites de três tarefas nativas/32 candidatos/128 tarefas offline.
+O desenho mantém evidência demo por 900 s, identidade e guardas por tentativa,
+com renovação planejada antes da expiração. Custos de snapshots do compilador e
+comparação quadrática também foram identificados para futura evolução de contratos.
+
+378 casos distintos de regressão/aceitação passaram. Zero compilações/backtests,
+zero abertura de terminal, 150 arquivos protegidos preservados; MCPs desabilitados,
+sem reservas/processos dedicados ativos. Relatório e critérios:
+[SF_O10_SCALE_READINESS.md](SF_O10_SCALE_READINESS.md), com evidência estruturada em
+[SF_O10_SCALE_READINESS.json](SF_O10_SCALE_READINESS.json).
+
+Próxima fase recomendada dentro da SF-O10: avaliar a consolidação offline e,
+mediante novo escopo explícito, homologar o produtor de evidência/âncora da política
+e um canário sequencial, medindo custos e ampliando limites gradualmente somente
+após aceitação. Não habilitar produção a partir de hashes/flags autodeclarados,
+não inferir dados financeiros ausentes e não iniciar a SF-O11 nesta consolidação.

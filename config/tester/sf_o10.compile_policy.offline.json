@@ -1,0 +1,12 @@
+{
+  "schema_version": "sf-o10-code1-offline-1",
+  "mode": "offline_only",
+  "approved_compilers": [
+    {
+      "name": "MetaEditor Factory",
+      "version": "5.0.0.6363",
+      "build": 6363,
+      "sha256": "903471761004f637ff0b884aeb77edbe8aeceeaa4ea6782cf2d625e8ca183a05"
+    }
+  ]
+}
