@@ -142,6 +142,8 @@ class LegacyContentStore:
             return
         self._budget(len(data))
         pending = self.root / 'staging' / (uuid.uuid4().hex + '.pending')
+        if hasattr(self,'_record_write'):
+            self._record_write(pending.relative_to(self.root).as_posix())
         # Partial staging survives interruption and counts toward the quota.
         with pending.open('xb') as stream:
             stream.write(data)

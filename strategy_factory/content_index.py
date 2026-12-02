@@ -13,60 +13,98 @@ from .validate_package import _file
 
 
 class ChangeWatch:
-    """Windows recursive size/write/name/attribute notifications, no worker thread.
+    """Overlapped Windows path notifications without a thread or parallel worker.
 
-    Other platforms conservatively reconcile on each operation.
+    Exact changed paths distinguish our writes from concurrent external changes.
+    Overflow/unsupported platforms demand a complete reconciliation.
     """
     def __init__(self, root):
-        self.handle = None
-        self.handles = []
-        if os.name == 'nt':
-            self.api = ctypes.WinDLL('kernel32', use_last_error=True)
-            self.api.FindFirstChangeNotificationW.argtypes = [ctypes.c_wchar_p, ctypes.c_int, ctypes.c_uint32]
-            self.api.FindFirstChangeNotificationW.restype = ctypes.c_void_p
-            for name in ('FindNextChangeNotification', 'FindCloseChangeNotification'):
-                getattr(self.api, name).argtypes = [ctypes.c_void_p]
-                getattr(self.api, name).restype = ctypes.c_int
-            self.api.WaitForSingleObject.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
-            self.api.WaitForSingleObject.restype = ctypes.c_uint32
-            # Include root metadata writes even if an external caller restores
-            # timestamps. The guard does not write after its initial creation.
-            for path, recursive, flags in [(root, False, 0x11f)] + [
-                    (root/name, True, 0x11f) for name in ('objects','references','staging')]:
-                handle = self.api.FindFirstChangeNotificationW(str(path), recursive, flags)
-                if handle == ctypes.c_void_p(-1).value:
-                    self.close()
-                    raise ctypes.WinError(ctypes.get_last_error())
-                self.handles.append(handle)
-            self.handle = self.handles[0]
+        self.handle=None
+        self.closed=False
+        self.api=None
+        if os.name!='nt':return
+        from ctypes import wintypes
+        class Overlapped(ctypes.Structure):
+            _fields_=[('internal',ctypes.c_size_t),('internal_high',ctypes.c_size_t),
+                      ('offset',wintypes.DWORD),('offset_high',wintypes.DWORD),
+                      ('event',wintypes.HANDLE)]
+        self.api=ctypes.WinDLL('kernel32',use_last_error=True)
+        api=self.api
+        api.CreateFileW.argtypes=[wintypes.LPCWSTR,wintypes.DWORD,wintypes.DWORD,ctypes.c_void_p,wintypes.DWORD,wintypes.DWORD,wintypes.HANDLE]
+        api.CreateFileW.restype=wintypes.HANDLE
+        api.CreateEventW.argtypes=[ctypes.c_void_p,wintypes.BOOL,wintypes.BOOL,wintypes.LPCWSTR]
+        api.CreateEventW.restype=wintypes.HANDLE
+        api.ReadDirectoryChangesW.argtypes=[wintypes.HANDLE,ctypes.c_void_p,wintypes.DWORD,wintypes.BOOL,wintypes.DWORD,ctypes.c_void_p,ctypes.POINTER(Overlapped),ctypes.c_void_p]
+        api.ReadDirectoryChangesW.restype=wintypes.BOOL
+        api.GetOverlappedResult.argtypes=[wintypes.HANDLE,ctypes.POINTER(Overlapped),ctypes.POINTER(wintypes.DWORD),wintypes.BOOL]
+        api.GetOverlappedResult.restype=wintypes.BOOL
+        api.CancelIoEx.argtypes=[wintypes.HANDLE,ctypes.POINTER(Overlapped)]
+        api.CloseHandle.argtypes=[wintypes.HANDLE]
+        api.ResetEvent.argtypes=[wintypes.HANDLE]
+        self.handle=api.CreateFileW(str(root),1,7,None,3,0x42000000,None)
+        if self.handle==ctypes.c_void_p(-1).value:
+            self.handle=None
+            raise ctypes.WinError(ctypes.get_last_error())
+        self.overlap=Overlapped()
+        self.overlap.event=api.CreateEventW(None,True,False,None)
+        self.buffer=ctypes.create_string_buffer(65536)
+        if not self.overlap.event:
+            self.close()
+            raise OSError('CAS change event creation failed')
+        self._queued=set()
+        try:self._arm()
+        except BaseException:
+            self.close();raise
+
+    def _arm(self):
+        self.api.ResetEvent(self.overlap.event)
+        if not self.api.ReadDirectoryChangesW(self.handle,self.buffer,len(self.buffer),True,
+                0x11f,None,ctypes.byref(self.overlap),None):
+            raise ctypes.WinError(ctypes.get_last_error())
+
+    def changes(self):
+        if self.closed:raise ValueError('CAS observer closed')
+        if self.api is None:return {'*'}
+        changes=self._queued
+        self._queued=set()
+        for _ in range(64):
+            count=ctypes.c_uint32()
+            if not self.api.GetOverlappedResult(self.handle,ctypes.byref(self.overlap),ctypes.byref(count),False):
+                error=ctypes.get_last_error()
+                if error==996:return changes  # ERROR_IO_INCOMPLETE
+                raise ctypes.WinError(error)
+            raw=self.buffer.raw[:count.value]
+            self._arm()  # keep observing while interpreting the completed buffer
+            if not raw:
+                changes.add('*')  # notification overflow: never trust counters
+                continue
+            import struct
+            offset=0
+            while True:
+                if offset+12>len(raw):raise OSError('malformed CAS notification')
+                following,action,length=struct.unpack_from('<III',raw,offset)
+                if length%2 or offset+12+length>len(raw):raise OSError('invalid CAS notification path')
+                name=raw[offset+12:offset+12+length].decode('utf-16-le').replace(chr(92),'/')
+                changes.add(name)
+                if not following:break
+                if following<12 or offset+following>=len(raw):raise OSError('invalid CAS notification offset')
+                offset+=following
+        raise OSError('CAS filesystem did not become quiescent')
 
     def changed(self):
-        if self.handle is None:
-            return True
-        changed = False
-        for handle in self.handles:
-            status = self.api.WaitForSingleObject(handle, 0)
-            if status not in (0, 258):
-                raise OSError('CAS change notification failed')
-            changed |= status == 0
-        return changed
-
-    def reset(self):
-        for handle in self.handles:
-            for _ in range(64):
-                status = self.api.WaitForSingleObject(handle, 0)
-                if status == 258:
-                    break
-                if status != 0 or not self.api.FindNextChangeNotification(handle):
-                    raise OSError('CAS notification reset failed')
-            else:
-                raise OSError('CAS filesystem did not become quiescent')
+        self._queued.update(self.changes())
+        return bool(self._queued)
 
     def close(self):
-        for handle in self.handles:
-            self.api.FindCloseChangeNotification(handle)
-        self.handles = []
-        self.handle = None
+        if self.handle is not None:
+            if hasattr(self,'overlap'):
+                self.api.CancelIoEx(self.handle,ctypes.byref(self.overlap))
+                count=ctypes.c_uint32()
+                self.api.GetOverlappedResult(self.handle,ctypes.byref(self.overlap),ctypes.byref(count),True)
+                if self.overlap.event:self.api.CloseHandle(self.overlap.event)
+            self.api.CloseHandle(self.handle)
+            self.handle=None
+        self.closed=True
 
     def __del__(self):
         self.close()
@@ -110,6 +148,8 @@ class IndexedStoreMixin:
                 if relative == 'writer.guard':
                     files[relative] = (path.stat().st_size, None)
                     continue  # its byte is locked by this guard on Windows
+                if path.stat().st_size>self.max_bytes:
+                    raise ValueError('CAS file alone exceeds storage quota')
                 if folder in (self.root/'objects', self.root/'staging'):
                     size = path.stat().st_size
                     if folder == self.root/'staging':
@@ -125,6 +165,8 @@ class IndexedStoreMixin:
                         raise ValueError('CAS object corruption during reconciliation')
                     files[relative] = (size, digest.hexdigest())
                     continue
+                if relative!='index.jsonl' and path.stat().st_size>4096:
+                    raise ValueError('CAS metadata exceeds v1 contract bound')
                 data = _file(folder, path.name)
                 digest = hashlib.sha256(data).hexdigest()
                 if folder == self.root/'references':
@@ -147,7 +189,10 @@ class IndexedStoreMixin:
         seq, head = 0, '0'*64
         self._tail = b''
         old_seen = self._seq == 0
+        bootstrap_open=True
         if path.exists():
+            if path.stat().st_size>self.max_bytes:
+                raise ValueError('CAS journal exceeds storage quota')
             raw = _file(self.root, 'index.jsonl')
             if not raw:
                 raise ValueError('empty CAS index rejected')
@@ -166,7 +211,7 @@ class IndexedStoreMixin:
                         following = json.loads(lines[index+1])
                     except (ValueError, UnicodeError):
                         following = {}
-                    if (following.get('phase') == 'recovery' and
+                    if (isinstance(following,dict) and following.get('phase') == 'recovery' and
                         following.get('digest') == hashlib.sha256(line[:-1]).hexdigest()):
                         damaged = line[:-1]
                         continue
@@ -177,6 +222,12 @@ class IndexedStoreMixin:
                         raise ValueError('corrupted CAS index record')
                     damaged = line[:-1]  # newline added by recovery, original tail preserved
                     continue
+                from .validate_package import _object
+                _object(record, {'seq','previous','phase','path','size','digest','hash'}, 'CAS journal record')
+                if (type(record['seq']) is not int or type(record['size']) is not int or record['size']<0 or
+                    any(not isinstance(record[k],str) or not re.fullmatch('[0-9a-f]{64}',record[k])
+                        for k in ('previous','digest','hash'))):
+                    raise ValueError('invalid CAS journal scalar')
                 digest = record.pop('hash')
                 if (set(record) != {'seq','previous','phase','path','size','digest'} or
                     record['seq'] != seq+1 or record['previous'] != head or
@@ -195,6 +246,12 @@ class IndexedStoreMixin:
                 prior = entries.get(relative)
                 if prior and prior[:2] != value[:2]:
                     raise ValueError('CAS index rebinding rejected')
+                if prior and prior[2]=='commit':
+                    raise ValueError('CAS journal replay or committed-state downgrade')
+                if record['phase']=='intent':bootstrap_open=False
+                if record['phase']=='commit' and prior is None and not bootstrap_open:
+                    raise ValueError('CAS commit lacks a prior intent')
+                if relative=='store.json':bootstrap_open=False
                 if record['phase'] != 'recovery':
                     entries[relative] = value
                 seq, head = record['seq'], digest
@@ -216,6 +273,7 @@ class IndexedStoreMixin:
         raw = (b'\n' if phase == 'recovery' else b'') + _encoded(dict(record, hash=head)) + b'\n'
         self._budget(len(raw))
         path = self.root/'index.jsonl'
+        self._record_write('index.jsonl')
         _safe(path)
         if path.exists() and path.stat().st_nlink != 1:
             raise ValueError('hardlinked CAS index')
@@ -268,6 +326,8 @@ class IndexedStoreMixin:
         raw=b''.join(lines)
         self._budget(len(raw))
         pending=self.root/'staging'/(uuid.uuid4().hex+'.pending')
+        self._record_write(pending.relative_to(self.root).as_posix())
+        self._record_write('index.jsonl')
         with pending.open('xb') as stream:
             stream.write(raw);stream.flush();os.fsync(stream.fileno())
         if _file(pending.parent,pending.name)!=raw:
@@ -284,21 +344,30 @@ class IndexedStoreMixin:
         if not guard.enter_guard():
             raise BlockingIOError('CAS writer busy')
         try:
+            self._expected_writes=set()
             if not hasattr(self, '_watch'):
                 self._transaction_usage = self.usage_bytes()
-            elif not self._ready or self._watch.changed() or self._root_state != self._metadata_state():
-                self._reconcile()
             else:
-                for folder in ('objects', 'references', 'staging'):
-                    _safe(self.root/folder)
+                changed=self._watch.changes()
+                if not self._ready or changed-{'writer.guard'} or self._root_state != self._metadata_state():
+                    self._reconcile()
+                    self._budget(0)
+                else:
+                    for folder in ('objects', 'references', 'staging'):
+                        _safe(self.root/folder)
             yield
+            if hasattr(self,'_watch'):
+                changed=self._watch.changes()
+                unexpected=changed-self._expected_writes-{'writer.guard','objects','references','staging'}
+                if unexpected:
+                    self._reconcile()
+                    self._budget(0)
         except BaseException:
             self._ready = False
             raise
         finally:
             try:
                 if hasattr(self, '_watch'):
-                    self._watch.reset()
                     self._root_state = self._metadata_state()
             except BaseException:
                 self._ready = False
@@ -322,6 +391,7 @@ class IndexedStoreMixin:
         if not hasattr(self, '_watch'):
             return super()._publish(folder, name, data)
         relative = (Path(folder)/name).as_posix()
+        self._record_write(relative)
         digest = hashlib.sha256(data).hexdigest()
         prior = self._entries.get(relative)
         if prior and prior[:2] != (len(data), digest):
@@ -345,3 +415,7 @@ class IndexedStoreMixin:
     def close(self):
         if hasattr(self, '_watch'):
             self._watch.close()
+
+    def _record_write(self, relative):
+        if hasattr(self,'_expected_writes'):
+            self._expected_writes.add(relative)

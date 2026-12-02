@@ -243,3 +243,9 @@ logs/
 !/docs/SF_O11_2_SCALE.md
 !/docs/SF_O11_2_MEASUREMENTS.json
 !/docs/SF_O11_2_VALIDATION.json
+!/tests/test_cas_review.py
+!/tests/test_shared_auth.py
+!/docs/SF_O11_3A_REVIEW.md
+!/docs/SF_O11_3A_MEASUREMENTS.json
+!/docs/SF_O11_3A_VALIDATION.json
+!/docs/SF_O11_3B_PROPOSAL.md

@@ -405,3 +405,41 @@ SF-O11.3 não iniciada: proposta de revisão independente, testes de interrupç�
 energia/notificações, medições reais de tamanho/P95 e eventual canário mínimo,
 somente com autorização específica, invocação fresca e gates atuais preservados.
 SF-O12 não iniciada. Entrega aguarda avaliação.
+
+## SF-O11.3A — Preparação da homologação integrada (02/12/2026)
+
+SF-O11.2 aprovada no âmbito offline. Autorizada a revisão SF-O11.3A a partir de
+`ac0f363`, sem execução nativa, subagentes, MCPs ou paralelismo de trabalhos.
+
+Revisão separada, feita pelo mesmo agente, encontrou e corrigiu perda de sinal
+de alterações externas na saída da guarda, replay/rebaixamento de estado no
+diário, cota não aplicada em leitura após reconciliação e leitura excessiva de
+metadado corrompido. Testes incluem interrupções de processos e da recuperação,
+com preservação de estado ambíguo para revisão, sem desligamento físico.
+
+Ponte autenticada offline usa produtor/política/verificadores e MAC/SQLite de
+`PilotTrust` existentes, em nova namespace. Saídas de sucesso conservam fonte,
+EX5, log, envelope/captura/attestation; snapshots persistem uma vez no CAS.
+Falhas preservam a visão completa nova do produtor. Recibo 1.0 e todos os
+ledgers/âncoras/guardas nativos históricos permanecem inalterados.
+
+Medições usam snapshots históricos do tamanho real (compilador 70.224.264 bytes
+e sete dependências), orçamento explícito de 900 s / 512 MiB e reserva livre
+de 2 GiB, com mediana/P95 e N discriminados. Somente referências crescem até
+1.000 candidatos; não são criadas milhares de cópias do compilador.
+
+Relatório: [SF_O11_3A_REVIEW.md](SF_O11_3A_REVIEW.md).
+SF-O11.3B é apenas [proposta condicionada](SF_O11_3B_PROPOSAL.md), com uma
+compilação fresca, um candidato conhecido e um backtest sequencial oficial,
+sob nova autorização. Namespace nativa e adaptador de gate exigem revisão
+antes do canário; a ponte 3A recusa autoridade nativa. SF-O11.3B e SF-O12 não
+iniciadas. Entrega aguarda avaliação.
+
+Aceitação offline 3A: 121 testes distintos aprovados, 201 arquivos históricos
+conferidos intactos. Ensaio representativo em 323,676 s; 1.000 candidatos/8.000
+referências ocupam 78.120.576 bytes alocados, sem cópias persistentes adicionais
+do compilador. Leitura do compilador com SHA: mediana/P95 57,03/57,86 ms (N=20);
+reconciliação 15,711/16,047 s (N=5). Symlink nativo não pôde ser criado pelo usuário
+Windows; rejeição coberta por mock, com junctions/hardlinks reais. Essa limitação,
+ACL/DPAPI nativos, namespace nova e adaptador de gate permanecem critérios da
+proposta futura; não se declara homologação nativa com base na preparação offline.

@@ -1,0 +1,76 @@
+{
+  "schema_version": "sf-o11-3a-validation-1",
+  "date": "2026-12-02",
+  "source_commit": "ac0f363a4015f9d77f2ab5539c7e7e447c8bf15b",
+  "tests": {
+    "distinct_passed": 121,
+    "new_cases": 27,
+    "regression_cases": 94,
+    "initial_integrated_passed": 117,
+    "initial_integrated_seconds": 23.508,
+    "final_cas_and_scale_passed": 61,
+    "final_cas_and_scale_seconds": 16.675,
+    "final_new_suites_passed": 27,
+    "final_new_suites_seconds": 11.965,
+    "unchanged_compile_regressions_not_repeated": 58,
+    "suite_patterns": [
+      "test_cas_review",
+      "test_shared_auth",
+      "test_content_store",
+      "test_operational_scale",
+      "test_compile_receipt",
+      "test_compile_capture",
+      "test_compile_policy",
+      "test_compile_producer",
+      "test_compile_successor"
+    ]
+  },
+  "historical_files_verified": 201,
+  "historical_anchor": "docs/SF_O11_STORAGE_VALIDATION.json",
+  "controlled_process_exit_cases": [
+    "intent_synced",
+    "object_published_before_commit",
+    "reference_published_before_commit",
+    "committed_before_return",
+    "recovery_before",
+    "recovery_partial_fail_closed",
+    "recovery_after"
+  ],
+  "symlinks": {
+    "native_creation": false,
+    "reason": "Windows symlink privilege unavailable",
+    "validation": "mocked lstat reparse/symlink rejection"
+  },
+  "junctions": "actual Windows junction regression passed",
+  "hardlinks": "actual object and index hardlink rejection passed",
+  "authenticated_bridge": {
+    "mode": "offline_synthetic_only",
+    "legacy_producer_unchanged": true,
+    "legacy_policy_and_receipt_verifiers_unchanged": true,
+    "private_ledger_schema_unchanged": true,
+    "shared_ledger_separate": true,
+    "domain": "sf-o11-authenticated-cas-offline-1",
+    "positive_fixture_invocations": 2,
+    "persistent_distinct_snapshot_objects": 8,
+    "reference_count": 16,
+    "persistent_local_snapshots_per_success": 0,
+    "native_authority_accepted": false,
+    "success_view_removed_only_after_authenticated_readback": true,
+    "failure_view_preserved": true
+  },
+  "representative_elapsed_seconds": 323.6758794000002,
+  "native_compilations": 0,
+  "real_backtests": 0,
+  "physical_shutdowns": 0,
+  "mcps_used": false,
+  "ai_subagents": 0,
+  "blocked_fixtures_touched": false,
+  "pending_native_qualification": [
+    "native issuer namespace cannot reuse already consumed SF-O10 scope",
+    "explicit native gate adapter and pinned verifier preservation",
+    "ACL/DPAPI native compatibility not exercised on real trust store",
+    "native Windows symlink creation unavailable in test user",
+    "power-loss durability not tested or authorized"
+  ],
+  "parallel_test_or_benchmark_jobs": false
+}
