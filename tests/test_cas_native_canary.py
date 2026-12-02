@@ -43,6 +43,15 @@ class NativeCASAdapterTests(unittest.TestCase):
         self.assertEqual(Path(original.__file__).read_bytes(),Path(self.bridge.core.__file__).read_bytes())
         self.assertEqual(self.f.backend.calls,1)
 
+    def test_spec_inputs_are_prepared_and_match_known_manifest_before_native_setup(self):
+        from strategy_factory.cas_native_canary import prepare_canary_package
+        from strategy_factory.prepare_profile import _BINDING
+        output=self.f.root/'fresh_prepared_package'
+        with patch('subprocess.Popen',side_effect=AssertionError('native process')):
+            valid=prepare_canary_package(output)
+        self.assertEqual(valid['manifest_sha256'],_BINDING['manifest_sha256'])
+        self.assertTrue((output/'manifest.json').is_file())
+
     def test_authenticated_gate_accepts_exact_scope_and_preserves_code_one(self):
         plan,tasks=self.bind();b=self.bridge;t=next(iter(tasks.values()))
         profile=b.profile_module.prepare_profile(t['package'],t['receipt'],t['scenario'])

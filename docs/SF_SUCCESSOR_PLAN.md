@@ -443,3 +443,27 @@ reconciliação 15,711/16,047 s (N=5). Symlink nativo não pôde ser criado pelo
 Windows; rejeição coberta por mock, com junctions/hardlinks reais. Essa limitação,
 ACL/DPAPI nativos, namespace nova e adaptador de gate permanecem critérios da
 proposta futura; não se declara homologação nativa com base na preparação offline.
+
+## SF-O11.3B — Autorizada; parada na preparação (02/12/2026)
+
+SF-O11.3A aprovada offline. O usuário autorizou condicionalmente um canário com
+compilação fresca e um backtest, candidato EMA 5/20 conhecido, gates oficiais,
+orçamento 900 s e nova namespace protegida. Adaptador versionado implementado
+sem alterar os arquivos dos verificadores históricos ou o registro de perfis.
+
+126 testes passaram antes da entrada nativa. A preparação verificou ambiente,
+ACL/DPAPI novos e 201 arquivos históricos, mas parou em 4,5 s por erro de caminho
+do adaptador: pasta de especificações usada como pacote preparado, sem manifesto.
+Zero compilações, renovações demo, backtests, reservas de compilação e autorizações
+CAS emitidas. Namespace nova preservada, ledgers vazios, zero processos dedicados
+ativos e nenhuma reserva operacional pendente. Não houve retry ou reset.
+
+Correção realizada apenas offline: preparar e validar o pacote conhecido antes
+de inicializar trust/chaves. 16 testes finais do adaptador passaram; 127 casos
+distintos pertinentes no total. A operação nativa não foi repetida; marcador e
+snapshot do preflight interrompido permanecem íntegros, e não há homologação nativa.
+
+Relatório: [SF_O11_3B_EXECUTION.md](SF_O11_3B_EXECUTION.md). Uma retomada depende
+de avaliação explícita do estado preservado e novo congelamento/aceitação, sem
+contornar a namespace ou os ledgers. Não se propõe encerramento técnico da SF-O11,
+pois os critérios nativos não foram demonstrados. SF-O12 não iniciada.

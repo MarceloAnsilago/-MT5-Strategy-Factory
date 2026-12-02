@@ -29,12 +29,31 @@ from .validate_package import _file
 DOMAIN='sf-o11-3b-cas-canary-1'
 TRUST=Path('C:/Users/User/AppData/Local/MT5StrategyFactory/SFO11CASCanaryV1')
 ARTIFACTS=ROOT/'artifacts/sf_o11_3b_20261202'
-PACKAGE=ROOT/'config/generator/sf_o10_stage3/package_ema_5_20'
+PACKAGE=ARTIFACTS/'package'
 WORKER=ROOT/'runs/sfo11_cas_canary'
 FREE=2*1024**3
 
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def prepare_canary_package(output):
+    """Materialize the known input spec with the official preparer, before keys.
+
+    The config directory is an input specification, not a prepared package.
+    Never use or edit the historical prepared package as new mutable output.
+    """
+    from .prepare import prepare
+    from .validate_package import validate_package
+    from .prepare_profile import _BINDING
+    inputs=ROOT/'config/generator/sf_o10_stage3/package_ema_5_20'
+    scenario=read_artifact(inputs/'scenario.json');scenario.pop('spread',None)
+    prepare(read_artifact(inputs/'spec.json'),scenario,output_root=Path(output),generator_version='1.1.0')
+    valid=validate_package(output)
+    if (valid['candidate']['candidate_id']!=CANDIDATE or valid['manifest_sha256']!=_BINDING['manifest_sha256'] or
+        valid['candidate']['source_sha256']!=_BINDING['source_sha256'] or valid['scenario']!=_BINDING['scenario']):
+        raise PermissionError('prepared package differs from exact known candidate')
+    return valid
 
 
 class CanaryBridge:

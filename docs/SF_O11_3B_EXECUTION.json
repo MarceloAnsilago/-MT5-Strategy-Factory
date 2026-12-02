@@ -1,0 +1,107 @@
+{
+  "schema_version": "sf-o11-3b-execution-1",
+  "date": "2026-12-02",
+  "source_commit": "f38b406f922ca9d1157c8706e81ba03c7124e5ca",
+  "implementation_commit": "b971eac",
+  "status": "stopped_during_preparation_before_compilation",
+  "native_execution_completed": false,
+  "reason": {
+    "error_type": "ValueError",
+    "error": "required artifact missing: manifest.json",
+    "cause": "Adapter selected config input specification directory, not a prepared package",
+    "correction": "Use official prepare and validate exact known manifest before trust initialization",
+    "correction_tested_offline": true,
+    "native_retry": false
+  },
+  "offline_tests": {
+    "before_native": 126,
+    "initial_seconds": 28.933,
+    "after_correction": 16,
+    "after_correction_seconds": 13.014,
+    "distinct_passed": 127
+  },
+  "native_compilations": 0,
+  "backtests": 0,
+  "retries": 0,
+  "demo_renewals": 0,
+  "native_authorizations_issued": 0,
+  "compiler_reservations": 0,
+  "trust_events": 0,
+  "native_preparation": {
+    "new_protected_namespace_initialized": true,
+    "dpapi_roundtrip_reached_and_checked": true,
+    "cas_initialized": true,
+    "cas_bootstrap_completed": false,
+    "cas_objects": 0,
+    "cas_references": 0,
+    "root_preserved_without_reset": true
+  },
+  "phases": [
+    {
+      "name": "preflight_and_preparation",
+      "limit_seconds": 120,
+      "elapsed_seconds": 4.5
+    }
+  ],
+  "global_seconds": 4.5,
+  "storage_at_stop": {
+    "artifacts": {
+      "files": 76,
+      "logical_bytes": 822122,
+      "allocated_file_bytes": 983968
+    },
+    "new_trust": {
+      "files": 5,
+      "logical_bytes": 25239,
+      "allocated_file_bytes": 25256
+    },
+    "cas": {
+      "files": 3,
+      "logical_bytes": 401,
+      "allocated_file_bytes": 416
+    },
+    "free_bytes": 343628423168,
+    "continuous_peak_available": false,
+    "notes": "No compilation view, temporary verification view, seed objects or native outputs were created; only preparation/key/database/configuration streams."
+  },
+  "historical_files_verified": 201,
+  "historical_files_unchanged": true,
+  "operational_reservation_present": false,
+  "worker_namespace_created": false,
+  "original_offline_acceptance_matches_corrected_source": false,
+  "sf_o11_technical_closure_proposed": false,
+  "sf_o12_started": false,
+  "limitations": [
+    "Native compilation/CAS authorization/worker integration has not been homologated.",
+    "No native financial metrics exist for this canary; no comparison or storage saving is claimed.",
+    "Failed preflight and source snapshots are preserved; corrected code does not match original acceptance marker, and the initialized namespace is not automatically reopened."
+  ],
+  "evidence": [
+    {
+      "path": "artifacts\\sf_o11_3b_20261202\\execution_result.json",
+      "sha256": "fc3843e5ed6fffe785b0a52770d7a069692a4f341353b3679c04e72ea0100c3d"
+    },
+    {
+      "path": "artifacts\\sf_o11_3b_20261202\\preparation\\offline_tests.json",
+      "sha256": "48bf22a0f9b405657989e003bea105347f48b6875ed38c703423467ee22c3097"
+    },
+    {
+      "path": "artifacts\\sf_o11_3b_20261202\\preparation\\offline_after_stop.json",
+      "sha256": "a2c6e3d2c782f652f30cf30c17d25b9165b688e9af81369c4941f4c5435d0bfb"
+    },
+    {
+      "path": "artifacts\\sf_o11_3b_20261202\\verifiers\\manifest.json",
+      "sha256": "b99ebcce219f507370a448fa91d4bd1fa5c108743c33c3c6ea3e7e811165be30"
+    },
+    {
+      "path": "artifacts\\sf_o11_3b_20261202\\historical_before.json",
+      "sha256": "73b90dedd7a7127cb8348a17c11e7d367dea87fe6f6c26c22ecbb6b6b6b09683"
+    },
+    {
+      "path": "artifacts\\sf_o11_3b_20261202\\post_stop_audit.json",
+      "sha256": "02d2360724b9b959667e56db4e7bab40882aa0e0e8aade413d3d09fda2ba020a"
+    }
+  ],
+  "dedicated_processes_active": false,
+  "operational_reservations_pending": false
+}

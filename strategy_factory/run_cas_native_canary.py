@@ -13,7 +13,7 @@ import types
 
 from .analysis import read_artifact, write_artifact, compare_runs
 from .batch_manifest import fingerprint
-from .cas_native_canary import CanaryBridge,ARTIFACTS,TRUST,PACKAGE,WORKER,ROOT,DATA,FREE,DOMAIN
+from .cas_native_canary import CanaryBridge,ARTIFACTS,TRUST,PACKAGE,WORKER,ROOT,DATA,FREE,DOMAIN,prepare_canary_package
 from .content_store import _safe
 from .content_store_benchmark import allocated_bytes
 
@@ -141,6 +141,8 @@ def run():
     storage=None
     try:
         with budget.stage('preflight_and_preparation',120):
+            prepared=prepare_canary_package(PACKAGE)
+            write_artifact(ARTIFACTS/'prepared_package.json',prepared)
             bridge.preserve_sources(ARTIFACTS/'verifiers')
             # Read-only native environment inspection before creating trust or
             # invoking MetaEditor. No terminal is opened at this stage.
