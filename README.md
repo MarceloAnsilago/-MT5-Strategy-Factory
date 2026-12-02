@@ -11,6 +11,9 @@ Consulte o [relatório do lote](docs/SF_O10_STAGE3_EXECUTION.md).
 Consolidação posterior: [preparação offline para escala](docs/SF_O10_SCALE_READINESS.md),
 com política opt-in de compilação e reanálise de evidências; produção permanece
 bloqueada para essa política e a SF-O11 não foi iniciada.
+O [piloto do produtor autenticado](docs/SF_O10_PRODUCER_PILOT.md) validou uma
+compilação e a decisão restrita da política; o worker bloqueou antes do backtest
+por falta de margem no orçamento do lote. Não houve retry ou aprovação genérica.
 
 
 ## SF-O09 — Etapa 3D.4: fronteira dedicada restrita (preparação offline)

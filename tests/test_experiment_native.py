@@ -19,7 +19,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 class NativeAdmissionTests(unittest.TestCase):
     def test_three_packages_regenerate_exact_pinned_identities_and_destinations(self):
-        bindings=admitted_bindings()
+        bindings=[b for b in admitted_bindings() if '/SFO10/' in b['compiled_path'].replace('\\','/')]
         self.assertEqual(len(bindings),3)
         with tempfile.TemporaryDirectory() as temp:
             for periods,binding in zip(('5_20','8_21','9_21'),bindings):
@@ -112,6 +112,14 @@ class NativeWorkerTests(unittest.TestCase):
     def test_cancellation_prevents_dispatch(self):
         self.worker.cancel(self.batch)
         with self.assertRaises(BatchBlocked):self.worker.execute(self.batch,self.tasks)
+        self.backend.assert_not_called()
+
+    def test_single_task_without_control_time_headroom_rejected_before_planning(self):
+        plan=deepcopy(self.plan);m=plan['manifest'];m['batch_id']='no-headroom'
+        m['strategies']=m['strategies'][:1];m['runs']=m['runs'][:1];plan['bindings']=plan['bindings'][:1]
+        m['budget'].update(max_strategies=1,max_backtests=1,max_attempts_per_test=1,timeout_batch_seconds=180)
+        with self.assertRaisesRegex(ValueError,'control_time_headroom'):self.worker.plan(plan)
+        self.assertFalse((self.root/'ledger/no-headroom').exists())
         self.backend.assert_not_called()
 
 if __name__=='__main__':unittest.main()

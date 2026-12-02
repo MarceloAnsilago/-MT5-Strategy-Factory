@@ -1,0 +1,261 @@
+{
+  "schema_version": "sf-o10-final-producer-pilot-1",
+  "date": "2026-12-02",
+  "source_commit": "acb1a4693b378ae1787a2ad1318e44cadb8c4b5d",
+  "branch": "sf-o10-offline",
+  "status": "native_compilation_and_pilot_policy_authenticated_backtest_blocked_before_dispatch",
+  "scope": "sf-o10-authenticated-producer-pilot-1",
+  "trust_model": {
+    "trusted_base": [
+      "Reviewed host Python producer and verifier",
+      "Windows identity/ACL/DPAPI and OS process observations",
+      "Pinned Authenticode-valid MetaEditor6363 and observed unchanged dependencies",
+      "Existing native worker, ledger, installation guard and executor"
+    ],
+    "candidate_model": "Generator-validated MQL source/package are data; no candidate host Python is executed",
+    "key_protection": "Random HMAC-SHA256 key protected with Windows DPAPI user scope; independent local trust directory with only current Windows user and SYSTEM FullControl; no secret in candidate directory or Git",
+    "independent_ledger": "SQLite FULL with exclusive scope reservation, authenticated issued payload, fixed one-run binding and unique dispatch consumption",
+    "limitations": [
+      "Not remote or hardware attestation; no protection against same-user arbitrary code execution, administrators/kernel compromise, stolen Windows identity, malicious trusted producer or compiler exploits.",
+      "Attestation is verified against independent local ledger and keyed MAC, not hashes/timestamps alone.",
+      "Candidate-side capture/attestation rehash cannot replace independent payload; source/binary/receipt hashes are rechecked before admission.",
+      "Historical verification depends on preserving protected trust store and reviewed code/policy snapshots. Code drift blocks admission; no silent key or ledger reset."
+    ]
+  },
+  "producer": {
+    "native_compilations": 1,
+    "retries": 0,
+    "candidate_id": "g1_7c8b8c987b584dbb",
+    "invocation_id": "90a3cf9d481146f39ca0e1745939d404",
+    "compiler": {
+      "build": 6363,
+      "name": "MetaEditor Factory",
+      "sha256": "903471761004f637ff0b884aeb77edbe8aeceeaa4ea6782cf2d625e8ca183a05",
+      "version": "5.0.0.6363"
+    },
+    "dependency_hashes_match_stage3_baseline": true,
+    "exclusive_directory": true,
+    "log_absent_before": true,
+    "EX5_absent_before": true,
+    "process": {
+      "command_sha256": "f368414478127900542f475c63ba5b09b1d2837160ac50a02e28d9a50f187009",
+      "exit_code": 1,
+      "pid": 13208,
+      "terminated": true
+    },
+    "log_complete": true,
+    "log_size_bytes": 7238,
+    "errors": 0,
+    "warnings": 0,
+    "receipt_sha256": "1482f2008193b8d77194e568acc641dca033f07f261ebeff0f1f16fc13abb1dc",
+    "ex5_sha256": "b22d310bd1eaf3cc9a65084e5ce31c0fdfa4800663fb4bd287358b85abf92f80",
+    "source_sha256": "1d2c22a8232b4fcd245c73fd0c1ea49fee2d2b635a1807f6d69a6b0b51564c67",
+    "anchor_payload_sha256": "6fbd95ac61fc22ba5eaeca0c172ee301e93fb4d957a273b15310962024f45c87",
+    "authenticated": true,
+    "code_scope": {
+      "policy_code_sha256": "25c93039a84872a7be464c8fc450801d7bc7d092dda3e686bf61424655f75ddb",
+      "policy_sha256": "4ce6fa1f598f32d1a3dca88dd8382a7d236fa6dd5cb1be573de521e544b582e4",
+      "policy_version": "sf-o10-code1-offline-1",
+      "producer_code_sha256": "c189cfe5e6597672bca93e2e7783ed152082b691aa7f3758ff95b7653a12a644"
+    },
+    "files_verified": 14
+  },
+  "policy": {
+    "original_exit_code": 1,
+    "original_receipt_classification": "review_required",
+    "offline_assessment": "eligible_offline",
+    "authenticated_pilot_admission": true,
+    "decision": "accept_authenticated_pilot_policy",
+    "generic_production_approved": false,
+    "manual_review_path_preserved": true,
+    "scope_bound": true,
+    "profile_bound": true,
+    "run_bound": true
+  },
+  "pilot": {
+    "authorized_backtests_maximum": 1,
+    "native_backtests_started": 0,
+    "worker": "NativeExperimentWorker.execute",
+    "executor": "RestrictedSFO09Executor.run_restricted",
+    "worker_result": {
+      "completed": false,
+      "error_type": "BatchBlocked",
+      "error": "native batch timeout envelope exhausted",
+      "state": {
+        "batch_id": "sfo10-authenticated-producer-pilot",
+        "cancel_requested": false,
+        "error_type": "BatchBlocked",
+        "experiment_sha256": "53ae98339a085a149f6701375189e822f33a177869b5f23f2040367ea995f53a",
+        "live_execution_enabled": true,
+        "manifest_sha256": "6ae5657cf554f51ee8b6d9f8365865eb7d73b3c67af16f0f71fb53be8d2ae98c",
+        "mode": "native",
+        "runs": {
+          "ema-5-20-pilot": {
+            "attempts": [],
+            "status": "pending"
+          }
+        },
+        "simulation_seconds_used": 0,
+        "status": "blocked",
+        "warnings": [
+          "live_batch_execution_disabled",
+          "manifest_hash_does_not_verify_runtime_ea_history_or_costs",
+          "artifact_quota_excludes_control_database_and_mt5_cache"
+        ]
+      },
+      "elapsed_seconds": 0.5
+    },
+    "bound_run_id": "local_1dbc756cb231453db38e1878c96f97c1",
+    "backtest_dispatch_consumed": 0,
+    "task_attempts": 0,
+    "stop_reason": "native batch timeout envelope exhausted",
+    "cause": "Pilot manifest used batch timeout180 equal to task timeout180. Pre-dispatch control elapsed0.5 plus worst-case task180 exceeds batch180.",
+    "remediation": "Added early plan validation native_batch_requires_control_time_headroom; no ledger reset, rebind, retry or second execution performed.",
+    "reauthorization_required": "Before any future readmission of this authenticated compilation, review an auditable successor binding and a manifest with control-time headroom. Do not rewrite blocked pilot history."
+  },
+  "financial": {
+    "new_observed_run": false,
+    "trades": null,
+    "orders": null,
+    "deals": null,
+    "net_profit": null,
+    "return_percent": null,
+    "profit_factor": null,
+    "drawdown": null,
+    "reconciliation": "not_evaluated_no_new_backtest",
+    "comparability": "not_evaluated_no_new_backtest",
+    "available_additional_evidence": "Runtime preflight confirms demo/terminal identity and hashes. Available source cache fingerprint recorded, not authenticated consumed history.",
+    "debt": [
+      "Actual consumed history fingerprint still unavailable through current sealed capture.",
+      "Effective Tester flags/delay, cost models, absence of remote agents and independent monetary/equity/margin/position references remain incomplete.",
+      "No extra diagnostic compilation or unbounded investigation was attempted."
+    ]
+  },
+  "tests": {
+    "integrated": {
+      "patterns": [
+        "test_compile_producer.py",
+        "test_compile_policy.py",
+        "test_prepare_profile.py",
+        "test_dedicated_sfo09.py",
+        "test_experiment_native.py",
+        "test_results_sfo09.py",
+        "test_capture_sfo09.py"
+      ],
+      "tests_run": 83,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true,
+      "seconds": 13.561999999999898
+    },
+    "producer_final": {
+      "tests_run": 12,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "seconds": 2.021
+    },
+    "final": {
+      "patterns": [
+        "test_experiment_native.py",
+        "test_compile_producer.py"
+      ],
+      "tests_run": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true,
+      "seconds": 2.219000000000051
+    },
+    "distinct_cases_passed": 86,
+    "note": "83 integrated cases; final suites20 replace earlier producer10/worker7 and add3 cases. Other66 valid cases not repeated."
+  },
+  "environment": {
+    "reservation_exists": false,
+    "active_dedicated_processes": 0,
+    "MetaEditor_exit_code": 1,
+    "demo_refresh": {
+      "purpose": "demo_refresh_only",
+      "pid": 20504,
+      "EA_disabled": true,
+      "tester_started": false,
+      "normal_close_requested": true,
+      "exit_code": 0,
+      "busy_final": false,
+      "demo_fresh": true,
+      "elapsed_seconds": 11.405999999999949
+    },
+    "MCP_enabled": false,
+    "MCP_used": false,
+    "subagents_used": false,
+    "parallelism": false,
+    "real_trading": false,
+    "Rico_accessed": false,
+    "GeraSet_Uni_modified": false,
+    "protected_historical_files_verified": 150,
+    "historical_files_changed": 0,
+    "reservations_recovered": 0
+  },
+  "technical_debt": [
+    "End-to-end backtest consumption of authenticated decision remains unqualified because time-envelope gate stopped before dispatch.",
+    "Successor readmission must retain authenticated compile anchor and blocked pilot record, with explicit one-attempt authorization and control overhead margin.",
+    "No production signing service or separate Windows principal boundary implemented; local-user trust model only.",
+    "Preserve archived verifier/producer/policy code hashes for long-term historical verification without granting new execution.",
+    "Shared immutable content storage, compiler/dependency dedup, gradual limit growth, automatic demo renewal and efficient comparison grouping are roadmap-only."
+  ],
+  "closure_recommendation": "Do not declare full SF-O10 closure yet: native compile producer and pilot-scoped policy passed; execute a separately authorized readmission canary without recompiling before end-to-end closure.",
+  "SF_O11": {
+    "started": false,
+    "approved_scope": false,
+    "proposed_backlog": [
+      "Versioned immutable content-addressed storage",
+      "Safe compiler/dependency snapshot deduplication",
+      "Gradual candidate/task limits with budget acceptance",
+      "Automatic demo evidence renewal without freshness extension",
+      "Efficient context grouping and bounded result comparisons"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "artifacts/sf_o10_producer_pilot_20261202/native_intent.json",
+      "sha256": "03605af163c8731680c16d502f3ae27d107f2bd8bf3bceee7a6b5edfa4e0acb4"
+    },
+    {
+      "path": "artifacts/sf_o10_producer_pilot_20261202/native_compilation.json",
+      "sha256": "6945d3174a9a02d4a8cc3df47dcaf7861182c5479244f92f59229a39ae44d0bb"
+    },
+    {
+      "path": "artifacts/sf_o10_producer_pilot_20261202/authenticated_admission.json",
+      "sha256": "1cedf2abed4edabce2fe78f1b32c2761289f34258759e2e9eca5fa41b4781f12"
+    },
+    {
+      "path": "artifacts/sf_o10_producer_pilot_20261202/worker_intent.json",
+      "sha256": "65e9c67e2fad5d9ec24e32454364c610b5ff46ef8bb25418428afd3808d0cfe9"
+    },
+    {
+      "path": "artifacts/sf_o10_producer_pilot_20261202/worker_result.json",
+      "sha256": "1d8c656d560d9bc6deb66f95a8294bed68bc2153893627e14a17a80ed2131785"
+    },
+    {
+      "path": "artifacts/sf_o10_producer_pilot_20261202/trust_final_status.json",
+      "sha256": "2bdd6178dfec9d5e1c48d23e632c1baaec4e68ef66416d8893613019d6f02c7d"
+    },
+    {
+      "path": "artifacts/sf_o10_producer_pilot_20261202/compilation_inventory.json",
+      "sha256": "427f0a0ef30da0309a2a344c17a2d6c34cedab6a679a3ac6c4f7e9b5ad8e0062"
+    },
+    {
+      "path": "artifacts/sf_o10_producer_pilot_20261202/offline_tests.json",
+      "sha256": "f68406ae985744a743d5682532f67ba1bedb95d44201a2acab9cc4c6b24b0bab"
+    },
+    {
+      "path": "artifacts/sf_o10_producer_pilot_20261202/final_tests.json",
+      "sha256": "2364ab281becef2db02a9a5a883c5aa95713e8b332509cea93d1530fa3be64b1"
+    },
+    {
+      "path": "artifacts/sf_o10_producer_pilot_20261202/protected_before.json",
+      "sha256": "4e70817ffecfbbed7bed1d033783cc7b24c20246988c07ebacacc3f3be80be1a"
+    }
+  ]
+}

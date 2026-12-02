@@ -72,6 +72,7 @@ esta atualização não ativa o supervisor, MCP, novas instalações ou execuç�
 | SF-O10.2 (offline concluída) | Atribuição financeira, comparabilidade e contratos de chamada nativa com mocks | Vínculos de conteúdo e fontes reprocessadas, exclusões explícitas e guardas preservadas; admissão/procedência nativa dos novos candidatos pendentes |
 | SF-O10.3 (primeiro lote nativo executado) | Três perfis EMA pelo worker sequencial e executor dedicado | 3/3 concluídas, uma tentativa cada; capturas seladas verificadas, ressalvas financeiras preservadas; próxima fase aguarda avaliação |
 | SF-O10 consolidação (offline concluída) | Política determinística opt-in de compilação, correções de mapeamento e projeção de escala | Sem produção automática, sem backtests adicionais; homologação de procedência e limites depende de avaliação e novo escopo |
+| SF-O10 produtor/política (piloto parcial) | Produtor nativo com âncora independente, decisão autenticada e vínculo único ao worker | 1 compilação validada; 0 backtests, bloqueio pré-despacho por orçamento sem folga; fechamento integral aguarda avaliação/readmissão autorizada |
 
 Componentes a reutilizar: `research/candidate_catalog.py` (geração/IDs),
 `batch_manifest.py` (manifesto/cotas/deduplicação), `batch_control.py` (ledger, worker
@@ -290,3 +291,45 @@ mediante novo escopo explícito, homologar o produtor de evidência/âncora da p
 e um canário sequencial, medindo custos e ampliando limites gradualmente somente
 após aceitação. Não habilitar produção a partir de hashes/flags autodeclarados,
 não inferir dados financeiros ausentes e não iniciar a SF-O11 nesta consolidação.
+
+## SF-O10 — Homologação do produtor e piloto restrito (02/12/2026)
+
+Consolidação offline aprovada pelo usuário. `compile_producer` implementa diretório
+exclusivo, snapshots antes/depois, uma invocação, log completo, recibo existente e
+avaliação determinística. A autenticação usa MAC com chave DPAPI em raiz fora do
+workspace, ACL atual usuário/SYSTEM e ledger FULL independente do candidato.
+O modelo confia no usuário Windows, produtor revisado, SO e compilador pinado;
+não cobre execução arbitrária sob o mesmo usuário ou comprometimento administrativo.
+
+Uma compilação nativa EMA 5/20 com MetaEditor 6363 concluiu com zero erros/avisos,
+código 1 e `review_required` preservados. Captura autenticada e política aceitas
+somente para o piloto, fixando candidato/manifesto/recibo/EX5, hashes do produtor e
+da política e run ID. A revisão manual permanece; produção genérica não foi habilitada.
+
+O worker oficial foi chamado uma vez. O manifesto do piloto alocou 180 s para o
+lote, iguais ao teto individual; 0,5 s de controle tornaram insuficiente o envelope
+restante. Parada antes da reserva/despacho: zero backtests e zero tentativas.
+Não houve retry, reset de ledger ou troca do manifesto vinculado. A validação de
+planejamento agora rejeita lote sem folga antes de persistir o plano.
+
+86 casos distintos passaram. O produtor/política foram qualificados no escopo da
+compilação autenticada; a execução ponta a ponta da decisão automatizada ainda
+não foi demonstrada por backtest. Recomenda-se **não declarar encerramento integral
+da SF-O10** antes de avaliar uma readmissão auditada da compilação preservada,
+com novo vínculo explicitamente autorizado e folga de controle, sem recompilar.
+Não há reserva operativa ou processo dedicado ativo. Relatório:
+[SF_O10_PRODUCER_PILOT.md](SF_O10_PRODUCER_PILOT.md).
+
+### Backlog proposto para SF-O11 — não iniciada nem aprovada
+
+O roadmap anterior não definia um escopo fechado da SF-O11. Os itens abaixo
+registram a proposta solicitada para avaliação futura; não autorizam implementação
+ou execução e não dispensam as pendências da SF-O10:
+
+- Armazenamento imutável compartilhado por conteúdo, com contratos versionados.
+- Deduplicação segura dos snapshots de compilador/dependências, sem reutilização
+  indevida de EX5/logs ou redirecionamentos silenciosos no recibo 1.0.
+- Ampliação gradual dos limites de candidatos/tarefas, com cotas e aceitação medidas.
+- Renovação automatizada da evidência demo preservando identidade, TTL e guardas.
+- Agrupamento eficiente por contexto e comparação com saída limitada, mantendo
+  exclusões e ressalvas financeiras; evidências ainda ausentes permanecem dívida.

@@ -51,6 +51,8 @@ class NativeExperimentWorker(BatchController):
                 b['max_attempts_per_test'] != 1 or b['timeout_per_test_seconds'] > 180 or
                 b['timeout_batch_seconds'] > 540):
             raise ValueError('SF-O10 first native batch limits exceeded')
+        if b['timeout_batch_seconds'] <= b['timeout_per_test_seconds']:
+            raise ValueError('native_batch_requires_control_time_headroom')
         key = plan['manifest']['batch_id']
         with self._worker(key):
             state = self._plan(plan['manifest'])
@@ -122,6 +124,9 @@ class NativeExperimentWorker(BatchController):
                         task['attempts'].append(dict(attempt=1,status='executing',native_run_id=call['run_id'],
                             identity=task_identity(plan,key),simulation_only=False))
                         self._save(db,batch_id,state); active=key
+                    if (call.get('review_decision') or {}).get('decision')=='accept_authenticated_pilot_policy':
+                        from ..compile_producer import verify_pilot_review
+                        verify_pilot_review(call['profile'],call['run_id'],call['review_decision'],consume=True)
                     backend = NativeSFO09Backend(**{k:v for k,v in call.items() if k not in ('timeout','state_root')})
                     directory = RestrictedSFO09Executor(backend).run_restricted(**call)
                     record = collect_sfo09(directory,package=call['package'],receipt=call['receipt'])

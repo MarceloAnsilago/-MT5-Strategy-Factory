@@ -39,7 +39,12 @@ def native_expert(profile):
             expected = DATA / ('MQL5/Experts/MT5StrategyFactory/SFO10/Compile_' +
                 binding['candidate_id'] + '_001') / profile['ex5']['path']
             if path != expected:
-                raise ValueError('profile admission destination changed')
+                import re
+                pilot_root=DATA/'MQL5/Experts/MT5StrategyFactory/SFO10Pilot'
+                if (binding['candidate_id']!='g1_7c8b8c987b584dbb' or path.parent.parent!=pilot_root or
+                        not re.fullmatch('Compile_[0-9a-f]{32}',path.parent.name) or
+                        path.name!=profile['ex5']['path']):
+                    raise ValueError('profile admission destination changed')
             return path
     return DATA / 'MQL5/Experts/MT5StrategyFactory/SFO09/Compile_g1_7c8b8c987b584dbb_001/MT5SF_G_7c8b8c987b584dbb.ex5'
 

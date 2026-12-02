@@ -227,3 +227,7 @@ logs/
 !/tests/test_native_traceability.py
 !/docs/SF_O10_SCALE_READINESS.md
 !/docs/SF_O10_SCALE_READINESS.json
+!/tests/test_compile_producer.py
+!/config/batches/sf_o10.authenticated_pilot.json
+!/docs/SF_O10_PRODUCER_PILOT.md
+!/docs/SF_O10_PRODUCER_PILOT.json

@@ -47,7 +47,11 @@ def validate_launch_gate(profile, *, package, receipt, scenario, run_id,
         raise ValueError('profile_artifacts_or_attempt_scope_changed')
     if review_decision != dict(receipt_sha256=expected['receipt_sha256'], exit_code=1,
                                decision='accept_this_receipt_divergence'):
-        raise PermissionError('compilation_receipt_still_pending_explicit_review')
+        if isinstance(review_decision,dict) and review_decision.get('decision')=='accept_authenticated_pilot_policy':
+            from .compile_producer import verify_pilot_review
+            verify_pilot_review(expected,run_id,review_decision)
+        else:
+            raise PermissionError('compilation_receipt_still_pending_explicit_review')
     if scenario_confirmation != dict(confirmed=True, scenario=expected['scenario']):
         raise PermissionError('dedicated_scenario_confirmation_required')
     return expected
