@@ -249,3 +249,6 @@ logs/
 !/docs/SF_O11_3A_MEASUREMENTS.json
 !/docs/SF_O11_3A_VALIDATION.json
 !/docs/SF_O11_3B_PROPOSAL.md
+!/tests/test_cas_native_canary.py
+!/docs/SF_O11_3B_EXECUTION.md
+!/docs/SF_O11_3B_EXECUTION.json
