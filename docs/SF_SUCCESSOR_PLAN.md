@@ -363,3 +363,22 @@ registradas acima permanecem não bloqueantes para este encerramento limitado.
 Não há autorização genérica de produção nem mais backtests neste escopo.
 SF-O11 não iniciada: seu backlog proposto acima depende de nova avaliação e
 planejamento explícito antes de qualquer implementação ou execução.
+
+## SF-O11.1 — Armazenamento inteligente (02/12/2026)
+
+O usuário autorizou exclusivamente a Etapa 1 em `sf-o11-offline`, a partir de
+`ab59d7290c7fdca8944582d564188ba1c2c1e513`. Esta atualização sucede o backlog
+proposto acima, preservando o encerramento técnico e as ressalvas da SF-O10.
+
+Implementado CAS SHA-256 local opt-in com objetos imutáveis pela API, staging e
+rename, guarda do SO reutilizada, integridade, cotas e vínculos versionados por
+candidato/compilação. Somente snapshots de compilador/dependências; nenhum
+recibo 1.0, gate, produtor, ledger ou âncora histórica foi modificado. Não há
+migração/exclusão ou deduplicação retroativa. Integração nativa permanece desativada.
+
+Arquitetura, APIs, medição física para 32/100/1.000 candidatos sintéticos,
+regressões, ressalvas de desempenho e critérios futuros estão em
+[SF_O11_STORAGE.md](SF_O11_STORAGE.md). Economia de armazenamento sintética não
+homologa execução massiva. Limites nativos e resultados financeiros permanecem
+inalterados. SF-O11.2 é apenas proposta: índice incremental auditável e estudo
+offline de novo contrato explícito, mediante avaliação e nova autorização.

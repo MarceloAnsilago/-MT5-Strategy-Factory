@@ -235,3 +235,7 @@ logs/
 !/config/batches/sf_o10.final_canary.json
 !/docs/SF_O10_FINAL_CANARY.md
 !/docs/SF_O10_FINAL_CANARY.json
+!/tests/test_content_store.py
+!/docs/SF_O11_STORAGE.md
+!/docs/SF_O11_STORAGE_MEASUREMENTS.json
+!/docs/SF_O11_STORAGE_VALIDATION.json

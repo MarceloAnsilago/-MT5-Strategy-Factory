@@ -1,0 +1,76 @@
+{
+  "schema_version": "sf-o11-storage-measurement-1",
+  "synthetic": true,
+  "native_homologation": false,
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9",
+  "fixture_bytes": {
+    "compiler": 262144,
+    "dependency": 16384
+  },
+  "results": [
+    {
+      "candidates": 32,
+      "baseline": {
+        "files": 64,
+        "logical_bytes": 8912896,
+        "allocated_file_bytes": 8912896
+      },
+      "cas": {
+        "files": 68,
+        "logical_bytes": 294698,
+        "allocated_file_bytes": 295040
+      },
+      "allocated_saving_percent": 96.68974034926471,
+      "baseline_write_seconds": 0.0649721999999997,
+      "baseline_read_seconds": 0.23618809999999257,
+      "cas_write_seconds": 1.1514455000000225,
+      "cas_verified_read_seconds": 0.9565677000000505
+    },
+    {
+      "candidates": 100,
+      "baseline": {
+        "files": 200,
+        "logical_bytes": 27852800,
+        "allocated_file_bytes": 27852800
+      },
+      "cas": {
+        "files": 204,
+        "logical_bytes": 328902,
+        "allocated_file_bytes": 329856
+      },
+      "allocated_saving_percent": 98.81571691176471,
+      "baseline_write_seconds": 0.1935786999999891,
+      "baseline_read_seconds": 0.6871603000000164,
+      "cas_write_seconds": 4.14368589999998,
+      "cas_verified_read_seconds": 4.1576102999999875
+    },
+    {
+      "candidates": 1000,
+      "baseline": {
+        "files": 2000,
+        "logical_bytes": 278528000,
+        "allocated_file_bytes": 278528000
+      },
+      "cas": {
+        "files": 2004,
+        "logical_bytes": 785202,
+        "allocated_file_bytes": 790656
+      },
+      "allocated_saving_percent": 99.71613051470588,
+      "baseline_write_seconds": 2.0737955999999826,
+      "baseline_read_seconds": 6.943917099999965,
+      "cas_write_seconds": 131.63752769999996,
+      "cas_verified_read_seconds": 226.2840099
+    }
+  ],
+  "allocation_method": "GetFileInformationByHandleEx/FileStandardInfo.AllocationSize",
+  "limitations": [
+    "warm cache; one sequential sample per size",
+    "allocation includes file streams; excludes directory/MFT metadata",
+    "baseline read compares bytes; CAS read also verifies binding and SHA-256",
+    "scaled synthetic snapshots; no EX5, logs or native workload"
+  ],
+  "date": "2026-12-02",
+  "measurement_revision_note": "Measured during development before the final explicit directory-identity check, existing-object size precheck, and foreign-root pre-guard validation. Final storage tests passed after these hardenings; timing is observational, not a certified benchmark of the final commit."
+}
