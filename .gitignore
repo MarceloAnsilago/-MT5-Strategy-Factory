@@ -221,3 +221,5 @@ logs/
 /docs/*
 !/docs/SF_O10_STAGE3_INSPECTION.json
 !/docs/SF_O10_STAGE3.md
+!/docs/SF_O10_STAGE3_EXECUTION.md
+!/docs/SF_O10_STAGE3_EXECUTION.json

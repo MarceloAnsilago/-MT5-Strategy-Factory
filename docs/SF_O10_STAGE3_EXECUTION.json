@@ -1,0 +1,817 @@
+{
+  "schema_version": "sf-o10-stage3-native-execution-1",
+  "stage": "SF-O10.3",
+  "recorded_at_utc": "2026-12-02T13:36:53.085301+00:00",
+  "source_commit": "8ec6d988301794e8a9171321967ffa80fe6ec120",
+  "branch": "sf-o10-offline",
+  "status": "first_native_batch_completed_with_financial_source_qualifications",
+  "batch_id": "sfo10-stage3-first-native",
+  "manifest_sha256": "3eb5ba833252f4acc3c83ff5f1189fc24f223cb1d87f46b5a2127c3a4ddae6d8",
+  "scenario": {
+    "symbol": "EURUSD",
+    "timeframe": "M5",
+    "from_date": "2023-11-01",
+    "to_date": "2023-11-02",
+    "model": "m1 ohlc",
+    "deposit": 10000,
+    "currency": "USD",
+    "leverage": 1,
+    "execution_delay": 0
+  },
+  "limits": {
+    "max_strategies": 3,
+    "max_backtests": 3,
+    "timeout_per_test_seconds": 180,
+    "timeout_batch_seconds": 540,
+    "max_attempts_per_test": 1,
+    "max_concurrency": 1,
+    "max_artifact_bytes": 201326592,
+    "max_run_artifact_bytes": 67108864,
+    "min_free_disk_bytes": 1073741824
+  },
+  "receipt_decisions": {
+    "authorization_source": "Explicit user instruction SF-O10 Etapa 3 Execução integrada do lote nativo",
+    "recorded_at_utc": "2026-12-02T13:31:07.660875+00:00",
+    "decisions": [
+      {
+        "task": "ema-5-20",
+        "receipt_sha256": "a6cea4c7bdc3ab89c1a399671520340c21c06c78da82adeae76a8b4aa65917ec",
+        "exit_code": 1,
+        "decision": "accept_this_receipt_divergence"
+      },
+      {
+        "task": "ema-8-21",
+        "receipt_sha256": "f807fdc84765ced02a3ae8369653d673fefa31eb10ac0386eb181ed23a859cae",
+        "exit_code": 1,
+        "decision": "accept_this_receipt_divergence"
+      },
+      {
+        "task": "ema-9-21",
+        "receipt_sha256": "c1369a4245e5610121e4d89bb05ee88a41b08a49beb3183ec1b0168670b73c15",
+        "exit_code": 1,
+        "decision": "accept_this_receipt_divergence"
+      }
+    ]
+  },
+  "counts": {
+    "planned": 3,
+    "dispatches_reserved": 3,
+    "backtests_started": 3,
+    "completed": 3,
+    "failed": 0,
+    "pending": 0,
+    "retries": 0,
+    "remaining_authorized_backtests": 0,
+    "formally_financially_comparable": 0
+  },
+  "worker": {
+    "component": "NativeExperimentWorker.execute",
+    "executor": "RestrictedSFO09Executor.run_restricted",
+    "backend": "NativeSFO09Backend",
+    "elapsed_seconds": 39.125,
+    "ledger_status": "completed",
+    "all_sealed_captures_recollected_and_ledger_associations_verified": true,
+    "all_process_exit_codes_zero": true
+  },
+  "rows": [
+    {
+      "task": "ema-5-20",
+      "candidate_id": "g1_7c8b8c987b584dbb",
+      "ema": "5/20",
+      "native_run_id": "local_b6233b9fc01f2aefe07beec256fc4baa",
+      "operational_status": "completed",
+      "attempts": 1,
+      "process_exit_code": 0,
+      "metrics": {
+        "net_profit": 1.5,
+        "profit_factor": 1.3,
+        "balance_drawdown_absolute": 1.03,
+        "balance_drawdown_relative": 0.03,
+        "equity_drawdown_absolute": 1.83,
+        "equity_drawdown_relative": 0.05,
+        "trades": 11,
+        "win_rate": 63.64,
+        "expected_payoff": 0.14,
+        "initial_balance": 10000.0,
+        "final_balance": 10001.5,
+        "gross_profit": 6.5,
+        "gross_loss": -5.0,
+        "deals": 22,
+        "orders": 22,
+        "positions": null,
+        "winning_trades": 7,
+        "losing_trades": 4,
+        "history_quality": 100.0
+      },
+      "return_percent": 0.015,
+      "additional_metrics": {
+        "balance_drawdown_maximal": {
+          "value": 2.98,
+          "unit": "account_currency",
+          "raw": "2.98 (0.03%)",
+          "percent": 0.03
+        },
+        "equity_drawdown_maximal": {
+          "value": 4.7,
+          "unit": "account_currency",
+          "raw": "4.70 (0.05%)",
+          "percent": 0.05
+        },
+        "margin_level": {
+          "value": 945.38,
+          "unit": "percent",
+          "raw": "945.38%"
+        }
+      },
+      "costs": {
+        "commission": 0.0,
+        "swap": 0.0
+      },
+      "other_costs": null,
+      "financial_reconciliation": "inconclusive",
+      "check_counts": {
+        "match": 23,
+        "unavailable": 29
+      },
+      "financially_validated": false,
+      "history": {
+        "status": "complete",
+        "issues": [],
+        "statistics": {
+          "orders": 22,
+          "final_balance": 10001.5
+        },
+        "market_deals": 22,
+        "funding_records": 1,
+        "cash_flows": 10000.0,
+        "market_totals": {
+          "commission": 0.0,
+          "swap": 0.0,
+          "profit": 1.5
+        },
+        "all_record_costs": {
+          "commission": 0.0,
+          "swap": 0.0
+        },
+        "native_totals_row": {
+          "commission": 0.0,
+          "swap": 0.0,
+          "profit": 1.5,
+          "final_balance": 10001.5
+        },
+        "last_deal_balance": 10001.5,
+        "maximum_balance_flow_residual": 0.0,
+        "all_market_orders_linked": true,
+        "other_costs": null,
+        "position_count": null,
+        "count_semantics": "Orders are unique explicit order rows; market deals exclude funding. Trades and positions are never inferred."
+      },
+      "attempt_sha256": "cc27911515251098e0f837aaf164107aea485ece0db4999e04f0a990c1172888",
+      "receipt_sha256": "a6cea4c7bdc3ab89c1a399671520340c21c06c78da82adeae76a8b4aa65917ec",
+      "ex5_sha256": "539f763fc93183e54d8274fe26388ad2f86bf7f9bbc9f3b73bb6432195dd8f76",
+      "formally_comparable": false,
+      "exclusion_reasons": [
+        "effective_agents_not_fully_confirmed",
+        "effective_configuration_or_history_or_costs_unverified",
+        "missing_context:agents",
+        "missing_context:costs_fingerprint",
+        "missing_context:history_fingerprint",
+        "missing_context:terminal_build",
+        "partial_or_unreconciled_evidence",
+        "unverified_effective_context:configuration_sha256",
+        "unverified_effective_context:content_sha256",
+        "unverified_effective_context:currency",
+        "unverified_effective_context:terminal_build"
+      ]
+    },
+    {
+      "task": "ema-8-21",
+      "candidate_id": "g1_3921eca6715ddfb7",
+      "ema": "8/21",
+      "native_run_id": "local_6459b20693a299990e08a851b092d0e0",
+      "operational_status": "completed",
+      "attempts": 1,
+      "process_exit_code": 0,
+      "metrics": {
+        "net_profit": 0.08,
+        "profit_factor": 1.02,
+        "balance_drawdown_absolute": 2.45,
+        "balance_drawdown_relative": 0.03,
+        "equity_drawdown_absolute": 3.25,
+        "equity_drawdown_relative": 0.05,
+        "trades": 11,
+        "win_rate": 63.64,
+        "expected_payoff": 0.01,
+        "initial_balance": 10000.0,
+        "final_balance": 10000.08,
+        "gross_profit": 4.94,
+        "gross_loss": -4.86,
+        "deals": 22,
+        "orders": 22,
+        "positions": null,
+        "winning_trades": 7,
+        "losing_trades": 4,
+        "history_quality": 100.0
+      },
+      "return_percent": 0.0008,
+      "additional_metrics": {
+        "balance_drawdown_maximal": {
+          "value": 3.28,
+          "unit": "account_currency",
+          "raw": "3.28 (0.03%)",
+          "percent": 0.03
+        },
+        "equity_drawdown_maximal": {
+          "value": 4.64,
+          "unit": "account_currency",
+          "raw": "4.64 (0.05%)",
+          "percent": 0.05
+        },
+        "margin_level": {
+          "value": 945.4,
+          "unit": "percent",
+          "raw": "945.40%"
+        }
+      },
+      "costs": {
+        "commission": 0.0,
+        "swap": 0.0
+      },
+      "other_costs": null,
+      "financial_reconciliation": "inconclusive",
+      "check_counts": {
+        "match": 23,
+        "unavailable": 29
+      },
+      "financially_validated": false,
+      "history": {
+        "status": "complete",
+        "issues": [],
+        "statistics": {
+          "orders": 22,
+          "final_balance": 10000.08
+        },
+        "market_deals": 22,
+        "funding_records": 1,
+        "cash_flows": 10000.0,
+        "market_totals": {
+          "commission": 0.0,
+          "swap": 0.0,
+          "profit": 0.08
+        },
+        "all_record_costs": {
+          "commission": 0.0,
+          "swap": 0.0
+        },
+        "native_totals_row": {
+          "commission": 0.0,
+          "swap": 0.0,
+          "profit": 0.08,
+          "final_balance": 10000.08
+        },
+        "last_deal_balance": 10000.08,
+        "maximum_balance_flow_residual": 0.0,
+        "all_market_orders_linked": true,
+        "other_costs": null,
+        "position_count": null,
+        "count_semantics": "Orders are unique explicit order rows; market deals exclude funding. Trades and positions are never inferred."
+      },
+      "attempt_sha256": "8b7f2ce7bebabdac33089fa9378ef511ec2622d86816c725802562ba9b8c008c",
+      "receipt_sha256": "f807fdc84765ced02a3ae8369653d673fefa31eb10ac0386eb181ed23a859cae",
+      "ex5_sha256": "74b4373e620be8a3ecdb8de2a87233f8240b786063da361f59ac568787863cf1",
+      "formally_comparable": false,
+      "exclusion_reasons": [
+        "effective_agents_not_fully_confirmed",
+        "effective_configuration_or_history_or_costs_unverified",
+        "missing_context:agents",
+        "missing_context:costs_fingerprint",
+        "missing_context:history_fingerprint",
+        "missing_context:terminal_build",
+        "partial_or_unreconciled_evidence",
+        "unverified_effective_context:configuration_sha256",
+        "unverified_effective_context:content_sha256",
+        "unverified_effective_context:currency",
+        "unverified_effective_context:terminal_build"
+      ]
+    },
+    {
+      "task": "ema-9-21",
+      "candidate_id": "g1_8065c5a6a62584ab",
+      "ema": "9/21",
+      "native_run_id": "local_405e1fb4daf2854d37eea85c614b04a1",
+      "operational_status": "completed",
+      "attempts": 1,
+      "process_exit_code": 0,
+      "metrics": {
+        "net_profit": -0.03,
+        "profit_factor": 0.99,
+        "balance_drawdown_absolute": 2.56,
+        "balance_drawdown_relative": 0.03,
+        "equity_drawdown_absolute": 3.36,
+        "equity_drawdown_relative": 0.05,
+        "trades": 11,
+        "win_rate": 63.64,
+        "expected_payoff": 0.0,
+        "initial_balance": 10000.0,
+        "final_balance": 9999.97,
+        "gross_profit": 4.83,
+        "gross_loss": -4.86,
+        "deals": 22,
+        "orders": 22,
+        "positions": null,
+        "winning_trades": 7,
+        "losing_trades": 4,
+        "history_quality": 100.0
+      },
+      "return_percent": -0.0003,
+      "additional_metrics": {
+        "balance_drawdown_maximal": {
+          "value": 3.39,
+          "unit": "account_currency",
+          "raw": "3.39 (0.03%)",
+          "percent": 0.03
+        },
+        "equity_drawdown_maximal": {
+          "value": 4.56,
+          "unit": "account_currency",
+          "raw": "4.56 (0.05%)",
+          "percent": 0.05
+        },
+        "margin_level": {
+          "value": 945.4,
+          "unit": "percent",
+          "raw": "945.40%"
+        }
+      },
+      "costs": {
+        "commission": 0.0,
+        "swap": 0.0
+      },
+      "other_costs": null,
+      "financial_reconciliation": "inconclusive",
+      "check_counts": {
+        "match": 23,
+        "unavailable": 29
+      },
+      "financially_validated": false,
+      "history": {
+        "status": "complete",
+        "issues": [],
+        "statistics": {
+          "orders": 22,
+          "final_balance": 9999.97
+        },
+        "market_deals": 22,
+        "funding_records": 1,
+        "cash_flows": 10000.0,
+        "market_totals": {
+          "commission": 0.0,
+          "swap": 0.0,
+          "profit": -0.03
+        },
+        "all_record_costs": {
+          "commission": 0.0,
+          "swap": 0.0
+        },
+        "native_totals_row": {
+          "commission": 0.0,
+          "swap": 0.0,
+          "profit": -0.03,
+          "final_balance": 9999.97
+        },
+        "last_deal_balance": 9999.97,
+        "maximum_balance_flow_residual": 0.0,
+        "all_market_orders_linked": true,
+        "other_costs": null,
+        "position_count": null,
+        "count_semantics": "Orders are unique explicit order rows; market deals exclude funding. Trades and positions are never inferred."
+      },
+      "attempt_sha256": "2711bdcf60ee1e3d63bf6485ed6697dc9a33a24acc5127536bf96ff844cc9415",
+      "receipt_sha256": "c1369a4245e5610121e4d89bb05ee88a41b08a49beb3183ec1b0168670b73c15",
+      "ex5_sha256": "58cbebb5cd627538f285e2b081a42e1a29ff7cd90e45899ee953e52167eddf6a",
+      "formally_comparable": false,
+      "exclusion_reasons": [
+        "effective_agents_not_fully_confirmed",
+        "effective_configuration_or_history_or_costs_unverified",
+        "missing_context:agents",
+        "missing_context:costs_fingerprint",
+        "missing_context:history_fingerprint",
+        "missing_context:terminal_build",
+        "partial_or_unreconciled_evidence",
+        "unverified_effective_context:configuration_sha256",
+        "unverified_effective_context:content_sha256",
+        "unverified_effective_context:currency",
+        "unverified_effective_context:terminal_build"
+      ]
+    }
+  ],
+  "effective_checks": [
+    {
+      "task": "ema-5-20",
+      "all_22_market_deal_volumes_001": true,
+      "deposit_and_leverage_in_native_journal": true,
+      "model_m1_ohlc_confirmed": true,
+      "cloud_disabled": true,
+      "reported_history_quality": 100.0
+    },
+    {
+      "task": "ema-8-21",
+      "all_22_market_deal_volumes_001": true,
+      "deposit_and_leverage_in_native_journal": true,
+      "model_m1_ohlc_confirmed": true,
+      "cloud_disabled": true,
+      "reported_history_quality": 100.0
+    },
+    {
+      "task": "ema-9-21",
+      "all_22_market_deal_volumes_001": true,
+      "deposit_and_leverage_in_native_journal": true,
+      "model_m1_ohlc_confirmed": true,
+      "cloud_disabled": true,
+      "reported_history_quality": 100.0
+    }
+  ],
+  "historical_comparison": {
+    "historical_run_id": "local_0a9c4aa032ee47538bb2b1eaa4e4d24b",
+    "current_run_id": "local_b6233b9fc01f2aefe07beec256fc4baa",
+    "formal_comparison": {
+      "left": "local_0a9c4aa032ee47538bb2b1eaa4e4d24b",
+      "right": "local_b6233b9fc01f2aefe07beec256fc4baa",
+      "classification": "conditional",
+      "reasons": [
+        "effective_agents_not_fully_confirmed",
+        "effective_configuration_or_history_or_costs_unverified",
+        "missing_context:agents",
+        "missing_context:costs_fingerprint",
+        "missing_context:history_fingerprint",
+        "missing_context:terminal_build",
+        "partial_or_unreconciled_evidence",
+        "unverified_effective_context:configuration_sha256",
+        "unverified_effective_context:content_sha256",
+        "unverified_effective_context:currency",
+        "unverified_effective_context:terminal_build"
+      ],
+      "traceability_comparison": {
+        "parameters": {
+          "currency": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "deposit": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "execution_delay": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "expert": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "from_date": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "leverage": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "model": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "symbol": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "timeframe": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "to_date": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          }
+        },
+        "inputs": {
+          "InpRunId": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          }
+        },
+        "tester_settings": {
+          "agent_build": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "forward_mode": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "local_agent_observed": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "optimization": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "terminal_build": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "use_cloud": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "use_local": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "use_remote": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "visual": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          }
+        },
+        "costs": {
+          "commission_model": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "commission_total": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "configuration_sha256": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "currency": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "fee_model": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "fees_total": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "slippage_total": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "spread_model": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "spread_points": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "swap_model": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "swap_total": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          }
+        },
+        "history": {
+          "available_from": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "available_to": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "content_sha256": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "coverage_complete": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "generated_bars": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "generated_ticks": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "origin": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "quality_percent": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "synchronization_from": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "synchronization_origin": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "synchronization_to": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          },
+          "tick_source": {
+            "left_confirmed": null,
+            "right_confirmed": null,
+            "classification": "unverifiable"
+          }
+        }
+      },
+      "delta_right_minus_left": {
+        "net_profit": null,
+        "profit_factor": null,
+        "balance_drawdown_absolute": null,
+        "balance_drawdown_relative": null,
+        "equity_drawdown_absolute": null,
+        "equity_drawdown_relative": null,
+        "trades": null,
+        "win_rate": null,
+        "expected_payoff": null,
+        "initial_balance": null,
+        "final_balance": null,
+        "gross_profit": null,
+        "gross_loss": null,
+        "deals": null,
+        "orders": null,
+        "positions": null,
+        "winning_trades": null,
+        "losing_trades": null,
+        "history_quality": null
+      }
+    },
+    "same_candidate": true,
+    "same_specification": true,
+    "same_source": true,
+    "same_scenario": true,
+    "same_terminal_build_and_hash": true,
+    "same_ex5": false,
+    "native_ledger_tables_equal": true,
+    "ledger_table_rows": 45,
+    "historical_metrics": {
+      "net_profit": 1.5,
+      "profit_factor": 1.3,
+      "balance_drawdown_absolute": 1.03,
+      "balance_drawdown_relative": 0.03,
+      "equity_drawdown_absolute": 1.83,
+      "equity_drawdown_relative": 0.05,
+      "trades": 11,
+      "win_rate": 63.64,
+      "expected_payoff": 0.14,
+      "initial_balance": 10000.0,
+      "final_balance": 10001.5,
+      "gross_profit": 6.5,
+      "gross_loss": -5.0,
+      "deals": 22,
+      "orders": 22,
+      "positions": null,
+      "winning_trades": 7,
+      "losing_trades": 4,
+      "history_quality": 100.0
+    },
+    "metrics_equal": true,
+    "descriptive_only": true
+  },
+  "tests": {
+    "patterns": [
+      "test_experiment_native.py",
+      "test_dedicated_sfo09.py",
+      "test_prepare_profile.py",
+      "test_results_sfo09.py",
+      "test_native_history_financial.py",
+      "test_experiment_financial.py"
+    ],
+    "tests_run": 75,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true,
+    "seconds": 7.781999999999925
+  },
+  "environment": {
+    "build": 6363,
+    "approved_binary_hashes_match": true,
+    "all_candidate_packages_reused": true,
+    "recompilations": 0,
+    "history_coverage_reused": "SF-O09 3E.6; 1440 M1 bars, 576 preceding M5 bars; current 2023 cache present",
+    "fresh_demo_verified_by_existing_gate": true,
+    "demo_startup": "Opened without EA/Script/Tester; normal CloseMainWindow and exit 0; journal buffered until normal close; post-close existing demo gate passed for each profile",
+    "active_dedicated_processes": 0,
+    "reservation_exists": false,
+    "guard_file_preserved": true,
+    "reservation_recoveries": 0,
+    "MCP_enabled": false,
+    "MCP_used": false,
+    "Rico_accessed": false,
+    "real_trading": false,
+    "GeraSet_Uni_modified": false
+  },
+  "preservation": {
+    "new_native_files_verified": 66,
+    "historical_files_verified": 33,
+    "all_unchanged": true
+  },
+  "limitations": [
+    "Global reconciliation remains inconclusive; available monetary checks agree without divergence.",
+    "Position identifiers/count, per-order monetary margin, independent equity trajectory, period attribution and separately reported other costs remain unavailable.",
+    "Commission and swap explicitly zero in captured histories; do not infer zero for other costs.",
+    "Formal generic comparison remains conditional because effective context fingerprints/readiness are incomplete; missing generic terminal build is a mapping limitation, while native identity snapshots independently confirm build 6363.",
+    "EMA5/20 historical source/spec/scenario/build and ledger tables match; EX5/receipt differ after recompilation with compiler6363 versus historical6361. Metric and ledger equality are descriptive replication, not proof of broad financial comparability or robustness."
+  ],
+  "ranking": null,
+  "next_phase_authorized": false,
+  "evidence": [
+    {
+      "path": "artifacts/sf_o10_stage3_execution_20261202/worker_intent.json",
+      "sha256": "34cbd8614f45ee17620a3865a4a8f36a66f70772aeb25af56fc2c3ad1cfb2b10"
+    },
+    {
+      "path": "artifacts/sf_o10_stage3_execution_20261202/worker_result.json",
+      "sha256": "bd98a3c045d4958479fa1417e07d001d67ce5d2f3a360eecdf446f040268d8b0"
+    },
+    {
+      "path": "artifacts/sf_o10_stage3_execution_20261202/preflight_static.json",
+      "sha256": "c586cd277b50467506331ac2ee7623a1f9f82a0986b99c3b12731ea066d7c9d6"
+    },
+    {
+      "path": "artifacts/sf_o10_stage3_execution_20261202/preflight_runtime.json",
+      "sha256": "f7357152d6e93316ebf738ea16963d329b85abf92071cba89963505a7f4d0d20"
+    },
+    {
+      "path": "artifacts/sf_o10_stage3_execution_20261202/receipt_decisions.json",
+      "sha256": "f0801ea5740d1e8daae7c0ff5ed0588f40f00c1c34564584d6748e5811c73c80"
+    },
+    {
+      "path": "artifacts/sf_o10_stage3_execution_20261202/tests.json",
+      "sha256": "d01593b061b8eaf6743eedd3c0bc3f0e74bac65f4a14ec48e1575c460b2afa69"
+    },
+    {
+      "path": "artifacts/sf_o10_stage3_execution_20261202/consolidated.json",
+      "sha256": "9619757a8f819332c8f6576088aa4e32626eecf2865aab60999e4321e6ebbf26"
+    },
+    {
+      "path": "artifacts/sf_o10_stage3_execution_20261202/original_artifact_hashes.json",
+      "sha256": "a3c67324869a516170f67882ebb4c27c2beef0bb87ab1cfa1ef6d530c5211563"
+    }
+  ]
+}

@@ -1,5 +1,10 @@
 # SF-O10 — Etapa 3: integração preparada, lote pendente
 
+Registro histórico anterior à aprovação dos recibos. Em 02/12/2026, as decisões
+individuais foram concedidas e o lote foi executado. Estado atual no
+[relatório de execução](SF_O10_STAGE3_EXECUTION.md); o conteúdo abaixo preserva
+o ponto de interrupção anterior.
+
 Estado em 02/12/2026, retomado de `c8863db` na branch `sf-o10-offline`.
 **Zero backtests iniciados e zero despachos reservados.** A integração foi
 verificada offline; o lote real permanece bloqueado pela revisão dos recibos.

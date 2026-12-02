@@ -5,7 +5,9 @@ operacional da build 6363 está restrito ao cenário executado; a reconciliaçã
 continua limitada pelas fontes disponíveis. Consulte
 [roadmap atualizado](docs/SF_SUCCESSOR_PLAN.md) e
 [registro de encerramento](config/tester/sf_o09.closure.json).
-A sucessora SF-O10 começa com contratos e execução sequencial simulada offline.
+A SF-O10 concluiu seu primeiro lote nativo sequencial em 02/12/2026: três tarefas,
+uma tentativa cada, com sucesso operacional e ressalvas de reconciliação financeira.
+Consulte o [relatório do lote](docs/SF_O10_STAGE3_EXECUTION.md).
 
 
 ## SF-O09 — Etapa 3D.4: fronteira dedicada restrita (preparação offline)

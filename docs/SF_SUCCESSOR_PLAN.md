@@ -70,7 +70,7 @@ esta atualização não ativa o supervisor, MCP, novas instalações ou execuç�
 |---|---|---|
 | SF-O10.1 | Contratos offline candidato–cenário–tarefa; fila sequencial simulada | Reusar manifesto/ledger/cotas/cancelamento/retomada/comparação; isolar falhas definidas; nenhum resultado simulado ou parcial promovido a financeiro validado |
 | SF-O10.2 (offline concluída) | Atribuição financeira, comparabilidade e contratos de chamada nativa com mocks | Vínculos de conteúdo e fontes reprocessadas, exclusões explícitas e guardas preservadas; admissão/procedência nativa dos novos candidatos pendentes |
-| SF-O10.3 (autorizada condicionalmente; lote pendente) | Integração de múltiplos perfis com o executor dedicado | Nova aprovação por escopo, guardas atuais e aceitação de cada cenário; sem paralelização presumida |
+| SF-O10.3 (primeiro lote nativo executado) | Três perfis EMA pelo worker sequencial e executor dedicado | 3/3 concluídas, uma tentativa cada; capturas seladas verificadas, ressalvas financeiras preservadas; próxima fase aguarda avaliação |
 
 Componentes a reutilizar: `research/candidate_catalog.py` (geração/IDs),
 `batch_manifest.py` (manifesto/cotas/deduplicação), `batch_control.py` (ledger, worker
@@ -223,9 +223,34 @@ admissão controlada dos perfis/worker antes de autorizar um lote nativo.
 
 ## SF-O10 — Etapa 3: retomada em 02/12/2026
 
+O bloqueio inicial descrito nesta seção foi posteriormente resolvido por aprovação
+explícita dos três recibos. O estado final está registrado na seção seguinte.
+
 Integração com três perfis e worker sequencial verificada offline. Três compilações
 com zero erros/avisos, todas com código 1 e revisão explícita pendente por recibo.
 Zero despachos e zero backtests. Relatório e decisões necessárias em
 [SF_O10_STAGE3.md](SF_O10_STAGE3.md), com evidência estruturada em
 [SF_O10_STAGE3_INSPECTION.json](SF_O10_STAGE3_INSPECTION.json). A autorização
 condicional desta etapa sucede a proposta da etapa 2, preservando todos os gates.
+
+## SF-O10 — Etapa 3: primeiro lote nativo concluído em 02/12/2026
+
+As três decisões individuais foram registradas e aplicadas aos recibos exatos,
+sem alterar o estado original das compilações ou autorizar divergências futuras.
+Pacotes e manifesto reutilizados, sem recompilação. O worker oficial concluiu
+EMA 5/20, 8/21 e 9/21 sequencialmente em 39,125 segundos: três backtests,
+uma tentativa por tarefa, zero retries e nenhum orçamento restante de execução.
+
+Capturas observadas, recibos externos e vínculos ao ledger foram verificados pelo
+coletor existente. 75 testes de regressão passaram. Não há processo dedicado ativo
+ou reserva pendente. MCPs permaneceram desabilitados e a Rico não foi acessada.
+
+As evidências monetárias disponíveis são consistentes, mas a reconciliação global
+permanece inconclusiva por limitações das fontes. A comparação formal é condicional;
+a EMA 5/20 reproduziu as métricas e 45 linhas das tabelas nativas da SF-O09, com o
+mesmo fonte e cenário e EX5 distinto após recompilação. Não há ranking ou conclusão
+de robustez. Relatório: [SF_O10_STAGE3_EXECUTION.md](SF_O10_STAGE3_EXECUTION.md).
+
+Próxima decisão: avaliar este lote e as limitações de contexto efetivo, custos,
+posições, margem e trajetória de equity antes de definir uma nova etapa.
+Nenhuma execução adicional ou próxima fase está autorizada por este registro.
