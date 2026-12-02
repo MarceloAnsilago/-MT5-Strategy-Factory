@@ -252,3 +252,6 @@ logs/
 !/tests/test_cas_native_canary.py
 !/docs/SF_O11_3B_EXECUTION.md
 !/docs/SF_O11_3B_EXECUTION.json
+!/tests/test_cas_readmission.py
+!/docs/SF_O11_3B_1_EXECUTION.md
+!/docs/SF_O11_3B_1_EXECUTION.json
