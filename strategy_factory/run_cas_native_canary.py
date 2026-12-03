@@ -39,7 +39,7 @@ def files(roots):
     for root in roots:
         root=Path(root);_safe(root)
         if not root.exists():continue
-        for path in root.rglob('*'):
+        for path in ([root] if root.is_file() else root.rglob('*')):
             _safe(path)
             if path.is_file():
                 if path.stat().st_nlink!=1:raise ValueError('linked canary storage')
@@ -50,6 +50,12 @@ def files(roots):
 class Storage:
     def __init__(self,budget,roots,baseline):
         self.budget=budget;self.roots=roots;self.baseline=baseline;self.samples=[]
+    def track_run(self,run_id):
+        import re
+        if not isinstance(run_id,str) or not re.fullmatch(r"local_[0-9a-f]{26}",run_id):
+            raise ValueError("invalid tracked run identity")
+        self.roots.extend([ROOT/"runs"/run_id, ROOT/"runs/receipts"/(run_id+".json")])
+
     def checkpoint(self,name):
         self.budget.check()
         current=files(self.roots)
@@ -166,6 +172,8 @@ def run():
             roots.append(ROOT/'infra/mt5-factory')
             baseline=files([Path(str(DATA)),agent,ROOT/'infra/mt5-factory'])
             storage=Storage(budget,roots,baseline)
+            storage.roots.append(ROOT/"runs/receipts")
+            storage.baseline.update(files([ROOT/"runs/receipts"]))
             bridge.create_trust()
             temporary=ARTIFACTS/'transient';temporary.mkdir()
             factory=lambda **kwargs:ObservedTemporary(temporary,storage,**kwargs)
@@ -204,6 +212,7 @@ def run():
             m['strategies'][0]['ea'].update(path=p['compiled_path'],compiled_sha256=c['ex5_sha256'])
             plan['bindings'][0]['receipt_sha256']=c['receipt_sha256']
             tasks=bridge.bind(plan)
+            storage.track_run(bridge.run_id)
             write_artifact(ARTIFACTS/'plan.json',plan);write_artifact(ARTIFACTS/'tasks.json',tasks)
             worker=bridge.worker_module.NativeExperimentWorker(WORKER)
             worker.plan(plan)
@@ -279,3 +288,4 @@ def main():
 
 
 if __name__=='__main__':main()
+

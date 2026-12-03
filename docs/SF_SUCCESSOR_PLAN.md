@@ -493,3 +493,7 @@ Propõe-se encerramento técnico da SF-O11 para avaliação do usuário, limitad
 ao escopo demonstrado e às ressalvas documentadas. Zero processos dedicados e
 reservas operacionais pendentes. SF-O12 não iniciada. Relatório e proposta:
 [SF_O11_3B_1_EXECUTION.md](SF_O11_3B_1_EXECUTION.md).
+
+## Encerramento formal SF-O11 ? 03/12/2026
+
+Encerramento t?cnico limitado e corre??o residual do rastreador conclu?dos offline conforme [SF_O11_CLOSURE.md](SF_O11_CLOSURE.md). Ressalvas hist?ricas preservadas. SF-O12.1 autorizada em branch pr?pria; SF-O12.2 n?o iniciada.
