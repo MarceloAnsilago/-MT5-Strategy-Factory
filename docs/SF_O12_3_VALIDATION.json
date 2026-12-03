@@ -1,0 +1,31 @@
+{
+  "version": "sf-o12-3-offline-validation-1",
+  "date": "2026-12-03",
+  "base": "b4600d1",
+  "passed": true,
+  "tests_run": 143,
+  "suites": {
+    "test_expression_logic.py": 19,
+    "test_expression_contexts.py": 17,
+    "test_expressions.py": 8,
+    "test_research_indicator_reference.py": 4,
+    "test_research_local_dataset.py": 5,
+    "test_history_audit.py": 33,
+    "test_generator.py": 19,
+    "test_prepare.py": 7,
+    "test_validate_package.py": 13,
+    "test_research_candidate_catalog.py": 4,
+    "test_generated_telemetry.py": 14
+  },
+  "historical_files_unchanged_before_and_after": 201,
+  "native_compilations": 0,
+  "real_backtests": 0,
+  "source_sha256_lf": {
+    "strategy_factory/expression_types.py": "32282a6fbbe342169004aa5112011cfecfd06d4bd73e284741077ce406d18276",
+    "strategy_factory/expressions_v3.py": "f2b9659bce7cd6e3fe3bd4a59621446f365966358da6544250e8f1a5563b9703",
+    "tests/test_expression_logic.py": "6fab674090d84be104318801a54c237b0d8c774c2f76ada89a98f033c0e4dbca",
+    "config/generator/expressions_v3_examples.json": "338fc756c27a5ae09877703e96905b43c90aab9071d4f48013860bf0a42eaf1f"
+  },
+  "native_equivalence_claimed": false,
+  "sf_o12_4_started": false
+}

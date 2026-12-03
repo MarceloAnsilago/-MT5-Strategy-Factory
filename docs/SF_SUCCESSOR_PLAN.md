@@ -505,3 +505,28 @@ Base formal SF-O11 `aee00db`; implementação opt-in `sf-expression-1` em `sf-o1
 ## SF-O12.2 — Contextos temporais offline (03/12/2026)
 
 SF-O12.1 aprovada no âmbito offline; base `5d35b6b` na mesma branch `sf-o12-offline`. Implementados contrato opt-in `sf-expression-2`, registro `sf-indicators-1`, preços derivados, parâmetros inteiros de períodos/shifts e snapshots causais M1/M5/M15/H1 sobre dataset auditado existente. V1 e identidade histórica preservadas. Candle forming somente a partir de sub-barras já fechadas, com recusa quando falta reconstrução causal. Testes por prefixos, lacunas, sessões e adversariais; nenhuma equivalência MQL5 declarada. Arquitetura, exemplos JSON, capacidades e limitações em [SF_O12_2_CONTEXTS.md](SF_O12_2_CONTEXTS.md). SF-O12.3 é apenas proposta, não iniciada. Ressalvas de homologação anteriores permanecem. Entrega aguarda avaliação.
+
+## Roadmap criativo revisado — SF-O12.3 (03/12/2026)
+
+Esta sequência aprovada pelo responsável substitui os backlogs prospectivos anteriores, preservando todos os registros e ressalvas históricos. O planejamento não autoriza execução das etapas futuras.
+
+| Etapa | Escopo vigente | Estado |
+|---|---|---|
+| SF-O12.1 | Linguagem matemática | Concluída e aprovada offline |
+| SF-O12.2 | Indicadores e contextos temporais | Concluída e aprovada offline |
+| SF-O12.3 | Gramática booleana e tipos | Entrega offline implementada; aguarda avaliação humana |
+| SF-O12.4 | Séries históricas, calendário e sessões | Futura; não iniciada |
+| SF-O12.5 | Indicadores extensíveis e compostos | Futura; não iniciada |
+| SF-O12.6 | Condições temporais e estruturas de preço | Futura; não iniciada |
+| SF-O12.7 | Memória, eventos e estados | Futura; não iniciada |
+| SF-O12.8 | Ordens e execução | Futura; não iniciada |
+| SF-O12.9 | Gerenciamento e risco | Futura; não iniciada |
+| SF-O12.10 | Contrato completo de estratégia | Futura; não iniciada |
+| SF-O12.11 | Geração MQL5 e homologação incremental | Futura; não iniciada |
+| SF-O13 | Seleção, robustez e validação financeira | Futura; não iniciada |
+| SF-O14 | Motor criativo, mutações, evolução e entrada de estratégias por linguagem natural | Futura; não iniciada |
+| SF-O15 | Interface gráfica inspirada no EA Studio | Futura; não iniciada |
+
+Diretrizes permanentes: gramática tipada e combinável para estratégias próprias, candles temporais convencionais, exclusão de Renko/boxes, independência de GeraSet/Uni.mql5, sem EAs exclusivos por setup e sem inventar fórmulas de indicadores personalizados. Resultados de terceiros não são homologação financeira. Preservar contratos, identidades, evidências e componentes existentes.
+
+SF-O12.3 usa sf-expression-3/sf-types-1 sobre o registro sf-indicators-1 intacto. Validação semântica distingue preço absoluto/distância, booleanos/inteiros e unidades; avaliação estrita suspende por qualquer referência indisponível, inclusive em ramos não selecionados. V1/v2, g1 e templates preservados. Arquitetura, matriz de tipos, exemplos A–M, limites e recomendação fundamentada para SF-O12.4 em [SF_O12_3_LOGIC.md](SF_O12_3_LOGIC.md). Nenhuma etapa posterior iniciada; sem autorização nativa nova. Ressalvas de homologação mantidas.

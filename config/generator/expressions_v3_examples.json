@@ -1,0 +1,836 @@
+{
+  "version": "sf-o12-3-examples-1",
+  "base": "b4600d1",
+  "source": {
+    "path": "tests/fixtures/research/expression_contexts_m1.csv",
+    "sha256": "92ee0bda6b9bc128b3fe95b446a6c9907e91d57895c8a9d3077e03ebadd263f7",
+    "origin": "synthetic SF-O12.2 monotonic M1 fixture",
+    "period": "M1",
+    "timezone_label": "UTC",
+    "availability": "synthetic_nominal_close"
+  },
+  "historical_pins_lf": {
+    "strategy_factory/expressions.py": "0bf39da09383f04c1f50a71a43d4f7deb64598cdcb470ea8304903ab3fdb2a6a",
+    "strategy_factory/expressions_v2.py": "41404e15bc2e8a5c5b3382572f860a094d3387b712ba837e983c18e80ea9536b",
+    "strategy_factory/research/indicator_registry.py": "1c3fcb2257363509245c2ce74075e552469f76cc868b7a7a0b3790e6338a9e4c",
+    "strategy_factory/research/indicator_reference.py": "f9b19ea328e192c4c6c7e9747f44527a8d08362f70b00fdd4944b39d0cb72e58",
+    "strategy_factory/research/causal_dataset.py": "082961ecdede74eaee1d0bc037d89ec37697320ffaa6251426388a5a9a806210",
+    "strategy_factory/generator.py": "3adc279bb6b59a0f182a9aa875123b48c0b000bab9082e29d177f4b5518beffb",
+    "strategy_factory/prepare.py": "f104a6cef22cbb08bfe4d788a6904ea90e519acf9edc06fb32c6b8a17bffe815",
+    "strategy_factory/validate_package.py": "1b774615d115202817bc6d887a69228195e00f2cb5b9ee97ae014173886f8f07",
+    "strategy_factory/templates/candidate_v1.mq5.in": "ab9c0462fe9232d0aa3646af2aa8cec27535513bac0fa3adda14e36b2df85149",
+    "strategy_factory/templates/candidate_v1_1.mq5.in": "12412fd1fee1f398c4171ab5e82dfa89eb6870ed15370c4c14ec081e3f250e7b",
+    "config/generator/expressions_v1_examples.json": "8acd2637d65a75c7c3aa5d79d5f0db9ac028730bef81e9c5dc5d93c4a3fb7613",
+    "config/generator/expressions_v2_examples.json": "c2280e49e354165a88501004d32a49d243ca8073e377a96f5123d6580ae3b883"
+  },
+  "examples": [
+    {
+      "id": "A",
+      "name": "low_ma_distance_below_two_ranges",
+      "document": {
+        "version": "sf-expression-3",
+        "registry": "sf-indicators-1",
+        "types": "sf-types-1",
+        "evaluation": "strict_snapshot",
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "expression": {
+          "kind": "lt",
+          "args": [
+            {
+              "kind": "abs",
+              "args": [
+                {
+                  "kind": "sub",
+                  "args": [
+                    {
+                      "kind": "price_ref",
+                      "instrument": "PETR4",
+                      "timeframe": "M5",
+                      "series": "low",
+                      "mode": "closed",
+                      "shift": 1
+                    },
+                    {
+                      "kind": "indicator_ref",
+                      "instrument": "PETR4",
+                      "timeframe": "M5",
+                      "series": "close",
+                      "indicator": "EMA",
+                      "buffer": "main",
+                      "parameters": {
+                        "period": 2
+                      },
+                      "mode": "closed",
+                      "shift": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "mul",
+              "args": [
+                {
+                  "kind": "constant",
+                  "value": 2,
+                  "type": "scalar",
+                  "instrument": null
+                },
+                {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "range",
+                  "mode": "closed",
+                  "shift": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "decision": "2026-01-05T04:00:00Z",
+      "status": "available",
+      "type": "boolean",
+      "expected": true
+    },
+    {
+      "id": "B",
+      "name": "stop_distance_one_range",
+      "document": {
+        "version": "sf-expression-3",
+        "registry": "sf-indicators-1",
+        "types": "sf-types-1",
+        "evaluation": "strict_snapshot",
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "expression": {
+          "kind": "mul",
+          "args": [
+            {
+              "kind": "constant",
+              "value": 1,
+              "type": "scalar",
+              "instrument": null
+            },
+            {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "range",
+              "mode": "closed",
+              "shift": 1
+            }
+          ]
+        }
+      },
+      "decision": "2026-01-05T04:00:00Z",
+      "status": "available",
+      "type": "distance",
+      "expected": "8"
+    },
+    {
+      "id": "C",
+      "name": "close_below_reference_by_variable_percent",
+      "document": {
+        "version": "sf-expression-3",
+        "registry": "sf-indicators-1",
+        "types": "sf-types-1",
+        "evaluation": "strict_snapshot",
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {
+          "discount": {
+            "type": "percent",
+            "instrument": null,
+            "value": "0.5",
+            "domain": [
+              "0.5",
+              "1",
+              "2"
+            ],
+            "mode": "variable"
+          }
+        },
+        "constraints": [],
+        "expression": {
+          "kind": "lt",
+          "args": [
+            {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "close",
+              "mode": "closed",
+              "shift": 1
+            },
+            {
+              "kind": "mul",
+              "args": [
+                {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "H1",
+                  "series": "high",
+                  "mode": "closed",
+                  "shift": 1
+                },
+                {
+                  "kind": "sub",
+                  "args": [
+                    {
+                      "kind": "constant",
+                      "value": 1,
+                      "type": "scalar",
+                      "instrument": null
+                    },
+                    {
+                      "kind": "convert",
+                      "arg": {
+                        "kind": "parameter",
+                        "name": "discount"
+                      },
+                      "to": "scalar"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "decision": "2026-01-05T04:00:00Z",
+      "status": "available",
+      "type": "boolean",
+      "expected": true
+    },
+    {
+      "id": "D",
+      "name": "positive_candle_close_near_high",
+      "document": {
+        "version": "sf-expression-3",
+        "registry": "sf-indicators-1",
+        "types": "sf-types-1",
+        "evaluation": "strict_snapshot",
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "expression": {
+          "kind": "and",
+          "args": [
+            {
+              "kind": "gt",
+              "args": [
+                {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "mode": "closed",
+                  "shift": 1
+                },
+                {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "open",
+                  "mode": "closed",
+                  "shift": 1
+                }
+              ]
+            },
+            {
+              "kind": "le",
+              "args": [
+                {
+                  "kind": "sub",
+                  "args": [
+                    {
+                      "kind": "price_ref",
+                      "instrument": "PETR4",
+                      "timeframe": "M5",
+                      "series": "high",
+                      "mode": "closed",
+                      "shift": 1
+                    },
+                    {
+                      "kind": "price_ref",
+                      "instrument": "PETR4",
+                      "timeframe": "M5",
+                      "series": "close",
+                      "mode": "closed",
+                      "shift": 1
+                    }
+                  ]
+                },
+                {
+                  "kind": "mul",
+                  "args": [
+                    {
+                      "kind": "price_ref",
+                      "instrument": "PETR4",
+                      "timeframe": "M5",
+                      "series": "range",
+                      "mode": "closed",
+                      "shift": 1
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "0.25",
+                      "type": "scalar",
+                      "instrument": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "decision": "2026-01-05T04:00:00Z",
+      "status": "available",
+      "type": "boolean",
+      "expected": true
+    },
+    {
+      "id": "E",
+      "name": "two_averages_and_rsi",
+      "document": {
+        "version": "sf-expression-3",
+        "registry": "sf-indicators-1",
+        "types": "sf-types-1",
+        "evaluation": "strict_snapshot",
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "expression": {
+          "kind": "and",
+          "args": [
+            {
+              "kind": "gt",
+              "args": [
+                {
+                  "kind": "indicator_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "indicator": "EMA",
+                  "buffer": "main",
+                  "parameters": {
+                    "period": 2
+                  },
+                  "mode": "closed",
+                  "shift": 1
+                },
+                {
+                  "kind": "indicator_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "indicator": "SMA",
+                  "buffer": "main",
+                  "parameters": {
+                    "period": 3
+                  },
+                  "mode": "closed",
+                  "shift": 1
+                }
+              ]
+            },
+            {
+              "kind": "ge",
+              "args": [
+                {
+                  "kind": "indicator_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M15",
+                  "series": "close",
+                  "indicator": "RSI",
+                  "buffer": "main",
+                  "parameters": {
+                    "period": 2
+                  },
+                  "mode": "closed",
+                  "shift": 1
+                },
+                {
+                  "kind": "constant",
+                  "value": 70,
+                  "type": "scalar",
+                  "instrument": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "decision": "2026-01-05T04:00:00Z",
+      "status": "available",
+      "type": "boolean",
+      "expected": true
+    },
+    {
+      "id": "F",
+      "name": "alternative_conditions",
+      "document": {
+        "version": "sf-expression-3",
+        "registry": "sf-indicators-1",
+        "types": "sf-types-1",
+        "evaluation": "strict_snapshot",
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "expression": {
+          "kind": "or",
+          "args": [
+            {
+              "kind": "lt",
+              "args": [
+                {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "mode": "closed",
+                  "shift": 1
+                },
+                {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "open",
+                  "mode": "closed",
+                  "shift": 1
+                }
+              ]
+            },
+            {
+              "kind": "gt",
+              "args": [
+                {
+                  "kind": "indicator_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "indicator": "EMA",
+                  "buffer": "main",
+                  "parameters": {
+                    "period": 2
+                  },
+                  "mode": "closed",
+                  "shift": 1
+                },
+                {
+                  "kind": "indicator_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "indicator": "SMA",
+                  "buffer": "main",
+                  "parameters": {
+                    "period": 3
+                  },
+                  "mode": "closed",
+                  "shift": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "decision": "2026-01-05T04:00:00Z",
+      "status": "available",
+      "type": "boolean",
+      "expected": true
+    },
+    {
+      "id": "G",
+      "name": "negation",
+      "document": {
+        "version": "sf-expression-3",
+        "registry": "sf-indicators-1",
+        "types": "sf-types-1",
+        "evaluation": "strict_snapshot",
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "expression": {
+          "kind": "not",
+          "arg": {
+            "kind": "lt",
+            "args": [
+              {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "close",
+                "mode": "closed",
+                "shift": 1
+              },
+              {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "open",
+                "mode": "closed",
+                "shift": 1
+              }
+            ]
+          }
+        }
+      },
+      "decision": "2026-01-05T04:00:00Z",
+      "status": "available",
+      "type": "boolean",
+      "expected": true
+    },
+    {
+      "id": "H",
+      "name": "conditional_price",
+      "document": {
+        "version": "sf-expression-3",
+        "registry": "sf-indicators-1",
+        "types": "sf-types-1",
+        "evaluation": "strict_snapshot",
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "expression": {
+          "kind": "if_then_else",
+          "condition": {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "close",
+                "mode": "closed",
+                "shift": 1
+              },
+              {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "open",
+                "mode": "closed",
+                "shift": 1
+              }
+            ]
+          },
+          "then": {
+            "kind": "indicator_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "indicator": "EMA",
+            "buffer": "main",
+            "parameters": {
+              "period": 2
+            },
+            "mode": "closed",
+            "shift": 1
+          },
+          "else": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "open",
+            "mode": "closed",
+            "shift": 1
+          }
+        }
+      },
+      "decision": "2026-01-05T04:00:00Z",
+      "status": "available",
+      "type": "price",
+      "expected": "336.5"
+    },
+    {
+      "id": "I",
+      "name": "conditional_distance",
+      "document": {
+        "version": "sf-expression-3",
+        "registry": "sf-indicators-1",
+        "types": "sf-types-1",
+        "evaluation": "strict_snapshot",
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "expression": {
+          "kind": "if_then_else",
+          "condition": {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "close",
+                "mode": "closed",
+                "shift": 1
+              },
+              {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "open",
+                "mode": "closed",
+                "shift": 1
+              }
+            ]
+          },
+          "then": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "range",
+            "mode": "closed",
+            "shift": 1
+          },
+          "else": {
+            "kind": "mul",
+            "args": [
+              {
+                "kind": "indicator_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "ohlc",
+                "indicator": "ATR",
+                "buffer": "main",
+                "parameters": {
+                  "period": 2
+                },
+                "mode": "closed",
+                "shift": 1
+              },
+              {
+                "kind": "constant",
+                "value": 2,
+                "type": "scalar",
+                "instrument": null
+              }
+            ]
+          }
+        }
+      },
+      "decision": "2026-01-05T04:00:00Z",
+      "status": "available",
+      "type": "distance",
+      "expected": "8"
+    },
+    {
+      "id": "J",
+      "name": "unavailable_nonselected_branch",
+      "document": {
+        "version": "sf-expression-3",
+        "registry": "sf-indicators-1",
+        "types": "sf-types-1",
+        "evaluation": "strict_snapshot",
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "expression": {
+          "kind": "if_then_else",
+          "condition": {
+            "kind": "constant",
+            "value": true,
+            "type": "boolean",
+            "instrument": null
+          },
+          "then": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "mode": "closed",
+            "shift": 1
+          },
+          "else": {
+            "kind": "indicator_ref",
+            "instrument": "PETR4",
+            "timeframe": "H1",
+            "series": "close",
+            "indicator": "EMA",
+            "buffer": "main",
+            "parameters": {
+              "period": 500
+            },
+            "mode": "closed",
+            "shift": 1
+          }
+        }
+      },
+      "decision": "2026-01-05T04:00:00Z",
+      "status": "unavailable",
+      "type": "price",
+      "expected": null
+    },
+    {
+      "id": "K",
+      "name": "invalid_price_distance_comparison",
+      "document": {
+        "version": "sf-expression-3",
+        "registry": "sf-indicators-1",
+        "types": "sf-types-1",
+        "evaluation": "strict_snapshot",
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "expression": {
+          "kind": "gt",
+          "args": [
+            {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "close",
+              "mode": "closed",
+              "shift": 1
+            },
+            {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "range",
+              "mode": "closed",
+              "shift": 1
+            }
+          ]
+        }
+      },
+      "decision": "2026-01-05T04:00:00Z",
+      "type": "boolean",
+      "expected": null,
+      "error": "InvalidDocument"
+    },
+    {
+      "id": "L",
+      "name": "causal_m5_h1_comparison",
+      "document": {
+        "version": "sf-expression-3",
+        "registry": "sf-indicators-1",
+        "types": "sf-types-1",
+        "evaluation": "strict_snapshot",
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "expression": {
+          "kind": "gt",
+          "args": [
+            {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "close",
+              "mode": "closed",
+              "shift": 1
+            },
+            {
+              "kind": "indicator_ref",
+              "instrument": "PETR4",
+              "timeframe": "H1",
+              "series": "close",
+              "indicator": "EMA",
+              "buffer": "main",
+              "parameters": {
+                "period": 2
+              },
+              "mode": "closed",
+              "shift": 1
+            }
+          ]
+        }
+      },
+      "decision": "2026-01-05T04:00:00Z",
+      "status": "available",
+      "type": "boolean",
+      "expected": true
+    },
+    {
+      "id": "M",
+      "name": "prefix_future_invariance",
+      "document": {
+        "version": "sf-expression-3",
+        "registry": "sf-indicators-1",
+        "types": "sf-types-1",
+        "evaluation": "strict_snapshot",
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "expression": {
+          "kind": "gt",
+          "args": [
+            {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "close",
+              "mode": "closed",
+              "shift": 1
+            },
+            {
+              "kind": "indicator_ref",
+              "instrument": "PETR4",
+              "timeframe": "H1",
+              "series": "close",
+              "indicator": "EMA",
+              "buffer": "main",
+              "parameters": {
+                "period": 2
+              },
+              "mode": "closed",
+              "shift": 1
+            }
+          ]
+        }
+      },
+      "decision": "2026-01-05T04:00:00Z",
+      "status": "available",
+      "type": "boolean",
+      "expected": true,
+      "prefix_rows": 240
+    }
+  ]
+}
