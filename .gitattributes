@@ -62,3 +62,6 @@
 
 # SF-O12.2 synthetic fixture hash uses LF bytes on every checkout.
 /tests/fixtures/research/expression_contexts_m1.csv text eol=lf
+
+# SF-O12.4 synthetic calendar CSV hashes require identical LF bytes.
+/tests/fixtures/research/calendar_*_m1.csv text eol=lf

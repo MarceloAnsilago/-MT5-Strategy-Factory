@@ -272,3 +272,14 @@ logs/
 !/docs/SF_O12_3_VALIDATION.json
 !/tests/test_expression_logic.py
 !/config/generator/expressions_v3_examples.json
+
+!/docs/SF_O12_4_HISTORY.md
+!/docs/SF_O12_4_VALIDATION.json
+!/tests/test_calendar_history.py
+!/config/generator/calendar_v1_examples.json
+!/config/generator/expressions_v4_examples.json
+!/tests/fixtures/research/calendar_main_m1.csv
+!/tests/fixtures/research/calendar_compact_m1.csv
+!/tests/fixtures/research/calendar_overnight_m1.csv
+!/tests/fixtures/research/calendar_dst_spring_m1.csv
+!/tests/fixtures/research/calendar_dst_fall_m1.csv

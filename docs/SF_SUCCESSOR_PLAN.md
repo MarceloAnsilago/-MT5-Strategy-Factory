@@ -530,3 +530,19 @@ Esta sequência aprovada pelo responsável substitui os backlogs prospectivos an
 Diretrizes permanentes: gramática tipada e combinável para estratégias próprias, candles temporais convencionais, exclusão de Renko/boxes, independência de GeraSet/Uni.mql5, sem EAs exclusivos por setup e sem inventar fórmulas de indicadores personalizados. Resultados de terceiros não são homologação financeira. Preservar contratos, identidades, evidências e componentes existentes.
 
 SF-O12.3 usa sf-expression-3/sf-types-1 sobre o registro sf-indicators-1 intacto. Validação semântica distingue preço absoluto/distância, booleanos/inteiros e unidades; avaliação estrita suspende por qualquer referência indisponível, inclusive em ramos não selecionados. V1/v2, g1 e templates preservados. Arquitetura, matriz de tipos, exemplos A–M, limites e recomendação fundamentada para SF-O12.4 em [SF_O12_3_LOGIC.md](SF_O12_3_LOGIC.md). Nenhuma etapa posterior iniciada; sem autorização nativa nova. Ressalvas de homologação mantidas.
+
+## SF-O12.4 — Séries históricas, calendário e sessões (03/12/2026)
+
+SF-O12.3 aprovada no âmbito offline; base `0442bb5`, branch sf-o12-offline. SF-O12.4 entregue offline para avaliação, com sf-expression-4, sf-calendar-1, consultas de períodos D1/W1/MN1/SESSION, Highest/Lowest sobre AST numérica, cobertura declarada e indisponibilidade tipada. Calendários sintéticos por instrumento/provedor, TZif pinado, pausas/feriados/reduzidas/overnight/DST; continuidade dos indicadores entre sessões válidas sem esconder candles ausentes. V1/v2/v3, sf-types-1, sf-indicators-1, g1 e evidências anteriores preservados. Arquitetura, casos A–V, limites e recomendação para SF-O12.5 em [SF_O12_4_HISTORY.md](SF_O12_4_HISTORY.md). Não há calendário real ou execução nativa homologados nesta etapa.
+
+SF-O12.5 permanece futura e não iniciada: indicadores extensíveis/compostos deverão consumir fontes causais tipadas, com identidades e custo de dependências definidos antes de implementar encadeamento. Etapas SF-O12.6–SF-O15 continuam apenas planejadas; nenhuma autorização para iniciá-las decorre deste roadmap.
+
+Ampliação explícita do planejamento SF-O14:
+
+- Biblioteca de estratégias tradicionais parametrizáveis.
+- Geração criativa.
+- Geração híbrida a partir de estratégias tradicionais.
+- Mutações e evolução.
+- Entrada de estratégias por linguagem natural.
+
+Estratégias tradicionais também poderão ser referências futuras de homologação, sem adotar resultados de terceiros como homologação financeira. Pesquisas complementares de setups, incluindo Stormer, continuam abertas. A varredura do manual não está declarada integralmente concluída. Nenhuma funcionalidade SF-O14 implementada. Renko/boxes continuam excluídos, sem EAs exclusivos por setup e sem dependência de GeraSet/Uni.mql5. Ressalvas históricas preservadas; entrega aguarda avaliação humana.

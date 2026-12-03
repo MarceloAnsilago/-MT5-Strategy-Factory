@@ -1,0 +1,1232 @@
+{
+  "version": "sf-o12-4-examples-1",
+  "base": "0442bb5",
+  "sources": {
+    "main": {
+      "path": "tests/fixtures/research/calendar_main_m1.csv",
+      "sha256": "9d5ca59cd59c70752642dabae0e88fd24d84861838b8324a3488802e24c08c4b",
+      "origin": "synthetic SF-O12.4 main",
+      "calendar": "main",
+      "coverage_from": "2026-01-01T00:00:00Z",
+      "coverage_until": "2026-02-03T10:30:00Z"
+    },
+    "compact": {
+      "path": "tests/fixtures/research/calendar_compact_m1.csv",
+      "sha256": "ce23d329118be508ed644c556b18ac3e4272c8ecb4a2658284c1ed9be06dffda",
+      "origin": "synthetic SF-O12.4 compact",
+      "calendar": "compact",
+      "coverage_from": "2026-01-05T00:00:00Z",
+      "coverage_until": "2026-01-06T09:10:00Z"
+    },
+    "overnight": {
+      "path": "tests/fixtures/research/calendar_overnight_m1.csv",
+      "sha256": "9636314bd9e562831fc3f2adaa767132e5870a9c8b7979c42b805cbf039a70da",
+      "origin": "synthetic SF-O12.4 overnight",
+      "calendar": "overnight",
+      "coverage_from": "2026-01-05T22:00:00+00:00",
+      "coverage_until": "2026-01-06T02:00:00+00:00"
+    },
+    "dst_spring": {
+      "path": "tests/fixtures/research/calendar_dst_spring_m1.csv",
+      "sha256": "f82f66c29724f5723e5efaf74aac4e9782eb919bd7ace805ea7edbb58e31b77d",
+      "origin": "synthetic SF-O12.4 dst_spring",
+      "calendar": "dst_spring",
+      "coverage_from": "2026-03-08T05:00:00+00:00",
+      "coverage_until": "2026-03-08T08:00:00+00:00"
+    },
+    "dst_fall": {
+      "path": "tests/fixtures/research/calendar_dst_fall_m1.csv",
+      "sha256": "7458d6211f3e21a2ed1327e3278cb3b8b335c52fae6a18912f3c9da4bd2b2051",
+      "origin": "synthetic SF-O12.4 dst_fall",
+      "calendar": "dst_fall",
+      "coverage_from": "2026-11-01T04:00:00+00:00",
+      "coverage_until": "2026-11-01T09:00:00+00:00"
+    },
+    "main_missing": {
+      "derived_from": "main",
+      "drop_opened": "2026-02-02T10:22:00+00:00"
+    },
+    "compact_missing": {
+      "derived_from": "compact",
+      "drop_opened": "2026-01-05T09:03:00+00:00"
+    }
+  },
+  "cases": [
+    {
+      "id": "A",
+      "checks": [
+        {
+          "kind": "expression",
+          "name": "highest_twenty_closed",
+          "dataset": "main",
+          "decision": "2026-02-02T10:25:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "5d21de517f6e479fde13a64bcc48b0716f5b9ad798835b3b69c0bd31b6f3c72a"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "highest",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "period": 20,
+              "offset": 0,
+              "series": {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "high",
+                "shift": 1,
+                "mode": "closed"
+              }
+            }
+          },
+          "status": "available",
+          "type": "price",
+          "expected": "1376"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "checks": [
+        {
+          "kind": "expression",
+          "name": "lowest_five_param_offset",
+          "dataset": "main",
+          "decision": "2026-02-02T10:25:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "5d21de517f6e479fde13a64bcc48b0716f5b9ad798835b3b69c0bd31b6f3c72a"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {
+              "offset": {
+                "type": "integer",
+                "instrument": null,
+                "mode": "variable",
+                "value": 2,
+                "domain": [
+                  0,
+                  1,
+                  2
+                ]
+              }
+            },
+            "constraints": [],
+            "expression": {
+              "kind": "lowest",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "period": 5,
+              "offset": {
+                "parameter": "offset"
+              },
+              "series": {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "low",
+                "shift": 1,
+                "mode": "closed"
+              }
+            }
+          },
+          "status": "available",
+          "type": "price",
+          "expected": "1338"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "checks": [
+        {
+          "kind": "expression",
+          "name": "close_below_minimum_by_two_percent",
+          "dataset": "main",
+          "decision": "2026-02-02T10:25:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "5d21de517f6e479fde13a64bcc48b0716f5b9ad798835b3b69c0bd31b6f3c72a"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "lt",
+              "args": [
+                {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                },
+                {
+                  "kind": "mul",
+                  "args": [
+                    {
+                      "kind": "lowest",
+                      "instrument": "PETR4",
+                      "timeframe": "M5",
+                      "period": 5,
+                      "offset": 1,
+                      "series": {
+                        "kind": "price_ref",
+                        "instrument": "PETR4",
+                        "timeframe": "M5",
+                        "series": "low",
+                        "shift": 1,
+                        "mode": "closed"
+                      }
+                    },
+                    {
+                      "kind": "constant",
+                      "type": "scalar",
+                      "instrument": null,
+                      "value": ".98"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "available",
+          "type": "boolean",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "checks": [
+        {
+          "kind": "expression",
+          "name": "previous_day_high",
+          "dataset": "main",
+          "decision": "2026-02-02T10:25:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "5d21de517f6e479fde13a64bcc48b0716f5b9ad798835b3b69c0bd31b6f3c72a"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "period_ref",
+              "instrument": "PETR4",
+              "timeframe": "D1",
+              "series": "high",
+              "shift": 1,
+              "mode": "closed",
+              "select": "aggregate",
+              "candle_timeframe": "M5"
+            }
+          },
+          "status": "available",
+          "type": "price",
+          "expected": "1351"
+        },
+        {
+          "kind": "expression",
+          "name": "previous_day_low",
+          "dataset": "main",
+          "decision": "2026-02-02T10:25:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "5d21de517f6e479fde13a64bcc48b0716f5b9ad798835b3b69c0bd31b6f3c72a"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "period_ref",
+              "instrument": "PETR4",
+              "timeframe": "D1",
+              "series": "low",
+              "shift": 1,
+              "mode": "closed",
+              "select": "aggregate",
+              "candle_timeframe": "M5"
+            }
+          },
+          "status": "available",
+          "type": "price",
+          "expected": "1288"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "checks": [
+        {
+          "kind": "expression",
+          "name": "previous_week_high",
+          "dataset": "main",
+          "decision": "2026-02-02T10:25:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "5d21de517f6e479fde13a64bcc48b0716f5b9ad798835b3b69c0bd31b6f3c72a"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "period_ref",
+              "instrument": "PETR4",
+              "timeframe": "W1",
+              "series": "high",
+              "shift": 1,
+              "mode": "closed",
+              "select": "aggregate",
+              "candle_timeframe": "M5"
+            }
+          },
+          "status": "available",
+          "type": "price",
+          "expected": "1351"
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "checks": [
+        {
+          "kind": "expression",
+          "name": "monthly_open_in_m5_condition",
+          "dataset": "main",
+          "decision": "2026-02-02T10:25:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "5d21de517f6e479fde13a64bcc48b0716f5b9ad798835b3b69c0bd31b6f3c72a"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "gt",
+              "args": [
+                {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                },
+                {
+                  "kind": "period_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "MN1",
+                  "series": "open",
+                  "shift": 0,
+                  "mode": "forming",
+                  "select": "aggregate",
+                  "candle_timeframe": "M5"
+                }
+              ]
+            }
+          },
+          "status": "available",
+          "type": "boolean",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "checks": [
+        {
+          "kind": "expression",
+          "name": "first_session_candle_high",
+          "dataset": "main",
+          "decision": "2026-02-02T10:25:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "5d21de517f6e479fde13a64bcc48b0716f5b9ad798835b3b69c0bd31b6f3c72a"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "period_ref",
+              "instrument": "PETR4",
+              "timeframe": "SESSION",
+              "series": "high",
+              "shift": 0,
+              "mode": "forming",
+              "select": "first_candle",
+              "candle_timeframe": "M5"
+            }
+          },
+          "status": "available",
+          "type": "price",
+          "expected": "1326"
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "checks": [
+        {
+          "kind": "expression",
+          "name": "running_session_high",
+          "dataset": "main",
+          "decision": "2026-02-02T10:25:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "5d21de517f6e479fde13a64bcc48b0716f5b9ad798835b3b69c0bd31b6f3c72a"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "period_ref",
+              "instrument": "PETR4",
+              "timeframe": "SESSION",
+              "series": "high",
+              "shift": 0,
+              "mode": "forming",
+              "select": "aggregate",
+              "candle_timeframe": "M5"
+            }
+          },
+          "status": "available",
+          "type": "price",
+          "expected": "1376"
+        },
+        {
+          "kind": "expression",
+          "name": "running_session_low",
+          "dataset": "main",
+          "decision": "2026-02-02T10:25:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "5d21de517f6e479fde13a64bcc48b0716f5b9ad798835b3b69c0bd31b6f3c72a"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "period_ref",
+              "instrument": "PETR4",
+              "timeframe": "SESSION",
+              "series": "low",
+              "shift": 0,
+              "mode": "forming",
+              "select": "aggregate",
+              "candle_timeframe": "M5"
+            }
+          },
+          "status": "available",
+          "type": "price",
+          "expected": "1318"
+        }
+      ]
+    },
+    {
+      "id": "I",
+      "checks": [
+        {
+          "kind": "expression",
+          "name": "highest_range",
+          "dataset": "main",
+          "decision": "2026-02-02T10:25:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "5d21de517f6e479fde13a64bcc48b0716f5b9ad798835b3b69c0bd31b6f3c72a"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "highest",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "period": 5,
+              "offset": 0,
+              "series": {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "range",
+                "shift": 1,
+                "mode": "closed"
+              }
+            }
+          },
+          "status": "available",
+          "type": "distance",
+          "expected": "8"
+        }
+      ]
+    },
+    {
+      "id": "J",
+      "checks": [
+        {
+          "kind": "expression",
+          "name": "highest_existing_sma",
+          "dataset": "main",
+          "decision": "2026-02-02T10:25:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "5d21de517f6e479fde13a64bcc48b0716f5b9ad798835b3b69c0bd31b6f3c72a"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "highest",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "period": 5,
+              "offset": 0,
+              "series": {
+                "kind": "indicator_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "close",
+                "indicator": "SMA",
+                "buffer": "main",
+                "parameters": {
+                  "period": 2
+                },
+                "mode": "closed",
+                "shift": 1
+              }
+            }
+          },
+          "status": "available",
+          "type": "price",
+          "expected": "1371.5"
+        }
+      ]
+    },
+    {
+      "id": "K",
+      "checks": [
+        {
+          "kind": "status",
+          "name": "normal_closed",
+          "decision": "2026-02-02T18:00:00Z",
+          "expected": "market_closed"
+        },
+        {
+          "kind": "status",
+          "name": "scheduled_break",
+          "decision": "2026-02-02T09:45:00Z",
+          "expected": "planned_break"
+        },
+        {
+          "kind": "expression",
+          "name": "missing_expected",
+          "dataset": "main_missing",
+          "decision": "2026-02-02T10:25:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "5d21de517f6e479fde13a64bcc48b0716f5b9ad798835b3b69c0bd31b6f3c72a"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "close",
+              "shift": 1,
+              "mode": "closed"
+            }
+          },
+          "status": "unavailable",
+          "type": "price",
+          "expected": null,
+          "reason": "expected_candle_missing"
+        }
+      ]
+    },
+    {
+      "id": "L",
+      "checks": [
+        {
+          "kind": "status",
+          "name": "synthetic_holiday",
+          "decision": "2026-01-01T09:10:00Z",
+          "expected": "holiday"
+        },
+        {
+          "kind": "status",
+          "name": "reduced_session_closed",
+          "decision": "2026-01-16T09:20:00Z",
+          "expected": "market_closed"
+        },
+        {
+          "kind": "expression",
+          "name": "reduced_high",
+          "dataset": "main",
+          "decision": "2026-01-16T09:20:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "5d21de517f6e479fde13a64bcc48b0716f5b9ad798835b3b69c0bd31b6f3c72a"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "period_ref",
+              "instrument": "PETR4",
+              "timeframe": "SESSION",
+              "series": "high",
+              "shift": 1,
+              "mode": "closed",
+              "select": "aggregate",
+              "candle_timeframe": "M5"
+            }
+          },
+          "status": "available",
+          "type": "price",
+          "expected": "1166"
+        }
+      ]
+    },
+    {
+      "id": "M",
+      "checks": [
+        {
+          "kind": "duration",
+          "name": "overnight_duration",
+          "dataset": "overnight",
+          "decision": "2026-01-06T02:00:00Z",
+          "expected_seconds": 14400
+        },
+        {
+          "kind": "expression",
+          "name": "overnight_close",
+          "dataset": "overnight",
+          "decision": "2026-01-06T02:00:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "ebb4c924c938cdbf5e5f6bfe3d70f11f81d03e2c673896a6e3e61299685295ce"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "period_ref",
+              "instrument": "PETR4",
+              "timeframe": "SESSION",
+              "series": "close",
+              "shift": 1,
+              "mode": "closed",
+              "select": "aggregate",
+              "candle_timeframe": "M5"
+            }
+          },
+          "status": "available",
+          "type": "price",
+          "expected": "339"
+        }
+      ]
+    },
+    {
+      "id": "N",
+      "checks": [
+        {
+          "kind": "duration",
+          "name": "spring_forward",
+          "dataset": "dst_spring",
+          "decision": "2026-03-08T08:00:00Z",
+          "expected_seconds": 10800
+        },
+        {
+          "kind": "duration",
+          "name": "fall_back",
+          "dataset": "dst_fall",
+          "decision": "2026-11-01T09:00:00Z",
+          "expected_seconds": 18000
+        }
+      ]
+    },
+    {
+      "id": "O",
+      "checks": [
+        {
+          "kind": "expression",
+          "name": "insufficient_window",
+          "dataset": "compact",
+          "decision": "2026-01-05T09:05:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "highest",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "period": 256,
+              "offset": 0,
+              "series": {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "close",
+                "shift": 1,
+                "mode": "closed"
+              }
+            }
+          },
+          "status": "unavailable",
+          "type": "price",
+          "expected": null,
+          "reason": "insufficient_history"
+        }
+      ]
+    },
+    {
+      "id": "P",
+      "checks": [
+        {
+          "kind": "expression",
+          "name": "future_offset_rejected",
+          "dataset": "main",
+          "decision": "2026-02-02T10:25:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "5d21de517f6e479fde13a64bcc48b0716f5b9ad798835b3b69c0bd31b6f3c72a"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "highest",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "period": 5,
+              "offset": -1,
+              "series": {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "close",
+                "shift": 1,
+                "mode": "closed"
+              }
+            }
+          },
+          "error": "InvalidDocument"
+        },
+        {
+          "kind": "expression",
+          "name": "daily_final_close_withheld",
+          "dataset": "main",
+          "decision": "2026-02-02T10:25:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "5d21de517f6e479fde13a64bcc48b0716f5b9ad798835b3b69c0bd31b6f3c72a"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "D1",
+              "series": "close",
+              "shift": 0,
+              "mode": "forming"
+            }
+          },
+          "status": "unavailable",
+          "type": "price",
+          "expected": null,
+          "reason": "final_value_unavailable"
+        }
+      ]
+    },
+    {
+      "id": "Q",
+      "checks": [
+        {
+          "kind": "expression",
+          "name": "future_suffix_invariance",
+          "dataset": "main",
+          "decision": "2026-02-02T10:25:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "5d21de517f6e479fde13a64bcc48b0716f5b9ad798835b3b69c0bd31b6f3c72a"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "highest",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "period": 5,
+              "offset": 0,
+              "series": {
+                "kind": "indicator_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "close",
+                "indicator": "SMA",
+                "buffer": "main",
+                "parameters": {
+                  "period": 2
+                },
+                "mode": "closed",
+                "shift": 1
+              }
+            }
+          },
+          "prefix": true,
+          "status": "available",
+          "type": "price",
+          "expected": "1371.5"
+        }
+      ]
+    },
+    {
+      "id": "R",
+      "checks": [
+        {
+          "kind": "expression",
+          "name": "budget_rejection",
+          "dataset": "main",
+          "decision": "2026-02-02T10:25:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "5d21de517f6e479fde13a64bcc48b0716f5b9ad798835b3b69c0bd31b6f3c72a"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "highest",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "period": 20,
+              "offset": 0,
+              "series": {
+                "kind": "indicator_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "close",
+                "indicator": "SMA",
+                "buffer": "main",
+                "parameters": {
+                  "period": 2
+                },
+                "mode": "closed",
+                "shift": 1
+              }
+            }
+          },
+          "max_work": 10,
+          "error": "EvaluationLimitError"
+        }
+      ]
+    },
+    {
+      "id": "S",
+      "checks": [
+        {
+          "kind": "expression",
+          "name": "recursive_continuity",
+          "dataset": "compact",
+          "decision": "2026-01-06T09:05:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "indicator_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "close",
+              "indicator": "EMA",
+              "buffer": "main",
+              "parameters": {
+                "period": 2
+              },
+              "mode": "closed",
+              "shift": 1
+            }
+          },
+          "status": "available",
+          "type": "price",
+          "expected": "111.5"
+        },
+        {
+          "kind": "expression",
+          "name": "real_gap_blocks_indicator",
+          "dataset": "compact_missing",
+          "decision": "2026-01-06T09:05:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "indicator_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "close",
+              "indicator": "EMA",
+              "buffer": "main",
+              "parameters": {
+                "period": 2
+              },
+              "mode": "closed",
+              "shift": 1
+            }
+          },
+          "status": "unavailable",
+          "type": "price",
+          "expected": null,
+          "reason": "expected_candle_missing"
+        }
+      ]
+    },
+    {
+      "id": "T",
+      "checks": [
+        {
+          "kind": "expression",
+          "name": "unknown_calendar",
+          "dataset": "main",
+          "decision": "2026-02-02T10:25:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "5d21de517f6e479fde13a64bcc48b0716f5b9ad798835b3b69c0bd31b6f3c72a"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "close",
+              "shift": 1,
+              "mode": "closed"
+            }
+          },
+          "unknown_calendar": true,
+          "status": "unavailable",
+          "type": "price",
+          "expected": null,
+          "reason": "calendar_unknown"
+        }
+      ]
+    },
+    {
+      "id": "U",
+      "checks": [
+        {
+          "kind": "expression",
+          "name": "opening_gap_between_sessions",
+          "dataset": "compact",
+          "decision": "2026-01-06T09:05:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "sub",
+              "args": [
+                {
+                  "kind": "period_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "SESSION",
+                  "series": "open",
+                  "shift": 0,
+                  "mode": "forming",
+                  "select": "first_candle",
+                  "candle_timeframe": "M5"
+                },
+                {
+                  "kind": "period_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "SESSION",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed",
+                  "select": "aggregate",
+                  "candle_timeframe": "M5"
+                }
+              ]
+            }
+          },
+          "status": "available",
+          "type": "distance",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "id": "V",
+      "checks": [
+        {
+          "kind": "expression",
+          "name": "session_final_close_withheld",
+          "dataset": "main",
+          "decision": "2026-02-02T10:25:00Z",
+          "document": {
+            "version": "sf-expression-4",
+            "registry": "sf-indicators-1",
+            "types": "sf-types-1",
+            "evaluation": "strict_calendar_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "5d21de517f6e479fde13a64bcc48b0716f5b9ad798835b3b69c0bd31b6f3c72a"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "expression": {
+              "kind": "period_ref",
+              "instrument": "PETR4",
+              "timeframe": "SESSION",
+              "series": "close",
+              "shift": 0,
+              "mode": "forming",
+              "select": "aggregate",
+              "candle_timeframe": "M5"
+            }
+          },
+          "status": "unavailable",
+          "type": "price",
+          "expected": null,
+          "reason": "final_value_unavailable"
+        }
+      ]
+    }
+  ],
+  "historical_pins_lf": {
+    "strategy_factory/expressions.py": "0bf39da09383f04c1f50a71a43d4f7deb64598cdcb470ea8304903ab3fdb2a6a",
+    "strategy_factory/expressions_v2.py": "41404e15bc2e8a5c5b3382572f860a094d3387b712ba837e983c18e80ea9536b",
+    "strategy_factory/expressions_v3.py": "f2b9659bce7cd6e3fe3bd4a59621446f365966358da6544250e8f1a5563b9703",
+    "strategy_factory/expression_types.py": "32282a6fbbe342169004aa5112011cfecfd06d4bd73e284741077ce406d18276",
+    "strategy_factory/research/indicator_registry.py": "1c3fcb2257363509245c2ce74075e552469f76cc868b7a7a0b3790e6338a9e4c",
+    "strategy_factory/research/indicator_reference.py": "f9b19ea328e192c4c6c7e9747f44527a8d08362f70b00fdd4944b39d0cb72e58",
+    "strategy_factory/research/causal_dataset.py": "082961ecdede74eaee1d0bc037d89ec37697320ffaa6251426388a5a9a806210",
+    "strategy_factory/generator.py": "3adc279bb6b59a0f182a9aa875123b48c0b000bab9082e29d177f4b5518beffb",
+    "strategy_factory/templates/candidate_v1.mq5.in": "ab9c0462fe9232d0aa3646af2aa8cec27535513bac0fa3adda14e36b2df85149",
+    "strategy_factory/templates/candidate_v1_1.mq5.in": "12412fd1fee1f398c4171ab5e82dfa89eb6870ed15370c4c14ec081e3f250e7b",
+    "config/generator/expressions_v1_examples.json": "8acd2637d65a75c7c3aa5d79d5f0db9ac028730bef81e9c5dc5d93c4a3fb7613",
+    "config/generator/expressions_v2_examples.json": "c2280e49e354165a88501004d32a49d243ca8073e377a96f5123d6580ae3b883",
+    "config/generator/expressions_v3_examples.json": "338fc756c27a5ae09877703e96905b43c90aab9071d4f48013860bf0a42eaf1f"
+  }
+}

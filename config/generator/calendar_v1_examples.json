@@ -1,0 +1,409 @@
+{
+  "version": "sf-o12-4-calendar-fixtures-1",
+  "synthetic_only": true,
+  "calendars": {
+    "main": {
+      "version": "sf-calendar-1",
+      "id": "synthetic_main",
+      "revision": "r1",
+      "market": "synthetic_only",
+      "provider": "fixture_only",
+      "instrument": "PETR4",
+      "timezone": {
+        "name": "UTC",
+        "tzif_sha256": "fddce1e648a1732ac29afd9a16151b2973cdf082e7ec0c690f7e42be6b598b93"
+      },
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-03-01",
+      "week": {
+        "0": [
+          {
+            "id": "main",
+            "segments": [
+              {
+                "open": "09:00",
+                "close": "09:30",
+                "open_day": 0,
+                "close_day": 0,
+                "open_fold": null,
+                "close_fold": null
+              },
+              {
+                "open": "10:00",
+                "close": "10:30",
+                "open_day": 0,
+                "close_day": 0,
+                "open_fold": null,
+                "close_fold": null
+              }
+            ]
+          }
+        ],
+        "1": [
+          {
+            "id": "main",
+            "segments": [
+              {
+                "open": "09:00",
+                "close": "09:30",
+                "open_day": 0,
+                "close_day": 0,
+                "open_fold": null,
+                "close_fold": null
+              },
+              {
+                "open": "10:00",
+                "close": "10:30",
+                "open_day": 0,
+                "close_day": 0,
+                "open_fold": null,
+                "close_fold": null
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "main",
+            "segments": [
+              {
+                "open": "09:00",
+                "close": "09:30",
+                "open_day": 0,
+                "close_day": 0,
+                "open_fold": null,
+                "close_fold": null
+              },
+              {
+                "open": "10:00",
+                "close": "10:30",
+                "open_day": 0,
+                "close_day": 0,
+                "open_fold": null,
+                "close_fold": null
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "main",
+            "segments": [
+              {
+                "open": "09:00",
+                "close": "09:30",
+                "open_day": 0,
+                "close_day": 0,
+                "open_fold": null,
+                "close_fold": null
+              },
+              {
+                "open": "10:00",
+                "close": "10:30",
+                "open_day": 0,
+                "close_day": 0,
+                "open_fold": null,
+                "close_fold": null
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "main",
+            "segments": [
+              {
+                "open": "09:00",
+                "close": "09:30",
+                "open_day": 0,
+                "close_day": 0,
+                "open_fold": null,
+                "close_fold": null
+              },
+              {
+                "open": "10:00",
+                "close": "10:30",
+                "open_day": 0,
+                "close_day": 0,
+                "open_fold": null,
+                "close_fold": null
+              }
+            ]
+          }
+        ]
+      },
+      "holidays": [
+        "2026-01-01"
+      ],
+      "exceptions": {
+        "2026-01-16": [
+          {
+            "id": "main",
+            "segments": [
+              {
+                "open": "09:00",
+                "close": "09:15",
+                "open_day": 0,
+                "close_day": 0,
+                "open_fold": null,
+                "close_fold": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "compact": {
+      "version": "sf-calendar-1",
+      "id": "compact",
+      "revision": "r1",
+      "market": "synthetic_only",
+      "provider": "fixture_only",
+      "instrument": "PETR4",
+      "timezone": {
+        "name": "UTC",
+        "tzif_sha256": "fddce1e648a1732ac29afd9a16151b2973cdf082e7ec0c690f7e42be6b598b93"
+      },
+      "valid_from": "2026-01-05",
+      "valid_to": "2026-01-08",
+      "week": {
+        "0": [
+          {
+            "id": "main",
+            "segments": [
+              {
+                "open": "09:00",
+                "close": "09:10",
+                "open_day": 0,
+                "close_day": 0,
+                "open_fold": null,
+                "close_fold": null
+              }
+            ]
+          }
+        ],
+        "1": [
+          {
+            "id": "main",
+            "segments": [
+              {
+                "open": "09:00",
+                "close": "09:10",
+                "open_day": 0,
+                "close_day": 0,
+                "open_fold": null,
+                "close_fold": null
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "main",
+            "segments": [
+              {
+                "open": "09:00",
+                "close": "09:10",
+                "open_day": 0,
+                "close_day": 0,
+                "open_fold": null,
+                "close_fold": null
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "main",
+            "segments": [
+              {
+                "open": "09:00",
+                "close": "09:10",
+                "open_day": 0,
+                "close_day": 0,
+                "open_fold": null,
+                "close_fold": null
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "main",
+            "segments": [
+              {
+                "open": "09:00",
+                "close": "09:10",
+                "open_day": 0,
+                "close_day": 0,
+                "open_fold": null,
+                "close_fold": null
+              }
+            ]
+          }
+        ]
+      },
+      "holidays": [],
+      "exceptions": {}
+    },
+    "overnight": {
+      "version": "sf-calendar-1",
+      "id": "overnight",
+      "revision": "r1",
+      "market": "synthetic_only",
+      "provider": "fixture_only",
+      "instrument": "PETR4",
+      "timezone": {
+        "name": "UTC",
+        "tzif_sha256": "fddce1e648a1732ac29afd9a16151b2973cdf082e7ec0c690f7e42be6b598b93"
+      },
+      "valid_from": "2026-01-05",
+      "valid_to": "2026-01-08",
+      "week": {
+        "0": [
+          {
+            "id": "night",
+            "segments": [
+              {
+                "open": "22:00",
+                "close": "02:00",
+                "open_day": 0,
+                "close_day": 1,
+                "open_fold": null,
+                "close_fold": null
+              }
+            ]
+          }
+        ],
+        "1": [
+          {
+            "id": "night",
+            "segments": [
+              {
+                "open": "22:00",
+                "close": "02:00",
+                "open_day": 0,
+                "close_day": 1,
+                "open_fold": null,
+                "close_fold": null
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "night",
+            "segments": [
+              {
+                "open": "22:00",
+                "close": "02:00",
+                "open_day": 0,
+                "close_day": 1,
+                "open_fold": null,
+                "close_fold": null
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "night",
+            "segments": [
+              {
+                "open": "22:00",
+                "close": "02:00",
+                "open_day": 0,
+                "close_day": 1,
+                "open_fold": null,
+                "close_fold": null
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "night",
+            "segments": [
+              {
+                "open": "22:00",
+                "close": "02:00",
+                "open_day": 0,
+                "close_day": 1,
+                "open_fold": null,
+                "close_fold": null
+              }
+            ]
+          }
+        ]
+      },
+      "holidays": [],
+      "exceptions": {}
+    },
+    "dst_spring": {
+      "version": "sf-calendar-1",
+      "id": "spring",
+      "revision": "r1",
+      "market": "synthetic_only",
+      "provider": "fixture_only",
+      "instrument": "PETR4",
+      "timezone": {
+        "name": "America/New_York",
+        "tzif_sha256": "d7f2206b3a45989fc9ad63d558922532fa7352280d5f87176bf1db79cb1d1fa9"
+      },
+      "valid_from": "2026-03-01",
+      "valid_to": "2026-03-10",
+      "week": {
+        "6": [
+          {
+            "id": "main",
+            "segments": [
+              {
+                "open": "00:00",
+                "close": "04:00",
+                "open_day": 0,
+                "close_day": 0,
+                "open_fold": null,
+                "close_fold": null
+              }
+            ]
+          }
+        ]
+      },
+      "holidays": [],
+      "exceptions": {}
+    },
+    "dst_fall": {
+      "version": "sf-calendar-1",
+      "id": "fall",
+      "revision": "r1",
+      "market": "synthetic_only",
+      "provider": "fixture_only",
+      "instrument": "PETR4",
+      "timezone": {
+        "name": "America/New_York",
+        "tzif_sha256": "d7f2206b3a45989fc9ad63d558922532fa7352280d5f87176bf1db79cb1d1fa9"
+      },
+      "valid_from": "2026-11-01",
+      "valid_to": "2026-11-03",
+      "week": {
+        "6": [
+          {
+            "id": "main",
+            "segments": [
+              {
+                "open": "00:00",
+                "close": "04:00",
+                "open_day": 0,
+                "close_day": 0,
+                "open_fold": null,
+                "close_fold": null
+              }
+            ]
+          }
+        ]
+      },
+      "holidays": [],
+      "exceptions": {}
+    }
+  }
+}
