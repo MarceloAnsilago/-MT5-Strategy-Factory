@@ -497,3 +497,7 @@ reservas operacionais pendentes. SF-O12 não iniciada. Relatório e proposta:
 ## Encerramento formal SF-O11 ? 03/12/2026
 
 Encerramento t?cnico limitado e corre??o residual do rastreador conclu?dos offline conforme [SF_O11_CLOSURE.md](SF_O11_CLOSURE.md). Ressalvas hist?ricas preservadas. SF-O12.1 autorizada em branch pr?pria; SF-O12.2 n?o iniciada.
+
+## SF-O12.1 — Arquitetura da linguagem (03/12/2026)
+
+Base formal SF-O11 `aee00db`; implementação opt-in `sf-expression-1` em `sf-o12-offline`. Auditoria, regras dimensionais, segurança, exemplos JSON e limitações em [SF_O12_1_LANGUAGE.md](SF_O12_1_LANGUAGE.md). Contratos g1, templates e integração nativa preservados. Avaliação exclusivamente offline; nenhuma equivalência MQL5 declarada. SF-O12.2 é proposta não iniciada e depende de avaliação. Ressalvas de homologação anteriores permanecem.

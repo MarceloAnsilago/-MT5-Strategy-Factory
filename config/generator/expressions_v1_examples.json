@@ -1,0 +1,221 @@
+{
+  "context": {
+    "closed_bars": 30,
+    "bars": {
+      "1": {
+        "open": 103,
+        "high": 110,
+        "low": 100,
+        "close": 105
+      }
+    },
+    "indicators": {
+      "EMA:20:1": "100",
+      "EMA:5:1": "102"
+    },
+    "point_size": "0.01",
+    "tick_size": "0.25"
+  },
+  "examples": [
+    {
+      "name": "ema_minus_points",
+      "document": {
+        "version": "sf-expression-1",
+        "evaluation": "new_bar_closed",
+        "parameters": {},
+        "constraints": [],
+        "expression": {
+          "kind": "sub",
+          "args": [
+            {
+              "kind": "indicator",
+              "name": "EMA",
+              "period": 20,
+              "shift": 1
+            },
+            {
+              "kind": "convert",
+              "arg": {
+                "kind": "constant",
+                "value": "100",
+                "unit": "points"
+              },
+              "to": "price"
+            }
+          ]
+        }
+      },
+      "expected": "99",
+      "unit": "price"
+    },
+    {
+      "name": "ema_minus_two_ranges",
+      "document": {
+        "version": "sf-expression-1",
+        "evaluation": "new_bar_closed",
+        "parameters": {},
+        "constraints": [],
+        "expression": {
+          "kind": "sub",
+          "args": [
+            {
+              "kind": "indicator",
+              "name": "EMA",
+              "period": 20,
+              "shift": 1
+            },
+            {
+              "kind": "mul",
+              "args": [
+                {
+                  "kind": "constant",
+                  "value": "2",
+                  "unit": "scalar"
+                },
+                {
+                  "kind": "bar",
+                  "field": "range",
+                  "shift": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": "80",
+      "unit": "price"
+    },
+    {
+      "name": "stop_one_range",
+      "document": {
+        "version": "sf-expression-1",
+        "evaluation": "new_bar_closed",
+        "parameters": {},
+        "constraints": [],
+        "expression": {
+          "kind": "mul",
+          "args": [
+            {
+              "kind": "constant",
+              "value": "1",
+              "unit": "scalar"
+            },
+            {
+              "kind": "bar",
+              "field": "range",
+              "shift": 1
+            }
+          ]
+        }
+      },
+      "expected": "10",
+      "unit": "price"
+    },
+    {
+      "name": "target_three_ranges",
+      "document": {
+        "version": "sf-expression-1",
+        "evaluation": "new_bar_closed",
+        "parameters": {},
+        "constraints": [],
+        "expression": {
+          "kind": "mul",
+          "args": [
+            {
+              "kind": "constant",
+              "value": "3",
+              "unit": "scalar"
+            },
+            {
+              "kind": "bar",
+              "field": "range",
+              "shift": 1
+            }
+          ]
+        }
+      },
+      "expected": "30",
+      "unit": "price"
+    },
+    {
+      "name": "absolute_ma_difference",
+      "document": {
+        "version": "sf-expression-1",
+        "evaluation": "new_bar_closed",
+        "parameters": {},
+        "constraints": [],
+        "expression": {
+          "kind": "abs",
+          "args": [
+            {
+              "kind": "sub",
+              "args": [
+                {
+                  "kind": "indicator",
+                  "name": "EMA",
+                  "period": 20,
+                  "shift": 1
+                },
+                {
+                  "kind": "indicator",
+                  "name": "EMA",
+                  "period": 5,
+                  "shift": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": "2",
+      "unit": "price"
+    },
+    {
+      "name": "percent_distance",
+      "document": {
+        "version": "sf-expression-1",
+        "evaluation": "new_bar_closed",
+        "parameters": {},
+        "constraints": [],
+        "expression": {
+          "kind": "convert",
+          "arg": {
+            "kind": "div",
+            "args": [
+              {
+                "kind": "abs",
+                "args": [
+                  {
+                    "kind": "sub",
+                    "args": [
+                      {
+                        "kind": "bar",
+                        "field": "close",
+                        "shift": 1
+                      },
+                      {
+                        "kind": "indicator",
+                        "name": "EMA",
+                        "period": 20,
+                        "shift": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "indicator",
+                "name": "EMA",
+                "period": 20,
+                "shift": 1
+              }
+            ]
+          },
+          "to": "percent"
+        }
+      },
+      "expected": "5",
+      "unit": "percent"
+    }
+  ]
+}

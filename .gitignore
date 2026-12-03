@@ -255,3 +255,9 @@ logs/
 !/tests/test_cas_readmission.py
 !/docs/SF_O11_3B_1_EXECUTION.md
 !/docs/SF_O11_3B_1_EXECUTION.json
+
+!/docs/SF_O11_CLOSURE.md
+!/tests/test_storage_tracker.py
+!/docs/SF_O12_1_LANGUAGE.md
+!/tests/test_expressions.py
+!/config/generator/expressions_v1_examples.json
