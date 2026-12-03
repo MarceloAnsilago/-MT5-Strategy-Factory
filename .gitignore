@@ -295,3 +295,11 @@ logs/
 !/docs/SF_O12_5B_VALIDATION.json
 !/tests/test_statistical_indicators.py
 !/config/generator/statistics_v6_examples.json
+
+!/docs/SF_O12_5C_OSCILLATORS.md
+!/docs/SF_O12_5C_COST.json
+!/docs/SF_O12_5C_VALIDATION.json
+!/tests/test_oscillator_indicators.py
+!/tests/measure_oscillators.py
+!/tests/validate_oscillators.py
+!/config/generator/oscillators_v7_examples.json

@@ -1,0 +1,190 @@
+{
+  "version": "sf-o12-5c-offline-validation-1",
+  "date": "2026-12-03",
+  "base": "a79c4eb27d454d8a2d71aaebf908c198d90e9b39",
+  "passed": true,
+  "tests_run": 240,
+  "distinct_tests": 240,
+  "suites": {
+    "test_statistical_indicators.py": 18,
+    "test_indicator_composition.py": 18,
+    "test_calendar_history.py": 21,
+    "test_expression_logic.py": 19,
+    "test_expression_contexts.py": 17,
+    "test_expressions.py": 8,
+    "test_research_indicator_reference.py": 4,
+    "test_research_local_dataset.py": 5,
+    "test_history_audit.py": 33,
+    "test_generator.py": 19,
+    "test_prepare.py": 7,
+    "test_validate_package.py": 13,
+    "test_research_candidate_catalog.py": 4,
+    "test_generated_telemetry.py": 14,
+    "test_oscillator_indicators.py": 40
+  },
+  "previous_tests": 200,
+  "new_tests": 40,
+  "acceptance_cases": {
+    "A": {
+      "passed": true,
+      "test": "test_A_macd_independent_periods"
+    },
+    "B": {
+      "passed": true,
+      "test": "test_B_macd_buffers"
+    },
+    "C": {
+      "passed": true,
+      "test": "test_C_macd_reuses_explicit_ema"
+    },
+    "D": {
+      "passed": true,
+      "test": "test_D_macd_alternative_methods"
+    },
+    "E": {
+      "passed": true,
+      "test": "test_E_stochastic_independent"
+    },
+    "F": {
+      "passed": true,
+      "test": "test_F_stochastic_zero_range"
+    },
+    "G": {
+      "passed": true,
+      "test": "test_G_cci_mean_absolute_deviation"
+    },
+    "H": {
+      "passed": true,
+      "test": "test_H_momentum_modes"
+    },
+    "I": {
+      "passed": true,
+      "test": "test_I_roc_price"
+    },
+    "J": {
+      "passed": true,
+      "test": "test_J_roc_composed_sources"
+    },
+    "K": {
+      "passed": true,
+      "test": "test_K_zero_denominator"
+    },
+    "L": {
+      "passed": true,
+      "test": "test_L_williams_extremes"
+    },
+    "M": {
+      "passed": true,
+      "test": "test_M_trix_reference"
+    },
+    "N": {
+      "passed": true,
+      "test": "test_N_trix_dema_tema_shared_levels"
+    },
+    "O": {
+      "passed": true,
+      "test": "test_O_awesome_median_sma"
+    },
+    "P": {
+      "passed": true,
+      "test": "test_P_relative_vigor_buffers"
+    },
+    "Q": {
+      "passed": true,
+      "test": "test_Q_aroon_ties_and_inclusion"
+    },
+    "R": {
+      "passed": true,
+      "test": "test_R_adx_9_9"
+    },
+    "S": {
+      "passed": true,
+      "test": "test_S_adx_independent_periods_and_methods"
+    },
+    "T": {
+      "passed": true,
+      "test": "test_T_legacy_adx_preserved"
+    },
+    "U": {
+      "passed": true,
+      "test": "test_U_unknown_methods"
+    },
+    "V": {
+      "passed": true,
+      "test": "test_V_invalid_parameter_domains"
+    },
+    "W": {
+      "passed": true,
+      "test": "test_W_dimensional_roles"
+    },
+    "X": {
+      "passed": true,
+      "test": "test_X_composed_history"
+    },
+    "Y": {
+      "passed": true,
+      "test": "test_Y_session_continuity"
+    },
+    "Z": {
+      "passed": true,
+      "test": "test_Z_real_gap_suspends"
+    },
+    "AA": {
+      "passed": true,
+      "test": "test_AA_future_invariance"
+    },
+    "AB": {
+      "passed": true,
+      "test": "test_AB_deterministic_identities"
+    },
+    "AC": {
+      "passed": true,
+      "test": "test_AC_effective_dependency_sharing"
+    },
+    "AD": {
+      "passed": true,
+      "test": "test_AD_complexity_and_work_limits"
+    },
+    "AE": {
+      "passed": true,
+      "test": "test_AE_constant_signed_nonmonotonic_stability"
+    },
+    "AF": {
+      "passed": true,
+      "test": "test_AF_previous_contracts_and_historical_integrity"
+    }
+  },
+  "skipped": 0,
+  "failures": [],
+  "errors": [],
+  "historical_files_unchanged_before_and_after": [
+    201,
+    201
+  ],
+  "native_compilations": 0,
+  "real_backtests": 0,
+  "cas_changed": false,
+  "native_equivalence_claimed": false,
+  "profit_equivalence_claimed": false,
+  "sf_o12_5d_started": false,
+  "public_registry_components": 32,
+  "private_kernel_components": 10,
+  "deferred": [
+    "Parabolic SAR",
+    "HiLo Activator",
+    "Supertrend",
+    "Ichimoku"
+  ],
+  "source_sha256_lf": {
+    "strategy_factory/oscillator_graph.py": "746ed669f53efa797cbf7b61a80a7c687f99fbd204715029da7dcda64727c61c",
+    "strategy_factory/expressions_v7.py": "43f0ba7fa481f89fd6e01ccf2a92585a3aaa35fc69d870fe900cfc52d6560126",
+    "strategy_factory/research/oscillator_indicators.py": "1efe1332b9a64c50d06f64b5a7b29a69bf4b6dc3db01988735352f5d576795f3",
+    "tests/test_oscillator_indicators.py": "b1eee40d44458f5789d204fd0da22c7000840cda36b5c03782a187544d4f40b0",
+    "tests/measure_oscillators.py": "0fc8a9037c5ca7ee6e9efe1101c72334cbdf4b7675da0fbd51afe49884c2b54a",
+    "tests/validate_oscillators.py": "507b2e0f1c43582fcea1ae01e34858fad6d53610f134ddcfc329620dbe38038d",
+    "config/generator/oscillators_v7_examples.json": "13ec2149911f3034e4b3286cbccc8cd7db4065c371262053e9b5dae341ff6a28",
+    "docs/SF_O12_5C_COST.json": "c02a03f0d8902d71cb9141d74a42d26672d25020e5f2e3651d0fa882b46ec088",
+    "docs/SF_O12_5C_OSCILLATORS.md": "897adcbddc015509a21732f5ddfdcbb03f4ca80627568148a03bea6a657d7a0b"
+  },
+  "review_note": "After the consolidated run, only documentation of the observed result and .gitignore line ending normalization changed. No implementation/test changes and no unnecessary repeated regression."
+}

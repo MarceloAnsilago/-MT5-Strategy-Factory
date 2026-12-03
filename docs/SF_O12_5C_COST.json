@@ -1,0 +1,131 @@
+{
+  "version": "sf-o12-5c-cost-1",
+  "date": "2026-12-03",
+  "samples": 3,
+  "closed_M5_observations": 80,
+  "synthetic_only": true,
+  "scenarios": [
+    {
+      "name": "TRIX_only",
+      "user_nodes": 2,
+      "expanded_nodes": 5,
+      "unique_evaluated_nodes": 5,
+      "kernel_passes": [
+        {
+          "EMA": 3,
+          "ROC": 1
+        },
+        {
+          "EMA": 3,
+          "ROC": 1
+        },
+        {
+          "EMA": 3,
+          "ROC": 1
+        }
+      ],
+      "reused_nodes": 0,
+      "vector_cells": 400,
+      "work": 8130,
+      "temporary_peak_entries": 1132,
+      "estimated_temporary_bytes": 579584,
+      "elapsed_seconds_median": 0.025678900000002614,
+      "elapsed_seconds_min": 0.025584199999912016,
+      "elapsed_seconds_max": 0.026074200000039127
+    },
+    {
+      "name": "TRIX_DEMA_TEMA_EMA_shared",
+      "user_nodes": 5,
+      "expanded_nodes": 13,
+      "unique_evaluated_nodes": 7,
+      "kernel_passes": [
+        {
+          "EMA": 3,
+          "ROC": 1
+        },
+        {
+          "EMA": 3,
+          "ROC": 1
+        },
+        {
+          "EMA": 3,
+          "ROC": 1
+        }
+      ],
+      "reused_nodes": 6,
+      "vector_cells": 560,
+      "work": 9742,
+      "temporary_peak_entries": 2510,
+      "estimated_temporary_bytes": 1285120,
+      "elapsed_seconds_median": 0.06901889999994637,
+      "elapsed_seconds_min": 0.06888090000006741,
+      "elapsed_seconds_max": 0.06926400000020294
+    },
+    {
+      "name": "MACD_explicit_EMA_shared",
+      "user_nodes": 3,
+      "expanded_nodes": 7,
+      "unique_evaluated_nodes": 6,
+      "kernel_passes": [
+        {
+          "EMA": 2,
+          "SMA": 1,
+          "SF_MACD": 1
+        },
+        {
+          "EMA": 2,
+          "SMA": 1,
+          "SF_MACD": 1
+        },
+        {
+          "EMA": 2,
+          "SMA": 1,
+          "SF_MACD": 1
+        }
+      ],
+      "reused_nodes": 1,
+      "vector_cells": 480,
+      "work": 9208,
+      "temporary_peak_entries": 1817,
+      "estimated_temporary_bytes": 930304,
+      "elapsed_seconds_median": 0.03557670000009239,
+      "elapsed_seconds_min": 0.035234699999818986,
+      "elapsed_seconds_max": 0.040961899999956586
+    },
+    {
+      "name": "ADX_9_9_all_buffers",
+      "user_nodes": 2,
+      "expanded_nodes": 8,
+      "unique_evaluated_nodes": 8,
+      "kernel_passes": [
+        {
+          "SF_DIRECTION": 1,
+          "SMMA": 4,
+          "SF_DI": 1,
+          "SF_ADX": 1
+        },
+        {
+          "SF_DIRECTION": 1,
+          "SMMA": 4,
+          "SF_DI": 1,
+          "SF_ADX": 1
+        },
+        {
+          "SF_DIRECTION": 1,
+          "SMMA": 4,
+          "SF_DI": 1,
+          "SF_ADX": 1
+        }
+      ],
+      "reused_nodes": 0,
+      "vector_cells": 1120,
+      "work": 28267,
+      "temporary_peak_entries": 2047,
+      "estimated_temporary_bytes": 1048064,
+      "elapsed_seconds_median": 0.028603500000144777,
+      "elapsed_seconds_min": 0.028325600000016493,
+      "elapsed_seconds_max": 0.028774800000064715
+    }
+  ],
+  "interpretation": "Small Python compile+evaluate samples; estimated memory is not RSS; no native or real-time equivalence."
+}

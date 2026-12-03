@@ -579,3 +579,29 @@ SF-O12.6–SF-O15 continuam futuras conforme o roadmap anterior. Modalidades SF-
 SF-O12.5A aprovada offline; base `2e8f78b` na branch sf-o12-offline. SF-O12.5B entregue offline para avaliação com sf-expression-6, sf-indicators-3 e extensão restrita sf-types-2. WMA/SMMA/HMA/DEMA/TEMA/KAMA, somas móvel/acumulada com origem, variância/desvio populacional/amostral, OLS/fitted/intercept/slope/R², Z-Score e quantil Type 7. Derivados expandidos no DAG e contabilizados; sem liberar soma genérica de preços. Versões anteriores, sementes originais SMA/EMA, calendário, g1, CAS e evidências preservados. Arquitetura, variantes, A–AF e limites em [SF_O12_5B_STATISTICS.md](SF_O12_5B_STATISTICS.md).
 
 SF-O12.5C continua futura e não iniciada: osciladores/tendência dependerão de fórmulas, variantes, tipos, buffers, histórico e custo explicitamente validados. SF-O12.5D–F e demais etapas continuam apenas planejadas. Não há autorização nativa ou operacional nova. Pesquisas Stormer/manual abertas, modalidades SF-O14 e ressalvas anteriores permanecem.
+
+## SF-O12.5C — Osciladores e tendência (03/12/2026)
+
+SF-O12.5B aprovada pelo responsável no âmbito offline; base `a79c4eb` em sf-o12-offline. Extensão opt-in sf-expression-7/sf-indicators-4, mantendo sf-types-2 e todos os contratos anteriores. Dez famílias prioritárias implementadas: MACD, Estocástico, CCI, Momentum, ROC, Williams %R, TRIX, Awesome Oscillator, Relative Vigor Index e Aroon. ADX_GENERIC acrescenta períodos direcionais e do ADX independentes e métodos fechados, sem alterar ADX/DI legados. Registro com 32 componentes públicos; receitas expandidas, buffers, sementes, tipos, custo, evidências e limitações em [SF_O12_5C_OSCILLATORS.md](SF_O12_5C_OSCILLATORS.md). Entrega offline aguarda avaliação humana; SF-O12.5D–F continuam futuras.
+
+### Setup 019 — matriz formal de capacidades
+
+| ID | Etapa responsável | Cobertura verificada e trabalho restante |
+|---|---|---|
+| 019.1 | SF-O12.5C | Implementados parâmetros independentes em MACD, Estocástico e ADX_GENERIC. |
+| 019.2 | SF-O12.5C | Métodos e períodos independentes nos estágios autorizados; conjunto fechado SMA/EMA/WMA/SMMA. |
+| 019.3 | SF-O12.5C | ADX Factory 9/9,14/14,14/9,9/14; equivalência com ADX Profit pendente de especificação/referência confiável. Não equivale automaticamente a iADX/iADXWilder. |
+| 019.4 | SF-O12.6 | Seleção por horários não consecutivos ainda não implementada. |
+| 019.5 | SF-O12.6 | Seleção ordinal de candles da sessão ainda não implementada; seletores anteriores não bastam. |
+| 019.6 | SF-O12.6/O12.8 | Horários relativos a abertura/encerramento; aproveitar fronteiras do calendário, sem confundir com operador já implementado. |
+| 019.7 | SF-O12.6 | Delta genérico de AST; Momentum difference específico da C não cria operador temporal universal. |
+| 019.8 | SF-O12.5B/O12.6 | SLOPE/OLS composto já coberto na B; verificar inclinação entre dois pontos e complementar na O12.6 sem duplicar OLS. |
+| 019.9 | SF-O12.6 | Rising/Falling consecutivos pendentes. |
+| 019.10 | SF-O12.5C/O12.6 | ROC composto implementado para tipos básicos; generalização temporal/papéis adicionais na O12.6. |
+| 019.11 | SF-O12.6 | if_then_else numérico já existente; valores condicionais por horário exigem integração temporal futura. |
+| 019.12 | SF-O12.7 | Valores condicionais por estado operacional pendentes. |
+| 019.13 | SF-O12.9 | Stops e alvos condicionais pendentes. |
+
+**SF-O12.10:** validar integração de todas as capacidades acima, parâmetros, históricos, causalidade, estados, indisponibilidade e custo. Nenhum EA exclusivo para Setup 019. Requisitos de etapas posteriores não foram antecipados.
+
+Parabolic SAR e HiLo adiados para especificação de variantes/sementes/reversões na consolidação O12.5F. Supertrend depende de especificação de bandas, ATR e recorrência após O12.5D, com eventual consolidação O12.5F. Ichimoku depende de contrato que separe cálculo, disponibilidade e deslocamento gráfico (O12.6 e eventual consolidação O12.5F); não usar futuro. Nenhum desses adiados é contado como implementado/aprovado. Aprovação de C não inicia D automaticamente.
