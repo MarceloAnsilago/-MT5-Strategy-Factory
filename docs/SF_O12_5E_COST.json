@@ -1,0 +1,166 @@
+{
+  "version": "sf-o12-5e-cost-1",
+  "date": "2026-12-03",
+  "samples": 3,
+  "closed_M5_observations": 80,
+  "volume_M1_rows_per_source": 400,
+  "synthetic_only": true,
+  "scenarios": [
+    {
+      "name": "OBV_only",
+      "user_nodes": 3,
+      "expanded_nodes": 5,
+      "unique_evaluated_nodes": 5,
+      "kernel_passes": [
+        {
+          "SF_SIGNED_VOLUME": 1,
+          "CUMSUM": 1
+        },
+        {
+          "SF_SIGNED_VOLUME": 1,
+          "CUMSUM": 1
+        },
+        {
+          "SF_SIGNED_VOLUME": 1,
+          "CUMSUM": 1
+        }
+      ],
+      "reused_nodes": 0,
+      "vector_cells": 400,
+      "work": 11978,
+      "temporary_peak_entries": 1360,
+      "estimated_temporary_bytes": 696320,
+      "elapsed_seconds_median": 0.06041740000000573,
+      "elapsed_seconds_min": 0.05994199999986449,
+      "elapsed_seconds_max": 0.06343569999989995
+    },
+    {
+      "name": "OBV_three_means",
+      "user_nodes": 6,
+      "expanded_nodes": 8,
+      "unique_evaluated_nodes": 8,
+      "kernel_passes": [
+        {
+          "SF_SIGNED_VOLUME": 1,
+          "CUMSUM": 1,
+          "EMA": 2,
+          "SMA": 1
+        },
+        {
+          "SF_SIGNED_VOLUME": 1,
+          "CUMSUM": 1,
+          "EMA": 2,
+          "SMA": 1
+        },
+        {
+          "SF_SIGNED_VOLUME": 1,
+          "CUMSUM": 1,
+          "EMA": 2,
+          "SMA": 1
+        }
+      ],
+      "reused_nodes": 0,
+      "vector_cells": 640,
+      "work": 15700,
+      "temporary_peak_entries": 1600,
+      "estimated_temporary_bytes": 819200,
+      "elapsed_seconds_median": 0.07361330000003363,
+      "elapsed_seconds_min": 0.07334630000059406,
+      "elapsed_seconds_max": 0.07396179999977903
+    },
+    {
+      "name": "AD_CMF_Chaikin_shared",
+      "user_nodes": 5,
+      "expanded_nodes": 16,
+      "unique_evaluated_nodes": 13,
+      "kernel_passes": [
+        {
+          "SF_MONEY_FLOW": 1,
+          "SUM": 2,
+          "SF_VOLUME_RATIO": 1,
+          "CUMSUM": 1,
+          "EMA": 2
+        },
+        {
+          "SF_MONEY_FLOW": 1,
+          "SUM": 2,
+          "SF_VOLUME_RATIO": 1,
+          "CUMSUM": 1,
+          "EMA": 2
+        },
+        {
+          "SF_MONEY_FLOW": 1,
+          "SUM": 2,
+          "SF_VOLUME_RATIO": 1,
+          "CUMSUM": 1,
+          "EMA": 2
+        }
+      ],
+      "reused_nodes": 3,
+      "vector_cells": 1040,
+      "work": 23787,
+      "temporary_peak_entries": 1840,
+      "estimated_temporary_bytes": 942080,
+      "elapsed_seconds_median": 0.1028494000001956,
+      "elapsed_seconds_min": 0.10220759999992879,
+      "elapsed_seconds_max": 0.10633200000029319
+    },
+    {
+      "name": "VWAP_explicit_product_accumulators_shared",
+      "user_nodes": 6,
+      "expanded_nodes": 10,
+      "unique_evaluated_nodes": 7,
+      "kernel_passes": [
+        {
+          "CUMSUM": 2,
+          "SF_VWAP_RATIO": 1
+        },
+        {
+          "CUMSUM": 2,
+          "SF_VWAP_RATIO": 1
+        },
+        {
+          "CUMSUM": 2,
+          "SF_VWAP_RATIO": 1
+        }
+      ],
+      "reused_nodes": 3,
+      "vector_cells": 560,
+      "work": 14411,
+      "temporary_peak_entries": 1920,
+      "estimated_temporary_bytes": 983040,
+      "elapsed_seconds_median": 0.08203400000002148,
+      "elapsed_seconds_min": 0.08031579999988026,
+      "elapsed_seconds_max": 0.08499500000016269
+    },
+    {
+      "name": "RVOL_explicit_mean_shared",
+      "user_nodes": 3,
+      "expanded_nodes": 5,
+      "unique_evaluated_nodes": 4,
+      "kernel_passes": [
+        {
+          "SMA": 1,
+          "SF_VOLUME_RATIO": 1
+        },
+        {
+          "SMA": 1,
+          "SF_VOLUME_RATIO": 1
+        },
+        {
+          "SMA": 1,
+          "SF_VOLUME_RATIO": 1
+        }
+      ],
+      "reused_nodes": 1,
+      "vector_cells": 320,
+      "work": 10184,
+      "temporary_peak_entries": 960,
+      "estimated_temporary_bytes": 491520,
+      "elapsed_seconds_median": 0.060642700000244076,
+      "elapsed_seconds_min": 0.06060139999954117,
+      "elapsed_seconds_max": 0.0609985000000961
+    }
+  ],
+  "interpretation": "Python compile+evaluate small synthetic samples. Dataset construction and fixture audit excluded. Modeled memory at 512 bytes/entry, not RSS; no native or real-time claim."
+}

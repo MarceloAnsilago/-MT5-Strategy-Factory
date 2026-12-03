@@ -65,3 +65,6 @@
 
 # SF-O12.4 synthetic calendar CSV hashes require identical LF bytes.
 /tests/fixtures/research/calendar_*_m1.csv text eol=lf
+
+# SF-O12.5E audited synthetic volume fixture requires exact LF bytes.
+/tests/fixtures/research/volume_v1.json text eol=lf

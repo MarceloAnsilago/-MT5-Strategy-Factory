@@ -1,0 +1,258 @@
+{
+  "version": "sf-o12-5e-offline-validation-1",
+  "date": "2026-12-03",
+  "base": "9203f7ec1c0e4310469121bf0111c02e981c789a",
+  "passed": true,
+  "tests_run": 348,
+  "distinct_tests": 348,
+  "suites": {
+    "test_statistical_indicators.py": 18,
+    "test_indicator_composition.py": 18,
+    "test_calendar_history.py": 21,
+    "test_expression_logic.py": 19,
+    "test_expression_contexts.py": 17,
+    "test_expressions.py": 8,
+    "test_research_indicator_reference.py": 4,
+    "test_research_local_dataset.py": 5,
+    "test_history_audit.py": 33,
+    "test_generator.py": 19,
+    "test_prepare.py": 7,
+    "test_validate_package.py": 13,
+    "test_research_candidate_catalog.py": 4,
+    "test_generated_telemetry.py": 14,
+    "test_oscillator_indicators.py": 40,
+    "test_volatility_indicators.py": 46,
+    "test_volume_indicators.py": 62
+  },
+  "previous_tests": 286,
+  "new_tests": 62,
+  "elapsed_seconds": 24.10709190000034,
+  "acceptance_cases": {
+    "A": {
+      "test": "test_A_explicit_tick_source",
+      "passed": true
+    },
+    "B": {
+      "test": "test_B_explicit_real_quantity_source",
+      "passed": true
+    },
+    "C": {
+      "test": "test_C_no_automatic_source_substitution",
+      "passed": true
+    },
+    "D": {
+      "test": "test_D_observed_zero_missing_and_pending",
+      "passed": true
+    },
+    "E": {
+      "test": "test_E_negative_raw_volume_rejected",
+      "passed": true
+    },
+    "F": {
+      "test": "test_F_temporal_sum_aggregation",
+      "passed": true
+    },
+    "G": {
+      "test": "test_G_incomplete_aggregation_suspends",
+      "passed": true
+    },
+    "H": {
+      "test": "test_H_units_provenance_and_dataset_identity",
+      "passed": true
+    },
+    "I": {
+      "test": "test_I_sma_volume",
+      "passed": true
+    },
+    "J": {
+      "test": "test_J_ema_volume",
+      "passed": true
+    },
+    "K": {
+      "test": "test_K_volume_statistics_and_wma_smma",
+      "passed": true
+    },
+    "L": {
+      "test": "test_L_obv_nonmonotonic",
+      "passed": true
+    },
+    "M": {
+      "test": "test_M_obv_unchanged_close",
+      "passed": true
+    },
+    "N": {
+      "test": "test_N_obv_explicit_origin_and_first_output",
+      "passed": true
+    },
+    "O": {
+      "test": "test_O_obv_above_ema50",
+      "passed": true
+    },
+    "P": {
+      "test": "test_P_slope_obv_dimension",
+      "passed": true
+    },
+    "Q": {
+      "test": "test_Q_historical_obv_extremes_and_delta",
+      "passed": true
+    },
+    "R": {
+      "test": "test_R_session_vwap",
+      "passed": true
+    },
+    "S": {
+      "test": "test_S_vwap_new_session_reset",
+      "passed": true
+    },
+    "T": {
+      "test": "test_T_vwap_explicit_origin",
+      "passed": true
+    },
+    "U": {
+      "test": "test_U_vwap_zero_denominator",
+      "passed": true
+    },
+    "V": {
+      "test": "test_V_real_vwap_vs_tick_proxy_identity",
+      "passed": true
+    },
+    "W": {
+      "test": "test_W_rvol_historical_reference",
+      "passed": true
+    },
+    "X": {
+      "test": "test_X_rvol_zero_denominator",
+      "passed": true
+    },
+    "Y": {
+      "test": "test_Y_mfi_independent",
+      "passed": true
+    },
+    "Z": {
+      "test": "test_Z_mfi_zero_flow_cases",
+      "passed": true
+    },
+    "AA": {
+      "test": "test_AA_ad_nonmonotonic",
+      "passed": true
+    },
+    "AB": {
+      "test": "test_AB_ad_zero_range",
+      "passed": true
+    },
+    "AC": {
+      "test": "test_AC_cmf_independent",
+      "passed": true
+    },
+    "AD": {
+      "test": "test_AD_raw_force_index",
+      "passed": true
+    },
+    "AE": {
+      "test": "test_AE_smoothed_force_index",
+      "passed": true
+    },
+    "AF": {
+      "test": "test_AF_chaikin_independent_periods",
+      "passed": true
+    },
+    "AG": {
+      "test": "test_AG_ad_cmf_chaikin_share",
+      "passed": true
+    },
+    "AH": {
+      "test": "test_AH_derived_dimensions_and_signed_values",
+      "passed": true
+    },
+    "AI": {
+      "test": "test_AI_incompatible_volume_natures_rejected",
+      "passed": true
+    },
+    "AJ": {
+      "test": "test_AJ_composed_history_insufficient",
+      "passed": true
+    },
+    "AK": {
+      "test": "test_AK_obv_session_continuity",
+      "passed": true
+    },
+    "AL": {
+      "test": "test_AL_overnight_session_vwap",
+      "passed": true
+    },
+    "AM": {
+      "test": "test_AM_real_gap_suspends_recursive_chains",
+      "passed": true
+    },
+    "AN": {
+      "test": "test_AN_future_invariance",
+      "passed": true
+    },
+    "AO": {
+      "test": "test_AO_deterministic_identity_and_assignments",
+      "passed": true
+    },
+    "AP": {
+      "test": "test_AP_rvol_obv_mean_dependencies_share",
+      "passed": true
+    },
+    "AQ": {
+      "test": "test_AQ_complexity_work_memory_limits",
+      "passed": true
+    },
+    "AR": {
+      "test": "test_AR_large_small_volume_stability",
+      "passed": true
+    },
+    "AS": {
+      "test": "test_AS_immutable_contracts_and_historical_files",
+      "passed": true
+    }
+  },
+  "skipped": 0,
+  "failures": [],
+  "errors": [],
+  "historical_files_unchanged_before_and_after": [
+    201,
+    201
+  ],
+  "native_compilations": 0,
+  "real_backtests": 0,
+  "cas_changed": false,
+  "native_equivalence_claimed": false,
+  "real_market_volume_availability_claimed": false,
+  "sf_o12_5f_started": false,
+  "contracts": [
+    "sf-volume-source-1",
+    "sf-volume-dataset-1",
+    "sf-types-3",
+    "sf-expression-9",
+    "sf-indicators-6"
+  ],
+  "public_registry_components": 49,
+  "private_kernel_components": 26,
+  "volume_fixture_sha256": "137d985a29bbbaf900c681afbf7b64f99c9af8fcd99003fed3e4ba8194a06acd",
+  "deferred": [
+    "same-clock RVOL",
+    "forming volume",
+    "real-source/native homologation",
+    "MQL5 equivalence",
+    "aggression sources",
+    "late-publication/backfill"
+  ],
+  "source_sha256_lf": {
+    "strategy_factory/volume_graph.py": "1a4b41cf23a939300dc65a8b2a5b2ebf91ffc7db6b3f91dcbb264b073d7c22ba",
+    "strategy_factory/volume_types.py": "6cbc0facf365979366145bef2ae639c9596b948263c7ebcf1a0e4d0d06c41f97",
+    "strategy_factory/expressions_v9.py": "5e3290d22112c7b0cbac97138217957ad2e7a085ca91f328dea935ce02bcb274",
+    "strategy_factory/research/volume_dataset.py": "e6e105a4d9c76af38fa2cba87bb3336bfd37f5b6c24fd4da419842e561c2b2e3",
+    "strategy_factory/research/volume_indicators.py": "b469e43f698defe550b95b2593724c93811a90742ed983915f9f53cdf8ebbe2d",
+    "tests/test_volume_indicators.py": "d64f8a2bed756bde6405bfa90880ee048f1f5c1b3c52f26e80e4dbafdcd8e2c8",
+    "tests/measure_volume.py": "d655ed01f081c9dad209b6048f741d0844127f0cddfa9c0d7cf8e186ac9dff67",
+    "tests/validate_volume.py": "4a11ced60bcc5e60c1d43ee4ef5fd3239cdd6198b45e72f0b664217e8c3c5508",
+    "tests/fixtures/research/volume_v1.json": "137d985a29bbbaf900c681afbf7b64f99c9af8fcd99003fed3e4ba8194a06acd",
+    "config/generator/volume_v9_examples.json": "563694ee5770adcbdb8e713aebd52cdc8d351c14f83e3b5addc268ba814415f8",
+    "docs/SF_O12_5E_COST.json": "d459e3250e52c3404571f6b00213c30fa9787e3366a9007cbc2a69b181f511b9",
+    "docs/SF_O12_5E_VOLUME.md": "832c5d74a67ba83ba2093441e1bf728cdd7e85b28a30ad4f3eda723ca5feb0fe"
+  },
+  "review_note": "After the consolidated round, only documentation of the observed result and .gitignore parent-directory inclusion for the new fixture changed. No implementation/test changes and no unnecessary repeated extensive round."
+}

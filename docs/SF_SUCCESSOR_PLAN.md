@@ -623,3 +623,13 @@ Capacidades levantadas: Bollinger5/1, %B7/1, médias de %B e largura, ATR normal
 - Revisar fórmulas/variantes e consolidar registro, identidades, tipos, buffers, histórico e custos.
 
 SF-O12.5E continua futura. Antes de volume/OBV/VWAP/MFI, definir fonte tick/real, proveniência, unidades e disponibilidade; não tratar dados sintéticos como homologação de volume real. Entrega D aguarda avaliação humana; nenhuma etapa posterior, operação nativa ou financeira é autorizada por este registro.
+
+## SF-O12.5E — Fontes de volume e composição (03/12/2026)
+
+SF-O12.5D aprovada offline pelo responsável; base `9203f7e` em sf-o12-offline. Extensão opt-in sf-volume-source-1/sf-volume-dataset-1, sf-types-3, sf-expression-9 e sf-indicators-6, preservando datasets/calendários/tipos/expressões anteriores. Fontes tick_count e traded_quantity com unidade/provedor/origem/cobertura/dataset explícitos, estados observados/ausentes/pendentes/inválidos/não suportados e sem fallback. Fixture sintética auditada, sem homologação real de mercado.
+
+Implementados OBV com origem, VWAP candle session/origin/rolling, RVOL por janela, MFI, A/D, CMF, Force Index bruto/suavizado e Chaikin Oscillator. Composição demonstrada OBV>EMA50/SMA20, EMA9, Highest10, delta por referências, SLOPE10 e comparação dimensional, além de médias de volume, produtos/acumulados e proxies por ticks explicitamente identificados. Registro final49 públicos/26 privados. Fórmulas, tipos, A–AS, custos, limites e ressalvas: [SF_O12_5E_VOLUME.md](SF_O12_5E_VOLUME.md). Não representa cobertura integral de estratégias. **Matriz Setup019 preservada integralmente**, com validação integrada O12.10.
+
+Pendências: RVOL por horário equivalente na O12.6; volume em formação na etapa temporal correspondente; homologação de fontes reais na etapa nativa apropriada; equivalência MQL5 na O12.11; agressão dependente de fonte comprovada e contrato próprio. Sem delta/CVD sintético, footprint, book, Times & Trades ou distribuição intrabar inventada. Publicação tardia/backfill não homologados pelo contrato sintético de fechamento nominal.
+
+SF-O12.5F permanece futura: SAR, HiLo, Supertrend, Ichimoku condicionado ao contrato temporal; revisão de disponibilidade independente/planejamento sob demanda; categorias evolutivas; limites de estratégias compostas; revisão de fórmulas e consolidação do registro. Não antecipados. Entrega E aguarda avaliação humana; nenhuma implementação de F ou operação nativa/financeira é autorizada por este registro.

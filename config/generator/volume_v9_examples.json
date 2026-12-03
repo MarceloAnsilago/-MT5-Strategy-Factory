@@ -1,0 +1,504 @@
+{
+  "version": "sf-o12-5e-examples-1",
+  "date": "2026-12-03",
+  "volume_fixture": "tests/fixtures/research/volume_v1.json",
+  "volume_fixture_sha256": "137d985a29bbbaf900c681afbf7b64f99c9af8fcd99003fed3e4ba8194a06acd",
+  "price_recipe": "tests/test_oscillator_indicators.py:dataset (80 M5 observations)",
+  "decision": "2026-01-08T09:40:00+00:00",
+  "examples": [
+    {
+      "name": "OBV",
+      "document": {
+        "version": "sf-expression-9",
+        "registry": "sf-indicators-6",
+        "types": "sf-types-3",
+        "evaluation": "strict_volume_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "4c66871270880758306e291136e0a586ef126a58855f24497e55361faa10544e"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {
+          "volume": {
+            "kind": "volume_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "source": {
+              "aggregation": "sum",
+              "availability": "synthetic_nominal_close_states",
+              "coverage_from": "2026-01-05T09:00:00+00:00",
+              "coverage_until": "2026-01-08T09:40:00+00:00",
+              "dataset_id": "sf-volume-fixture-1",
+              "id": "real",
+              "instrument": "PETR4",
+              "nature": "traded_quantity",
+              "origin": "tests/fixtures/research/volume_v1.json",
+              "provider": "synthetic-volume-fixture",
+              "revision": "r1",
+              "support": "supported",
+              "timeframe": "M1",
+              "unit": "shares",
+              "version": "sf-volume-source-1"
+            }
+          },
+          "source": {
+            "kind": "numeric_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "expression": {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "close",
+              "shift": 1,
+              "mode": "closed"
+            }
+          },
+          "value": {
+            "kind": "indicator",
+            "indicator": "OBV",
+            "formula": "obv-origin-delta-sign-1",
+            "parameters": {
+              "origin": "2026-01-05T09:05:00+00:00",
+              "volume_policy": "real_quantity"
+            },
+            "inputs": [
+              {
+                "node": "source",
+                "buffer": "value"
+              },
+              {
+                "node": "volume",
+                "buffer": "value"
+              }
+            ],
+            "instrument": "PETR4",
+            "timeframe": "M5"
+          }
+        },
+        "expression": {
+          "kind": "series_ref",
+          "node": "value",
+          "buffer": "main",
+          "shift": 1
+        }
+      },
+      "fraction": [
+        840,
+        1
+      ]
+    },
+    {
+      "name": "VWAP",
+      "document": {
+        "version": "sf-expression-9",
+        "registry": "sf-indicators-6",
+        "types": "sf-types-3",
+        "evaluation": "strict_volume_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "4c66871270880758306e291136e0a586ef126a58855f24497e55361faa10544e"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {
+          "volume": {
+            "kind": "volume_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "source": {
+              "aggregation": "sum",
+              "availability": "synthetic_nominal_close_states",
+              "coverage_from": "2026-01-05T09:00:00+00:00",
+              "coverage_until": "2026-01-08T09:40:00+00:00",
+              "dataset_id": "sf-volume-fixture-1",
+              "id": "real",
+              "instrument": "PETR4",
+              "nature": "traded_quantity",
+              "origin": "tests/fixtures/research/volume_v1.json",
+              "provider": "synthetic-volume-fixture",
+              "revision": "r1",
+              "support": "supported",
+              "timeframe": "M1",
+              "unit": "shares",
+              "version": "sf-volume-source-1"
+            }
+          },
+          "source": {
+            "kind": "numeric_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "expression": {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "close",
+              "shift": 1,
+              "mode": "closed"
+            }
+          },
+          "value": {
+            "kind": "indicator",
+            "indicator": "VWAP",
+            "formula": "candle-vwap-explicit-reset-1",
+            "parameters": {
+              "mode": "origin",
+              "origin": "2026-01-05T09:00:00+00:00",
+              "period": null,
+              "volume_policy": "real_quantity"
+            },
+            "inputs": [
+              {
+                "node": "source",
+                "buffer": "value"
+              },
+              {
+                "node": "volume",
+                "buffer": "value"
+              }
+            ],
+            "instrument": "PETR4",
+            "timeframe": "M5"
+          }
+        },
+        "expression": {
+          "kind": "series_ref",
+          "node": "value",
+          "buffer": "main",
+          "shift": 1
+        }
+      },
+      "fraction": [
+        49811,
+        452
+      ]
+    },
+    {
+      "name": "RVOL",
+      "document": {
+        "version": "sf-expression-9",
+        "registry": "sf-indicators-6",
+        "types": "sf-types-3",
+        "evaluation": "strict_volume_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "4c66871270880758306e291136e0a586ef126a58855f24497e55361faa10544e"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {
+          "volume": {
+            "kind": "volume_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "source": {
+              "aggregation": "sum",
+              "availability": "synthetic_nominal_close_states",
+              "coverage_from": "2026-01-05T09:00:00+00:00",
+              "coverage_until": "2026-01-08T09:40:00+00:00",
+              "dataset_id": "sf-volume-fixture-1",
+              "id": "real",
+              "instrument": "PETR4",
+              "nature": "traded_quantity",
+              "origin": "tests/fixtures/research/volume_v1.json",
+              "provider": "synthetic-volume-fixture",
+              "revision": "r1",
+              "support": "supported",
+              "timeframe": "M1",
+              "unit": "shares",
+              "version": "sf-volume-source-1"
+            }
+          },
+          "value": {
+            "kind": "indicator",
+            "indicator": "RVOL",
+            "formula": "window-relative-volume-1",
+            "parameters": {
+              "period": 9,
+              "method": "SMA",
+              "reference": "excluding",
+              "volume_policy": "real_quantity"
+            },
+            "inputs": [
+              {
+                "node": "volume",
+                "buffer": "value"
+              }
+            ],
+            "instrument": "PETR4",
+            "timeframe": "M5"
+          }
+        },
+        "expression": {
+          "kind": "series_ref",
+          "node": "value",
+          "buffer": "main",
+          "shift": 1
+        }
+      },
+      "fraction": [
+        162,
+        127
+      ]
+    },
+    {
+      "name": "MFI",
+      "document": {
+        "version": "sf-expression-9",
+        "registry": "sf-indicators-6",
+        "types": "sf-types-3",
+        "evaluation": "strict_volume_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "4c66871270880758306e291136e0a586ef126a58855f24497e55361faa10544e"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {
+          "volume": {
+            "kind": "volume_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "source": {
+              "aggregation": "sum",
+              "availability": "synthetic_nominal_close_states",
+              "coverage_from": "2026-01-05T09:00:00+00:00",
+              "coverage_until": "2026-01-08T09:40:00+00:00",
+              "dataset_id": "sf-volume-fixture-1",
+              "id": "real",
+              "instrument": "PETR4",
+              "nature": "traded_quantity",
+              "origin": "tests/fixtures/research/volume_v1.json",
+              "provider": "synthetic-volume-fixture",
+              "revision": "r1",
+              "support": "supported",
+              "timeframe": "M1",
+              "unit": "shares",
+              "version": "sf-volume-source-1"
+            }
+          },
+          "source": {
+            "kind": "ohlc_source",
+            "instrument": "PETR4",
+            "timeframe": "M5"
+          },
+          "value": {
+            "kind": "indicator",
+            "indicator": "MFI",
+            "formula": "typical-price-classified-flow-1",
+            "parameters": {
+              "period": 14,
+              "volume_policy": "real_quantity"
+            },
+            "inputs": [
+              {
+                "node": "source",
+                "buffer": "ohlc"
+              },
+              {
+                "node": "volume",
+                "buffer": "value"
+              }
+            ],
+            "instrument": "PETR4",
+            "timeframe": "M5"
+          }
+        },
+        "expression": {
+          "kind": "series_ref",
+          "node": "value",
+          "buffer": "main",
+          "shift": 1
+        }
+      },
+      "fraction": [
+        3032000,
+        56049
+      ]
+    },
+    {
+      "name": "CMF",
+      "document": {
+        "version": "sf-expression-9",
+        "registry": "sf-indicators-6",
+        "types": "sf-types-3",
+        "evaluation": "strict_volume_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "4c66871270880758306e291136e0a586ef126a58855f24497e55361faa10544e"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {
+          "volume": {
+            "kind": "volume_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "source": {
+              "aggregation": "sum",
+              "availability": "synthetic_nominal_close_states",
+              "coverage_from": "2026-01-05T09:00:00+00:00",
+              "coverage_until": "2026-01-08T09:40:00+00:00",
+              "dataset_id": "sf-volume-fixture-1",
+              "id": "real",
+              "instrument": "PETR4",
+              "nature": "traded_quantity",
+              "origin": "tests/fixtures/research/volume_v1.json",
+              "provider": "synthetic-volume-fixture",
+              "revision": "r1",
+              "support": "supported",
+              "timeframe": "M1",
+              "unit": "shares",
+              "version": "sf-volume-source-1"
+            }
+          },
+          "source": {
+            "kind": "ohlc_source",
+            "instrument": "PETR4",
+            "timeframe": "M5"
+          },
+          "value": {
+            "kind": "indicator",
+            "indicator": "CMF",
+            "formula": "chaikin-window-flow-ratio-1",
+            "parameters": {
+              "period": 20,
+              "volume_policy": "real_quantity"
+            },
+            "inputs": [
+              {
+                "node": "source",
+                "buffer": "ohlc"
+              },
+              {
+                "node": "volume",
+                "buffer": "value"
+              }
+            ],
+            "instrument": "PETR4",
+            "timeframe": "M5"
+          }
+        },
+        "expression": {
+          "kind": "series_ref",
+          "node": "value",
+          "buffer": "main",
+          "shift": 1
+        }
+      },
+      "fraction": [
+        -361,
+        2835
+      ]
+    },
+    {
+      "name": "FORCE_INDEX",
+      "document": {
+        "version": "sf-expression-9",
+        "registry": "sf-indicators-6",
+        "types": "sf-types-3",
+        "evaluation": "strict_volume_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "4c66871270880758306e291136e0a586ef126a58855f24497e55361faa10544e"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {
+          "volume": {
+            "kind": "volume_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "source": {
+              "aggregation": "sum",
+              "availability": "synthetic_nominal_close_states",
+              "coverage_from": "2026-01-05T09:00:00+00:00",
+              "coverage_until": "2026-01-08T09:40:00+00:00",
+              "dataset_id": "sf-volume-fixture-1",
+              "id": "real",
+              "instrument": "PETR4",
+              "nature": "traded_quantity",
+              "origin": "tests/fixtures/research/volume_v1.json",
+              "provider": "synthetic-volume-fixture",
+              "revision": "r1",
+              "support": "supported",
+              "timeframe": "M1",
+              "unit": "shares",
+              "version": "sf-volume-source-1"
+            }
+          },
+          "source": {
+            "kind": "numeric_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "expression": {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "close",
+              "shift": 1,
+              "mode": "closed"
+            }
+          },
+          "value": {
+            "kind": "indicator",
+            "indicator": "FORCE_INDEX",
+            "formula": "force-distance-volume-smoothed-1",
+            "parameters": {
+              "period": 9,
+              "method": "EMA",
+              "volume_policy": "real_quantity"
+            },
+            "inputs": [
+              {
+                "node": "source",
+                "buffer": "value"
+              },
+              {
+                "node": "volume",
+                "buffer": "value"
+              }
+            ],
+            "instrument": "PETR4",
+            "timeframe": "M5"
+          }
+        },
+        "expression": {
+          "kind": "series_ref",
+          "node": "value",
+          "buffer": "main",
+          "shift": 1
+        }
+      },
+      "fraction": [
+        -1508264496751272782841942604719994674208815687196994,
+        25410988417629010172049675020389258861541748046875
+      ]
+    }
+  ]
+}

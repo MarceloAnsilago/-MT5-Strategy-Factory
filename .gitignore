@@ -311,3 +311,14 @@ logs/
 !/tests/measure_volatility.py
 !/tests/validate_volatility.py
 !/config/generator/volatility_v8_examples.json
+
+!/docs/SF_O12_5E_VOLUME.md
+!/docs/SF_O12_5E_COST.json
+!/docs/SF_O12_5E_VALIDATION.json
+!/tests/test_volume_indicators.py
+!/tests/measure_volume.py
+!/tests/validate_volume.py
+!/tests/fixtures/research/
+/tests/fixtures/research/*
+!/tests/fixtures/research/volume_v1.json
+!/config/generator/volume_v9_examples.json
