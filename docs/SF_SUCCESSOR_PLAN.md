@@ -605,3 +605,21 @@ SF-O12.5B aprovada pelo responsável no âmbito offline; base `a79c4eb` em sf-o1
 **SF-O12.10:** validar integração de todas as capacidades acima, parâmetros, históricos, causalidade, estados, indisponibilidade e custo. Nenhum EA exclusivo para Setup 019. Requisitos de etapas posteriores não foram antecipados.
 
 Parabolic SAR e HiLo adiados para especificação de variantes/sementes/reversões na consolidação O12.5F. Supertrend depende de especificação de bandas, ATR e recorrência após O12.5D, com eventual consolidação O12.5F. Ichimoku depende de contrato que separe cálculo, disponibilidade e deslocamento gráfico (O12.6 e eventual consolidação O12.5F); não usar futuro. Nenhum desses adiados é contado como implementado/aprovado. Aprovação de C não inicia D automaticamente.
+
+## SF-O12.5D — Volatilidade, bandas e canais (03/12/2026)
+
+SF-O12.5C aprovada offline pelo responsável; base `46c4d79` em sf-o12-offline. Extensão opt-in sf-expression-8/sf-indicators-5, preservando sf-types-1/2 e todos os contratos anteriores. Implementados Bollinger, %B (escala scalar100, incluindo7/1), Bandwidth, Donchian com offset explícito, Keltner média/ATR independentes, Envelopes percentuais, True Range, canal OLS por resíduos e volatilidade histórica simple/log não anualizada. Registro final 41 componentes públicos e18 privados. Fórmulas, tipos, histórico, disponibilidade, causalidade, A–AJ e custos em [SF_O12_5D_VOLATILITY.md](SF_O12_5D_VOLATILITY.md).
+
+Capacidades levantadas: Bollinger5/1, %B7/1, médias de %B e largura, ATR normalizado por sua média, Donchian20 excluindo referência, Keltner20/10/1,5, extremos históricos de bandas, distância/posição dentro de canais e comparação de larguras entre instantes/indicadores. Não representam cobertura integral de estratégias: ordens, estados, gerenciamento, cruzamentos e seleção temporal continuam pendentes. A matriz formal Setup019 acima permanece integralmente válida, com integração prevista na O12.10.
+
+### Consolidação SF-O12.5F — pendências explícitas
+
+- Revisar disponibilidade independente de buffers, propagação e planejamento sob demanda, preservando os joins v7; v8 introduz apenas encaminhamento privado de buffers com metadados próprios.
+- Avaliar contrato de parâmetros categóricos exploráveis, sem callbacks ou nomes arbitrários.
+- Avaliar limites para estratégias compostas e eventual especialização segura de extremos móveis; não elevar limites silenciosamente.
+- Especificar Parabolic SAR e HiLo (sementes, igualdade, reversões e variantes).
+- Supertrend permanece pendente: ATR/mediana/bandas agora disponíveis, mas regime inicial, bandas finais, ordem da recorrência e igualdade ainda exigem contrato explícito. Não registrado ou contado como aprovado em D.
+- Ichimoku condicionado à separação entre cálculo, disponibilidade e deslocamento gráfico, coordenado com contrato temporal O12.6.
+- Revisar fórmulas/variantes e consolidar registro, identidades, tipos, buffers, histórico e custos.
+
+SF-O12.5E continua futura. Antes de volume/OBV/VWAP/MFI, definir fonte tick/real, proveniência, unidades e disponibilidade; não tratar dados sintéticos como homologação de volume real. Entrega D aguarda avaliação humana; nenhuma etapa posterior, operação nativa ou financeira é autorizada por este registro.

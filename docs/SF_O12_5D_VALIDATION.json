@@ -1,0 +1,206 @@
+{
+  "version": "sf-o12-5d-offline-validation-1",
+  "date": "2026-12-03",
+  "base": "46c4d79597b894cb7e44a44fe4e146bcf5f3e3a3",
+  "passed": true,
+  "tests_run": 286,
+  "distinct_tests": 286,
+  "suites": {
+    "test_statistical_indicators.py": 18,
+    "test_indicator_composition.py": 18,
+    "test_calendar_history.py": 21,
+    "test_expression_logic.py": 19,
+    "test_expression_contexts.py": 17,
+    "test_expressions.py": 8,
+    "test_research_indicator_reference.py": 4,
+    "test_research_local_dataset.py": 5,
+    "test_history_audit.py": 33,
+    "test_generator.py": 19,
+    "test_prepare.py": 7,
+    "test_validate_package.py": 13,
+    "test_research_candidate_catalog.py": 4,
+    "test_generated_telemetry.py": 14,
+    "test_oscillator_indicators.py": 40,
+    "test_volatility_indicators.py": 46
+  },
+  "previous_tests": 240,
+  "new_tests": 46,
+  "elapsed_seconds": 15.91202659999999,
+  "acceptance_cases": {
+    "A": {
+      "test": "test_A_bollinger_conventional",
+      "passed": true
+    },
+    "B": {
+      "test": "test_B_bollinger_5_1",
+      "passed": true
+    },
+    "C": {
+      "test": "test_C_decimal_multipliers",
+      "passed": true
+    },
+    "D": {
+      "test": "test_D_alternative_compatible_source",
+      "passed": true
+    },
+    "E": {
+      "test": "test_E_alternative_mean_arithmetic_dispersion",
+      "passed": true
+    },
+    "F": {
+      "test": "test_F_percent_b_lower_boundary",
+      "passed": true
+    },
+    "G": {
+      "test": "test_G_percent_b_upper_boundary",
+      "passed": true
+    },
+    "H": {
+      "test": "test_H_percent_b_unclamped_7_1",
+      "passed": true
+    },
+    "I": {
+      "test": "test_I_coincident_bands_remain_valid",
+      "passed": true
+    },
+    "J": {
+      "test": "test_J_bandwidth_absolute_ratio_normalized",
+      "passed": true
+    },
+    "K": {
+      "test": "test_K_bandwidth_nonpositive_center",
+      "passed": true
+    },
+    "L": {
+      "test": "test_L_bollinger_family_sharing",
+      "passed": true
+    },
+    "M": {
+      "test": "test_M_donchian_includes_reference",
+      "passed": true
+    },
+    "N": {
+      "test": "test_N_donchian_excludes_reference",
+      "passed": true
+    },
+    "O": {
+      "test": "test_O_parametric_offset_and_domains",
+      "passed": true
+    },
+    "P": {
+      "test": "test_P_keltner_independent_periods",
+      "passed": true
+    },
+    "Q": {
+      "test": "test_Q_keltner_decimal_multiplier",
+      "passed": true
+    },
+    "R": {
+      "test": "test_R_percent_envelopes",
+      "passed": true
+    },
+    "S": {
+      "test": "test_S_true_range_consecutive",
+      "passed": true
+    },
+    "T": {
+      "test": "test_T_true_range_valid_session_gap",
+      "passed": true
+    },
+    "U": {
+      "test": "test_U_regression_known_residuals",
+      "passed": true
+    },
+    "V": {
+      "test": "test_V_perfectly_linear_and_constant_regression",
+      "passed": true
+    },
+    "W": {
+      "test": "test_W_historical_volatility_independent",
+      "passed": true
+    },
+    "X": {
+      "test": "test_X_invalid_return_sources",
+      "passed": true
+    },
+    "Y": {
+      "test": "test_Y_composition_on_band_buffers",
+      "passed": true
+    },
+    "Z": {
+      "test": "test_Z_historical_channel_query",
+      "passed": true
+    },
+    "AA": {
+      "test": "test_AA_dimensions_and_instruments",
+      "passed": true
+    },
+    "AB": {
+      "test": "test_AB_history_chain_and_domain",
+      "passed": true
+    },
+    "AC": {
+      "test": "test_AC_valid_session_continuity",
+      "passed": true
+    },
+    "AD": {
+      "test": "test_AD_missing_expected_candle_suspends",
+      "passed": true
+    },
+    "AE": {
+      "test": "test_AE_future_invariance",
+      "passed": true
+    },
+    "AF": {
+      "test": "test_AF_deterministic_identity",
+      "passed": true
+    },
+    "AG": {
+      "test": "test_AG_reuse_ols_atr_extrema_and_direction",
+      "passed": true
+    },
+    "AH": {
+      "test": "test_AH_complexity_work_and_memory",
+      "passed": true
+    },
+    "AI": {
+      "test": "test_AI_numerical_stability",
+      "passed": true
+    },
+    "AJ": {
+      "test": "test_AJ_immutable_prior_contracts_and_201_files",
+      "passed": true
+    }
+  },
+  "skipped": 0,
+  "failures": [],
+  "errors": [],
+  "historical_files_unchanged_before_and_after": [
+    201,
+    201
+  ],
+  "native_compilations": 0,
+  "real_backtests": 0,
+  "cas_changed": false,
+  "native_equivalence_claimed": false,
+  "convergence_claimed": false,
+  "sf_o12_5e_started": false,
+  "public_registry_components": 41,
+  "private_kernel_components": 18,
+  "deferred": [
+    "Supertrend",
+    "annualized historical volatility"
+  ],
+  "source_sha256_lf": {
+    "strategy_factory/volatility_graph.py": "c8f448864e58f8862b570f30bfc797220ada12dd9adaad5a92ec262c784c46a9",
+    "strategy_factory/expressions_v8.py": "e17f7e1fc34ebe8d1441d66baa424af4790ace48fe5d2f7cbd34e9b264c7553e",
+    "strategy_factory/research/volatility_indicators.py": "f0f3284ff49133afd9073306e554da68327aadc0a41bb19a2872dd5b5acdb092",
+    "tests/test_volatility_indicators.py": "932243a3f82258097e1661c63a8861e7a90ed0d5bbb65fef5c4b621beda83c70",
+    "tests/measure_volatility.py": "8ddc17034ce583d73ed0b7b45b2453fc0b13a7ebffa7d9b1073104181cb369ca",
+    "tests/validate_volatility.py": "30390b0a285851228283c846e2ff9fe2b0c0479cee804b1818aee40595039713",
+    "config/generator/volatility_v8_examples.json": "f064be67483ff43010a5775ce4da64f75c79141babe9ef72960db88d38161afb",
+    "docs/SF_O12_5D_COST.json": "d76477dadd96cd566004b36b6a2058d2249981be71c45088aa764e51bd4ec4a1",
+    "docs/SF_O12_5D_VOLATILITY.md": "3eda498cc26b529f1bbac58aa36d9ed3ed5dd2754d839f9d812c0d157d15099e"
+  },
+  "review_note": "After consolidated validation, only documentation of the observed result and .gitignore line endings were adjusted. No implementation/test changes; no unnecessary repeated extensive round."
+}

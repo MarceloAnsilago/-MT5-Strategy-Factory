@@ -1,0 +1,174 @@
+{
+  "version": "sf-o12-5d-cost-1",
+  "date": "2026-12-03",
+  "samples": 3,
+  "closed_M5_observations": 80,
+  "synthetic_only": true,
+  "scenarios": [
+    {
+      "name": "Bollinger_only",
+      "user_nodes": 2,
+      "expanded_nodes": 5,
+      "unique_evaluated_nodes": 5,
+      "kernel_passes": [
+        {
+          "SMA": 1,
+          "STDDEV": 1,
+          "SF_BANDS": 1
+        },
+        {
+          "SMA": 1,
+          "STDDEV": 1,
+          "SF_BANDS": 1
+        },
+        {
+          "SMA": 1,
+          "STDDEV": 1,
+          "SF_BANDS": 1
+        }
+      ],
+      "reused_nodes": 0,
+      "vector_cells": 640,
+      "work": 16770,
+      "temporary_peak_entries": 1836,
+      "estimated_temporary_bytes": 940032,
+      "elapsed_seconds_median": 0.0426738999999543,
+      "elapsed_seconds_min": 0.0421212999999625,
+      "elapsed_seconds_max": 0.047345299999960844
+    },
+    {
+      "name": "Bollinger_percentB_bandwidth_shared",
+      "user_nodes": 4,
+      "expanded_nodes": 13,
+      "unique_evaluated_nodes": 7,
+      "kernel_passes": [
+        {
+          "SMA": 1,
+          "STDDEV": 1,
+          "SF_BANDS": 1,
+          "SF_BANDWIDTH": 1,
+          "SF_PERCENT_B": 1
+        },
+        {
+          "SMA": 1,
+          "STDDEV": 1,
+          "SF_BANDS": 1,
+          "SF_BANDWIDTH": 1,
+          "SF_PERCENT_B": 1
+        },
+        {
+          "SMA": 1,
+          "STDDEV": 1,
+          "SF_BANDS": 1,
+          "SF_BANDWIDTH": 1,
+          "SF_PERCENT_B": 1
+        }
+      ],
+      "reused_nodes": 6,
+      "vector_cells": 800,
+      "work": 30555,
+      "temporary_peak_entries": 1996,
+      "estimated_temporary_bytes": 1021952,
+      "elapsed_seconds_median": 0.07671960000016043,
+      "elapsed_seconds_min": 0.07647910000014235,
+      "elapsed_seconds_max": 0.07679440000038085
+    },
+    {
+      "name": "Keltner_ATR_EMA_shared",
+      "user_nodes": 5,
+      "expanded_nodes": 8,
+      "unique_evaluated_nodes": 6,
+      "kernel_passes": [
+        {
+          "EMA": 1,
+          "ATR": 1,
+          "SF_BANDS": 1
+        },
+        {
+          "EMA": 1,
+          "ATR": 1,
+          "SF_BANDS": 1
+        },
+        {
+          "EMA": 1,
+          "ATR": 1,
+          "SF_BANDS": 1
+        }
+      ],
+      "reused_nodes": 2,
+      "vector_cells": 720,
+      "work": 9800,
+      "temporary_peak_entries": 1734,
+      "estimated_temporary_bytes": 887808,
+      "elapsed_seconds_median": 0.04872600000044258,
+      "elapsed_seconds_min": 0.04859149999992951,
+      "elapsed_seconds_max": 0.04900839999982054
+    },
+    {
+      "name": "Regression_channel_OLS_SLOPE_shared",
+      "user_nodes": 4,
+      "expanded_nodes": 9,
+      "unique_evaluated_nodes": 7,
+      "kernel_passes": [
+        {
+          "SF_OLS": 1,
+          "SF_RESIDUAL_SD": 1,
+          "SF_BANDS": 1
+        },
+        {
+          "SF_OLS": 1,
+          "SF_RESIDUAL_SD": 1,
+          "SF_BANDS": 1
+        },
+        {
+          "SF_OLS": 1,
+          "SF_RESIDUAL_SD": 1,
+          "SF_BANDS": 1
+        }
+      ],
+      "reused_nodes": 2,
+      "vector_cells": 1120,
+      "work": 30936,
+      "temporary_peak_entries": 2442,
+      "estimated_temporary_bytes": 1250304,
+      "elapsed_seconds_median": 0.06921890000012354,
+      "elapsed_seconds_min": 0.06726849999995466,
+      "elapsed_seconds_max": 0.0716616999998223
+    },
+    {
+      "name": "TrueRange_ADX_shared",
+      "user_nodes": 3,
+      "expanded_nodes": 10,
+      "unique_evaluated_nodes": 9,
+      "kernel_passes": [
+        {
+          "SF_DIRECTION": 1,
+          "SMMA": 4,
+          "SF_DI": 1,
+          "SF_ADX": 1
+        },
+        {
+          "SF_DIRECTION": 1,
+          "SMMA": 4,
+          "SF_DI": 1,
+          "SF_ADX": 1
+        },
+        {
+          "SF_DIRECTION": 1,
+          "SMMA": 4,
+          "SF_DI": 1,
+          "SF_ADX": 1
+        }
+      ],
+      "reused_nodes": 1,
+      "vector_cells": 1040,
+      "work": 27336,
+      "temporary_peak_entries": 1967,
+      "estimated_temporary_bytes": 1007104,
+      "elapsed_seconds_median": 0.03958539999985078,
+      "elapsed_seconds_min": 0.03896560000021054,
+      "elapsed_seconds_max": 0.039616900000055466
+    }
+  ],
+  "interpretation": "Small Python compile+evaluate samples, not native performance or SLA. Memory is modeled entries at 512 bytes, not RSS. Forwarding nodes consume cells and work."
+}

@@ -303,3 +303,11 @@ logs/
 !/tests/measure_oscillators.py
 !/tests/validate_oscillators.py
 !/config/generator/oscillators_v7_examples.json
+
+!/docs/SF_O12_5D_VOLATILITY.md
+!/docs/SF_O12_5D_COST.json
+!/docs/SF_O12_5D_VALIDATION.json
+!/tests/test_volatility_indicators.py
+!/tests/measure_volatility.py
+!/tests/validate_volatility.py
+!/config/generator/volatility_v8_examples.json

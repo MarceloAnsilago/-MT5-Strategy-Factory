@@ -1,0 +1,336 @@
+{
+  "version": "sf-o12-5d-examples-1",
+  "date": "2026-12-03",
+  "source_recipe": "tests/test_oscillator_indicators.py:dataset (80 M5 observations)",
+  "decision": "2026-01-08T09:40:00+00:00",
+  "examples": [
+    {
+      "name": "BOLLINGER",
+      "document": {
+        "version": "sf-expression-8",
+        "registry": "sf-indicators-5",
+        "types": "sf-types-2",
+        "evaluation": "strict_volatility_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "4c66871270880758306e291136e0a586ef126a58855f24497e55361faa10544e"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {
+          "source": {
+            "kind": "numeric_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "expression": {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "close",
+              "shift": 1,
+              "mode": "closed"
+            }
+          },
+          "value": {
+            "kind": "indicator",
+            "indicator": "BOLLINGER",
+            "formula": "bollinger-mean-arithmetic-dispersion-1",
+            "parameters": {
+              "period": 5,
+              "multiplier": "1",
+              "mean_method": "SMA",
+              "dispersion": "population"
+            },
+            "inputs": [
+              {
+                "node": "source",
+                "buffer": "value"
+              }
+            ],
+            "instrument": "PETR4",
+            "timeframe": "M5"
+          }
+        },
+        "expression": {
+          "kind": "series_ref",
+          "node": "value",
+          "buffer": "upper",
+          "shift": 1
+        }
+      },
+      "expected": "112.8358713248056686222976751015019547129963372318777571630484264035411",
+      "relative_and_absolute_tolerance": "1e-27"
+    },
+    {
+      "name": "BOLLINGER_PERCENT_B",
+      "document": {
+        "version": "sf-expression-8",
+        "registry": "sf-indicators-5",
+        "types": "sf-types-2",
+        "evaluation": "strict_volatility_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "4c66871270880758306e291136e0a586ef126a58855f24497e55361faa10544e"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {
+          "source": {
+            "kind": "numeric_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "expression": {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "close",
+              "shift": 1,
+              "mode": "closed"
+            }
+          },
+          "value": {
+            "kind": "indicator",
+            "indicator": "BOLLINGER_PERCENT_B",
+            "formula": "bollinger-position-100-1",
+            "parameters": {
+              "period": 7,
+              "multiplier": "1",
+              "mean_method": "SMA",
+              "dispersion": "population"
+            },
+            "inputs": [
+              {
+                "node": "source",
+                "buffer": "value"
+              }
+            ],
+            "instrument": "PETR4",
+            "timeframe": "M5"
+          }
+        },
+        "expression": {
+          "kind": "series_ref",
+          "node": "value",
+          "buffer": "main",
+          "shift": 1
+        }
+      },
+      "expected": "-4.929934008066569885255943630586380301201273554447971985996465791474811",
+      "relative_and_absolute_tolerance": "1e-27"
+    },
+    {
+      "name": "DONCHIAN",
+      "document": {
+        "version": "sf-expression-8",
+        "registry": "sf-indicators-5",
+        "types": "sf-types-2",
+        "evaluation": "strict_volatility_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "4c66871270880758306e291136e0a586ef126a58855f24497e55361faa10544e"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {
+          "high": {
+            "kind": "numeric_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "expression": {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "high",
+              "shift": 1,
+              "mode": "closed"
+            }
+          },
+          "low": {
+            "kind": "numeric_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "expression": {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "low",
+              "shift": 1,
+              "mode": "closed"
+            }
+          },
+          "value": {
+            "kind": "indicator",
+            "indicator": "DONCHIAN",
+            "formula": "donchian-closed-offset-1",
+            "parameters": {
+              "period": 20,
+              "offset": 1
+            },
+            "inputs": [
+              {
+                "node": "high",
+                "buffer": "value"
+              },
+              {
+                "node": "low",
+                "buffer": "value"
+              }
+            ],
+            "instrument": "PETR4",
+            "timeframe": "M5"
+          }
+        },
+        "expression": {
+          "kind": "series_ref",
+          "node": "value",
+          "buffer": "upper",
+          "shift": 1
+        }
+      },
+      "expected": "125",
+      "relative_and_absolute_tolerance": "1e-27"
+    },
+    {
+      "name": "KELTNER",
+      "document": {
+        "version": "sf-expression-8",
+        "registry": "sf-indicators-5",
+        "types": "sf-types-2",
+        "evaluation": "strict_volatility_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "4c66871270880758306e291136e0a586ef126a58855f24497e55361faa10544e"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {
+          "source": {
+            "kind": "numeric_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "expression": {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "close",
+              "shift": 1,
+              "mode": "closed"
+            }
+          },
+          "ohlc": {
+            "kind": "ohlc_source",
+            "instrument": "PETR4",
+            "timeframe": "M5"
+          },
+          "value": {
+            "kind": "indicator",
+            "indicator": "KELTNER",
+            "formula": "keltner-legacy-atr-independent-1",
+            "parameters": {
+              "mean_period": 20,
+              "atr_period": 10,
+              "multiplier": "1.5",
+              "mean_method": "EMA"
+            },
+            "inputs": [
+              {
+                "node": "source",
+                "buffer": "value"
+              },
+              {
+                "node": "ohlc",
+                "buffer": "ohlc"
+              }
+            ],
+            "instrument": "PETR4",
+            "timeframe": "M5"
+          }
+        },
+        "expression": {
+          "kind": "series_ref",
+          "node": "value",
+          "buffer": "width",
+          "shift": 1
+        }
+      },
+      "expected": "38.27804699672653645417986384337430330151375967873564299239974892734803",
+      "relative_and_absolute_tolerance": "1e-14"
+    },
+    {
+      "name": "REGRESSION_CHANNEL",
+      "document": {
+        "version": "sf-expression-8",
+        "registry": "sf-indicators-5",
+        "types": "sf-types-2",
+        "evaluation": "strict_volatility_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "4c66871270880758306e291136e0a586ef126a58855f24497e55361faa10544e"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {
+          "source": {
+            "kind": "numeric_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "expression": {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "close",
+              "shift": 1,
+              "mode": "closed"
+            }
+          },
+          "value": {
+            "kind": "indicator",
+            "indicator": "REGRESSION_CHANNEL",
+            "formula": "ols-residual-channel-1",
+            "parameters": {
+              "period": 7,
+              "multiplier": "2",
+              "residual_ddof": 2
+            },
+            "inputs": [
+              {
+                "node": "source",
+                "buffer": "value"
+              }
+            ],
+            "instrument": "PETR4",
+            "timeframe": "M5"
+          }
+        },
+        "expression": {
+          "kind": "series_ref",
+          "node": "value",
+          "buffer": "width",
+          "shift": 1
+        }
+      },
+      "expected": "23.83754541534365758011310895065582050564702281067647634194953690466325",
+      "relative_and_absolute_tolerance": "1e-27"
+    }
+  ]
+}
