@@ -573,3 +573,9 @@ Inventário **candidato**, sujeito à validação de fórmula/variante, tipos, d
 A lista não autoriza implementar todos os indicadores nem significa que suas fórmulas estejam homologadas. Em A, somente SMA/EMA/RSI/ATR/ADX/DI existentes demonstram arquitetura. sf-expression-5 e sf-indicators-2 acrescentam DAG explícito, tipos e buffers, requisitos de cadeia e cache local. Composição inicialmente no mesmo contexto; comparação multitimeframe preservada. Contratos 1–4, sf-types-1, sf-calendar-1, sf-indicators-1, g1, CAS e evidências preservados. Arquitetura, A–X, métricas e limites: [SF_O12_5A_COMPOSITION.md](SF_O12_5A_COMPOSITION.md). SF-O12.5B não iniciada.
 
 SF-O12.6–SF-O15 continuam futuras conforme o roadmap anterior. Modalidades SF-O14, referências tradicionais futuras, pesquisas Stormer/manual abertas, exclusão de Renko/boxes e independência GeraSet/Uni.mql5 permanecem. Sem execução nativa ou autorização operacional adicional.
+
+## SF-O12.5B — Médias e estatística (03/12/2026)
+
+SF-O12.5A aprovada offline; base `2e8f78b` na branch sf-o12-offline. SF-O12.5B entregue offline para avaliação com sf-expression-6, sf-indicators-3 e extensão restrita sf-types-2. WMA/SMMA/HMA/DEMA/TEMA/KAMA, somas móvel/acumulada com origem, variância/desvio populacional/amostral, OLS/fitted/intercept/slope/R², Z-Score e quantil Type 7. Derivados expandidos no DAG e contabilizados; sem liberar soma genérica de preços. Versões anteriores, sementes originais SMA/EMA, calendário, g1, CAS e evidências preservados. Arquitetura, variantes, A–AF e limites em [SF_O12_5B_STATISTICS.md](SF_O12_5B_STATISTICS.md).
+
+SF-O12.5C continua futura e não iniciada: osciladores/tendência dependerão de fórmulas, variantes, tipos, buffers, histórico e custo explicitamente validados. SF-O12.5D–F e demais etapas continuam apenas planejadas. Não há autorização nativa ou operacional nova. Pesquisas Stormer/manual abertas, modalidades SF-O14 e ressalvas anteriores permanecem.

@@ -1,0 +1,2029 @@
+{
+  "version": "sf-o12-5b-examples-1",
+  "base": "2e8f78b",
+  "source_reference": "config/generator/expressions_v4_examples.json",
+  "nonmonotonic_fixture": {
+    "m5_closes": [
+      1,
+      4,
+      2,
+      8,
+      5,
+      7
+    ],
+    "days": "2026-01-05..2026-01-07",
+    "bars_per_session": 2,
+    "source": "synthetic audited M1"
+  },
+  "historical_pins_lf": {
+    "strategy_factory/expressions.py": "0bf39da09383f04c1f50a71a43d4f7deb64598cdcb470ea8304903ab3fdb2a6a",
+    "strategy_factory/expressions_v2.py": "41404e15bc2e8a5c5b3382572f860a094d3387b712ba837e983c18e80ea9536b",
+    "strategy_factory/expressions_v3.py": "f2b9659bce7cd6e3fe3bd4a59621446f365966358da6544250e8f1a5563b9703",
+    "strategy_factory/expressions_v4.py": "7fa4f0bb51b9a61c49a80761c208d52548d644e8eabcf30aea87506809f90439",
+    "strategy_factory/expressions_v5.py": "0adf01219ad9bed4d5d1a93a91f3529e4750e8860077991c712ded22c61957d1",
+    "strategy_factory/composition_graph.py": "7b6cd8b2b25ac32082d80ea38e01ebaefde6a681fbbd28f365d49aee2d24d7c5",
+    "strategy_factory/research/composed_indicators.py": "0a63890ce2bf1e913f66a245e97ac4f767ab784fe2f8408c72fc5309e1d7d85b",
+    "strategy_factory/research/indicator_registry.py": "1c3fcb2257363509245c2ce74075e552469f76cc868b7a7a0b3790e6338a9e4c",
+    "strategy_factory/expression_types.py": "32282a6fbbe342169004aa5112011cfecfd06d4bd73e284741077ce406d18276",
+    "strategy_factory/research/trading_calendar.py": "4f36422da9e8ce4f2330513a4916af7bc05a9df338a0831ccb5412b5beac64a4",
+    "strategy_factory/research/calendar_series.py": "7f1b48196263b891a255a4513253210ddb76af91ed554195df2c25341fffc158",
+    "strategy_factory/content_store.py": "132236f0108cc27245c6b3f4823b138aaf8f365a2b2cf8ba405d7af1d748a1a0",
+    "strategy_factory/compile_shared.py": "7819de6edcd49f549493b3d07beab5c99a1bb81e3b6ecd75d01b6a4524d8a139",
+    "strategy_factory/generator.py": "3adc279bb6b59a0f182a9aa875123b48c0b000bab9082e29d177f4b5518beffb",
+    "strategy_factory/templates/candidate_v1.mq5.in": "ab9c0462fe9232d0aa3646af2aa8cec27535513bac0fa3adda14e36b2df85149",
+    "strategy_factory/templates/candidate_v1_1.mq5.in": "12412fd1fee1f398c4171ab5e82dfa89eb6870ed15370c4c14ec081e3f250e7b"
+  },
+  "cases": [
+    {
+      "id": "A",
+      "checks": [
+        {
+          "kind": "kernel",
+          "name": "linear_weights_nonmonotonic",
+          "indicator": "WMA",
+          "values": [
+            "1",
+            "4",
+            "2",
+            "8",
+            "5",
+            "7"
+          ],
+          "parameters": {
+            "period": 3
+          },
+          "buffer": "main",
+          "fraction": [
+            13,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "checks": [
+        {
+          "kind": "graph",
+          "name": "wma_low",
+          "document": {
+            "version": "sf-expression-6",
+            "registry": "sf-indicators-3",
+            "types": "sf-types-2",
+            "evaluation": "strict_statistics_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "low",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "value": {
+                "kind": "indicator",
+                "indicator": "WMA",
+                "formula": "wma-linear-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 3
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "value",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "dataset": "compact",
+          "decision": "2026-01-06T09:10:00Z",
+          "status": "available",
+          "type": "price",
+          "fraction": [
+            329,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "checks": [
+        {
+          "kind": "kernel",
+          "name": "smma_seed_recurrence",
+          "indicator": "SMMA",
+          "values": [
+            "1",
+            "4",
+            "2",
+            "8",
+            "5",
+            "7"
+          ],
+          "parameters": {
+            "period": 3
+          },
+          "buffer": "main",
+          "fraction": [
+            431,
+            81
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "checks": [
+        {
+          "kind": "graph",
+          "name": "dema_nonmonotonic",
+          "document": {
+            "version": "sf-expression-6",
+            "registry": "sf-indicators-3",
+            "types": "sf-types-2",
+            "evaluation": "strict_statistics_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "value": {
+                "kind": "indicator",
+                "indicator": "DEMA",
+                "formula": "dema-distance-factored-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "value",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "dataset": "nonmonotonic",
+          "decision": "2026-01-07T09:10:00Z",
+          "status": "available",
+          "type": "price",
+          "fraction": [
+            557,
+            81
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "checks": [
+        {
+          "kind": "graph",
+          "name": "tema_nonmonotonic",
+          "document": {
+            "version": "sf-expression-6",
+            "registry": "sf-indicators-3",
+            "types": "sf-types-2",
+            "evaluation": "strict_statistics_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "value": {
+                "kind": "indicator",
+                "indicator": "TEMA",
+                "formula": "tema-distance-factored-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "value",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "dataset": "nonmonotonic",
+          "decision": "2026-01-07T09:10:00Z",
+          "status": "available",
+          "type": "price",
+          "fraction": [
+            4987,
+            729
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "checks": [
+        {
+          "kind": "graph",
+          "name": "hma_nonmonotonic",
+          "document": {
+            "version": "sf-expression-6",
+            "registry": "sf-indicators-3",
+            "types": "sf-types-2",
+            "evaluation": "strict_statistics_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "value": {
+                "kind": "indicator",
+                "indicator": "HMA",
+                "formula": "hma-floor-periods-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 4
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "value",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "dataset": "nonmonotonic",
+          "decision": "2026-01-07T09:10:00Z",
+          "status": "available",
+          "type": "price",
+          "fraction": [
+            299,
+            45
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "checks": [
+        {
+          "kind": "graph",
+          "name": "hma_nonmonotonic",
+          "document": {
+            "version": "sf-expression-6",
+            "registry": "sf-indicators-3",
+            "types": "sf-types-2",
+            "evaluation": "strict_statistics_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "value": {
+                "kind": "indicator",
+                "indicator": "HMA",
+                "formula": "hma-floor-periods-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 5
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "value",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "dataset": "nonmonotonic",
+          "decision": "2026-01-07T09:10:00Z",
+          "status": "available",
+          "type": "price",
+          "fraction": [
+            314,
+            45
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "checks": [
+        {
+          "kind": "kernel",
+          "name": "kama_increasing",
+          "indicator": "KAMA",
+          "values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "parameters": {
+            "period": 2,
+            "fast": 2,
+            "slow": 30
+          },
+          "buffer": "main",
+          "fraction": [
+            1885,
+            486
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I",
+      "checks": [
+        {
+          "kind": "kernel",
+          "name": "kama_zero_volatility",
+          "indicator": "KAMA",
+          "values": [
+            "5",
+            "5",
+            "5",
+            "5",
+            "5",
+            "5",
+            "5"
+          ],
+          "parameters": {
+            "period": 3,
+            "fast": 2,
+            "slow": 30
+          },
+          "buffer": "main",
+          "expected": 5
+        }
+      ]
+    },
+    {
+      "id": "J",
+      "checks": [
+        {
+          "kind": "kernel",
+          "name": "population_variance",
+          "indicator": "VAR",
+          "values": [
+            "1",
+            "4",
+            "2",
+            "8",
+            "5",
+            "7"
+          ],
+          "parameters": {
+            "period": 3,
+            "ddof": 0
+          },
+          "buffer": "main",
+          "fraction": [
+            14,
+            9
+          ]
+        },
+        {
+          "kind": "kernel",
+          "name": "sample_variance",
+          "indicator": "VAR",
+          "values": [
+            "1",
+            "4",
+            "2",
+            "8",
+            "5",
+            "7"
+          ],
+          "parameters": {
+            "period": 3,
+            "ddof": 1
+          },
+          "buffer": "main",
+          "fraction": [
+            7,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K",
+      "checks": [
+        {
+          "kind": "graph",
+          "name": "price_std_is_distance",
+          "document": {
+            "version": "sf-expression-6",
+            "registry": "sf-indicators-3",
+            "types": "sf-types-2",
+            "evaluation": "strict_statistics_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "value": {
+                "kind": "indicator",
+                "indicator": "STDDEV",
+                "formula": "centered-stddev-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 3,
+                  "ddof": 0
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "value",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "dataset": "compact",
+          "decision": "2026-01-06T09:10:00Z",
+          "status": "available",
+          "type": "distance",
+          "expected": "4.08248290463863016366214012450981898660991246776111688072115427875160062909552504423309906"
+        }
+      ]
+    },
+    {
+      "id": "L",
+      "checks": [
+        {
+          "kind": "graph",
+          "name": "rolling_distance_sum",
+          "document": {
+            "version": "sf-expression-6",
+            "registry": "sf-indicators-3",
+            "types": "sf-types-2",
+            "evaluation": "strict_statistics_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "range",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "value": {
+                "kind": "indicator",
+                "indicator": "SUM",
+                "formula": "rolling-sum-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 3
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "value",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "dataset": "compact",
+          "decision": "2026-01-06T09:10:00Z",
+          "status": "available",
+          "type": "distance",
+          "expected": "24"
+        }
+      ]
+    },
+    {
+      "id": "M",
+      "checks": [
+        {
+          "kind": "graph",
+          "name": "explicit_origin_prefix",
+          "document": {
+            "version": "sf-expression-6",
+            "registry": "sf-indicators-3",
+            "types": "sf-types-2",
+            "evaluation": "strict_statistics_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "value": {
+                "kind": "indicator",
+                "indicator": "CUMSUM",
+                "formula": "origin-prefix-sum-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "origin": "2026-01-05T09:00:00Z"
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "value",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "dataset": "compact",
+          "decision": "2026-01-06T09:10:00Z",
+          "status": "available",
+          "type": "price_sum",
+          "expected": "446"
+        }
+      ]
+    },
+    {
+      "id": "N",
+      "checks": [
+        {
+          "kind": "kernel",
+          "name": "last_fitted_level",
+          "indicator": "LINEAR_REGRESSION",
+          "values": [
+            "3",
+            "5",
+            "7",
+            "9",
+            "11"
+          ],
+          "parameters": {
+            "period": 4
+          },
+          "buffer": "fitted",
+          "expected": 11
+        },
+        {
+          "kind": "kernel",
+          "name": "oldest_x0_intercept",
+          "indicator": "LINEAR_REGRESSION",
+          "values": [
+            "3",
+            "5",
+            "7",
+            "9",
+            "11"
+          ],
+          "parameters": {
+            "period": 4
+          },
+          "buffer": "intercept",
+          "expected": 5
+        }
+      ]
+    },
+    {
+      "id": "O",
+      "checks": [
+        {
+          "kind": "kernel",
+          "name": "positive_slope",
+          "indicator": "SLOPE",
+          "values": [
+            "1",
+            "3",
+            "5",
+            "7"
+          ],
+          "parameters": {
+            "period": 3
+          },
+          "buffer": "main",
+          "expected": 2
+        },
+        {
+          "kind": "kernel",
+          "name": "negative_slope",
+          "indicator": "SLOPE",
+          "values": [
+            "7",
+            "5",
+            "3",
+            "1"
+          ],
+          "parameters": {
+            "period": 3
+          },
+          "buffer": "main",
+          "expected": -2
+        },
+        {
+          "kind": "kernel",
+          "name": "constant_slope",
+          "indicator": "SLOPE",
+          "values": [
+            "5",
+            "5",
+            "5",
+            "5",
+            "5"
+          ],
+          "parameters": {
+            "period": 3
+          },
+          "buffer": "main",
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "id": "P",
+      "checks": [
+        {
+          "kind": "kernel",
+          "name": "linear_R2",
+          "indicator": "LINEAR_REGRESSION",
+          "values": [
+            "3",
+            "5",
+            "7",
+            "9",
+            "11"
+          ],
+          "parameters": {
+            "period": 4
+          },
+          "buffer": "r2",
+          "expected": 1
+        },
+        {
+          "kind": "kernel",
+          "name": "constant_R2_undefined",
+          "indicator": "LINEAR_REGRESSION",
+          "values": [
+            "5",
+            "5",
+            "5",
+            "5",
+            "5"
+          ],
+          "parameters": {
+            "period": 4
+          },
+          "buffer": "r2",
+          "expected": null,
+          "undefined": true
+        }
+      ]
+    },
+    {
+      "id": "Q",
+      "checks": [
+        {
+          "kind": "kernel",
+          "name": "population_zscore",
+          "indicator": "ZSCORE",
+          "values": [
+            "1",
+            "4",
+            "2",
+            "8",
+            "5",
+            "7"
+          ],
+          "parameters": {
+            "period": 3,
+            "ddof": 0
+          },
+          "buffer": "main",
+          "expected": "0.267261241912424384684553480879753521554001414841337639021696104808573939736209930569772135"
+        }
+      ]
+    },
+    {
+      "id": "R",
+      "checks": [
+        {
+          "kind": "kernel",
+          "name": "constant_zscore_undefined",
+          "indicator": "ZSCORE",
+          "values": [
+            "5",
+            "5",
+            "5",
+            "5",
+            "5"
+          ],
+          "parameters": {
+            "period": 3,
+            "ddof": 0
+          },
+          "buffer": "main",
+          "expected": null,
+          "undefined": true
+        }
+      ]
+    },
+    {
+      "id": "S",
+      "checks": [
+        {
+          "kind": "kernel",
+          "name": "type7_quantile",
+          "indicator": "QUANTILE",
+          "values": [
+            "1",
+            "4",
+            "2",
+            "8",
+            "5",
+            "7"
+          ],
+          "parameters": {
+            "period": 4,
+            "q": ".25"
+          },
+          "buffer": "main",
+          "fraction": [
+            17,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T",
+      "checks": [
+        {
+          "kind": "graph",
+          "name": "wma_rsi",
+          "document": {
+            "version": "sf-expression-6",
+            "registry": "sf-indicators-3",
+            "types": "sf-types-2",
+            "evaluation": "strict_statistics_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "rsi": {
+                "kind": "indicator",
+                "indicator": "RSI",
+                "formula": "rsi-price-close-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              },
+              "value": {
+                "kind": "indicator",
+                "indicator": "WMA",
+                "formula": "wma-linear-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "rsi",
+                    "buffer": "main"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "value",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "dataset": "compact",
+          "decision": "2026-01-06T09:10:00Z",
+          "status": "available",
+          "type": "scalar",
+          "expected": "100"
+        }
+      ]
+    },
+    {
+      "id": "U",
+      "checks": [
+        {
+          "kind": "graph",
+          "name": "smma_atr",
+          "document": {
+            "version": "sf-expression-6",
+            "registry": "sf-indicators-3",
+            "types": "sf-types-2",
+            "evaluation": "strict_statistics_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "ohlc_source",
+                "instrument": "PETR4",
+                "timeframe": "M5"
+              },
+              "atr": {
+                "kind": "indicator",
+                "indicator": "ATR",
+                "formula": "atr-ohlc-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "ohlc"
+                  }
+                ]
+              },
+              "value": {
+                "kind": "indicator",
+                "indicator": "SMMA",
+                "formula": "smma-sma-seed-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "atr",
+                    "buffer": "main"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "value",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "dataset": "compact",
+          "decision": "2026-01-06T09:10:00Z",
+          "status": "available",
+          "type": "distance",
+          "expected": "8"
+        }
+      ]
+    },
+    {
+      "id": "V",
+      "checks": [
+        {
+          "kind": "graph",
+          "name": "highest_hma",
+          "document": {
+            "version": "sf-expression-6",
+            "registry": "sf-indicators-3",
+            "types": "sf-types-2",
+            "evaluation": "strict_statistics_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "value": {
+                "kind": "indicator",
+                "indicator": "HMA",
+                "formula": "hma-floor-periods-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 3
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "highest",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "period": 2,
+              "offset": 0,
+              "series": {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "main",
+                "shift": 1
+              }
+            }
+          },
+          "dataset": "compact",
+          "decision": "2026-01-06T09:10:00Z",
+          "status": "available",
+          "type": "price",
+          "fraction": [
+            367,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "W",
+      "checks": [
+        {
+          "kind": "graph",
+          "name": "three_shared_ema_dependencies",
+          "document": {
+            "version": "sf-expression-6",
+            "registry": "sf-indicators-3",
+            "types": "sf-types-2",
+            "evaluation": "strict_statistics_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "dema": {
+                "kind": "indicator",
+                "indicator": "DEMA",
+                "formula": "dema-distance-factored-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              },
+              "tema": {
+                "kind": "indicator",
+                "indicator": "TEMA",
+                "formula": "tema-distance-factored-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              },
+              "ema": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "gt",
+                  "args": [
+                    {
+                      "kind": "series_ref",
+                      "node": "dema",
+                      "buffer": "main",
+                      "shift": 1
+                    },
+                    {
+                      "kind": "constant",
+                      "type": "price",
+                      "instrument": "PETR4",
+                      "value": 110
+                    }
+                  ]
+                },
+                {
+                  "kind": "gt",
+                  "args": [
+                    {
+                      "kind": "series_ref",
+                      "node": "tema",
+                      "buffer": "main",
+                      "shift": 1
+                    },
+                    {
+                      "kind": "constant",
+                      "type": "price",
+                      "instrument": "PETR4",
+                      "value": 110
+                    }
+                  ]
+                },
+                {
+                  "kind": "gt",
+                  "args": [
+                    {
+                      "kind": "series_ref",
+                      "node": "ema",
+                      "buffer": "main",
+                      "shift": 1
+                    },
+                    {
+                      "kind": "constant",
+                      "type": "price",
+                      "instrument": "PETR4",
+                      "value": 110
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "dataset": "compact",
+          "decision": "2026-01-06T09:10:00Z",
+          "status": "available",
+          "type": "boolean",
+          "expected": true,
+          "ema_calls": 3
+        }
+      ]
+    },
+    {
+      "id": "X",
+      "checks": [
+        {
+          "kind": "graph",
+          "name": "tema3_insufficient",
+          "document": {
+            "version": "sf-expression-6",
+            "registry": "sf-indicators-3",
+            "types": "sf-types-2",
+            "evaluation": "strict_statistics_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "value": {
+                "kind": "indicator",
+                "indicator": "TEMA",
+                "formula": "tema-distance-factored-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 3
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "value",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "dataset": "compact",
+          "decision": "2026-01-06T09:10:00Z",
+          "status": "unavailable",
+          "type": "price",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "id": "Y",
+      "checks": [
+        {
+          "kind": "graph",
+          "name": "smma_crosses_sessions",
+          "document": {
+            "version": "sf-expression-6",
+            "registry": "sf-indicators-3",
+            "types": "sf-types-2",
+            "evaluation": "strict_statistics_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "value": {
+                "kind": "indicator",
+                "indicator": "SMMA",
+                "formula": "smma-sma-seed-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "value",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "dataset": "compact",
+          "decision": "2026-01-06T09:05:00Z",
+          "status": "available",
+          "type": "price",
+          "expected": "110.25"
+        }
+      ]
+    },
+    {
+      "id": "Z",
+      "checks": [
+        {
+          "kind": "graph",
+          "name": "gap_blocks_recursion",
+          "document": {
+            "version": "sf-expression-6",
+            "registry": "sf-indicators-3",
+            "types": "sf-types-2",
+            "evaluation": "strict_statistics_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "value": {
+                "kind": "indicator",
+                "indicator": "SMMA",
+                "formula": "smma-sma-seed-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "value",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "dataset": "compact_missing",
+          "decision": "2026-01-06T09:10:00Z",
+          "status": "unavailable",
+          "type": "price",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "id": "AA",
+      "checks": [
+        {
+          "kind": "graph",
+          "name": "causal_hma_prefix",
+          "document": {
+            "version": "sf-expression-6",
+            "registry": "sf-indicators-3",
+            "types": "sf-types-2",
+            "evaluation": "strict_statistics_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "value": {
+                "kind": "indicator",
+                "indicator": "HMA",
+                "formula": "hma-floor-periods-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 3
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "value",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "dataset": "compact",
+          "decision": "2026-01-06T09:05:00Z",
+          "status": "available",
+          "type": "price",
+          "fraction": [
+            352,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AB",
+      "checks": [
+        {
+          "kind": "graph",
+          "name": "fast_slow_invalid",
+          "document": {
+            "version": "sf-expression-6",
+            "registry": "sf-indicators-3",
+            "types": "sf-types-2",
+            "evaluation": "strict_statistics_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "value": {
+                "kind": "indicator",
+                "indicator": "KAMA",
+                "formula": "kama-er-sma-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2,
+                  "fast": 30,
+                  "slow": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "value",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "dataset": "compact",
+          "decision": "2026-01-06T09:10:00Z",
+          "error": "InvalidDocument"
+        }
+      ]
+    },
+    {
+      "id": "AC",
+      "checks": [
+        {
+          "kind": "graph",
+          "name": "variance_not_price",
+          "document": {
+            "version": "sf-expression-6",
+            "registry": "sf-indicators-3",
+            "types": "sf-types-2",
+            "evaluation": "strict_statistics_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "value": {
+                "kind": "indicator",
+                "indicator": "VAR",
+                "formula": "centered-variance-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2,
+                  "ddof": 0
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "gt",
+              "args": [
+                {
+                  "kind": "series_ref",
+                  "node": "value",
+                  "buffer": "main",
+                  "shift": 1
+                },
+                {
+                  "kind": "constant",
+                  "type": "price",
+                  "instrument": "PETR4",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          "dataset": "compact",
+          "decision": "2026-01-06T09:10:00Z",
+          "error": "InvalidDocument"
+        }
+      ]
+    },
+    {
+      "id": "AD",
+      "checks": [
+        {
+          "kind": "graph",
+          "name": "expanded_graph_cap",
+          "document": {
+            "version": "sf-expression-6",
+            "registry": "sf-indicators-3",
+            "types": "sf-types-2",
+            "evaluation": "strict_statistics_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "t0": {
+                "kind": "indicator",
+                "indicator": "TEMA",
+                "formula": "tema-distance-factored-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              },
+              "t1": {
+                "kind": "indicator",
+                "indicator": "TEMA",
+                "formula": "tema-distance-factored-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "t0",
+                    "buffer": "main"
+                  }
+                ]
+              },
+              "t2": {
+                "kind": "indicator",
+                "indicator": "TEMA",
+                "formula": "tema-distance-factored-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "t1",
+                    "buffer": "main"
+                  }
+                ]
+              },
+              "t3": {
+                "kind": "indicator",
+                "indicator": "TEMA",
+                "formula": "tema-distance-factored-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "t2",
+                    "buffer": "main"
+                  }
+                ]
+              },
+              "t4": {
+                "kind": "indicator",
+                "indicator": "TEMA",
+                "formula": "tema-distance-factored-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "t3",
+                    "buffer": "main"
+                  }
+                ]
+              },
+              "t5": {
+                "kind": "indicator",
+                "indicator": "TEMA",
+                "formula": "tema-distance-factored-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "t4",
+                    "buffer": "main"
+                  }
+                ]
+              },
+              "t6": {
+                "kind": "indicator",
+                "indicator": "TEMA",
+                "formula": "tema-distance-factored-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "t5",
+                    "buffer": "main"
+                  }
+                ]
+              },
+              "t7": {
+                "kind": "indicator",
+                "indicator": "TEMA",
+                "formula": "tema-distance-factored-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "t6",
+                    "buffer": "main"
+                  }
+                ]
+              },
+              "t8": {
+                "kind": "indicator",
+                "indicator": "TEMA",
+                "formula": "tema-distance-factored-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "t7",
+                    "buffer": "main"
+                  }
+                ]
+              },
+              "t9": {
+                "kind": "indicator",
+                "indicator": "TEMA",
+                "formula": "tema-distance-factored-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "t8",
+                    "buffer": "main"
+                  }
+                ]
+              },
+              "t10": {
+                "kind": "indicator",
+                "indicator": "TEMA",
+                "formula": "tema-distance-factored-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "t9",
+                    "buffer": "main"
+                  }
+                ]
+              },
+              "t11": {
+                "kind": "indicator",
+                "indicator": "TEMA",
+                "formula": "tema-distance-factored-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "t10",
+                    "buffer": "main"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "t11",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "dataset": "compact",
+          "decision": "2026-01-06T09:10:00Z",
+          "error": "InvalidDocument"
+        }
+      ]
+    },
+    {
+      "id": "AE",
+      "checks": [
+        {
+          "kind": "kernel",
+          "name": "large_level_tiny_relative_variance",
+          "indicator": "VAR",
+          "values": [
+            "100000000000000000001",
+            "100000000000000000004",
+            "100000000000000000002",
+            "100000000000000000008",
+            "100000000000000000005",
+            "100000000000000000007"
+          ],
+          "parameters": {
+            "period": 3,
+            "ddof": 0
+          },
+          "buffer": "main",
+          "fraction": [
+            14,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AF",
+      "checks": [
+        {
+          "kind": "pins",
+          "name": "all_approved_contracts"
+        }
+      ]
+    }
+  ]
+}

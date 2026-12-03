@@ -1,0 +1,47 @@
+{
+  "version": "sf-o12-5b-cost-1",
+  "date": "2026-12-03",
+  "samples": 3,
+  "synthetic_only": true,
+  "scenarios": [
+    {
+      "name": "TEMA_only",
+      "user_nodes": 2,
+      "expanded_nodes": 5,
+      "unique_evaluated_nodes": 5,
+      "EMA_kernel_calls": [
+        3,
+        3,
+        3
+      ],
+      "vector_cells": 20,
+      "work": 197,
+      "temporary_peak_entries": 72,
+      "estimated_temporary_bytes": 36864,
+      "reused_nodes": 0,
+      "elapsed_seconds_median": 0.005902099999730126,
+      "elapsed_seconds_min": 0.005466800001158845,
+      "elapsed_seconds_max": 0.006240500000785687
+    },
+    {
+      "name": "DEMA_TEMA_EMA_shared",
+      "user_nodes": 4,
+      "expanded_nodes": 9,
+      "unique_evaluated_nodes": 6,
+      "EMA_kernel_calls": [
+        3,
+        3,
+        3
+      ],
+      "vector_cells": 24,
+      "work": 234,
+      "temporary_peak_entries": 100,
+      "estimated_temporary_bytes": 51200,
+      "reused_nodes": 3,
+      "elapsed_seconds_median": 0.008508899998560082,
+      "elapsed_seconds_min": 0.008152599999448285,
+      "elapsed_seconds_max": 0.008513500000844942
+    }
+  ],
+  "interpretation": "Both scenarios execute three distinct EMA levels, not five or six. Derived affine work and all expanded nodes are separately counted. Small local samples are not a real-time or native throughput guarantee."
+}

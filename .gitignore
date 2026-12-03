@@ -289,3 +289,9 @@ logs/
 !/docs/SF_O12_5A_VALIDATION.json
 !/tests/test_indicator_composition.py
 !/config/generator/composition_v5_examples.json
+
+!/docs/SF_O12_5B_STATISTICS.md
+!/docs/SF_O12_5B_COST.json
+!/docs/SF_O12_5B_VALIDATION.json
+!/tests/test_statistical_indicators.py
+!/config/generator/statistics_v6_examples.json
