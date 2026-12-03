@@ -261,3 +261,9 @@ logs/
 !/docs/SF_O12_1_LANGUAGE.md
 !/tests/test_expressions.py
 !/config/generator/expressions_v1_examples.json
+
+!/docs/SF_O12_2_CONTEXTS.md
+!/docs/SF_O12_2_VALIDATION.json
+!/tests/test_expression_contexts.py
+!/tests/fixtures/research/expression_contexts_m1.csv
+!/config/generator/expressions_v2_examples.json

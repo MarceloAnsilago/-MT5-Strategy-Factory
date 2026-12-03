@@ -59,3 +59,6 @@
 /tests/fixtures/compile_receipt/native_absolute.utf16.txt -text -filter -ident -working-tree-encoding
 /src/mql5/Experts/SFO08/MT5SF_Homologacao_002.mq5 text eol=lf
 /strategy_factory/templates/homologation_002_sfo08.mq5.in text eol=lf
+
+# SF-O12.2 synthetic fixture hash uses LF bytes on every checkout.
+/tests/fixtures/research/expression_contexts_m1.csv text eol=lf

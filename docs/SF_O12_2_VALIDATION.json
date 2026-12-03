@@ -1,0 +1,32 @@
+{
+  "version": "sf-o12-2-offline-validation-1",
+  "date": "2026-12-03",
+  "base": "5d35b6b",
+  "passed": true,
+  "tests_run": 124,
+  "suites": {
+    "test_expression_contexts.py": 17,
+    "test_expressions.py": 8,
+    "test_research_indicator_reference.py": 4,
+    "test_research_local_dataset.py": 5,
+    "test_history_audit.py": 33,
+    "test_generator.py": 19,
+    "test_prepare.py": 7,
+    "test_validate_package.py": 13,
+    "test_research_candidate_catalog.py": 4,
+    "test_generated_telemetry.py": 14
+  },
+  "historical_files_unchanged": 201,
+  "native_compilations": 0,
+  "real_backtests": 0,
+  "source_sha256": {
+    "strategy_factory/expressions_v2.py": "41404e15bc2e8a5c5b3382572f860a094d3387b712ba837e983c18e80ea9536b",
+    "strategy_factory/research/causal_dataset.py": "082961ecdede74eaee1d0bc037d89ec37697320ffaa6251426388a5a9a806210",
+    "strategy_factory/research/indicator_registry.py": "1c3fcb2257363509245c2ce74075e552469f76cc868b7a7a0b3790e6338a9e4c",
+    "tests/test_expression_contexts.py": "8af48a998d71876e02a96c287542fd9a67db0c27e73e7eb13f1aa0d31b04b982",
+    "config/generator/expressions_v2_examples.json": "c2280e49e354165a88501004d32a49d243ca8073e377a96f5123d6580ae3b883",
+    "tests/fixtures/research/expression_contexts_m1.csv": "92ee0bda6b9bc128b3fe95b446a6c9907e91d57895c8a9d3077e03ebadd263f7"
+  },
+  "native_equivalence_claimed": false,
+  "sf_o12_3_started": false
+}

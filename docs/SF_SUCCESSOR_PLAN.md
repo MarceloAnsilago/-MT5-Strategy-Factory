@@ -501,3 +501,7 @@ Encerramento t?cnico limitado e corre??o residual do rastreador conclu?dos offli
 ## SF-O12.1 — Arquitetura da linguagem (03/12/2026)
 
 Base formal SF-O11 `aee00db`; implementação opt-in `sf-expression-1` em `sf-o12-offline`. Auditoria, regras dimensionais, segurança, exemplos JSON e limitações em [SF_O12_1_LANGUAGE.md](SF_O12_1_LANGUAGE.md). Contratos g1, templates e integração nativa preservados. Avaliação exclusivamente offline; nenhuma equivalência MQL5 declarada. SF-O12.2 é proposta não iniciada e depende de avaliação. Ressalvas de homologação anteriores permanecem.
+
+## SF-O12.2 — Contextos temporais offline (03/12/2026)
+
+SF-O12.1 aprovada no âmbito offline; base `5d35b6b` na mesma branch `sf-o12-offline`. Implementados contrato opt-in `sf-expression-2`, registro `sf-indicators-1`, preços derivados, parâmetros inteiros de períodos/shifts e snapshots causais M1/M5/M15/H1 sobre dataset auditado existente. V1 e identidade histórica preservadas. Candle forming somente a partir de sub-barras já fechadas, com recusa quando falta reconstrução causal. Testes por prefixos, lacunas, sessões e adversariais; nenhuma equivalência MQL5 declarada. Arquitetura, exemplos JSON, capacidades e limitações em [SF_O12_2_CONTEXTS.md](SF_O12_2_CONTEXTS.md). SF-O12.3 é apenas proposta, não iniciada. Ressalvas de homologação anteriores permanecem. Entrega aguarda avaliação.
