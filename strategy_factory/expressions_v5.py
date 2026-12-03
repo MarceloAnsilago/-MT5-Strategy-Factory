@@ -1,0 +1,204 @@
+"""Opt-in composition on calendar-aware, causally aligned closed-bar vectors."""
+from bisect import bisect_right
+from dataclasses import dataclass
+from decimal import Decimal,DecimalException
+import operator
+
+from . import expressions as v1,expressions_v2 as v2,expressions_v3 as v3,expressions_v4 as v4
+from .composition_graph import (VERSION,compile_graph,identities,MAX_VECTOR_CELLS,ESTIMATED_CELL_BYTES)
+from .research import composed_indicators as indicators
+from .research.calendar_series import CalendarDataset,SeriesContext
+from .research.trading_calendar import DataUnavailable
+from .research.causal_dataset import timestamp
+
+InvalidDocument=v4.InvalidDocument
+EvaluationError=v4.EvaluationError
+EvaluationLimitError=v4.EvaluationLimitError
+Missing=v4.Missing
+_NOT_READY=('insufficient_history','dependency_not_ready','output_not_ready')
+
+
+@dataclass(frozen=True)
+class BufferProof:
+    source:str
+    buffer:str
+    identity:str
+    slot:str
+    decision:str
+    available_at:str
+    value:str
+    minimum_history:int
+    warmup:int
+    convergence:None
+    dependencies:tuple
+    causal_sha256:str
+
+
+@dataclass(frozen=True)
+class Snapshot:
+    version:str
+    expression_identity:str
+    calendar_identity:str
+    decision:str
+    observations:tuple
+    buffers:tuple
+    unavailable:tuple
+    work:int
+    vector_cells:int
+    estimated_vector_bytes:int
+    temporary_peak_entries:int
+    estimated_temporary_bytes:int
+    node_evaluations:tuple
+    kernel_calls:tuple
+    reused_nodes:int
+    memo_hits:int
+
+
+@dataclass(frozen=True)
+class Evaluation:
+    status:str
+    type:object
+    value:Decimal|bool|None
+    snapshot:Snapshot
+    def __bool__(self):raise TypeError('inspect status and value explicitly')
+
+
+def validate(document):
+    graph=compile_graph(document);return graph.document,graph.root_type
+
+
+def evaluate(document,dataset,decision,*,opt_in=False,max_work=v3.MAX_EVALUATION_WORK):
+    if opt_in is not True:raise ValueError('explicit composition opt-in required')
+    graph=compile_graph(document);d=graph.document
+    if not isinstance(dataset,CalendarDataset):raise TypeError('CalendarDataset required')
+    v1.integer(max_work,1,v3.MAX_EVALUATION_WORK)
+    if dataset.calendar is not None and dataset.calendar.identity!=d['calendar']['identity']:
+        raise InvalidDocument('calendar fingerprint mismatch')
+    ctx=SeriesContext(dataset,decision,max_work=max_work);memo={};missing={};vectors={};proofs={};plans={}
+    counts={};calls=[];reuses=0;memo_hits=0;cells=0;temporary_peak=0
+    def capacity(scratch=0):
+        nonlocal temporary_peak
+        entries=cells+len(memo)+len(proofs)+len(ctx.proofs)+scratch
+        temporary_peak=max(temporary_peak,entries)
+        if entries>MAX_VECTOR_CELLS:raise EvaluationLimitError("composition temporary memory estimate exceeded")
+    requested={}
+    for name,buffers in graph.requested.items():requested.setdefault(graph.nodes[name].identity,set()).update(buffers)
+    def resolve(v):return d['parameters'][v['parameter']]['value'] if type(v) is dict else v
+    def reference(n):
+        r=dict(n,shift=resolve(n['shift']))
+        if n['kind']=='indicator_ref':r['parameters']=dict(period=resolve(n['parameters']['period']))
+        return r
+    def numeric(k,values):
+        expr=dict(kind=k,args=[dict(kind='constant',unit='scalar',value=str(v)) for v in values])
+        context=dict(closed_bars=0,bars={},indicators={},point_size=None,tick_size=None)
+        try:return v1.evaluate(v2._v1doc(expr),context,opt_in=True).value
+        except (ValueError,DecimalException) as exc:raise EvaluationError(str(exc)) from exc
+    def read_buffer(n,at):
+        node=graph.nodes[n['node']];meta=node.buffers[n['buffer']]
+        slot=ctx.select(node.specification['timeframe'],'closed',resolve(n['shift']),at)
+        value=vectors[node.identity].get(n['buffer'],{}).get(slot.identity,Missing('insufficient_history',meta.identity))
+        if isinstance(value,Missing):
+            missing[(meta.identity,slot.identity,at)]=value;return value
+        index=bisect_right(ctx.source_times,slot.end)-1
+        source_hash=ctx.source_hashes[index] if index>=0 else None
+        digest=v2._hash(dict(source_prefix=source_hash,buffer=meta.identity,slot=slot.identity,value=v2._text(value)))
+        key=(meta.identity,slot.identity,at)
+        proofs[key]=BufferProof(node.identity,n['buffer'],meta.identity,slot.identity,at.isoformat(),slot.end.isoformat(),
+            v2._text(value),meta.minimum,meta.warmup,None,tuple(graph.nodes[p].buffers[b].identity for p,b in node.dependencies),digest)
+        return value
+    def ev(n,at):
+        nonlocal memo_hits
+        ctx.charge();key=(v2._hash(n),at)
+        if key in memo:memo_hits+=1;return memo[key]
+        k=n['kind']
+        try:
+            if k=='series_ref':value=read_buffer(n,at)
+            elif k=='constant':value=n['value'] if n['type']=='boolean' else v1.number(n['value'])
+            elif k=='parameter':
+                p=d['parameters'][n['name']];value=p['value'] if p['type']=='boolean' else v1.number(p['value'])
+            elif k in ('price_ref','indicator_ref','period_ref'):value=ctx.read(reference(n),at)
+            elif k in ('highest','lowest'):
+                if n['instrument']!=dataset.symbol:raise DataUnavailable('instrument_unavailable')
+                window=ctx.window(n['timeframe'],resolve(n['period']),resolve(n['offset']),at)
+                vals=[ev(n['series'],slot.end) for slot in window]
+                value=next((v for v in vals if isinstance(v,Missing)),None)
+                if value is None:value=max(vals) if k=='highest' else min(vals)
+            else:
+                if k=='if_then_else':vals=[ev(n[x],at) for x in ('condition','then','else')]
+                elif k in ('not','convert'):vals=[ev(n['arg'],at)]
+                else:vals=[ev(a,at) for a in n['args']]
+                value=next((v for v in vals if isinstance(v,Missing)),None)
+                if value is None:
+                    if k=='if_then_else':value=vals[1] if vals[0] else vals[2]
+                    elif k=='not':value=not vals[0]
+                    elif k=='and':value=all(vals)
+                    elif k=='or':value=any(vals)
+                    elif k in v3.COMPARISONS:value={'gt':operator.gt,'lt':operator.lt,'ge':operator.ge,'le':operator.le,'eq':operator.eq,'ne':operator.ne}[k](*vals)
+                    elif k=='convert':value=numeric('div' if n['to']=='scalar' else 'mul',[vals[0],Decimal(100)])
+                    else:value=numeric(k,vals)
+        except DataUnavailable as exc:
+            value=Missing(exc.reason,exc.context);missing[(key,exc.reason)]=value
+        memo[key]=value;capacity();return value
+    valid_calendar=dataset.calendar is not None and dataset.calendar.status(decision)!='calendar_unknown'
+    if valid_calendar:
+        # Plan vector memory before allocating values. Alias-equivalent nodes share cells.
+        planned=set()
+        for name in graph.order:
+            node=graph.nodes[name];tf=node.specification['timeframe']
+            if tf not in plans:plans[tf]=tuple(s for s in ctx.slots(tf) if s.end<=ctx.decision and s.start>=dataset.first and s.covered)
+            if node.identity not in planned:
+                cells+=len(plans[tf])*len(requested[node.identity]);planned.add(node.identity)
+                if cells>MAX_VECTOR_CELLS:raise EvaluationLimitError('composition vector-cell memory budget exceeded')
+        capacity()
+        for name in graph.order:
+            node=graph.nodes[name];spec=node.specification;identity=node.identity;slots=plans[spec['timeframe']]
+            if identity in vectors:reuses+=1;continue
+            counts[identity]=1;buffers=requested[identity];kind=spec['kind']
+            if spec['instrument']!=dataset.symbol:
+                vectors[identity]={b:{s.identity:Missing('instrument_unavailable') for s in slots} for b in buffers};continue
+            if kind in ('ohlc_source','numeric_source'):
+                result={};blocked=None
+                for slot in slots:
+                    ctx.charge()
+                    try:
+                        bar=ctx.bar(slot,slot.end)
+                        value=bar.prices() if kind=='ohlc_source' else ev(spec['expression'],slot.end)
+                    except DataUnavailable as exc:value=Missing(exc.reason,exc.context)
+                    if kind=='ohlc_source' and isinstance(value,Missing):blocked=value
+                    if blocked is not None:value=blocked
+                    result[slot.identity]=value
+                vectors[identity]={next(iter(buffers)):result}
+            else:
+                inp=spec['inputs'][0];parent=graph.nodes[inp['node']];source=vectors[parent.identity][inp['buffer']]
+                sequence=[];indices=[];leading={};block=None;started=False
+                for slot in slots:
+                    ctx.charge();value=source.get(slot.identity,Missing('insufficient_history',inp['node']))
+                    if block is not None:leading[slot.identity]=block;continue
+                    if isinstance(value,Missing):
+                        if not started and value.reason in _NOT_READY:
+                            leading[slot.identity]=Missing('dependency_not_ready',parent.buffers[inp['buffer']].identity+':'+value.reason)
+                        else:block=value;leading[slot.identity]=value
+                        continue
+                    started=True;sequence.append(value);indices.append(slot.identity)
+                p=resolve(spec['parameters']['period']);n=spec['indicator']
+                ctx.charge(len(sequence)*(p+8 if n=='SMA' else 8*len(buffers)))
+                capacity(3*len(sequence))
+                try:computed,kernel_count=indicators.calculate(n,sequence,p,buffers)
+                except (ValueError,DecimalException) as exc:raise EvaluationError(str(exc)) from exc
+                calls.extend((identity,n,b) for b in sorted(buffers))
+                vectors[identity]={}
+                for b in sorted(buffers):
+                    out=dict(leading)
+                    for index,value in zip(indices,computed[b]):
+                        out[index]=Missing('output_not_ready',node.buffers[b].identity) if value is None else value
+                    vectors[identity][b]=out
+        # Leading warmup during graph construction is diagnostic, not a root failure.
+        missing.clear()
+        value=ev(d['expression'],ctx.decision)
+        if isinstance(value,Missing) and value not in missing.values():missing['root']=value
+    else:
+        value=Missing('calendar_unknown');missing['calendar']=value
+    snap=Snapshot('sf-composed-snapshot-1',v2._hash(d),d['calendar']['identity'],timestamp(decision).isoformat(),
+        tuple(ctx.proofs.values()),tuple(proofs.values()),tuple(missing.values()),ctx.work,cells,cells*ESTIMATED_CELL_BYTES,temporary_peak,temporary_peak*ESTIMATED_CELL_BYTES,
+        tuple(sorted(counts.items())),tuple(calls),reuses,memo_hits)
+    return Evaluation('unavailable' if isinstance(value,Missing) else 'available',graph.root_type,None if isinstance(value,Missing) else value,snap)

@@ -546,3 +546,30 @@ Ampliação explícita do planejamento SF-O14:
 - Entrada de estratégias por linguagem natural.
 
 Estratégias tradicionais também poderão ser referências futuras de homologação, sem adotar resultados de terceiros como homologação financeira. Pesquisas complementares de setups, incluindo Stormer, continuam abertas. A varredura do manual não está declarada integralmente concluída. Nenhuma funcionalidade SF-O14 implementada. Renko/boxes continuam excluídos, sem EAs exclusivos por setup e sem dependência de GeraSet/Uni.mql5. Ressalvas históricas preservadas; entrega aguarda avaliação humana.
+
+## SF-O12.5 — Subdivisão aprovada e entrega A (03/12/2026)
+
+SF-O12.4 aprovada offline, base `ac1a789`. Subdivisão prospectiva aprovada; não constitui autorização para executar as etapas posteriores:
+
+| Etapa | Escopo | Estado |
+|---|---|---|
+| SF-O12.5A | Arquitetura de composição | Entregue offline; aguarda avaliação humana |
+| SF-O12.5B | Médias móveis e estatística | Futura; não iniciada |
+| SF-O12.5C | Osciladores e tendência | Futura; não iniciada |
+| SF-O12.5D | Volatilidade e canais | Futura; não iniciada |
+| SF-O12.5E | Volume e indicadores associados | Futura; não iniciada |
+| SF-O12.5F | Consolidação e extensibilidade | Futura; não iniciada |
+
+Inventário **candidato**, sujeito à validação de fórmula/variante, tipos, dados, sementes, histórico e custo:
+
+- Médias: SMA, EMA, WMA, SMMA, HMA, DEMA, TEMA e KAMA.
+- Tendência: ADX, DI+, DI−, MACD, Parabolic SAR, HiLo, Supertrend, Ichimoku e Aroon.
+- Osciladores: RSI, Estocástico, CCI, Momentum, ROC, Williams %R, TRIX, Awesome Oscillator e RVI.
+- Volatilidade: ATR, True Range, desvio padrão, Bollinger, Bollinger %B, Bandwidth e volatilidade histórica.
+- Canais: Donchian, Keltner, Envelopes e regressão linear.
+- Volume: OBV, VWAP, MFI, Acumulação/Distribuição, Chaikin Money Flow, volume relativo, Force Index e volume médio.
+- Estatística: regressão linear, inclinação, Z-Score, correlação, percentil, variância, soma acumulada, normalização e interpolação.
+
+A lista não autoriza implementar todos os indicadores nem significa que suas fórmulas estejam homologadas. Em A, somente SMA/EMA/RSI/ATR/ADX/DI existentes demonstram arquitetura. sf-expression-5 e sf-indicators-2 acrescentam DAG explícito, tipos e buffers, requisitos de cadeia e cache local. Composição inicialmente no mesmo contexto; comparação multitimeframe preservada. Contratos 1–4, sf-types-1, sf-calendar-1, sf-indicators-1, g1, CAS e evidências preservados. Arquitetura, A–X, métricas e limites: [SF_O12_5A_COMPOSITION.md](SF_O12_5A_COMPOSITION.md). SF-O12.5B não iniciada.
+
+SF-O12.6–SF-O15 continuam futuras conforme o roadmap anterior. Modalidades SF-O14, referências tradicionais futuras, pesquisas Stormer/manual abertas, exclusão de Renko/boxes e independência GeraSet/Uni.mql5 permanecem. Sem execução nativa ou autorização operacional adicional.

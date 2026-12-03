@@ -283,3 +283,9 @@ logs/
 !/tests/fixtures/research/calendar_overnight_m1.csv
 !/tests/fixtures/research/calendar_dst_spring_m1.csv
 !/tests/fixtures/research/calendar_dst_fall_m1.csv
+
+!/docs/SF_O12_5A_COMPOSITION.md
+!/docs/SF_O12_5A_REUSE.json
+!/docs/SF_O12_5A_VALIDATION.json
+!/tests/test_indicator_composition.py
+!/config/generator/composition_v5_examples.json

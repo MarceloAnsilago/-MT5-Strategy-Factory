@@ -1,0 +1,50 @@
+{
+  "version": "sf-o12-5a-reuse-1",
+  "date": "2026-12-03",
+  "synthetic_only": true,
+  "samples": 3,
+  "scope": "compile+evaluate; approved CSV loading excluded; per-evaluation value caches only",
+  "scenarios": [
+    {
+      "case": "H",
+      "conditions": 2,
+      "declared_graph_nodes": 2,
+      "logical_node_evaluations": 2,
+      "actual_kernel_invocations": [
+        1,
+        1,
+        1
+      ],
+      "vector_cells": 8,
+      "reused_alias_nodes": 0,
+      "memo_hits": 1,
+      "work": 103,
+      "temporary_peak_entries": 28,
+      "estimated_temporary_bytes": 14336,
+      "seconds_median": 0.004483300000174495,
+      "seconds_min": 0.0026423000008435338,
+      "seconds_max": 0.0046285999997053295
+    },
+    {
+      "case": "X",
+      "conditions": 2,
+      "declared_graph_nodes": 3,
+      "logical_node_evaluations": 2,
+      "actual_kernel_invocations": [
+        1,
+        1,
+        1
+      ],
+      "vector_cells": 8,
+      "reused_alias_nodes": 1,
+      "memo_hits": 0,
+      "work": 103,
+      "temporary_peak_entries": 28,
+      "estimated_temporary_bytes": 14336,
+      "seconds_median": 0.0034249000000272645,
+      "seconds_min": 0.003258300000197778,
+      "seconds_max": 0.0036714000007123104
+    }
+  ],
+  "interpretation": "Two conditions call one EMA kernel per evaluation; the duplicate-declaration scenario also shares the vector. Timings are small local samples, not a real-time or native-throughput guarantee."
+}

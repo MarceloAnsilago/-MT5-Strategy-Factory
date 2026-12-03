@@ -1,0 +1,1989 @@
+{
+  "version": "sf-o12-5a-examples-1",
+  "base": "ac1a789",
+  "sources": "config/generator/expressions_v4_examples.json",
+  "historical_pins_lf": {
+    "strategy_factory/expressions.py": "0bf39da09383f04c1f50a71a43d4f7deb64598cdcb470ea8304903ab3fdb2a6a",
+    "strategy_factory/expressions_v2.py": "41404e15bc2e8a5c5b3382572f860a094d3387b712ba837e983c18e80ea9536b",
+    "strategy_factory/expressions_v3.py": "f2b9659bce7cd6e3fe3bd4a59621446f365966358da6544250e8f1a5563b9703",
+    "strategy_factory/expressions_v4.py": "7fa4f0bb51b9a61c49a80761c208d52548d644e8eabcf30aea87506809f90439",
+    "strategy_factory/expression_types.py": "32282a6fbbe342169004aa5112011cfecfd06d4bd73e284741077ce406d18276",
+    "strategy_factory/research/indicator_registry.py": "1c3fcb2257363509245c2ce74075e552469f76cc868b7a7a0b3790e6338a9e4c",
+    "strategy_factory/research/indicator_reference.py": "f9b19ea328e192c4c6c7e9747f44527a8d08362f70b00fdd4944b39d0cb72e58",
+    "strategy_factory/research/calendar_series.py": "7f1b48196263b891a255a4513253210ddb76af91ed554195df2c25341fffc158",
+    "strategy_factory/research/trading_calendar.py": "4f36422da9e8ce4f2330513a4916af7bc05a9df338a0831ccb5412b5beac64a4",
+    "strategy_factory/research/causal_dataset.py": "082961ecdede74eaee1d0bc037d89ec37697320ffaa6251426388a5a9a806210",
+    "strategy_factory/generator.py": "3adc279bb6b59a0f182a9aa875123b48c0b000bab9082e29d177f4b5518beffb",
+    "strategy_factory/compile_shared.py": "7819de6edcd49f549493b3d07beab5c99a1bb81e3b6ecd75d01b6a4524d8a139",
+    "strategy_factory/content_store.py": "132236f0108cc27245c6b3f4823b138aaf8f365a2b2cf8ba405d7af1d748a1a0",
+    "strategy_factory/templates/candidate_v1.mq5.in": "ab9c0462fe9232d0aa3646af2aa8cec27535513bac0fa3adda14e36b2df85149",
+    "strategy_factory/templates/candidate_v1_1.mq5.in": "12412fd1fee1f398c4171ab5e82dfa89eb6870ed15370c4c14ec081e3f250e7b",
+    "config/generator/expressions_v4_examples.json": "f188a9f3bc1099a46e93b3236e05ff095a94bb3eb392b2a37012db57f35e3fea"
+  },
+  "cases": [
+    {
+      "id": "A",
+      "checks": [
+        {
+          "name": "sma_close_reference",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "average": {
+                "kind": "indicator",
+                "indicator": "SMA",
+                "formula": "sma-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "average",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "status": "available",
+          "type": "price",
+          "expected": "116.5"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "checks": [
+        {
+          "name": "ema_low",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "low",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "average": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "average",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "status": "available",
+          "type": "price",
+          "expected": "110.5"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "checks": [
+        {
+          "name": "sma_high",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "high",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "average": {
+                "kind": "indicator",
+                "indicator": "SMA",
+                "formula": "sma-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 3
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "average",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "status": "available",
+          "type": "price",
+          "expected": "116"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "checks": [
+        {
+          "name": "sma_range",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "range",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "average": {
+                "kind": "indicator",
+                "indicator": "SMA",
+                "formula": "sma-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "average",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "status": "available",
+          "type": "distance",
+          "expected": "8"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "checks": [
+        {
+          "name": "ema_rsi",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "rsi": {
+                "kind": "indicator",
+                "indicator": "RSI",
+                "formula": "rsi-price-close-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              },
+              "smooth": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "rsi",
+                    "buffer": "main"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "smooth",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "status": "available",
+          "type": "scalar",
+          "expected": "100"
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "checks": [
+        {
+          "name": "sma_atr",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "ohlc_source",
+                "instrument": "PETR4",
+                "timeframe": "M5"
+              },
+              "atr": {
+                "kind": "indicator",
+                "indicator": "ATR",
+                "formula": "atr-ohlc-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "ohlc"
+                  }
+                ]
+              },
+              "smooth": {
+                "kind": "indicator",
+                "indicator": "SMA",
+                "formula": "sma-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "atr",
+                    "buffer": "main"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "smooth",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "status": "available",
+          "type": "distance",
+          "expected": "8"
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "checks": [
+        {
+          "name": "ema_ema",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "inner": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              },
+              "outer": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "inner",
+                    "buffer": "main"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "outer",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "status": "available",
+          "type": "price",
+          "expected": "114"
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "checks": [
+        {
+          "name": "shared_ema_two_conditions",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "average": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "gt",
+                  "args": [
+                    {
+                      "kind": "series_ref",
+                      "node": "average",
+                      "buffer": "main",
+                      "shift": 1
+                    },
+                    {
+                      "kind": "constant",
+                      "type": "price",
+                      "instrument": "PETR4",
+                      "value": 110
+                    }
+                  ]
+                },
+                {
+                  "kind": "lt",
+                  "args": [
+                    {
+                      "kind": "series_ref",
+                      "node": "average",
+                      "buffer": "main",
+                      "shift": 1
+                    },
+                    {
+                      "kind": "constant",
+                      "type": "price",
+                      "instrument": "PETR4",
+                      "value": 130
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "kernel_calls": 1,
+          "status": "available",
+          "type": "boolean",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "I",
+      "checks": [
+        {
+          "name": "adx_and_di_buffers",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "ohlc_source",
+                "instrument": "PETR4",
+                "timeframe": "M5"
+              },
+              "adx": {
+                "kind": "indicator",
+                "indicator": "ADX",
+                "formula": "adx-ohlc-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "ohlc"
+                  }
+                ]
+              },
+              "plus": {
+                "kind": "indicator",
+                "indicator": "DI_PLUS",
+                "formula": "di-plus-ohlc-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "ohlc"
+                  }
+                ]
+              },
+              "minus": {
+                "kind": "indicator",
+                "indicator": "DI_MINUS",
+                "formula": "di-minus-ohlc-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "ohlc"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "eq",
+                  "args": [
+                    {
+                      "kind": "series_ref",
+                      "node": "adx",
+                      "buffer": "main",
+                      "shift": 1
+                    },
+                    {
+                      "kind": "constant",
+                      "type": "scalar",
+                      "instrument": null,
+                      "value": 100
+                    }
+                  ]
+                },
+                {
+                  "kind": "eq",
+                  "args": [
+                    {
+                      "kind": "series_ref",
+                      "node": "adx",
+                      "buffer": "plus_di",
+                      "shift": 1
+                    },
+                    {
+                      "kind": "constant",
+                      "type": "scalar",
+                      "instrument": null,
+                      "value": "62.5"
+                    }
+                  ]
+                },
+                {
+                  "kind": "eq",
+                  "args": [
+                    {
+                      "kind": "series_ref",
+                      "node": "adx",
+                      "buffer": "minus_di",
+                      "shift": 1
+                    },
+                    {
+                      "kind": "constant",
+                      "type": "scalar",
+                      "instrument": null,
+                      "value": 0
+                    }
+                  ]
+                },
+                {
+                  "kind": "eq",
+                  "args": [
+                    {
+                      "kind": "series_ref",
+                      "node": "plus",
+                      "buffer": "main",
+                      "shift": 1
+                    },
+                    {
+                      "kind": "constant",
+                      "type": "scalar",
+                      "instrument": null,
+                      "value": "62.5"
+                    }
+                  ]
+                },
+                {
+                  "kind": "eq",
+                  "args": [
+                    {
+                      "kind": "series_ref",
+                      "node": "minus",
+                      "buffer": "main",
+                      "shift": 1
+                    },
+                    {
+                      "kind": "constant",
+                      "type": "scalar",
+                      "instrument": null,
+                      "value": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "kernel_calls": 5,
+          "status": "available",
+          "type": "boolean",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "J",
+      "checks": [
+        {
+          "name": "unknown_buffer",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "average": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "average",
+              "buffer": "not_a_buffer",
+              "shift": 1
+            }
+          },
+          "error": "InvalidDocument"
+        }
+      ]
+    },
+    {
+      "id": "K",
+      "checks": [
+        {
+          "name": "atr_needs_ohlc",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "atr": {
+                "kind": "indicator",
+                "indicator": "ATR",
+                "formula": "atr-ohlc-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "atr",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "error": "InvalidDocument"
+        }
+      ]
+    },
+    {
+      "id": "L",
+      "checks": [
+        {
+          "name": "dependency_cycle",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "a": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "b",
+                    "buffer": "main"
+                  }
+                ]
+              },
+              "b": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "a",
+                    "buffer": "main"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "a",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "error": "InvalidDocument"
+        }
+      ]
+    },
+    {
+      "id": "M",
+      "checks": [
+        {
+          "name": "excessive_composition_depth",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "ema0": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              },
+              "ema1": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "ema0",
+                    "buffer": "main"
+                  }
+                ]
+              },
+              "ema2": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "ema1",
+                    "buffer": "main"
+                  }
+                ]
+              },
+              "ema3": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "ema2",
+                    "buffer": "main"
+                  }
+                ]
+              },
+              "ema4": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "ema3",
+                    "buffer": "main"
+                  }
+                ]
+              },
+              "ema5": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "ema4",
+                    "buffer": "main"
+                  }
+                ]
+              },
+              "ema6": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "ema5",
+                    "buffer": "main"
+                  }
+                ]
+              },
+              "ema7": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "ema6",
+                    "buffer": "main"
+                  }
+                ]
+              },
+              "ema8": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "ema7",
+                    "buffer": "main"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "ema8",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "error": "InvalidDocument"
+        }
+      ]
+    },
+    {
+      "id": "N",
+      "checks": [
+        {
+          "name": "inner_history_insufficient",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "rsi": {
+                "kind": "indicator",
+                "indicator": "RSI",
+                "formula": "rsi-price-close-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 14
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              },
+              "smooth": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 9
+                },
+                "inputs": [
+                  {
+                    "node": "rsi",
+                    "buffer": "main"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "smooth",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "status": "unavailable",
+          "type": "scalar",
+          "expected": null,
+          "reason": "dependency_not_ready"
+        }
+      ]
+    },
+    {
+      "id": "O",
+      "checks": [
+        {
+          "name": "ema_crosses_normal_session_end",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "average": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "average",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "decision": "2026-01-06T09:05:00Z",
+          "status": "available",
+          "type": "price",
+          "expected": "111.5"
+        }
+      ]
+    },
+    {
+      "id": "P",
+      "checks": [
+        {
+          "name": "real_gap_blocks_recursion",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "average": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "average",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "dataset": "compact_missing",
+          "status": "unavailable",
+          "type": "price",
+          "expected": null,
+          "reason": "expected_candle_missing"
+        }
+      ]
+    },
+    {
+      "id": "Q",
+      "checks": [
+        {
+          "name": "future_prefix_invariance",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "average": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "average",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "decision": "2026-01-06T09:05:00Z",
+          "prefix": true,
+          "status": "available",
+          "type": "price",
+          "expected": "111.5"
+        }
+      ]
+    },
+    {
+      "id": "R",
+      "checks": [
+        {
+          "name": "deterministic_sources",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "average": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "average",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "status": "available",
+          "type": "price",
+          "expected": "116.5"
+        }
+      ]
+    },
+    {
+      "id": "S",
+      "checks": [
+        {
+          "name": "assignment_p2",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {
+              "p": {
+                "type": "integer",
+                "instrument": null,
+                "mode": "variable",
+                "value": 2,
+                "domain": [
+                  2,
+                  3
+                ]
+              }
+            },
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "average": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": {
+                    "parameter": "p"
+                  }
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "average",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "status": "available",
+          "type": "price",
+          "expected": "116.5"
+        },
+        {
+          "name": "assignment_p3",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {
+              "p": {
+                "type": "integer",
+                "instrument": null,
+                "mode": "variable",
+                "value": 3,
+                "domain": [
+                  2,
+                  3
+                ]
+              }
+            },
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "average": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": {
+                    "parameter": "p"
+                  }
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "average",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "status": "available",
+          "type": "price",
+          "expected": "114"
+        }
+      ]
+    },
+    {
+      "id": "T",
+      "checks": [
+        {
+          "name": "instrument_mismatch",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "average": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "EURUSD",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "average",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "error": "InvalidDocument"
+        }
+      ]
+    },
+    {
+      "id": "U",
+      "checks": [
+        {
+          "name": "highest_composed_output",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "inner": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              },
+              "outer": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "inner",
+                    "buffer": "main"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "highest",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "period": 2,
+              "offset": 0,
+              "series": {
+                "kind": "series_ref",
+                "node": "outer",
+                "buffer": "main",
+                "shift": 1
+              }
+            }
+          },
+          "status": "available",
+          "type": "price",
+          "expected": "114"
+        }
+      ]
+    },
+    {
+      "id": "V",
+      "checks": [
+        {
+          "name": "different_timeframe_composition",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "average": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "H1",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "series_ref",
+              "node": "average",
+              "buffer": "main",
+              "shift": 1
+            }
+          },
+          "error": "InvalidDocument"
+        }
+      ]
+    },
+    {
+      "id": "W",
+      "checks": [
+        {
+          "kind": "pins",
+          "name": "historical_contract_pins"
+        }
+      ]
+    },
+    {
+      "id": "X",
+      "checks": [
+        {
+          "name": "structural_aliases_share_calculation",
+          "document": {
+            "version": "sf-expression-5",
+            "registry": "sf-indicators-2",
+            "types": "sf-types-1",
+            "evaluation": "strict_composed_snapshot",
+            "calendar": {
+              "version": "sf-calendar-1",
+              "identity": "247524a07c32479051775e71eebd102dece0960534b53aacb6d28811fdac4663"
+            },
+            "primary": {
+              "instrument": "PETR4",
+              "timeframe": "M5"
+            },
+            "parameters": {},
+            "constraints": [],
+            "nodes": {
+              "source": {
+                "kind": "numeric_source",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "expression": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "average": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              },
+              "alias": {
+                "kind": "indicator",
+                "indicator": "EMA",
+                "formula": "ema-numeric-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "parameters": {
+                  "period": 2
+                },
+                "inputs": [
+                  {
+                    "node": "source",
+                    "buffer": "value"
+                  }
+                ]
+              }
+            },
+            "expression": {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "gt",
+                  "args": [
+                    {
+                      "kind": "series_ref",
+                      "node": "average",
+                      "buffer": "main",
+                      "shift": 1
+                    },
+                    {
+                      "kind": "constant",
+                      "type": "price",
+                      "instrument": "PETR4",
+                      "value": 110
+                    }
+                  ]
+                },
+                {
+                  "kind": "lt",
+                  "args": [
+                    {
+                      "kind": "series_ref",
+                      "node": "alias",
+                      "buffer": "main",
+                      "shift": 1
+                    },
+                    {
+                      "kind": "constant",
+                      "type": "price",
+                      "instrument": "PETR4",
+                      "value": 130
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "kernel_calls": 1,
+          "reused_nodes": 1,
+          "status": "available",
+          "type": "boolean",
+          "expected": true
+        }
+      ]
+    }
+  ]
+}
