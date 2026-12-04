@@ -1,0 +1,10 @@
+{
+  "version": "sf-encoding-audit-1",
+  "original": "docs\\SF_O12_5F_2_RECURRENT.md",
+  "original_sha256": "db81dd265a28a41aa4329006298a1cd42120a936390f0e5f5eb57ea6d2a657fa",
+  "valid_utf8": true,
+  "tail_ascii_question_marks": 86,
+  "unicode_replacement_characters": 0,
+  "original_unchanged": true,
+  "errata": "docs/SF_O12_5F_3_ENCODING_ERRATA.md"
+}

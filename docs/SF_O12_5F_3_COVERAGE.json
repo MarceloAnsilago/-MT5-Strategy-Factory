@@ -1,0 +1,592 @@
+{
+  "version": "sf-integrated-functional-coverage-1",
+  "registry": "sf-indicators-7",
+  "public_components": 53,
+  "complete": true,
+  "subtests_are_not_counted_as_distinct_tests": true,
+  "components": {
+    "ACCUMULATION_DISTRIBUTION": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "ACCUMULATION_DISTRIBUTION"
+      },
+      "status": "available",
+      "value": "-15405.00000000000000000000000000000",
+      "buffers_proved": 1,
+      "kernel_passes": 2,
+      "assertions_passed": true
+    },
+    "ADX": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "ADX"
+      },
+      "status": "available",
+      "value": "8.459080177792400581286857545483949",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "ADX_GENERIC": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "ADX_GENERIC"
+      },
+      "status": "available",
+      "value": "6.366657993721511059864803776799338",
+      "buffers_proved": 1,
+      "kernel_passes": 6,
+      "assertions_passed": true
+    },
+    "AROON": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "AROON"
+      },
+      "status": "available",
+      "value": "71.42857142857142857142857142857143",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "ATR": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "ATR"
+      },
+      "status": "available",
+      "value": "11.924861848607629",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "AWESOME": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "AWESOME"
+      },
+      "status": "available",
+      "value": "1.3058823529411764705882352941176",
+      "buffers_proved": 1164,
+      "kernel_passes": 3,
+      "assertions_passed": true
+    },
+    "BOLLINGER": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "BOLLINGER"
+      },
+      "status": "available",
+      "value": "112.1428571428571428571428571428571",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "BOLLINGER_BANDWIDTH": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "BOLLINGER_BANDWIDTH"
+      },
+      "status": "available",
+      "value": "8.843307166024092212364141659832442",
+      "buffers_proved": 1,
+      "kernel_passes": 3,
+      "assertions_passed": true
+    },
+    "BOLLINGER_PERCENT_B": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "BOLLINGER_PERCENT_B"
+      },
+      "status": "available",
+      "value": "82.30853348756192353160177015596468",
+      "buffers_proved": 1,
+      "kernel_passes": 4,
+      "assertions_passed": true
+    },
+    "CCI": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "CCI"
+      },
+      "status": "available",
+      "value": "49.64539007092198581560283687943262",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "CHAIKIN_OSCILLATOR": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "CHAIKIN_OSCILLATOR"
+      },
+      "status": "available",
+      "value": "-67.93977412371261266148759436749",
+      "buffers_proved": 1190,
+      "kernel_passes": 4,
+      "assertions_passed": true
+    },
+    "CMF": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "CMF"
+      },
+      "status": "available",
+      "value": "-0.1428571428571428571428571428571428",
+      "buffers_proved": 1,
+      "kernel_passes": 4,
+      "assertions_passed": true
+    },
+    "CUMSUM": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "CUMSUM"
+      },
+      "status": "available",
+      "value": "66001.0",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "DEMA": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "DEMA"
+      },
+      "status": "available",
+      "value": "112.9897046824363399596727388362263",
+      "buffers_proved": 1183,
+      "kernel_passes": 2,
+      "assertions_passed": true
+    },
+    "DI_MINUS": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "DI_MINUS"
+      },
+      "status": "available",
+      "value": "31.97500152436265943811807692202217",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "DI_PLUS": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "DI_PLUS"
+      },
+      "status": "available",
+      "value": "37.35407458472650767950176697747827",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "DONCHIAN": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "DONCHIAN"
+      },
+      "status": "available",
+      "value": "111.0",
+      "buffers_proved": 1199,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "EMA": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "EMA"
+      },
+      "status": "available",
+      "value": "111.8913238371377263395904670527859",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "ENVELOPES": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "ENVELOPES"
+      },
+      "status": "available",
+      "value": "112.1428571428571428571428571428571",
+      "buffers_proved": 1,
+      "kernel_passes": 2,
+      "assertions_passed": true
+    },
+    "FORCE_INDEX": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "FORCE_INDEX"
+      },
+      "status": "available",
+      "value": "163.7979565376214067268971733832151",
+      "buffers_proved": 1,
+      "kernel_passes": 2,
+      "assertions_passed": true
+    },
+    "HILO_ACTIVATOR": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "HILO_ACTIVATOR"
+      },
+      "status": "available",
+      "value": "116.0",
+      "buffers_proved": 1195,
+      "kernel_passes": 3,
+      "assertions_passed": true
+    },
+    "HISTORICAL_VOLATILITY": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "HISTORICAL_VOLATILITY"
+      },
+      "status": "available",
+      "value": "0.07239506234613853176033009204938980",
+      "buffers_proved": 1,
+      "kernel_passes": 2,
+      "assertions_passed": true
+    },
+    "HMA": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "HMA"
+      },
+      "status": "available",
+      "value": "112.8769841269841269841269841269841",
+      "buffers_proved": 1193,
+      "kernel_passes": 3,
+      "assertions_passed": true
+    },
+    "ICHIMOKU_RAW": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "ICHIMOKU_RAW"
+      },
+      "status": "available",
+      "value": "111.0",
+      "buffers_proved": 1201,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "KAMA": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "KAMA"
+      },
+      "status": "available",
+      "value": "111.1009467810899708194370301498871",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "KELTNER": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "KELTNER"
+      },
+      "status": "available",
+      "value": "110.7681700323334376371937437825411",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "LINEAR_REGRESSION": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "LINEAR_REGRESSION"
+      },
+      "status": "available",
+      "value": "112.8928571428571428571428571428571",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "MACD": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "MACD"
+      },
+      "status": "available",
+      "value": "0.9671495344534604940113034060877",
+      "buffers_proved": 1193,
+      "kernel_passes": 2,
+      "assertions_passed": true
+    },
+    "MFI": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "MFI"
+      },
+      "status": "available",
+      "value": "61.55503640363809567012179908820794",
+      "buffers_proved": 1,
+      "kernel_passes": 4,
+      "assertions_passed": true
+    },
+    "MOMENTUM": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "MOMENTUM"
+      },
+      "status": "available",
+      "value": "12.0",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "OBV": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "OBV"
+      },
+      "status": "available",
+      "value": "28080",
+      "buffers_proved": 1,
+      "kernel_passes": 2,
+      "assertions_passed": true
+    },
+    "PARABOLIC_SAR": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "PARABOLIC_SAR"
+      },
+      "status": "available",
+      "value": "101.07394396160",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "QUANTILE": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "QUANTILE"
+      },
+      "status": "available",
+      "value": "113.00",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "REGRESSION_CHANNEL": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "REGRESSION_CHANNEL"
+      },
+      "status": "available",
+      "value": "112.8928571428571428571428571428571",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "ROC": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "ROC"
+      },
+      "status": "available",
+      "value": "11.65048543689320388349514563106796",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "RSI": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "RSI"
+      },
+      "status": "available",
+      "value": "53.87937742881492260801039711954373",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "RVI": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "RVI"
+      },
+      "status": "available",
+      "value": "0",
+      "buffers_proved": 1,
+      "kernel_passes": 4,
+      "assertions_passed": true
+    },
+    "RVOL": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "RVOL"
+      },
+      "status": "available",
+      "value": "1.043478260869565217391304347826087",
+      "buffers_proved": 581,
+      "kernel_passes": 2,
+      "assertions_passed": true
+    },
+    "SLOPE": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "SLOPE"
+      },
+      "status": "available",
+      "value": "0.2500000000000000000000000000000000",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "SMA": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "SMA"
+      },
+      "status": "available",
+      "value": "112.1428571428571428571428571428571",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "SMMA": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "SMMA"
+      },
+      "status": "available",
+      "value": "111.1513178128956438680375395717876",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "STDDEV": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "STDDEV"
+      },
+      "status": "available",
+      "value": "4.421653583012046106182070829916221",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "STOCHASTIC": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "STOCHASTIC"
+      },
+      "status": "available",
+      "value": "56.66666666666666666666666666666667",
+      "buffers_proved": 1,
+      "kernel_passes": 2,
+      "assertions_passed": true
+    },
+    "SUM": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "SUM"
+      },
+      "status": "available",
+      "value": "785.0",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "SUPERTREND": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "SUPERTREND"
+      },
+      "status": "available",
+      "value": "137.754469637537826",
+      "buffers_proved": 1,
+      "kernel_passes": 3,
+      "assertions_passed": true
+    },
+    "TEMA": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "TEMA"
+      },
+      "status": "available",
+      "value": "113.4514516932572864969859062131532",
+      "buffers_proved": 1765,
+      "kernel_passes": 3,
+      "assertions_passed": true
+    },
+    "TRIX": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "TRIX"
+      },
+      "status": "available",
+      "value": "0.1930174354537731817502651123388735",
+      "buffers_proved": 1,
+      "kernel_passes": 4,
+      "assertions_passed": true
+    },
+    "TRUE_RANGE": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "TRUE_RANGE"
+      },
+      "status": "available",
+      "value": "12.0",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "VAR": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "VAR"
+      },
+      "status": "available",
+      "value": "19.55102040816326530612244897959184",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "VWAP": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "VWAP"
+      },
+      "status": "available",
+      "value": "109.9927667269439421338155515370705",
+      "buffers_proved": 1201,
+      "kernel_passes": 3,
+      "assertions_passed": true
+    },
+    "WILLIAMS_R": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "WILLIAMS_R"
+      },
+      "status": "available",
+      "value": "-35.00",
+      "buffers_proved": 595,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "WMA": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "WMA"
+      },
+      "status": "available",
+      "value": "112.3928571428571428571428571428571",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    },
+    "ZSCORE": {
+      "test": "test_integrated_library.IntegratedAcceptance.test_D_catalogue_functional_coverage",
+      "subtest": {
+        "component": "ZSCORE"
+      },
+      "status": "available",
+      "value": "0.6461706697512384706320354031192808",
+      "buffers_proved": 1,
+      "kernel_passes": 1,
+      "assertions_passed": true
+    }
+  }
+}

@@ -680,3 +680,31 @@ O12.6 mantém cruzamentos universais, Delta/Rising/Falling/ROC universal, sequê
 toques/rompimentos/retestes, pivôs/fractais e seleção temporal. Stops/trailing stops
 operacionais encaminhados à O12.9. Nenhuma dessas funcionalidades foi antecipada.
 Entrega F.2 para avaliação humana; sem iniciar F.3 automaticamente ou executar operações nativas.
+
+## SF-O12.5F.3 — Validação integrada e proposta de encerramento offline (04/12/2026)
+
+SF-O12.5F.2 aprovada offline; base `e1f9274f70d8eb0ec3533ad699d1759eca118147`.
+Registro mantido em 53 públicos/30 privados, sem indicadores novos. Extensão opt-in da
+fachada canônica sf-library-3/expression-11/types-4/buffer-demand-3: admissão integral
+limitada antes da poda, orçamento efetivo após compartilhamento e proveniências múltiplas
+explícitas em booleanos, mantendo avaliação estrita e proteção dimensional numérica.
+
+Perfil legado preservado; perfil composition_offline explicitamente selecionado, sem
+homologação automática de produção. E/H/Ichimoku originais disponíveis em 600 observações;
+execução continua limitada por 2.000.000 unidades de trabalho e 100.000 entradas modeladas.
+Limites estruturais e dois tetos efetivos seletivos documentados, sem aumentos proporcionais.
+Séries maiores possuem resultados e bloqueios individualizados; não truncar origens de
+recorrências para fazê-las caber. Memo de fingerprints AST é local por avaliação.
+
+Recuperação genérica de janelas permanece adiada; consultas locais a extremos que já eram
+recuperáveis conservam o comportamento anterior. Deque, estatística incremental, refatoração
+ampla e perfis de produção ficam como propostas. O arquivo F.2 com texto corrompido foi
+preservado por hash, com errata complementar UTF-8. Critérios, custos, cobertura e limitações:
+[SF_O12_5F_3_CLOSURE.md](SF_O12_5F_3_CLOSURE.md).
+
+Propõe-se encerramento offline limitado da biblioteca inicial para avaliação humana,
+sem declarar homologação nativa ou prontidão de produção. Matriz Setup019 preservada.
+SF-O12.6 não iniciada: cruzamentos/Delta/Rising/Falling/ROC universal/Slope temporal,
+sequências booleanas, toques/rompimentos/retestes, pivôs/fractais, seleção por horário/posição
+na sessão e deslocamentos causais Ichimoku continuam encaminhados aos contratos temporais.
+Sem subagentes, Rico/MT5 MCP, execução nativa, merge, ordens, risco, motor criativo ou MQL5 novo.

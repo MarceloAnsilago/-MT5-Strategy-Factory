@@ -343,3 +343,16 @@ logs/
 !/tests/test_recurrent_indicators.py
 !/tests/measure_recurrent.py
 !/tests/validate_recurrent.py
+
+# SF-O12.5F.3 integrated offline library closure evidence
+!/docs/SF_O12_5F_3_CLOSURE.md
+!/docs/SF_O12_5F_3_COST.json
+!/docs/SF_O12_5F_3_INVENTORY.json
+!/docs/SF_O12_5F_3_COVERAGE.json
+!/docs/SF_O12_5F_3_VALIDATION.json
+!/docs/SF_O12_5F_3_ENCODING_ERRATA.md
+!/docs/SF_O12_5F_3_ENCODING.json
+!/tests/integrated_fixtures.py
+!/tests/test_integrated_library.py
+!/tests/measure_integrated.py
+!/tests/validate_integrated.py
