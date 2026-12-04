@@ -1,0 +1,2498 @@
+{
+  "version": "sf-o12-5f-2-cost-1",
+  "date": "2026-12-04",
+  "synthetic_only": true,
+  "closed_M5_observations": 600,
+  "M1_rows": 3000,
+  "dataset_construction_including_audit_seconds": 0.11533380000037141,
+  "samples": 3,
+  "scenarios": {
+    "SAR_main": {
+      "outcome": "functional_available",
+      "admission": {
+        "declared_nodes": 2,
+        "expanded_nodes": 2,
+        "expanded_edges": 1,
+        "declared_kernel_nodes": 1
+      },
+      "plan": {
+        "policy": "sf-buffer-demand-2",
+        "variants": [
+          {
+            "assignment": {},
+            "declared_nodes": 2,
+            "expanded_nodes": 2,
+            "planned_nodes": 2,
+            "unique_planned_nodes": 2,
+            "aliases": 0,
+            "requested_buffers": 2,
+            "unique_kernel_nodes": 1,
+            "root_buffers": [
+              {
+                "node": "value",
+                "buffer": "main",
+                "minimum": 2,
+                "maximum_domain_minimum": 2
+              }
+            ],
+            "kernel_work_bound": 76800,
+            "vector_cells_bound": 1200,
+            "kernel_scratch_entries_bound": 8400,
+            "note": "Bounds assume observations per context; kernel-only work excludes audit/context/AST/proofs. Runtime budgets remain authoritative."
+          }
+        ],
+        "conservative_kernel_work": 76800,
+        "conservative_vector_cells": 1200,
+        "conservative_root_history": 2
+      },
+      "status": "available",
+      "value": "101.07394396160",
+      "executed_nodes": 2,
+      "effective_kernel_passes": 1,
+      "passes_by_name": {
+        "PARABOLIC_SAR": 1
+      },
+      "requested_output_calls": 1,
+      "cells": 1200,
+      "work": 85202,
+      "modeled_peak_entries": 9600,
+      "modeled_peak_bytes": 4915200,
+      "reused_nodes": 0,
+      "proofs": {
+        "observations": 0,
+        "buffers": 1
+      },
+      "recurrences": 1,
+      "compile_seconds_median": 0.006086600000344333,
+      "context_seconds_median": 0.0924273999999059,
+      "evaluation_seconds_median": 0.00925520000009783,
+      "samples": 3
+    },
+    "SAR_joint": {
+      "outcome": "functional_available",
+      "admission": {
+        "declared_nodes": 2,
+        "expanded_nodes": 2,
+        "expanded_edges": 1,
+        "declared_kernel_nodes": 1
+      },
+      "plan": {
+        "policy": "sf-buffer-demand-2",
+        "variants": [
+          {
+            "assignment": {},
+            "declared_nodes": 2,
+            "expanded_nodes": 2,
+            "planned_nodes": 2,
+            "unique_planned_nodes": 2,
+            "aliases": 0,
+            "requested_buffers": 5,
+            "unique_kernel_nodes": 1,
+            "root_buffers": [
+              {
+                "node": "value",
+                "buffer": "main",
+                "minimum": 2,
+                "maximum_domain_minimum": 2
+              },
+              {
+                "node": "value",
+                "buffer": "ep",
+                "minimum": 2,
+                "maximum_domain_minimum": 2
+              },
+              {
+                "node": "value",
+                "buffer": "af",
+                "minimum": 2,
+                "maximum_domain_minimum": 2
+              },
+              {
+                "node": "value",
+                "buffer": "up",
+                "minimum": 2,
+                "maximum_domain_minimum": 2
+              },
+              {
+                "node": "value",
+                "buffer": "up",
+                "minimum": 2,
+                "maximum_domain_minimum": 2
+              }
+            ],
+            "kernel_work_bound": 76800,
+            "vector_cells_bound": 3000,
+            "kernel_scratch_entries_bound": 8400,
+            "note": "Bounds assume observations per context; kernel-only work excludes audit/context/AST/proofs. Runtime budgets remain authoritative."
+          }
+        ],
+        "conservative_kernel_work": 76800,
+        "conservative_vector_cells": 3000,
+        "conservative_root_history": 2
+      },
+      "status": "available",
+      "value": "True",
+      "executed_nodes": 2,
+      "effective_kernel_passes": 1,
+      "passes_by_name": {
+        "PARABOLIC_SAR": 1
+      },
+      "requested_output_calls": 4,
+      "cells": 3000,
+      "work": 85214,
+      "modeled_peak_entries": 11400,
+      "modeled_peak_bytes": 5836800,
+      "reused_nodes": 0,
+      "proofs": {
+        "observations": 0,
+        "buffers": 4
+      },
+      "recurrences": 1,
+      "compile_seconds_median": 0.006463499999881606,
+      "context_seconds_median": 0.09222910000016782,
+      "evaluation_seconds_median": 0.012001900000086607,
+      "samples": 3
+    },
+    "Supertrend_main": {
+      "outcome": "functional_available",
+      "admission": {
+        "declared_nodes": 2,
+        "expanded_nodes": 6,
+        "expanded_edges": 12,
+        "declared_kernel_nodes": 3
+      },
+      "plan": {
+        "policy": "sf-buffer-demand-2",
+        "variants": [
+          {
+            "assignment": {},
+            "declared_nodes": 2,
+            "expanded_nodes": 6,
+            "planned_nodes": 6,
+            "unique_planned_nodes": 6,
+            "aliases": 1,
+            "requested_buffers": 7,
+            "unique_kernel_nodes": 3,
+            "root_buffers": [
+              {
+                "node": "value",
+                "buffer": "main",
+                "minimum": 14,
+                "maximum_domain_minimum": 14
+              }
+            ],
+            "kernel_work_bound": 110400,
+            "vector_cells_bound": 4200,
+            "kernel_scratch_entries_bound": 10800,
+            "note": "Bounds assume observations per context; kernel-only work excludes audit/context/AST/proofs. Runtime budgets remain authoritative."
+          }
+        ],
+        "conservative_kernel_work": 110400,
+        "conservative_vector_cells": 4200,
+        "conservative_root_history": 14
+      },
+      "status": "available",
+      "value": "137.754469637537826",
+      "executed_nodes": 6,
+      "effective_kernel_passes": 3,
+      "passes_by_name": {
+        "ATR": 1,
+        "SF_SUPERTREND_BASIC": 1,
+        "SF_SUPERTREND_STATE": 1
+      },
+      "requested_output_calls": 4,
+      "cells": 4200,
+      "work": 124914,
+      "modeled_peak_entries": 19566,
+      "modeled_peak_bytes": 10017792,
+      "reused_nodes": 0,
+      "proofs": {
+        "observations": 1200,
+        "buffers": 1
+      },
+      "recurrences": 1,
+      "compile_seconds_median": 0.01813369999990755,
+      "context_seconds_median": 0.0913089000000582,
+      "evaluation_seconds_median": 0.14868590000014592,
+      "samples": 3
+    },
+    "Supertrend_basic_only": {
+      "outcome": "functional_available",
+      "admission": {
+        "declared_nodes": 2,
+        "expanded_nodes": 6,
+        "expanded_edges": 12,
+        "declared_kernel_nodes": 3
+      },
+      "plan": {
+        "policy": "sf-buffer-demand-2",
+        "variants": [
+          {
+            "assignment": {},
+            "declared_nodes": 2,
+            "expanded_nodes": 6,
+            "planned_nodes": 5,
+            "unique_planned_nodes": 5,
+            "aliases": 1,
+            "requested_buffers": 5,
+            "unique_kernel_nodes": 2,
+            "root_buffers": [
+              {
+                "node": "value",
+                "buffer": "basic_upper",
+                "minimum": 14,
+                "maximum_domain_minimum": 14
+              }
+            ],
+            "kernel_work_bound": 33600,
+            "vector_cells_bound": 3000,
+            "kernel_scratch_entries_bound": 8400,
+            "note": "Bounds assume observations per context; kernel-only work excludes audit/context/AST/proofs. Runtime budgets remain authoritative."
+          }
+        ],
+        "conservative_kernel_work": 33600,
+        "conservative_vector_cells": 3000,
+        "conservative_root_history": 14
+      },
+      "status": "available",
+      "value": "151.79959218458733",
+      "executed_nodes": 5,
+      "effective_kernel_passes": 2,
+      "passes_by_name": {
+        "ATR": 1,
+        "SF_SUPERTREND_BASIC": 1
+      },
+      "requested_output_calls": 2,
+      "cells": 3000,
+      "work": 49178,
+      "modeled_peak_entries": 16018,
+      "modeled_peak_bytes": 8201216,
+      "reused_nodes": 0,
+      "proofs": {
+        "observations": 1200,
+        "buffers": 1
+      },
+      "recurrences": 0,
+      "compile_seconds_median": 0.018104799999946408,
+      "context_seconds_median": 0.09202599999980521,
+      "evaluation_seconds_median": 0.1418655000002218,
+      "samples": 3
+    },
+    "Supertrend_joint": {
+      "outcome": "functional_available",
+      "admission": {
+        "declared_nodes": 2,
+        "expanded_nodes": 6,
+        "expanded_edges": 12,
+        "declared_kernel_nodes": 3
+      },
+      "plan": {
+        "policy": "sf-buffer-demand-2",
+        "variants": [
+          {
+            "assignment": {},
+            "declared_nodes": 2,
+            "expanded_nodes": 6,
+            "planned_nodes": 6,
+            "unique_planned_nodes": 6,
+            "aliases": 1,
+            "requested_buffers": 15,
+            "unique_kernel_nodes": 3,
+            "root_buffers": [
+              {
+                "node": "value",
+                "buffer": "main",
+                "minimum": 14,
+                "maximum_domain_minimum": 14
+              },
+              {
+                "node": "value",
+                "buffer": "upper",
+                "minimum": 14,
+                "maximum_domain_minimum": 14
+              },
+              {
+                "node": "value",
+                "buffer": "lower",
+                "minimum": 14,
+                "maximum_domain_minimum": 14
+              },
+              {
+                "node": "value",
+                "buffer": "basic_upper",
+                "minimum": 14,
+                "maximum_domain_minimum": 14
+              },
+              {
+                "node": "value",
+                "buffer": "basic_lower",
+                "minimum": 14,
+                "maximum_domain_minimum": 14
+              },
+              {
+                "node": "value",
+                "buffer": "up",
+                "minimum": 14,
+                "maximum_domain_minimum": 14
+              },
+              {
+                "node": "value",
+                "buffer": "up",
+                "minimum": 14,
+                "maximum_domain_minimum": 14
+              }
+            ],
+            "kernel_work_bound": 110400,
+            "vector_cells_bound": 9000,
+            "kernel_scratch_entries_bound": 10800,
+            "note": "Bounds assume observations per context; kernel-only work excludes audit/context/AST/proofs. Runtime budgets remain authoritative."
+          }
+        ],
+        "conservative_kernel_work": 110400,
+        "conservative_vector_cells": 9000,
+        "conservative_root_history": 14
+      },
+      "status": "available",
+      "value": "True",
+      "executed_nodes": 6,
+      "effective_kernel_passes": 3,
+      "passes_by_name": {
+        "ATR": 1,
+        "SF_SUPERTREND_BASIC": 1,
+        "SF_SUPERTREND_STATE": 1
+      },
+      "requested_output_calls": 7,
+      "cells": 9000,
+      "work": 127932,
+      "modeled_peak_entries": 24366,
+      "modeled_peak_bytes": 12475392,
+      "reused_nodes": 0,
+      "proofs": {
+        "observations": 1200,
+        "buffers": 6
+      },
+      "recurrences": 1,
+      "compile_seconds_median": 0.01850719999993089,
+      "context_seconds_median": 0.09097309999970093,
+      "evaluation_seconds_median": 0.15046790000042165,
+      "samples": 3
+    },
+    "Supertrend_ATR_median_shared": {
+      "outcome": "functional_available",
+      "admission": {
+        "declared_nodes": 4,
+        "expanded_nodes": 8,
+        "expanded_edges": 13,
+        "declared_kernel_nodes": 4
+      },
+      "plan": {
+        "policy": "sf-buffer-demand-2",
+        "variants": [
+          {
+            "assignment": {},
+            "declared_nodes": 4,
+            "expanded_nodes": 8,
+            "planned_nodes": 8,
+            "unique_planned_nodes": 6,
+            "aliases": 1,
+            "requested_buffers": 9,
+            "unique_kernel_nodes": 3,
+            "root_buffers": [
+              {
+                "node": "value",
+                "buffer": "main",
+                "minimum": 14,
+                "maximum_domain_minimum": 14
+              },
+              {
+                "node": "median",
+                "buffer": "value",
+                "minimum": 1,
+                "maximum_domain_minimum": 1
+              },
+              {
+                "node": "atr",
+                "buffer": "main",
+                "minimum": 14,
+                "maximum_domain_minimum": 14
+              }
+            ],
+            "kernel_work_bound": 110400,
+            "vector_cells_bound": 4200,
+            "kernel_scratch_entries_bound": 10800,
+            "note": "Bounds assume observations per context; kernel-only work excludes audit/context/AST/proofs. Runtime budgets remain authoritative."
+          }
+        ],
+        "conservative_kernel_work": 110400,
+        "conservative_vector_cells": 4200,
+        "conservative_root_history": 14
+      },
+      "status": "available",
+      "value": "True",
+      "executed_nodes": 6,
+      "effective_kernel_passes": 3,
+      "passes_by_name": {
+        "ATR": 1,
+        "SF_SUPERTREND_BASIC": 1,
+        "SF_SUPERTREND_STATE": 1
+      },
+      "requested_output_calls": 4,
+      "cells": 4200,
+      "work": 124920,
+      "modeled_peak_entries": 19566,
+      "modeled_peak_bytes": 10017792,
+      "reused_nodes": 2,
+      "proofs": {
+        "observations": 1200,
+        "buffers": 3
+      },
+      "recurrences": 1,
+      "compile_seconds_median": 0.02453079999986585,
+      "context_seconds_median": 0.09137699999973847,
+      "evaluation_seconds_median": 0.14664649999986068,
+      "samples": 3
+    },
+    "HiLo_main": {
+      "outcome": "functional_available",
+      "admission": {
+        "declared_nodes": 4,
+        "expanded_nodes": 9,
+        "expanded_edges": 11,
+        "declared_kernel_nodes": 3
+      },
+      "plan": {
+        "policy": "sf-buffer-demand-2",
+        "variants": [
+          {
+            "assignment": {},
+            "declared_nodes": 4,
+            "expanded_nodes": 9,
+            "planned_nodes": 9,
+            "unique_planned_nodes": 9,
+            "aliases": 1,
+            "requested_buffers": 9,
+            "unique_kernel_nodes": 3,
+            "root_buffers": [
+              {
+                "node": "value",
+                "buffer": "main",
+                "minimum": 4,
+                "maximum_domain_minimum": 4
+              }
+            ],
+            "kernel_work_bound": 90000,
+            "vector_cells_bound": 5400,
+            "kernel_scratch_entries_bound": 9600,
+            "note": "Bounds assume observations per context; kernel-only work excludes audit/context/AST/proofs. Runtime budgets remain authoritative."
+          }
+        ],
+        "conservative_kernel_work": 90000,
+        "conservative_vector_cells": 5400,
+        "conservative_root_history": 4
+      },
+      "status": "available",
+      "value": "116.0",
+      "executed_nodes": 9,
+      "effective_kernel_passes": 3,
+      "passes_by_name": {
+        "SMA": 2,
+        "SF_HILO_STATE": 1
+      },
+      "requested_output_calls": 3,
+      "cells": 5400,
+      "work": 109418,
+      "modeled_peak_entries": 20946,
+      "modeled_peak_bytes": 10724352,
+      "reused_nodes": 0,
+      "proofs": {
+        "observations": 1800,
+        "buffers": 1195
+      },
+      "recurrences": 1,
+      "compile_seconds_median": 0.017874899999696936,
+      "context_seconds_median": 0.09015270000008968,
+      "evaluation_seconds_median": 0.12935019999986253,
+      "samples": 3
+    },
+    "HiLo_means_joint_shared": {
+      "outcome": "functional_available",
+      "admission": {
+        "declared_nodes": 6,
+        "expanded_nodes": 11,
+        "expanded_edges": 13,
+        "declared_kernel_nodes": 5
+      },
+      "plan": {
+        "policy": "sf-buffer-demand-2",
+        "variants": [
+          {
+            "assignment": {},
+            "declared_nodes": 6,
+            "expanded_nodes": 11,
+            "planned_nodes": 11,
+            "unique_planned_nodes": 9,
+            "aliases": 1,
+            "requested_buffers": 15,
+            "unique_kernel_nodes": 3,
+            "root_buffers": [
+              {
+                "node": "value",
+                "buffer": "main",
+                "minimum": 4,
+                "maximum_domain_minimum": 4
+              },
+              {
+                "node": "value",
+                "buffer": "high_mean",
+                "minimum": 3,
+                "maximum_domain_minimum": 3
+              },
+              {
+                "node": "high_sma",
+                "buffer": "main",
+                "minimum": 3,
+                "maximum_domain_minimum": 3
+              },
+              {
+                "node": "value",
+                "buffer": "low_mean",
+                "minimum": 3,
+                "maximum_domain_minimum": 3
+              },
+              {
+                "node": "low_sma",
+                "buffer": "main",
+                "minimum": 3,
+                "maximum_domain_minimum": 3
+              },
+              {
+                "node": "value",
+                "buffer": "up",
+                "minimum": 4,
+                "maximum_domain_minimum": 4
+              },
+              {
+                "node": "value",
+                "buffer": "up",
+                "minimum": 4,
+                "maximum_domain_minimum": 4
+              }
+            ],
+            "kernel_work_bound": 90000,
+            "vector_cells_bound": 7800,
+            "kernel_scratch_entries_bound": 9600,
+            "note": "Bounds assume observations per context; kernel-only work excludes audit/context/AST/proofs. Runtime budgets remain authoritative."
+          }
+        ],
+        "conservative_kernel_work": 90000,
+        "conservative_vector_cells": 7800,
+        "conservative_root_history": 4
+      },
+      "status": "available",
+      "value": "True",
+      "executed_nodes": 9,
+      "effective_kernel_passes": 3,
+      "passes_by_name": {
+        "SMA": 2,
+        "SF_HILO_STATE": 1
+      },
+      "requested_output_calls": 4,
+      "cells": 7800,
+      "work": 111230,
+      "modeled_peak_entries": 23346,
+      "modeled_peak_bytes": 11953152,
+      "reused_nodes": 2,
+      "proofs": {
+        "observations": 1800,
+        "buffers": 1198
+      },
+      "recurrences": 1,
+      "compile_seconds_median": 0.02943269999968834,
+      "context_seconds_median": 0.0913802999998552,
+      "evaluation_seconds_median": 0.13596329999973022,
+      "samples": 3
+    },
+    "Ichimoku_tenkan": {
+      "outcome": "functional_available",
+      "admission": {
+        "declared_nodes": 4,
+        "expanded_nodes": 14,
+        "expanded_edges": 19,
+        "declared_kernel_nodes": 4
+      },
+      "plan": {
+        "policy": "sf-buffer-demand-2",
+        "variants": [
+          {
+            "assignment": {},
+            "declared_nodes": 4,
+            "expanded_nodes": 14,
+            "planned_nodes": 6,
+            "unique_planned_nodes": 6,
+            "aliases": 1,
+            "requested_buffers": 6,
+            "unique_kernel_nodes": 1,
+            "root_buffers": [
+              {
+                "node": "value",
+                "buffer": "tenkan",
+                "minimum": 9,
+                "maximum_domain_minimum": 9
+              }
+            ],
+            "kernel_work_bound": 52800,
+            "vector_cells_bound": 3600,
+            "kernel_scratch_entries_bound": 8400,
+            "note": "Bounds assume observations per context; kernel-only work excludes audit/context/AST/proofs. Runtime budgets remain authoritative."
+          }
+        ],
+        "conservative_kernel_work": 52800,
+        "conservative_vector_cells": 3600,
+        "conservative_root_history": 9
+      },
+      "status": "available",
+      "value": "111.0",
+      "executed_nodes": 6,
+      "effective_kernel_passes": 1,
+      "passes_by_name": {
+        "SF_DONCHIAN": 1
+      },
+      "requested_output_calls": 1,
+      "cells": 3600,
+      "work": 89610,
+      "modeled_peak_entries": 17888,
+      "modeled_peak_bytes": 9158656,
+      "reused_nodes": 0,
+      "proofs": {
+        "observations": 1200,
+        "buffers": 1201
+      },
+      "recurrences": 0,
+      "compile_seconds_median": 0.02360099999987142,
+      "context_seconds_median": 0.09026589999984935,
+      "evaluation_seconds_median": 0.14771319999999832,
+      "samples": 3
+    },
+    "Ichimoku_joint": {
+      "outcome": "functional_available",
+      "admission": {
+        "declared_nodes": 4,
+        "expanded_nodes": 14,
+        "expanded_edges": 19,
+        "declared_kernel_nodes": 4
+      },
+      "plan": {
+        "policy": "sf-buffer-demand-2",
+        "variants": [
+          {
+            "assignment": {},
+            "declared_nodes": 4,
+            "expanded_nodes": 14,
+            "planned_nodes": 14,
+            "unique_planned_nodes": 14,
+            "aliases": 1,
+            "requested_buffers": 18,
+            "unique_kernel_nodes": 4,
+            "root_buffers": [
+              {
+                "node": "value",
+                "buffer": "tenkan",
+                "minimum": 9,
+                "maximum_domain_minimum": 9
+              },
+              {
+                "node": "value",
+                "buffer": "kijun",
+                "minimum": 26,
+                "maximum_domain_minimum": 26
+              },
+              {
+                "node": "value",
+                "buffer": "span_a",
+                "minimum": 26,
+                "maximum_domain_minimum": 26
+              },
+              {
+                "node": "value",
+                "buffer": "span_b",
+                "minimum": 52,
+                "maximum_domain_minimum": 52
+              },
+              {
+                "node": "value",
+                "buffer": "chikou_close",
+                "minimum": 1,
+                "maximum_domain_minimum": 1
+              }
+            ],
+            "kernel_work_bound": 187200,
+            "vector_cells_bound": 10800,
+            "kernel_scratch_entries_bound": 8400,
+            "note": "Bounds assume observations per context; kernel-only work excludes audit/context/AST/proofs. Runtime budgets remain authoritative."
+          }
+        ],
+        "conservative_kernel_work": 187200,
+        "conservative_vector_cells": 10800,
+        "conservative_root_history": 52
+      },
+      "status": "available",
+      "value": "False",
+      "executed_nodes": 14,
+      "effective_kernel_passes": 4,
+      "passes_by_name": {
+        "SF_DONCHIAN": 3,
+        "SF_PRICE_MIDPOINT": 1
+      },
+      "requested_output_calls": 4,
+      "cells": 10800,
+      "work": 403923,
+      "modeled_peak_entries": 27250,
+      "modeled_peak_bytes": 13952000,
+      "reused_nodes": 0,
+      "proofs": {
+        "observations": 1800,
+        "buffers": 1205
+      },
+      "recurrences": 0,
+      "compile_seconds_median": 0.024423299999853043,
+      "context_seconds_median": 0.09239520000028278,
+      "evaluation_seconds_median": 0.548329200000353,
+      "samples": 3
+    },
+    "Ichimoku_extrema_shared": {
+      "outcome": "functional_available",
+      "admission": {
+        "declared_nodes": 6,
+        "expanded_nodes": 16,
+        "expanded_edges": 21,
+        "declared_kernel_nodes": 4
+      },
+      "plan": {
+        "policy": "sf-buffer-demand-2",
+        "variants": [
+          {
+            "assignment": {},
+            "declared_nodes": 6,
+            "expanded_nodes": 16,
+            "planned_nodes": 8,
+            "unique_planned_nodes": 6,
+            "aliases": 1,
+            "requested_buffers": 8,
+            "unique_kernel_nodes": 1,
+            "root_buffers": [
+              {
+                "node": "value",
+                "buffer": "tenkan",
+                "minimum": 9,
+                "maximum_domain_minimum": 9
+              },
+              {
+                "node": "high9",
+                "buffer": "value",
+                "minimum": 9,
+                "maximum_domain_minimum": 9
+              },
+              {
+                "node": "value",
+                "buffer": "tenkan",
+                "minimum": 9,
+                "maximum_domain_minimum": 9
+              },
+              {
+                "node": "low9",
+                "buffer": "value",
+                "minimum": 9,
+                "maximum_domain_minimum": 9
+              }
+            ],
+            "kernel_work_bound": 52800,
+            "vector_cells_bound": 3600,
+            "kernel_scratch_entries_bound": 8400,
+            "note": "Bounds assume observations per context; kernel-only work excludes audit/context/AST/proofs. Runtime budgets remain authoritative."
+          }
+        ],
+        "conservative_kernel_work": 52800,
+        "conservative_vector_cells": 3600,
+        "conservative_root_history": 9
+      },
+      "status": "available",
+      "value": "True",
+      "executed_nodes": 6,
+      "effective_kernel_passes": 1,
+      "passes_by_name": {
+        "SF_DONCHIAN": 1
+      },
+      "requested_output_calls": 1,
+      "cells": 3600,
+      "work": 89616,
+      "modeled_peak_entries": 17888,
+      "modeled_peak_bytes": 9158656,
+      "reused_nodes": 2,
+      "proofs": {
+        "observations": 1200,
+        "buffers": 1203
+      },
+      "recurrences": 0,
+      "compile_seconds_median": 0.02443109999967419,
+      "context_seconds_median": 0.09096399999998539,
+      "evaluation_seconds_median": 0.14770270000008168,
+      "samples": 3
+    },
+    "Ichimoku_joint_plus_extreme_limit": {
+      "outcome": "blocked_by_limit",
+      "exception": "InvalidDocument",
+      "reason": "joint reference limit",
+      "admission": null,
+      "samples_completed": 0,
+      "measured_compile_seconds": [],
+      "measured_context_seconds": [],
+      "expansion_diagnostic": {
+        "declared_nodes": 5,
+        "expanded_nodes": 15,
+        "joint_AST_references": 17,
+        "reference_limit": 16
+      }
+    },
+    "Means_dynamic_distances": {
+      "outcome": "functional_available",
+      "admission": {
+        "declared_nodes": 5,
+        "expanded_nodes": 9,
+        "expanded_edges": 15,
+        "declared_kernel_nodes": 6
+      },
+      "plan": {
+        "policy": "sf-buffer-demand-2",
+        "variants": [
+          {
+            "assignment": {},
+            "declared_nodes": 5,
+            "expanded_nodes": 9,
+            "planned_nodes": 9,
+            "unique_planned_nodes": 9,
+            "aliases": 1,
+            "requested_buffers": 10,
+            "unique_kernel_nodes": 6,
+            "root_buffers": [
+              {
+                "node": "value",
+                "buffer": "main",
+                "minimum": 2,
+                "maximum_domain_minimum": 2
+              },
+              {
+                "node": "ema_sar",
+                "buffer": "main",
+                "minimum": 10,
+                "maximum_domain_minimum": 10
+              },
+              {
+                "node": "super",
+                "buffer": "main",
+                "minimum": 14,
+                "maximum_domain_minimum": 14
+              },
+              {
+                "node": "sma_super",
+                "buffer": "main",
+                "minimum": 22,
+                "maximum_domain_minimum": 22
+              },
+              {
+                "node": "super",
+                "buffer": "main",
+                "minimum": 14,
+                "maximum_domain_minimum": 14
+              }
+            ],
+            "kernel_work_bound": 202200,
+            "vector_cells_bound": 6000,
+            "kernel_scratch_entries_bound": 10800,
+            "note": "Bounds assume observations per context; kernel-only work excludes audit/context/AST/proofs. Runtime budgets remain authoritative."
+          }
+        ],
+        "conservative_kernel_work": 202200,
+        "conservative_vector_cells": 6000,
+        "conservative_root_history": 22
+      },
+      "status": "available",
+      "value": "False",
+      "executed_nodes": 9,
+      "effective_kernel_passes": 6,
+      "passes_by_name": {
+        "ATR": 1,
+        "SF_SUPERTREND_BASIC": 1,
+        "SF_SUPERTREND_STATE": 1,
+        "PARABOLIC_SAR": 1,
+        "EMA": 1,
+        "SMA": 1
+      },
+      "requested_output_calls": 7,
+      "cells": 6000,
+      "work": 218298,
+      "modeled_peak_entries": 21366,
+      "modeled_peak_bytes": 10939392,
+      "reused_nodes": 0,
+      "proofs": {
+        "observations": 1201,
+        "buffers": 4
+      },
+      "recurrences": 2,
+      "compile_seconds_median": 0.03542749999996886,
+      "context_seconds_median": 0.09077220000017405,
+      "evaluation_seconds_median": 0.1564248999998199,
+      "samples": 3
+    }
+  },
+  "scenario_documents": {
+    "SAR_main": {
+      "version": "sf-expression-10",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-3",
+      "evaluation": "strict_recurrent_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "source": {
+          "kind": "ohlc_source",
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "value": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "PARABOLIC_SAR",
+          "formula": "factory-sar-two-close-strict-clamp-1",
+          "parameters": {
+            "initial": "0.02",
+            "step": "0.02",
+            "maximum": "0.2"
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "ohlc"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "series_ref",
+        "node": "value",
+        "buffer": "main",
+        "shift": 1
+      }
+    },
+    "SAR_joint": {
+      "version": "sf-expression-10",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-3",
+      "evaluation": "strict_recurrent_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "source": {
+          "kind": "ohlc_source",
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "value": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "PARABOLIC_SAR",
+          "formula": "factory-sar-two-close-strict-clamp-1",
+          "parameters": {
+            "initial": "0.02",
+            "step": "0.02",
+            "maximum": "0.2"
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "ohlc"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "and",
+        "args": [
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "main",
+                "shift": 1
+              },
+              {
+                "kind": "constant",
+                "type": "price",
+                "instrument": "PETR4",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "ep",
+                "shift": 1
+              },
+              {
+                "kind": "constant",
+                "type": "price",
+                "instrument": "PETR4",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "af",
+                "shift": 1
+              },
+              {
+                "kind": "constant",
+                "type": "scalar",
+                "instrument": null,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "kind": "eq",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "up",
+                "shift": 1
+              },
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "up",
+                "shift": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Supertrend_main": {
+      "version": "sf-expression-10",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-3",
+      "evaluation": "strict_recurrent_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "source": {
+          "kind": "ohlc_source",
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "value": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "SUPERTREND",
+          "formula": "factory-supertrend-legacy-atr-down-seed-1",
+          "parameters": {
+            "period": 14,
+            "multiplier": "3"
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "ohlc"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "series_ref",
+        "node": "value",
+        "buffer": "main",
+        "shift": 1
+      }
+    },
+    "Supertrend_basic_only": {
+      "version": "sf-expression-10",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-3",
+      "evaluation": "strict_recurrent_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "source": {
+          "kind": "ohlc_source",
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "value": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "SUPERTREND",
+          "formula": "factory-supertrend-legacy-atr-down-seed-1",
+          "parameters": {
+            "period": 14,
+            "multiplier": "3"
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "ohlc"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "series_ref",
+        "node": "value",
+        "buffer": "basic_upper",
+        "shift": 1
+      }
+    },
+    "Supertrend_joint": {
+      "version": "sf-expression-10",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-3",
+      "evaluation": "strict_recurrent_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "source": {
+          "kind": "ohlc_source",
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "value": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "SUPERTREND",
+          "formula": "factory-supertrend-legacy-atr-down-seed-1",
+          "parameters": {
+            "period": 14,
+            "multiplier": "3"
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "ohlc"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "and",
+        "args": [
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "main",
+                "shift": 1
+              },
+              {
+                "kind": "constant",
+                "type": "price",
+                "instrument": "PETR4",
+                "value": -10000
+              }
+            ]
+          },
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "upper",
+                "shift": 1
+              },
+              {
+                "kind": "constant",
+                "type": "price",
+                "instrument": "PETR4",
+                "value": -10000
+              }
+            ]
+          },
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "lower",
+                "shift": 1
+              },
+              {
+                "kind": "constant",
+                "type": "price",
+                "instrument": "PETR4",
+                "value": -10000
+              }
+            ]
+          },
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "basic_upper",
+                "shift": 1
+              },
+              {
+                "kind": "constant",
+                "type": "price",
+                "instrument": "PETR4",
+                "value": -10000
+              }
+            ]
+          },
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "basic_lower",
+                "shift": 1
+              },
+              {
+                "kind": "constant",
+                "type": "price",
+                "instrument": "PETR4",
+                "value": -10000
+              }
+            ]
+          },
+          {
+            "kind": "eq",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "up",
+                "shift": 1
+              },
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "up",
+                "shift": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Supertrend_ATR_median_shared": {
+      "version": "sf-expression-10",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-3",
+      "evaluation": "strict_recurrent_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "source": {
+          "kind": "ohlc_source",
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "value": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "SUPERTREND",
+          "formula": "factory-supertrend-legacy-atr-down-seed-1",
+          "parameters": {
+            "period": 14,
+            "multiplier": "3"
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "ohlc"
+            }
+          ]
+        },
+        "atr": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "ATR",
+          "formula": "atr-ohlc-1",
+          "parameters": {
+            "period": 14
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "ohlc"
+            }
+          ]
+        },
+        "median": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "add",
+            "args": [
+              {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "low",
+                "shift": 1,
+                "mode": "closed"
+              },
+              {
+                "kind": "div",
+                "args": [
+                  {
+                    "kind": "sub",
+                    "args": [
+                      {
+                        "kind": "price_ref",
+                        "instrument": "PETR4",
+                        "timeframe": "M5",
+                        "series": "high",
+                        "shift": 1,
+                        "mode": "closed"
+                      },
+                      {
+                        "kind": "price_ref",
+                        "instrument": "PETR4",
+                        "timeframe": "M5",
+                        "series": "low",
+                        "shift": 1,
+                        "mode": "closed"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "constant",
+                    "type": "scalar",
+                    "instrument": null,
+                    "value": 2
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "expression": {
+        "kind": "and",
+        "args": [
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "main",
+                "shift": 1
+              },
+              {
+                "kind": "series_ref",
+                "node": "median",
+                "buffer": "value",
+                "shift": 1
+              }
+            ]
+          },
+          {
+            "kind": "ge",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "atr",
+                "buffer": "main",
+                "shift": 1
+              },
+              {
+                "kind": "constant",
+                "type": "distance",
+                "instrument": "PETR4",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "HiLo_main": {
+      "version": "sf-expression-10",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-3",
+      "evaluation": "strict_recurrent_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "high": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "high",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "low": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "low",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "close": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "value": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "HILO_ACTIVATOR",
+          "formula": "factory-hilo-sierra-prior-sma-explicit-seed-1",
+          "parameters": {
+            "period": 3,
+            "method": "SMA",
+            "lag": 1,
+            "initial_up": false
+          },
+          "inputs": [
+            {
+              "node": "high",
+              "buffer": "value"
+            },
+            {
+              "node": "low",
+              "buffer": "value"
+            },
+            {
+              "node": "close",
+              "buffer": "value"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "series_ref",
+        "node": "value",
+        "buffer": "main",
+        "shift": 1
+      }
+    },
+    "HiLo_means_joint_shared": {
+      "version": "sf-expression-10",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-3",
+      "evaluation": "strict_recurrent_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "high": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "high",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "low": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "low",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "close": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "value": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "HILO_ACTIVATOR",
+          "formula": "factory-hilo-sierra-prior-sma-explicit-seed-1",
+          "parameters": {
+            "period": 3,
+            "method": "SMA",
+            "lag": 1,
+            "initial_up": false
+          },
+          "inputs": [
+            {
+              "node": "high",
+              "buffer": "value"
+            },
+            {
+              "node": "low",
+              "buffer": "value"
+            },
+            {
+              "node": "close",
+              "buffer": "value"
+            }
+          ]
+        },
+        "high_sma": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "SMA",
+          "formula": "sma-numeric-1",
+          "parameters": {
+            "period": 3
+          },
+          "inputs": [
+            {
+              "node": "high",
+              "buffer": "value"
+            }
+          ]
+        },
+        "low_sma": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "SMA",
+          "formula": "sma-numeric-1",
+          "parameters": {
+            "period": 3
+          },
+          "inputs": [
+            {
+              "node": "low",
+              "buffer": "value"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "and",
+        "args": [
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "main",
+                "shift": 1
+              },
+              {
+                "kind": "constant",
+                "type": "price",
+                "instrument": "PETR4",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "kind": "eq",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "high_mean",
+                "shift": 1
+              },
+              {
+                "kind": "series_ref",
+                "node": "high_sma",
+                "buffer": "main",
+                "shift": 1
+              }
+            ]
+          },
+          {
+            "kind": "eq",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "low_mean",
+                "shift": 1
+              },
+              {
+                "kind": "series_ref",
+                "node": "low_sma",
+                "buffer": "main",
+                "shift": 1
+              }
+            ]
+          },
+          {
+            "kind": "eq",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "up",
+                "shift": 1
+              },
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "up",
+                "shift": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Ichimoku_tenkan": {
+      "version": "sf-expression-10",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-3",
+      "evaluation": "strict_recurrent_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "high": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "high",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "low": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "low",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "close": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "value": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "ICHIMOKU_RAW",
+          "formula": "factory-ichimoku-unshifted-midpoints-1",
+          "parameters": {
+            "tenkan": 9,
+            "kijun": 26,
+            "span_b": 52
+          },
+          "inputs": [
+            {
+              "node": "high",
+              "buffer": "value"
+            },
+            {
+              "node": "low",
+              "buffer": "value"
+            },
+            {
+              "node": "close",
+              "buffer": "value"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "series_ref",
+        "node": "value",
+        "buffer": "tenkan",
+        "shift": 1
+      }
+    },
+    "Ichimoku_joint": {
+      "version": "sf-expression-10",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-3",
+      "evaluation": "strict_recurrent_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "high": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "high",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "low": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "low",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "close": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "value": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "ICHIMOKU_RAW",
+          "formula": "factory-ichimoku-unshifted-midpoints-1",
+          "parameters": {
+            "tenkan": 9,
+            "kijun": 26,
+            "span_b": 52
+          },
+          "inputs": [
+            {
+              "node": "high",
+              "buffer": "value"
+            },
+            {
+              "node": "low",
+              "buffer": "value"
+            },
+            {
+              "node": "close",
+              "buffer": "value"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "and",
+        "args": [
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "tenkan",
+                "shift": 1
+              },
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "kijun",
+                "shift": 1
+              }
+            ]
+          },
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "span_a",
+                "shift": 1
+              },
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "span_b",
+                "shift": 1
+              }
+            ]
+          },
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "chikou_close",
+                "shift": 1
+              },
+              {
+                "kind": "constant",
+                "type": "price",
+                "instrument": "PETR4",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Ichimoku_extrema_shared": {
+      "version": "sf-expression-10",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-3",
+      "evaluation": "strict_recurrent_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "high": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "high",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "low": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "low",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "close": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "value": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "ICHIMOKU_RAW",
+          "formula": "factory-ichimoku-unshifted-midpoints-1",
+          "parameters": {
+            "tenkan": 9,
+            "kijun": 26,
+            "span_b": 52
+          },
+          "inputs": [
+            {
+              "node": "high",
+              "buffer": "value"
+            },
+            {
+              "node": "low",
+              "buffer": "value"
+            },
+            {
+              "node": "close",
+              "buffer": "value"
+            }
+          ]
+        },
+        "high9": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "highest",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "period": 9,
+            "offset": 0,
+            "series": {
+              "kind": "series_ref",
+              "node": "high",
+              "buffer": "value",
+              "shift": 1
+            }
+          }
+        },
+        "low9": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "lowest",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "period": 9,
+            "offset": 0,
+            "series": {
+              "kind": "series_ref",
+              "node": "low",
+              "buffer": "value",
+              "shift": 1
+            }
+          }
+        }
+      },
+      "expression": {
+        "kind": "and",
+        "args": [
+          {
+            "kind": "le",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "tenkan",
+                "shift": 1
+              },
+              {
+                "kind": "series_ref",
+                "node": "high9",
+                "buffer": "value",
+                "shift": 1
+              }
+            ]
+          },
+          {
+            "kind": "ge",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "tenkan",
+                "shift": 1
+              },
+              {
+                "kind": "series_ref",
+                "node": "low9",
+                "buffer": "value",
+                "shift": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Ichimoku_joint_plus_extreme_limit": {
+      "version": "sf-expression-10",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-3",
+      "evaluation": "strict_recurrent_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "high": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "high",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "low": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "low",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "close": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "value": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "ICHIMOKU_RAW",
+          "formula": "factory-ichimoku-unshifted-midpoints-1",
+          "parameters": {
+            "tenkan": 9,
+            "kijun": 26,
+            "span_b": 52
+          },
+          "inputs": [
+            {
+              "node": "high",
+              "buffer": "value"
+            },
+            {
+              "node": "low",
+              "buffer": "value"
+            },
+            {
+              "node": "close",
+              "buffer": "value"
+            }
+          ]
+        },
+        "high9": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "highest",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "period": 9,
+            "offset": 0,
+            "series": {
+              "kind": "series_ref",
+              "node": "high",
+              "buffer": "value",
+              "shift": 1
+            }
+          }
+        }
+      },
+      "expression": {
+        "kind": "and",
+        "args": [
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "tenkan",
+                "shift": 1
+              },
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "kijun",
+                "shift": 1
+              }
+            ]
+          },
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "span_a",
+                "shift": 1
+              },
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "span_b",
+                "shift": 1
+              }
+            ]
+          },
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "chikou_close",
+                "shift": 1
+              },
+              {
+                "kind": "constant",
+                "type": "price",
+                "instrument": "PETR4",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "high9",
+                "buffer": "value",
+                "shift": 1
+              },
+              {
+                "kind": "constant",
+                "type": "price",
+                "instrument": "PETR4",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Means_dynamic_distances": {
+      "version": "sf-expression-10",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-3",
+      "evaluation": "strict_recurrent_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "source": {
+          "kind": "ohlc_source",
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "value": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "PARABOLIC_SAR",
+          "formula": "factory-sar-two-close-strict-clamp-1",
+          "parameters": {
+            "initial": "0.02",
+            "step": "0.02",
+            "maximum": "0.2"
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "ohlc"
+            }
+          ]
+        },
+        "super": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "SUPERTREND",
+          "formula": "factory-supertrend-legacy-atr-down-seed-1",
+          "parameters": {
+            "period": 14,
+            "multiplier": "3"
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "ohlc"
+            }
+          ]
+        },
+        "ema_sar": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "EMA",
+          "formula": "ema-numeric-1",
+          "parameters": {
+            "period": 9
+          },
+          "inputs": [
+            {
+              "node": "value",
+              "buffer": "main"
+            }
+          ]
+        },
+        "sma_super": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "SMA",
+          "formula": "sma-numeric-1",
+          "parameters": {
+            "period": 9
+          },
+          "inputs": [
+            {
+              "node": "super",
+              "buffer": "main"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "and",
+        "args": [
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "main",
+                "shift": 1
+              },
+              {
+                "kind": "series_ref",
+                "node": "ema_sar",
+                "buffer": "main",
+                "shift": 1
+              }
+            ]
+          },
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "super",
+                "buffer": "main",
+                "shift": 1
+              },
+              {
+                "kind": "series_ref",
+                "node": "sma_super",
+                "buffer": "main",
+                "shift": 1
+              }
+            ]
+          },
+          {
+            "kind": "ge",
+            "args": [
+              {
+                "kind": "abs",
+                "args": [
+                  {
+                    "kind": "sub",
+                    "args": [
+                      {
+                        "kind": "price_ref",
+                        "instrument": "PETR4",
+                        "timeframe": "M5",
+                        "series": "close",
+                        "shift": 1,
+                        "mode": "closed"
+                      },
+                      {
+                        "kind": "series_ref",
+                        "node": "super",
+                        "buffer": "main",
+                        "shift": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "constant",
+                "type": "distance",
+                "instrument": "PETR4",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "note": "Compile, causal context and internal compiled evaluation measured separately. Public envelope identity hashing excluded. Work includes execution/context charges. 512 bytes per modeled entry, not RSS. Kernel pass count is reported passes, not each loop. No production/native claim."
+}

@@ -1,0 +1,60 @@
+{
+  "version": "sf-recurrent-references-1",
+  "references": [
+    {
+      "name": "sar",
+      "url": "https://www.mql5.com/en/code/43",
+      "revision": "page revised 2026-09-15",
+      "consulted": "2026-12-04",
+      "sha256": "b415254a75456c39a27235e769ef96d66f541054effb78751a243cac50375397",
+      "bytes": 85691,
+      "hash_scope": "HTTP response bytes, not canonical formula identity",
+      "etag": null,
+      "last_modified": null
+    },
+    {
+      "name": "supertrend",
+      "url": "https://www.tradingview.com/support/solutions/43000634738-supertrend/",
+      "revision": "no stable revision declared",
+      "consulted": "2026-12-04",
+      "sha256": "fd6861d8ecb78317af9373d3e2ee096c37b82b686c172356fb96053cb834494e",
+      "bytes": 557569,
+      "hash_scope": "HTTP response bytes, not canonical formula identity",
+      "etag": null,
+      "last_modified": null
+    },
+    {
+      "name": "hilo",
+      "url": "https://www.sierrachart.com/index.php?ID=447&page=doc/StudiesReference.php",
+      "revision": "2025-01-24",
+      "consulted": "2026-12-04",
+      "sha256": "2c581d34b3a080700519fa7d0c0bb48c9d38fb38795438322a6f2c6e10630c14",
+      "bytes": 19013,
+      "hash_scope": "HTTP response bytes, not canonical formula identity",
+      "etag": null,
+      "last_modified": null
+    },
+    {
+      "name": "ichimoku",
+      "url": "https://www.mql5.com/en/docs/indicators/iichimoku",
+      "revision": "no stable revision declared",
+      "consulted": "2026-12-04",
+      "sha256": "4cf790b0136c4337ee93e502ccc2c95cc023f272222a7d06ca63e5592b88b563",
+      "bytes": 104066,
+      "hash_scope": "HTTP response bytes, not canonical formula identity",
+      "etag": null,
+      "last_modified": null
+    },
+    {
+      "name": "ichimoku_formula",
+      "url": "https://www.metatrader5.com/en/terminal/help/indicators/trend_indicators/ikh",
+      "revision": "no stable revision declared",
+      "consulted": "2026-12-04",
+      "sha256": "132ee394d288c6939e764d99b0cc512723e079aba75d2419c35b929974e18a9f",
+      "bytes": 29759,
+      "hash_scope": "HTTP response bytes, not canonical formula identity",
+      "etag": null,
+      "last_modified": null
+    }
+  ]
+}

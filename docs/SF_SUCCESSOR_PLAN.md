@@ -657,3 +657,26 @@ Ichimoku ou operador da O12.6 implementado. Requisitos e bloqueios de F.2, medi�
 
 Entrega limitada a F.1 para avaliação humana; F.2/F.3 e SF-O12.6 não iniciadas. Zero operação
 nativa, subagentes, uso Rico/MT5 MCP, alteração GeraSet/Uni.mql5 ou merge.
+
+## SF-O12.5F.2 — Indicadores recorrentes e referências dinâmicas (04/12/2026)
+
+SF-O12.5F.1 aprovada offline; base `177a678d4aec576b33f17edaae2eae948d75d232`.
+Entrega F.2 com SAR Factory, Supertrend/ATR legado, HiLo SMA de médias anteriores
+(referência Sierra Chart e semente explícita) e componentes Ichimoku_RAW sem deslocamento.
+Registro fechado sf-indicators-7: 53 públicos/30 privados. Adoção explícita da mesma
+superfície canônica em sf-library-2/sf-buffer-demand-2, expression-10, mantendo sf-types-3.
+Versões anteriores, identidades, dados/calendários, CAS e matriz Setup019 preservados.
+
+Regimes booleanos são estado matemático local, sem posição/ordem/memória operacional.
+Nenhuma equivalência MetaTrader/TradingView/Profit declarada. Ichimoku convencional
+com alinhamento visual/temporal fica adiado à O12.6. HiLo permite somente SMA/lag1 nesta
+variante, sem inferir fórmula proprietária. Fórmulas, sementes, igualdades, requisitos e
+medições: [SF_O12_5F_2_RECURRENT.md](SF_O12_5F_2_RECURRENT.md).
+
+F.3 não iniciada: limites de admissão versus execução, E/H da F.1, referências Ichimoku
+(17>16 no cenário conjunto com extremo adicional), proveniências múltiplas, recuperação de
+janelas finitas, especializações e manutenção/validação integrada permanecem propostas.
+O12.6 mantém cruzamentos universais, Delta/Rising/Falling/ROC universal, sequências,
+toques/rompimentos/retestes, pivôs/fractais e seleção temporal. Stops/trailing stops
+operacionais encaminhados à O12.9. Nenhuma dessas funcionalidades foi antecipada.
+Entrega F.2 para avaliação humana; sem iniciar F.3 automaticamente ou executar operações nativas.

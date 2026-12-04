@@ -1,0 +1,125 @@
+"""Per-buffer dependency closure after full legacy validation and admission limits."""
+from copy import deepcopy
+from dataclasses import replace
+from .composition_graph import Graph, children
+from . import expressions_v2 as hashes, expressions_v4 as errors
+from . import indicator_library_v2 as library
+from .research import recurrent_indicators as kernels
+
+
+def references(expr):
+    if expr.get('kind')=='series_ref':yield expr['node'],expr['buffer']
+    for child in children(expr):yield from references(child)
+
+
+def forwarding(node, buffer):
+    s=node.specification
+    if s['kind']=='buffer_alias':return s['outputs'][buffer]
+    if s['kind']!='indicator':return None
+    n=s['indicator'];i=s['inputs']
+    index=({'main':0,'signal':1} if n in ('SF_PAIR','SF_MACD') else
+           {'main':0,'plus_di':1,'minus_di':2} if n=='SF_ADX' else
+           {'middle':0} if n=='SF_BANDS' else {'width':1} if n=='SF_BANDWIDTH' else {}).get(buffer)
+    return i[index] if index is not None else None
+
+
+def demand(graph):
+    wanted={}
+    def need(name,b):
+        bs=wanted.setdefault(name,set())
+        if b in bs:return
+        bs.add(b);node=graph.nodes[name];target=forwarding(node,b)
+        deps=((target['node'],target['buffer']),) if target else node.buffers[b].dependencies
+        for peer,buf in deps:need(peer,buf)
+    for name,b in references(graph.document['expression']):need(name,b)
+    nodes={}
+    # Canonical hashes use buffer identities, so transparent forwarding shares
+    # downstream kernels without asserting arbitrary algebraic equivalence.
+    def canon(value,structural=False):
+        if type(value) is dict:
+            if 'node' in value and 'buffer' in value:
+                m=nodes[value['node']].buffers[value['buffer']]
+                return {**{k:canon(v,structural) for k,v in value.items() if k not in ('node','buffer')},
+                        'buffer_identity':m.structural_identity if structural else m.identity}
+            return {k:canon(v,structural) for k,v in value.items()}
+        if type(value) is list:return [canon(v,structural) for v in value]
+        return value
+    for name in graph.order:
+        if name not in wanted:continue
+        old=graph.nodes[name];s=deepcopy(old.specification);bs=wanted[name]
+        targets={b:forwarding(old,b) for b in bs}
+        if all(targets.values()):
+            s=dict(kind='buffer_alias',instrument=s['instrument'],timeframe=s['timeframe'],outputs=targets)
+            deps=tuple(sorted({(t['node'],t['buffer']) for t in targets.values()}))
+        else:
+            deps=old.dependencies
+        # Dependencies of a common kernel remain together even when it computes
+        # extra internal outputs. Its conservative scratch/work is not discounted.
+        sid=hashes._hash(dict(policy=library.POLICY,spec=canon(s,True),
+            parameters={k:{a:b for a,b in v.items() if a!='value'} for k,v in graph.document['parameters'].items()}))
+        iid=hashes._hash(dict(policy=library.POLICY,spec=canon(s),parameters=graph.document['parameters']))
+        metas={}
+        for b in sorted(bs):
+            m=old.buffers[b]
+            if s['kind']=='buffer_alias':
+                target=s['outputs'][b];parent=nodes[target['node']].buffers[target['buffer']]
+                m=replace(m,minimum=parent.minimum,maximum_domain_minimum=parent.maximum_domain_minimum,
+                    warmup=parent.warmup,seed=parent.seed,dependencies=((target['node'],target['buffer']),),
+                    identity=parent.identity,structural_identity=parent.structural_identity)
+            else:
+                if deps:
+                    current={k:kernels.resolve(v,graph.document['parameters']) for k,v in s.get('parameters',{}).items()}
+                    local=kernels.minimum(s['indicator'],current) if s['kind']=='indicator' else None
+                    if local is not None:
+                        req=max(nodes[p].buffers[q].minimum for p,q in deps)+local-1
+                        # Keep the approved maximum-domain bound, including domains
+                        # of upstream periods. Never understate categorical cost.
+                        m=replace(m,minimum=req,warmup=req)
+                m=replace(m,identity=hashes._hash(dict(node=iid,buffer=b)),
+                          structural_identity=hashes._hash(dict(node=sid,buffer=b)))
+            metas[b]=m
+        nodes[name]=replace(old,specification=s,dependencies=deps,buffers=metas,identity=iid,structural_identity=sid)
+    return Graph(graph.document,tuple(n for n in graph.order if n in nodes),nodes,graph.root_type,
+                 {n:tuple(sorted(bs)) for n,bs in wanted.items()})
+
+
+def compile_graph(envelope):
+    try:
+        variants=library.alternatives(envelope)
+        selected={k:c['value'] for k,c in envelope['categories'].items()}
+        graph=next(g for assignment,g in variants if assignment==selected)
+        return demand(graph)
+    except (ValueError,KeyError,TypeError) as exc:
+        if isinstance(exc,errors.InvalidDocument):raise
+        raise errors.InvalidDocument(str(exc)) from exc
+
+
+def describe(envelope, observations=1):
+    if type(observations) is not int or not 1<=observations<=100000:raise ValueError('bounded observation count')
+    variants=library.alternatives(envelope);reports=[]
+    for assignment,old in variants:
+        graph=demand(old);indicators=[n for n in graph.nodes.values() if n.specification['kind']=='indicator']
+        seen=set();work=0;scratch=0;union={}
+        for n in indicators:union.setdefault(n.identity,set()).update(n.buffers)
+        for n in indicators:
+            if n.identity in seen:continue
+            seen.add(n.identity);s=n.specification;buffers=union[n.identity]
+            p={k:kernels.resolve(v,graph.document['parameters']) for k,v in s['parameters'].items()}
+            for k,v in s['parameters'].items():
+                if k in kernels.PERIOD_KEYS:p[k]=max(kernels.options(v,graph.document['parameters'],*kernels.index_bounds(k),internal=True))
+            work+=kernels.cost(s['indicator'],observations,p,buffers)
+            scratch=max(scratch,kernels.scratch(s['indicator'],observations,p,buffers))
+        cells=observations*len({(n.identity,b) for n in graph.nodes.values() for b in n.buffers})
+        reports.append(dict(assignment=assignment,declared_nodes=len(old.document['nodes']),expanded_nodes=len(old.nodes),
+            planned_nodes=len(graph.nodes),unique_planned_nodes=len({n.identity for n in graph.nodes.values()}),
+            aliases=sum(n.specification['kind']=='buffer_alias' for n in graph.nodes.values()),
+            requested_buffers=sum(map(len,graph.requested.values())),unique_kernel_nodes=len(seen),
+            root_buffers=[dict(node=n,buffer=b,minimum=graph.nodes[n].buffers[b].minimum,
+                               maximum_domain_minimum=graph.nodes[n].buffers[b].maximum_domain_minimum)
+                          for n,b in references(graph.document['expression'])],
+            kernel_work_bound=work,vector_cells_bound=cells,kernel_scratch_entries_bound=scratch,
+            note='Bounds assume observations per context; kernel-only work excludes audit/context/AST/proofs. Runtime budgets remain authoritative.'))
+    return dict(policy=library.POLICY,variants=reports,
+        conservative_kernel_work=max(r['kernel_work_bound'] for r in reports),
+        conservative_vector_cells=max(r['vector_cells_bound'] for r in reports),
+        conservative_root_history=max((b['maximum_domain_minimum'] for r in reports for b in r['root_buffers']),default=1))

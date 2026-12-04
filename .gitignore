@@ -332,3 +332,14 @@ logs/
 !/tests/library_scenarios.py
 !/tests/measure_library.py
 !/tests/validate_library.py
+
+# SF-O12.5F.2 offline recurrent indicators and evidence
+!/docs/SF_O12_5F_2_RECURRENT.md
+!/docs/SF_O12_5F_2_REFERENCES.json
+!/docs/SF_O12_5F_2_INVENTORY.json
+!/docs/SF_O12_5F_2_COST.json
+!/docs/SF_O12_5F_2_VALIDATION.json
+!/tests/recurrent_fixtures.py
+!/tests/test_recurrent_indicators.py
+!/tests/measure_recurrent.py
+!/tests/validate_recurrent.py
