@@ -375,3 +375,13 @@ logs/
 !/docs/SF_O12_6B_EXAMPLES.json
 !/docs/SF_O12_6B_COST.json
 !/docs/SF_O12_6B_VALIDATION.json
+
+# SF-O12.6C causal structures and offline evidence
+!/tests/structural_fixtures.py
+!/tests/test_structures.py
+!/tests/measure_structures.py
+!/tests/validate_structures.py
+!/docs/SF_O12_6C_STRUCTURES.md
+!/docs/SF_O12_6C_COST.json
+!/docs/SF_O12_6C_EXAMPLES.json
+!/docs/SF_O12_6C_VALIDATION.json

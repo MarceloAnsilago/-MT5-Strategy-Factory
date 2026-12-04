@@ -787,3 +787,40 @@ estrutural futuro. Sequências poderão servir como condições de confirmação
 máximas/mínimas locais, pivôs e fractais não foram implementados. Detalhes, custos e
 limitações: [SF_O12_6B_SEQUENCES.md](SF_O12_6B_SEQUENCES.md).
 B encerra para avaliação humana. Não iniciar C automaticamente.
+
+## SF-O12.6C — Estruturas de preço e referências causais (04/12/2026)
+
+SF-O12.6B aprovada offline; base `742b1fa2d4c94e6f80c440f2b3795de679817c9f`.
+Entrega exclusiva C para avaliação humana. Extensão opt-in sf-library-6/expression-14,
+sf-types-7, buffer-demand-6, snapshot-6 e sf-structural-1, mantendo 53 indicadores
+públicos/30 auxiliares privados e todos os contratos/evidências anteriores congelados.
+
+Pivôs/fractais estritos geram eventos apenas na confirmação; NthConfirmedPivot consulta
+valores confirmados em janela limitada, e a referência por origem distingue estrutura
+ainda pendente. Linhas utilizam dois pontos confirmados e eixo de observações explícito.
+Topos/fundos ascendentes/descendentes, suporte/resistência como referências matemáticas,
+retrações e projeções reutilizam comparações, calendário, extremos e aritmética existentes.
+Nenhum kernel duplicado de CrossAbove, Fractal 2/2, níveis ou projeções simples.
+
+Complemento de cobertura aditivo, sem remover o bloqueio formal do Setup019:
+
+| Capacidade | Cobertura em C | Pendência preservada |
+|---|---|---|
+| Máximas/mínimas locais e topos/fundos | Pivôs/fractais estritos confirmados | Homologação específica |
+| Extremos históricos/sessão anterior | Componentes anteriores reutilizados | Seletores por horário e forming |
+| Retrações 50%/75% e projeções de amplitude | Composições dimensionais explícitas | Uso operacional de stops/targets |
+| Condições estruturais compostas | Comparações de ocorrências confirmadas, AND/OR e sequências | Estratégia completa, ordens, estado e risco |
+| Níveis e linhas disponíveis | Referências causais com origem/confirmação distintas | Interações específicas em D |
+
+Não se inventaram regras de estratégias originais, nem se criou EA exclusivo. A referência
+matemática de suporte/resistência não promete reação do preço. A pendência de escala é
+mantida em prioridade alta: C compartilha evidências locais, mas não resolve retenção geral
+nem homologa históricos de vários anos. Não se ampliaram limites ou truncaram recorrências.
+
+Preparação de D apenas documental: Touch, Breakout, Rejection, Retest e TouchCount devem
+definir tolerância dimensional, direção, nível fixo/dinâmico, identidade e mudanças do nível,
+contagem de interações distintas e conhecimento antes do candle versus confirmação no seu
+fechamento. Esses operadores não foram implementados. O CrossAbove existente sobre nível
+confirmado continua sendo comparação temporal genérica, sem antecipar mecanismos de D.
+Detalhes: [SF_O12_6C_STRUCTURES.md](SF_O12_6C_STRUCTURES.md).
+C encerra para avaliação humana. Não iniciar D automaticamente.
