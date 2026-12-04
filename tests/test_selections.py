@@ -221,7 +221,11 @@ class SelectionAcceptance(unittest.TestCase):
         before=subprocess.check_output(['git','show','fe26305:docs/SF_SUCCESSOR_PLAN.md'],cwd=ROOT).replace(b'\r\n',b'\n');self.assertTrue((ROOT/'docs/SF_SUCCESSOR_PLAN.md').read_bytes().replace(b'\r\n',b'\n').startswith(before))
     def test_CJ_f_not_started(self):
         # F is a preparation boundary, never an execution dependency of this surface.
-        self.assertEqual(lib.registry()['counts'],old.registry()['counts']);self.assertFalse((ROOT/'docs/SF_O12_6F_VALIDATION.json').exists());self.assertEqual(lib.selection_registry()['version'],'sf-session-selection-1')
+        self.assertEqual(lib.registry()['counts'],old.registry()['counts'])
+        # E's historical delivery boundary is pinned to its approved commit.
+        # Later authorized stages may add their reports to the working tree.
+        check=subprocess.run(['git','cat-file','-e','3f662dc:docs/SF_O12_6F_VALIDATION.json'],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        self.assertNotEqual(check.returncode,0);self.assertEqual(lib.selection_registry()['version'],'sf-session-selection-1')
 
 
 class SelectionSafety(unittest.TestCase):

@@ -1,0 +1,1961 @@
+{
+  "version": "sf-o12-6f-cost-1",
+  "date": "2026-12-04",
+  "synthetic_offline_only": true,
+  "constructions": {
+    "600": {
+      "dataset_construction_including_audit_seconds": 0.10651869999992414,
+      "isolated_price_audit_seconds": 0.0669010999999955,
+      "rows": 3000,
+      "note": "Audit overlaps construction; do not add."
+    },
+    "2000": {
+      "dataset_construction_including_audit_seconds": 0.3930214000001797,
+      "isolated_price_audit_seconds": 0.22414040000012392,
+      "rows": 10000,
+      "note": "Audit overlaps construction; do not add."
+    }
+  },
+  "performance": {
+    "600": {
+      "simple": {
+        "validation_seconds": 0.0065002999999705935,
+        "planning_seconds": 0.00026860000025408226,
+        "context_seconds": 0.09061279999968974,
+        "rss_after_context": 53493760,
+        "evaluation_including_proofs_seconds": 0.03804749999972046,
+        "outcome": "available",
+        "value": "697",
+        "reasons": [],
+        "work": 18626,
+        "modeled_peak_entries": 14429,
+        "vector_cells": 1200,
+        "requested_buffers": 2,
+        "source_proofs": 600,
+        "buffer_proofs": 1,
+        "temporal_proofs": 0,
+        "selection_proofs": 0,
+        "canonical_bytes": 0,
+        "serialized_evidence_bytes": 210568,
+        "recursive_kernel_passes": [
+          [
+            "2c3c49926d757535ef93ec49b16febf4279c696cbbb2f89c6bcda7fa04b75d28",
+            "SMA",
+            1
+          ]
+        ],
+        "verification_seconds": 0.006887399999868649,
+        "metrics": {
+          "ast_calls": 601,
+          "ast_hash_calls": 2,
+          "source_proof_seconds": 0.01935379998622011,
+          "vector_kernel_seconds": 0.001523200000065117,
+          "buffer_proof_seconds": 2.3800000235496555e-05
+        },
+        "admission_phases": [
+          {
+            "validation_seconds": 0.00012250000008862116,
+            "expansion_seconds": 3.72999998035084e-05,
+            "structural_references": 2,
+            "expanded_nodes": 2,
+            "edges": 1,
+            "declared_kernels": 1,
+            "joint_nodes": 4,
+            "canonical_seconds": 0.000237300000662799,
+            "graph_seconds": 0.006049000000075466,
+            "hash_bytes": 2501,
+            "hash_calls": 10,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 7,
+            "root_maximum_history": 7
+          }
+        ],
+        "complexity": {
+          "effective_nodes": 2,
+          "effective_kernels": 1,
+          "effective_edges": 1,
+          "effective_references": 2
+        },
+        "rss_before": 53456896,
+        "rss_after": 54108160,
+        "memory_semantics": "RSS sampled for this Python process before/after; not case peak, not modeled entries. Timings of nested subphases overlap."
+      },
+      "recursive": {
+        "validation_seconds": 0.0063152000002446584,
+        "planning_seconds": 0.0002474000002621324,
+        "context_seconds": 0.09216689999993832,
+        "rss_after_context": 54120448,
+        "evaluation_including_proofs_seconds": 0.03743940000003931,
+        "outcome": "available",
+        "value": "697.0000000000000000000000000000000",
+        "reasons": [],
+        "work": 14426,
+        "modeled_peak_entries": 14429,
+        "vector_cells": 1200,
+        "requested_buffers": 2,
+        "source_proofs": 600,
+        "buffer_proofs": 1,
+        "temporal_proofs": 0,
+        "selection_proofs": 0,
+        "canonical_bytes": 0,
+        "serialized_evidence_bytes": 210570,
+        "recursive_kernel_passes": [
+          [
+            "d2bb08c0133d9273e370b7965b42529a9d473fc79a78b1cecacea0539804029c",
+            "EMA",
+            1
+          ]
+        ],
+        "verification_seconds": 0.006607899999835354,
+        "metrics": {
+          "ast_calls": 601,
+          "ast_hash_calls": 2,
+          "source_proof_seconds": 0.019744199998513068,
+          "vector_kernel_seconds": 0.0016719000000193773,
+          "buffer_proof_seconds": 2.3999999939405825e-05
+        },
+        "admission_phases": [
+          {
+            "validation_seconds": 8.190000016838894e-05,
+            "expansion_seconds": 2.809999978126143e-05,
+            "structural_references": 2,
+            "expanded_nodes": 2,
+            "edges": 1,
+            "declared_kernels": 1,
+            "joint_nodes": 4,
+            "canonical_seconds": 0.00022939999962545699,
+            "graph_seconds": 0.0059328000002096815,
+            "hash_bytes": 2501,
+            "hash_calls": 10,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 7,
+            "root_maximum_history": 7
+          }
+        ],
+        "complexity": {
+          "effective_nodes": 2,
+          "effective_kernels": 1,
+          "effective_edges": 1,
+          "effective_references": 2
+        },
+        "rss_before": 54108160,
+        "rss_after": 54136832,
+        "memory_semantics": "RSS sampled for this Python process before/after; not case peak, not modeled entries. Timings of nested subphases overlap."
+      },
+      "compound": {
+        "validation_seconds": 0.012529600000107166,
+        "planning_seconds": 0.0005537000001822889,
+        "context_seconds": 0.09265690000029281,
+        "rss_after_context": 54136832,
+        "evaluation_including_proofs_seconds": 0.11959739999974772,
+        "outcome": "available",
+        "value": "700",
+        "reasons": [],
+        "work": 23978,
+        "modeled_peak_entries": 15629,
+        "vector_cells": 2400,
+        "requested_buffers": 4,
+        "source_proofs": 600,
+        "buffer_proofs": 1183,
+        "temporal_proofs": 0,
+        "selection_proofs": 0,
+        "canonical_bytes": 0,
+        "serialized_evidence_bytes": 902764,
+        "recursive_kernel_passes": [
+          [
+            "d2bb08c0133d9273e370b7965b42529a9d473fc79a78b1cecacea0539804029c",
+            "EMA",
+            1
+          ],
+          [
+            "caea827220ad20999f28cd3d4d4f05a35e67fdbec02eedf2adaf4adb54d1f2b4",
+            "EMA",
+            1
+          ]
+        ],
+        "verification_seconds": 0.013647799999944255,
+        "metrics": {
+          "ast_calls": 3601,
+          "ast_hash_calls": 7,
+          "source_proof_seconds": 0.022013999991031596,
+          "vector_kernel_seconds": 0.0036540000000968575,
+          "buffer_proof_seconds": 0.022561799999493815
+        },
+        "admission_phases": [
+          {
+            "validation_seconds": 7.989999994606478e-05,
+            "expansion_seconds": 3.4899999718618346e-05,
+            "structural_references": 4,
+            "expanded_nodes": 4,
+            "edges": 4,
+            "declared_kernels": 2,
+            "joint_nodes": 11,
+            "canonical_seconds": 0.0005531999995582737,
+            "graph_seconds": 0.012147599999934755,
+            "hash_bytes": 6131,
+            "hash_calls": 21,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 13,
+            "root_maximum_history": 13
+          }
+        ],
+        "complexity": {
+          "effective_nodes": 4,
+          "effective_kernels": 2,
+          "effective_edges": 4,
+          "effective_references": 4
+        },
+        "rss_before": 54136832,
+        "rss_after": 53907456,
+        "memory_semantics": "RSS sampled for this Python process before/after; not case peak, not modeled entries. Timings of nested subphases overlap."
+      },
+      "volume": {
+        "validation_seconds": 0.012775700000020151,
+        "planning_seconds": 0.0005486000000018976,
+        "context_seconds": 0.24338609999995242,
+        "rss_after_context": 53907456,
+        "evaluation_including_proofs_seconds": 0.1271904000000177,
+        "outcome": "available",
+        "value": "901495",
+        "reasons": [],
+        "work": 90002,
+        "modeled_peak_entries": 18001,
+        "vector_cells": 3000,
+        "requested_buffers": 5,
+        "source_proofs": 600,
+        "buffer_proofs": 1,
+        "temporal_proofs": 0,
+        "selection_proofs": 0,
+        "canonical_bytes": 0,
+        "serialized_evidence_bytes": 212129,
+        "recursive_kernel_passes": [
+          [
+            "72e079e13cbc71ff18777381f2b1a7719ab0665486cea6ba5a6690ca6ca3e06a",
+            "SF_SIGNED_VOLUME",
+            1
+          ],
+          [
+            "ec606a4e790ad564c2a6748e791c4cba52c7747f8e10364a1ad15a991d6dd234",
+            "CUMSUM",
+            1
+          ]
+        ],
+        "verification_seconds": 0.013746500000252126,
+        "metrics": {
+          "ast_calls": 601,
+          "ast_hash_calls": 2,
+          "source_proof_seconds": 0.029945700001007935,
+          "vector_kernel_seconds": 0.007831699999769626,
+          "buffer_proof_seconds": 2.3600000076839933e-05
+        },
+        "admission_phases": [
+          {
+            "validation_seconds": 0.00011869999980262946,
+            "expansion_seconds": 5.7899999774235766e-05,
+            "structural_references": 2,
+            "expanded_nodes": 5,
+            "edges": 4,
+            "declared_kernels": 2,
+            "joint_nodes": 7,
+            "canonical_seconds": 0.0005999000013616751,
+            "graph_seconds": 0.012216900000112219,
+            "hash_bytes": 7915,
+            "hash_calls": 24,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 2,
+            "root_maximum_history": 2
+          }
+        ],
+        "complexity": {
+          "effective_nodes": 5,
+          "effective_kernels": 2,
+          "effective_edges": 4,
+          "effective_references": 2
+        },
+        "rss_before": 53907456,
+        "rss_after": 54173696,
+        "memory_semantics": "RSS sampled for this Python process before/after; not case peak, not modeled entries. Timings of nested subphases overlap."
+      },
+      "ichimoku_multiple_buffers": {
+        "validation_seconds": 0.027031999999962864,
+        "planning_seconds": 0.0018454999999448773,
+        "context_seconds": 0.09035939999967013,
+        "rss_after_context": 53227520,
+        "evaluation_including_proofs_seconds": 0.15865230000008523,
+        "outcome": "available",
+        "value": "True",
+        "reasons": [],
+        "work": 234045,
+        "modeled_peak_entries": 32986,
+        "vector_cells": 8400,
+        "requested_buffers": 14,
+        "source_proofs": 1201,
+        "buffer_proofs": 1202,
+        "temporal_proofs": 2,
+        "selection_proofs": 0,
+        "canonical_bytes": 2744,
+        "serialized_evidence_bytes": 1047143,
+        "recursive_kernel_passes": [
+          [
+            "3abbab19f3fd559329a42d8e32ee06229bc83551f7cdb38b8f778a67c07d07f3",
+            "SF_DONCHIAN",
+            1
+          ],
+          [
+            "97c93a57797e8ca7f725398ba77d71aa1831ce777b7efa6d5830276bb0dc7783",
+            "SF_DONCHIAN",
+            1
+          ],
+          [
+            "5e633661a8148766af64a15253ce51cd131ba1ce3679c9dc5de9ae64ba01c8f4",
+            "SF_DONCHIAN",
+            1
+          ],
+          [
+            "5069b30a51c644a275f82e3cf4d7cf7ec4e370d539c57b58b15bb1805e7207c3",
+            "SF_PRICE_MIDPOINT",
+            1
+          ]
+        ],
+        "verification_seconds": 0.029183800000282645,
+        "metrics": {
+          "ast_calls": 15567,
+          "ast_hash_calls": 21,
+          "source_proof_seconds": 0.0382208999908471,
+          "extrema_window_seconds": 0.010209599981408246,
+          "buffer_proof_seconds": 0.019637899991721497,
+          "extrema_inclusive_seconds": 0.05257589999519041,
+          "vector_kernel_seconds": 0.017015500000525208,
+          "temporal_requests": 2,
+          "sequence_canonicalization_seconds": 0.0001588999998602958,
+          "temporal_effective_queries": 2,
+          "temporal_entries": 58,
+          "temporal_key_hash_bytes": 2744
+        },
+        "admission_phases": [
+          {
+            "validation_seconds": 0.00012310000010984368,
+            "expansion_seconds": 7.449999975506216e-05,
+            "structural_references": 15,
+            "expanded_nodes": 14,
+            "edges": 19,
+            "declared_kernels": 4,
+            "joint_nodes": 36,
+            "canonical_seconds": 0.002272299998821836,
+            "graph_seconds": 0.026242400000228372,
+            "hash_bytes": 25542,
+            "hash_calls": 112,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 6,
+            "root_maximum_history": 6
+          }
+        ],
+        "complexity": {
+          "effective_nodes": 13,
+          "effective_kernels": 4,
+          "effective_edges": 16,
+          "effective_references": 13
+        },
+        "rss_before": 54173696,
+        "rss_after": 55865344,
+        "memory_semantics": "RSS sampled for this Python process before/after; not case peak, not modeled entries. Timings of nested subphases overlap."
+      },
+      "sequence": {
+        "validation_seconds": 0.0005421999999271065,
+        "planning_seconds": 8.720000005268957e-05,
+        "context_seconds": 0.09216460000016014,
+        "rss_after_context": 55918592,
+        "evaluation_including_proofs_seconds": 0.003401500000109081,
+        "outcome": "available",
+        "value": "0",
+        "reasons": [],
+        "work": 4979,
+        "modeled_peak_entries": 8236,
+        "vector_cells": 0,
+        "requested_buffers": 0,
+        "source_proofs": 0,
+        "buffer_proofs": 0,
+        "temporal_proofs": 9,
+        "selection_proofs": 8,
+        "canonical_bytes": 18853,
+        "serialized_evidence_bytes": 33705,
+        "recursive_kernel_passes": [],
+        "verification_seconds": 0.0012066000003869704,
+        "metrics": {
+          "temporal_requests": 9,
+          "ast_calls": 9,
+          "ast_hash_calls": 2,
+          "sequence_canonicalization_seconds": 0.001260899998669629,
+          "sessions_examined": 8,
+          "interaction_proof_seconds": 0.0009064000000762462,
+          "temporal_effective_queries": 9,
+          "temporal_key_hash_bytes": 18853,
+          "selection_unique_proofs": 8,
+          "selection_unique_queries": 8,
+          "selection_inclusive_seconds": 0.0019369999995433318,
+          "boolean_evaluation_seconds": 0.002094200001010904,
+          "boolean_proof_seconds": 0.0004824000002372486,
+          "boolean_unique_observations": 8,
+          "direct_aggregations": 1,
+          "sequence_aggregation_seconds": 1.539999993838137e-05,
+          "sequence_proof_seconds": 8.810000008452334e-05
+        },
+        "admission_phases": [
+          {
+            "validation_seconds": 8.569999999963329e-05,
+            "expansion_seconds": 7.460000006176415e-05,
+            "structural_references": 2,
+            "expanded_nodes": 0,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 2,
+            "canonical_seconds": 7.689999983995222e-05,
+            "graph_seconds": 0.00013519999993150122,
+            "hash_bytes": 710,
+            "hash_calls": 2,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 8,
+            "root_maximum_history": 8
+          }
+        ],
+        "complexity": {
+          "effective_nodes": 0,
+          "effective_kernels": 0,
+          "effective_edges": 0,
+          "effective_references": 2
+        },
+        "rss_before": 55865344,
+        "rss_after": 55930880,
+        "memory_semantics": "RSS sampled for this Python process before/after; not case peak, not modeled entries. Timings of nested subphases overlap."
+      },
+      "structure": {
+        "validation_seconds": 0.0010829999996531114,
+        "planning_seconds": 0.0002486000003045774,
+        "context_seconds": 0.09606080000003203,
+        "rss_after_context": 55939072,
+        "evaluation_including_proofs_seconds": 0.038268799999968905,
+        "outcome": "unavailable",
+        "value": "None",
+        "reasons": [
+          "no_confirmed_structure_in_window"
+        ],
+        "work": 9581,
+        "modeled_peak_entries": 10007,
+        "vector_cells": 600,
+        "requested_buffers": 1,
+        "source_proofs": 600,
+        "buffer_proofs": 7,
+        "temporal_proofs": 6,
+        "selection_proofs": 0,
+        "canonical_bytes": 10854,
+        "serialized_evidence_bytes": 225512,
+        "recursive_kernel_passes": [],
+        "verification_seconds": 0.0019061000002693618,
+        "metrics": {
+          "ast_calls": 615,
+          "ast_hash_calls": 6,
+          "source_proof_seconds": 0.020249700000931625,
+          "temporal_requests": 6,
+          "sequence_canonicalization_seconds": 0.0006902000004629372,
+          "buffer_proof_seconds": 0.0001373999984934926,
+          "structural_source_seconds": 0.00024089999988063937,
+          "structural_proof_seconds": 0.0007345999988501717,
+          "structural_evaluation_inclusive_seconds": 0.0024319999993167585,
+          "temporal_effective_queries": 6,
+          "temporal_key_hash_bytes": 10854,
+          "confirmed_structures": 0,
+          "structural_observations": 7,
+          "structural_observation_reuses": 8
+        },
+        "admission_phases": [
+          {
+            "validation_seconds": 9.330000011686934e-05,
+            "expansion_seconds": 1.7899999875226058e-05,
+            "structural_references": 4,
+            "expanded_nodes": 1,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 7,
+            "canonical_seconds": 0.0003447000003689027,
+            "graph_seconds": 0.0006149000000732485,
+            "hash_bytes": 2124,
+            "hash_calls": 9,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 7,
+            "root_maximum_history": 7
+          }
+        ],
+        "complexity": {
+          "effective_nodes": 1,
+          "effective_kernels": 0,
+          "effective_edges": 0,
+          "effective_references": 3
+        },
+        "rss_before": 55930880,
+        "rss_after": 56414208,
+        "memory_semantics": "RSS sampled for this Python process before/after; not case peak, not modeled entries. Timings of nested subphases overlap."
+      },
+      "interaction": {
+        "validation_seconds": 0.0008401999998568499,
+        "planning_seconds": 0.00014170000031299423,
+        "context_seconds": 0.09511400000019421,
+        "rss_after_context": 56418304,
+        "evaluation_including_proofs_seconds": 0.0024248999998235377,
+        "outcome": "available",
+        "value": "False",
+        "reasons": [],
+        "work": 4299,
+        "modeled_peak_entries": 7707,
+        "vector_cells": 0,
+        "requested_buffers": 0,
+        "source_proofs": 1,
+        "buffer_proofs": 0,
+        "temporal_proofs": 2,
+        "selection_proofs": 2,
+        "canonical_bytes": 8403,
+        "serialized_evidence_bytes": 11896,
+        "recursive_kernel_passes": [],
+        "verification_seconds": 0.0011460999999144406,
+        "metrics": {
+          "temporal_requests": 2,
+          "ast_calls": 5,
+          "ast_hash_calls": 5,
+          "sequence_canonicalization_seconds": 0.0006487999994533311,
+          "interaction_proof_seconds": 0.0005431000004136877,
+          "sessions_examined": 1,
+          "source_proof_seconds": 3.9400000332534546e-05,
+          "selected_observations": 1,
+          "temporal_effective_queries": 2,
+          "temporal_key_hash_bytes": 8403,
+          "selection_unique_proofs": 2,
+          "selection_unique_queries": 1,
+          "selection_inclusive_seconds": 0.0006379000001288659,
+          "level_evaluation_seconds": 0.0006701000002067303,
+          "interaction_evaluation_inclusive_seconds": 0.0021867999998903542,
+          "frozen_references": 0,
+          "interaction_requests": 1
+        },
+        "admission_phases": [
+          {
+            "validation_seconds": 0.00010169999995923718,
+            "expansion_seconds": 1.3700000181415817e-05,
+            "structural_references": 3,
+            "expanded_nodes": 0,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 5,
+            "canonical_seconds": 0.00012449999985619797,
+            "graph_seconds": 0.0004008000000794709,
+            "hash_bytes": 1192,
+            "hash_calls": 3,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 2,
+            "root_maximum_history": 2
+          }
+        ],
+        "complexity": {
+          "effective_nodes": 0,
+          "effective_kernels": 0,
+          "effective_edges": 0,
+          "effective_references": 3
+        },
+        "rss_before": 56414208,
+        "rss_after": 56418304,
+        "memory_semantics": "RSS sampled for this Python process before/after; not case peak, not modeled entries. Timings of nested subphases overlap."
+      },
+      "selection": {
+        "validation_seconds": 0.0006472000000030675,
+        "planning_seconds": 0.0001029000000016822,
+        "context_seconds": 0.0976794000002883,
+        "rss_after_context": 56426496,
+        "evaluation_including_proofs_seconds": 0.0013097999999445165,
+        "outcome": "available",
+        "value": "5",
+        "reasons": [],
+        "work": 3988,
+        "modeled_peak_entries": 7475,
+        "vector_cells": 0,
+        "requested_buffers": 0,
+        "source_proofs": 2,
+        "buffer_proofs": 0,
+        "temporal_proofs": 1,
+        "selection_proofs": 2,
+        "canonical_bytes": 3977,
+        "serialized_evidence_bytes": 7023,
+        "recursive_kernel_passes": [],
+        "verification_seconds": 0.0009058000000550237,
+        "metrics": {
+          "temporal_requests": 1,
+          "ast_calls": 4,
+          "ast_hash_calls": 4,
+          "sequence_canonicalization_seconds": 0.0003308000004835776,
+          "sessions_examined": 1,
+          "source_proof_seconds": 7.340000047406647e-05,
+          "interaction_proof_seconds": 0.0002279000004818954,
+          "selected_observations": 1,
+          "temporal_effective_queries": 1,
+          "temporal_key_hash_bytes": 3977,
+          "selection_unique_proofs": 2,
+          "selection_unique_queries": 1,
+          "selection_inclusive_seconds": 0.001181099999939761
+        },
+        "admission_phases": [
+          {
+            "validation_seconds": 6.77000002724526e-05,
+            "expansion_seconds": 1.160000010713702e-05,
+            "structural_references": 3,
+            "expanded_nodes": 0,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 4,
+            "canonical_seconds": 0.00014349999992191442,
+            "graph_seconds": 0.000294200000098499,
+            "hash_bytes": 674,
+            "hash_calls": 3,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 1,
+            "root_maximum_history": 1
+          }
+        ],
+        "complexity": {
+          "effective_nodes": 0,
+          "effective_kernels": 0,
+          "effective_edges": 0,
+          "effective_references": 3
+        },
+        "rss_before": 56418304,
+        "rss_after": 56426496,
+        "memory_semantics": "RSS sampled for this Python process before/after; not case peak, not modeled entries. Timings of nested subphases overlap."
+      },
+      "multitimeframe": {
+        "validation_seconds": 0.016073899999810237,
+        "planning_seconds": 0.00029540000014094403,
+        "context_seconds": 0.09373239999968064,
+        "rss_after_context": 54267904,
+        "evaluation_including_proofs_seconds": 0.006553300000177842,
+        "outcome": "available",
+        "value": "670.0000000000000000000000000000000",
+        "reasons": [],
+        "work": 7039,
+        "modeled_peak_entries": 6709,
+        "vector_cells": 100,
+        "requested_buffers": 2,
+        "source_proofs": 50,
+        "buffer_proofs": 1,
+        "temporal_proofs": 1,
+        "selection_proofs": 2,
+        "canonical_bytes": 3829,
+        "serialized_evidence_bytes": 24571,
+        "recursive_kernel_passes": [
+          [
+            "deecd75156335fd0cdae82965bd3aa6e6080bec2bf64c706fab04976039d6bfa",
+            "EMA",
+            1
+          ]
+        ],
+        "verification_seconds": 0.007536399999935384,
+        "metrics": {
+          "ast_calls": 52,
+          "ast_hash_calls": 3,
+          "source_proof_seconds": 0.001620400002138922,
+          "vector_kernel_seconds": 0.0005566999998336541,
+          "temporal_requests": 1,
+          "sequence_canonicalization_seconds": 0.00026879999904849683,
+          "sessions_examined": 1,
+          "buffer_proof_seconds": 2.4499999653926352e-05,
+          "interaction_proof_seconds": 0.00017859999934444204,
+          "selected_observations": 1,
+          "temporal_effective_queries": 1,
+          "temporal_key_hash_bytes": 3829,
+          "selection_unique_proofs": 2,
+          "selection_unique_queries": 1,
+          "selection_inclusive_seconds": 0.0006447000000662229
+        },
+        "admission_phases": [
+          {
+            "validation_seconds": 9.030000001075678e-05,
+            "expansion_seconds": 2.5499999992462108e-05,
+            "structural_references": 3,
+            "expanded_nodes": 2,
+            "edges": 1,
+            "declared_kernels": 1,
+            "joint_nodes": 5,
+            "canonical_seconds": 0.00028499999916675733,
+            "graph_seconds": 0.015620099999978265,
+            "hash_bytes": 2814,
+            "hash_calls": 11,
+            "root_history_context": null,
+            "root_minimum_history": null,
+            "root_maximum_history": null
+          }
+        ],
+        "complexity": {
+          "effective_nodes": 2,
+          "effective_kernels": 1,
+          "effective_edges": 1,
+          "effective_references": 3
+        },
+        "rss_before": 56426496,
+        "rss_after": 54288384,
+        "memory_semantics": "RSS sampled for this Python process before/after; not case peak, not modeled entries. Timings of nested subphases overlap."
+      },
+      "complex": {
+        "validation_seconds": 0.007293099999969854,
+        "planning_seconds": 0.00046530000008715433,
+        "context_seconds": 0.2463849000000664,
+        "rss_after_context": 54288384,
+        "evaluation_including_proofs_seconds": 0.11274419999972451,
+        "outcome": "available",
+        "value": "True",
+        "reasons": [],
+        "work": 22242,
+        "modeled_peak_entries": 15013,
+        "vector_cells": 1800,
+        "requested_buffers": 3,
+        "source_proofs": 600,
+        "buffer_proofs": 3,
+        "temporal_proofs": 2,
+        "selection_proofs": 4,
+        "canonical_bytes": 8308,
+        "serialized_evidence_bytes": 222630,
+        "recursive_kernel_passes": [
+          [
+            "b8b8cb90b456342389d71cecdc1279bcd6bfe1c1d0f7bc12feff66e4cc31e4ef",
+            "EMA",
+            1
+          ]
+        ],
+        "verification_seconds": 0.008291300000109914,
+        "metrics": {
+          "ast_calls": 610,
+          "ast_hash_calls": 10,
+          "source_proof_seconds": 0.019319100000757317,
+          "vector_kernel_seconds": 0.0016989000000648957,
+          "temporal_requests": 2,
+          "sequence_canonicalization_seconds": 0.0005621999998766114,
+          "sessions_examined": 3,
+          "interaction_proof_seconds": 0.0004126000008000119,
+          "temporal_effective_queries": 2,
+          "temporal_key_hash_bytes": 8308,
+          "selection_unique_proofs": 4,
+          "selection_unique_queries": 2,
+          "selection_inclusive_seconds": 0.0014605999999730557,
+          "buffer_proof_seconds": 6.739999980709399e-05,
+          "selected_observations": 2
+        },
+        "admission_phases": [
+          {
+            "validation_seconds": 0.00013549999994211248,
+            "expansion_seconds": 3.8299999687296804e-05,
+            "structural_references": 5,
+            "expanded_nodes": 3,
+            "edges": 1,
+            "declared_kernels": 1,
+            "joint_nodes": 13,
+            "canonical_seconds": 0.0004330999995545426,
+            "graph_seconds": 0.006509199999982229,
+            "hash_bytes": 5068,
+            "hash_calls": 18,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 3,
+            "root_maximum_history": 3
+          }
+        ],
+        "complexity": {
+          "effective_nodes": 3,
+          "effective_kernels": 1,
+          "effective_edges": 1,
+          "effective_references": 5
+        },
+        "rss_before": 54288384,
+        "rss_after": 54902784,
+        "memory_semantics": "RSS sampled for this Python process before/after; not case peak, not modeled entries. Timings of nested subphases overlap."
+      },
+      "multiple_buffers": {
+        "validation_seconds": 0.018969600000218634,
+        "planning_seconds": 0.0006014000000504893,
+        "context_seconds": 0.09308790000022782,
+        "rss_after_context": 54902784,
+        "evaluation_including_proofs_seconds": 0.057523200000105135,
+        "outcome": "available",
+        "value": "4",
+        "reasons": [],
+        "work": 121252,
+        "modeled_peak_entries": 21517,
+        "vector_cells": 4200,
+        "requested_buffers": 7,
+        "source_proofs": 600,
+        "buffer_proofs": 2,
+        "temporal_proofs": 0,
+        "selection_proofs": 0,
+        "canonical_bytes": 0,
+        "serialized_evidence_bytes": 212013,
+        "recursive_kernel_passes": [
+          [
+            "2c3c49926d757535ef93ec49b16febf4279c696cbbb2f89c6bcda7fa04b75d28",
+            "SMA",
+            1
+          ],
+          [
+            "0c72abb588b500ff8f478ff3efbc2e91859c92682458e46e9421c0c63ecec2f5",
+            "STDDEV",
+            1
+          ],
+          [
+            "8353f854a067e014c16acf620eefd1ca8bf577b1379a10a53dee14fa5ff86a8d",
+            "SF_BANDS",
+            1
+          ]
+        ],
+        "verification_seconds": 0.01931960000001709,
+        "metrics": {
+          "ast_calls": 603,
+          "ast_hash_calls": 4,
+          "source_proof_seconds": 0.01944749999893247,
+          "vector_kernel_seconds": 0.017868299999918236,
+          "buffer_proof_seconds": 4.019999960291898e-05
+        },
+        "admission_phases": [
+          {
+            "validation_seconds": 0.00011009999980160501,
+            "expansion_seconds": 4.929999977321131e-05,
+            "structural_references": 3,
+            "expanded_nodes": 5,
+            "edges": 8,
+            "declared_kernels": 3,
+            "joint_nodes": 9,
+            "canonical_seconds": 0.0007608999994772603,
+            "graph_seconds": 0.018470500000148604,
+            "hash_bytes": 9481,
+            "hash_calls": 43,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 7,
+            "root_maximum_history": 7
+          }
+        ],
+        "complexity": {
+          "effective_nodes": 5,
+          "effective_kernels": 3,
+          "effective_edges": 6,
+          "effective_references": 3
+        },
+        "rss_before": 54902784,
+        "rss_after": 55144448,
+        "memory_semantics": "RSS sampled for this Python process before/after; not case peak, not modeled entries. Timings of nested subphases overlap."
+      }
+    },
+    "2000": {
+      "simple": {
+        "validation_seconds": 0.007050799999888113,
+        "planning_seconds": 0.00026269999989381176,
+        "context_seconds": 0.3038466999996672,
+        "rss_after_context": 72761344,
+        "evaluation_including_proofs_seconds": 0.13832460000003266,
+        "outcome": "available",
+        "value": "2097",
+        "reasons": [],
+        "work": 62086,
+        "modeled_peak_entries": 48031,
+        "vector_cells": 4000,
+        "requested_buffers": 2,
+        "source_proofs": 2000,
+        "buffer_proofs": 1,
+        "temporal_proofs": 0,
+        "selection_proofs": 0,
+        "canonical_bytes": 0,
+        "serialized_evidence_bytes": 696073,
+        "recursive_kernel_passes": [
+          [
+            "2c3c49926d757535ef93ec49b16febf4279c696cbbb2f89c6bcda7fa04b75d28",
+            "SMA",
+            1
+          ]
+        ],
+        "verification_seconds": 0.006903800000145566,
+        "metrics": {
+          "ast_calls": 2001,
+          "ast_hash_calls": 2,
+          "source_proof_seconds": 0.07524729999113333,
+          "vector_kernel_seconds": 0.004191200000150275,
+          "buffer_proof_seconds": 2.5299999833805487e-05
+        },
+        "admission_phases": [
+          {
+            "validation_seconds": 0.00012770000012096716,
+            "expansion_seconds": 3.6500000078376615e-05,
+            "structural_references": 2,
+            "expanded_nodes": 2,
+            "edges": 1,
+            "declared_kernels": 1,
+            "joint_nodes": 4,
+            "canonical_seconds": 0.00024679999933141517,
+            "graph_seconds": 0.006594199999653938,
+            "hash_bytes": 2501,
+            "hash_calls": 10,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 7,
+            "root_maximum_history": 7
+          }
+        ],
+        "complexity": {
+          "effective_nodes": 2,
+          "effective_kernels": 1,
+          "effective_edges": 1,
+          "effective_references": 2
+        },
+        "rss_before": 72228864,
+        "rss_after": 72876032,
+        "memory_semantics": "RSS sampled for this Python process before/after; not case peak, not modeled entries. Timings of nested subphases overlap."
+      },
+      "compound": {
+        "validation_seconds": 0.012796999999864056,
+        "planning_seconds": 0.0005685000000994478,
+        "context_seconds": 0.2965315000001283,
+        "rss_after_context": 73080832,
+        "evaluation_including_proofs_seconds": 0.3827329999999165,
+        "outcome": "available",
+        "value": "2100",
+        "reasons": [],
+        "work": 80038,
+        "modeled_peak_entries": 52031,
+        "vector_cells": 8000,
+        "requested_buffers": 4,
+        "source_proofs": 2000,
+        "buffer_proofs": 3983,
+        "temporal_proofs": 0,
+        "selection_proofs": 0,
+        "canonical_bytes": 0,
+        "serialized_evidence_bytes": 3029258,
+        "recursive_kernel_passes": [
+          [
+            "d2bb08c0133d9273e370b7965b42529a9d473fc79a78b1cecacea0539804029c",
+            "EMA",
+            1
+          ],
+          [
+            "caea827220ad20999f28cd3d4d4f05a35e67fdbec02eedf2adaf4adb54d1f2b4",
+            "EMA",
+            1
+          ]
+        ],
+        "verification_seconds": 0.013002700000015466,
+        "metrics": {
+          "ast_calls": 12001,
+          "ast_hash_calls": 7,
+          "source_proof_seconds": 0.06374719998848377,
+          "vector_kernel_seconds": 0.010238599999865983,
+          "buffer_proof_seconds": 0.07083779998356476
+        },
+        "admission_phases": [
+          {
+            "validation_seconds": 9.270000009564683e-05,
+            "expansion_seconds": 4.11000000895001e-05,
+            "structural_references": 4,
+            "expanded_nodes": 4,
+            "edges": 4,
+            "declared_kernels": 2,
+            "joint_nodes": 11,
+            "canonical_seconds": 0.0006265999986680981,
+            "graph_seconds": 0.012344599999778438,
+            "hash_bytes": 6131,
+            "hash_calls": 21,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 13,
+            "root_maximum_history": 13
+          }
+        ],
+        "complexity": {
+          "effective_nodes": 4,
+          "effective_kernels": 2,
+          "effective_edges": 4,
+          "effective_references": 4
+        },
+        "rss_before": 72876032,
+        "rss_after": 73494528,
+        "memory_semantics": "RSS sampled for this Python process before/after; not case peak, not modeled entries. Timings of nested subphases overlap."
+      },
+      "ichimoku_multiple_buffers": {
+        "validation_seconds": 0.027976399999715795,
+        "planning_seconds": 0.0019161000000167405,
+        "context_seconds": 0.3097972000000482,
+        "rss_after_context": 63246336,
+        "outcome": "blocked_by_capacity",
+        "reason": "composition temporary memory estimate exceeded",
+        "work": 259773,
+        "partial": {
+          "planned_vector_cells": 28000,
+          "retained_vector_nodes": 4,
+          "source_proofs": 4000,
+          "buffer_proofs": 4000,
+          "memo_entries": 12000,
+          "completed_kernel_passes": 0,
+          "modeled_peak_attempted": 101966,
+          "context_components": {
+            "source_times": 10000,
+            "source_hashes": 10000,
+            "bar_cache": 2000,
+            "slot_plans": 2001,
+            "slot_ends": 2001,
+            "period_samples": 0
+          },
+          "ast_fingerprints": 6,
+          "capacity": {
+            "entries": 101966,
+            "scratch": 27958
+          },
+          "temporal_proofs": 0,
+          "temporal_canonical_bytes": 0
+        },
+        "partial_execution_seconds": 0.41687809999984893,
+        "metrics": {
+          "ast_calls": 23976,
+          "ast_hash_calls": 6,
+          "source_proof_seconds": 0.1514093999967372,
+          "extrema_window_seconds": 0.01663559999087738,
+          "buffer_proof_seconds": 0.070365500000662,
+          "extrema_inclusive_seconds": 0.14433960000496882,
+          "blocked_required_entries": 101966
+        },
+        "admission_phases": [
+          {
+            "validation_seconds": 0.00021229999993011006,
+            "expansion_seconds": 9.760000011738157e-05,
+            "structural_references": 15,
+            "expanded_nodes": 14,
+            "edges": 19,
+            "declared_kernels": 4,
+            "joint_nodes": 36,
+            "canonical_seconds": 0.0022183000000950415,
+            "graph_seconds": 0.02702980000003663,
+            "hash_bytes": 25542,
+            "hash_calls": 112,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 6,
+            "root_maximum_history": 6
+          }
+        ],
+        "complexity": {
+          "effective_nodes": 13,
+          "effective_kernels": 4,
+          "effective_edges": 16,
+          "effective_references": 13
+        },
+        "rss_before": 63119360,
+        "rss_after": 64548864,
+        "memory_semantics": "RSS sampled for this Python process before/after; not case peak, not modeled entries. Timings of nested subphases overlap."
+      },
+      "complex": {
+        "validation_seconds": 0.007558099999641854,
+        "planning_seconds": 0.00047519999998257845,
+        "context_seconds": 0.8024823999999171,
+        "rss_after_context": 74395648,
+        "evaluation_including_proofs_seconds": 0.36763070000006337,
+        "outcome": "available",
+        "value": "True",
+        "reasons": [],
+        "work": 72702,
+        "modeled_peak_entries": 50015,
+        "vector_cells": 6000,
+        "requested_buffers": 3,
+        "source_proofs": 2000,
+        "buffer_proofs": 3,
+        "temporal_proofs": 2,
+        "selection_proofs": 4,
+        "canonical_bytes": 8304,
+        "serialized_evidence_bytes": 708126,
+        "recursive_kernel_passes": [
+          [
+            "b8b8cb90b456342389d71cecdc1279bcd6bfe1c1d0f7bc12feff66e4cc31e4ef",
+            "EMA",
+            1
+          ]
+        ],
+        "verification_seconds": 0.00840939999989132,
+        "metrics": {
+          "ast_calls": 2010,
+          "ast_hash_calls": 10,
+          "source_proof_seconds": 0.0657357999962187,
+          "vector_kernel_seconds": 0.004710200000317855,
+          "temporal_requests": 2,
+          "sequence_canonicalization_seconds": 0.0005710000000362925,
+          "sessions_examined": 3,
+          "interaction_proof_seconds": 0.0004478999999264488,
+          "temporal_effective_queries": 2,
+          "temporal_key_hash_bytes": 8304,
+          "selection_unique_proofs": 4,
+          "selection_unique_queries": 2,
+          "selection_inclusive_seconds": 0.0016502999997101142,
+          "buffer_proof_seconds": 6.970000004002941e-05,
+          "selected_observations": 2
+        },
+        "admission_phases": [
+          {
+            "validation_seconds": 0.00016169999980775174,
+            "expansion_seconds": 4.649999982575537e-05,
+            "structural_references": 5,
+            "expanded_nodes": 3,
+            "edges": 1,
+            "declared_kernels": 1,
+            "joint_nodes": 13,
+            "canonical_seconds": 0.000436800000443327,
+            "graph_seconds": 0.006716299999879993,
+            "hash_bytes": 5068,
+            "hash_calls": 18,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 3,
+            "root_maximum_history": 3
+          }
+        ],
+        "complexity": {
+          "effective_nodes": 3,
+          "effective_kernels": 1,
+          "effective_edges": 1,
+          "effective_references": 5
+        },
+        "rss_before": 74059776,
+        "rss_after": 74309632,
+        "memory_semantics": "RSS sampled for this Python process before/after; not case peak, not modeled entries. Timings of nested subphases overlap."
+      }
+    }
+  },
+  "historical": {
+    "F3_A_5000": {
+      "outcome": "blocked_by_capacity",
+      "samples": [
+        {
+          "admission_seconds": 0.03169560000014826,
+          "admission_phases": [
+            {
+              "validation_seconds": 0.00020240000003468595,
+              "expansion_seconds": 7.159999995565158e-05,
+              "structural_references": 6,
+              "expanded_nodes": 7,
+              "edges": 5,
+              "declared_kernels": 5,
+              "joint_nodes": 24,
+              "canonical_seconds": 0.0008508999981131637,
+              "graph_seconds": 0.030864399999700254,
+              "hash_bytes": 8913,
+              "hash_calls": 38
+            }
+          ],
+          "planning_seconds": 0.0007640000003448222,
+          "effective_check_seconds": 0.00010819999988598283,
+          "complexity": {
+            "effective_nodes": 7,
+            "effective_kernels": 5,
+            "effective_edges": 5,
+            "effective_references": 6
+          },
+          "context_seconds": 0.7571358000000146,
+          "outcome": "blocked_by_capacity",
+          "exception": "EvaluationLimitError",
+          "reason": "composition temporary memory estimate exceeded",
+          "partial_work": 110054,
+          "partial_state": {
+            "executed_nodes": 2,
+            "completed_kernel_passes": [],
+            "requested_unique_buffers": 7,
+            "vector_cells_planned_before_abort": 35000,
+            "modeled_peak_attempted_entries": 135058,
+            "buffer_proofs": 0,
+            "source_proofs": 0
+          },
+          "partial_evaluation_seconds": 0.057220499999857566,
+          "partial_context_entries": 65002,
+          "execution_profile": {
+            "blocked_required_entries": 135058
+          }
+        }
+      ],
+      "completed_samples": 1,
+      "cache_ast_hashes": true
+    },
+    "F3_Ichimoku_5000": {
+      "outcome": "blocked_by_capacity",
+      "samples": [
+        {
+          "admission_seconds": 0.02704039999980523,
+          "admission_phases": [
+            {
+              "validation_seconds": 0.00014870000040900777,
+              "expansion_seconds": 9.820000013860408e-05,
+              "structural_references": 17,
+              "expanded_nodes": 15,
+              "edges": 20,
+              "declared_kernels": 4,
+              "joint_nodes": 45,
+              "canonical_seconds": 0.0024805999987620453,
+              "graph_seconds": 0.026283999999577645,
+              "hash_bytes": 26847,
+              "hash_calls": 119
+            }
+          ],
+          "planning_seconds": 0.0020445999998628395,
+          "effective_check_seconds": 0.0004915999998047482,
+          "complexity": {
+            "effective_nodes": 14,
+            "effective_kernels": 4,
+            "effective_edges": 19,
+            "effective_references": 13
+          },
+          "context_seconds": 0.7679574999997385,
+          "outcome": "blocked_by_capacity",
+          "exception": "EvaluationLimitError",
+          "reason": "composition temporary memory estimate exceeded",
+          "partial_work": 30054,
+          "partial_state": {
+            "executed_nodes": 0,
+            "completed_kernel_passes": [],
+            "requested_unique_buffers": 18,
+            "vector_cells_planned_before_abort": 90000,
+            "modeled_peak_attempted_entries": 150002,
+            "buffer_proofs": 0,
+            "source_proofs": 0
+          },
+          "partial_evaluation_seconds": 0.003169300000081421,
+          "partial_context_entries": 60002,
+          "execution_profile": {
+            "blocked_required_entries": 150002
+          }
+        }
+      ],
+      "completed_samples": 1,
+      "cache_ast_hashes": true
+    },
+    "A_canonical_2000": {
+      "outcome": "blocked_by_capacity",
+      "reason": "absolute canonicalization byte budget",
+      "seconds": 0.6549907999997231,
+      "partial_work": 95443,
+      "metrics": {
+        "ast_calls": 5634,
+        "ast_hash_calls": 3,
+        "source_proof_seconds": 0.06820119998656082,
+        "temporal_requests": 1212,
+        "temporal_effective_queries": 1211,
+        "temporal_entries": 35111,
+        "temporal_key_hash_bytes": 1047916,
+        "buffer_proof_seconds": 0.0229456999991271
+      },
+      "declared_queries": 1,
+      "requested_queries": 1212,
+      "effective_queries": 1211,
+      "shared_queries": 0,
+      "pending_queries": 1,
+      "complexity": {
+        "effective_nodes": 3,
+        "effective_kernels": 1,
+        "effective_edges": 2,
+        "effective_references": 3
+      },
+      "requested_buffers": 3,
+      "completed_kernel_passes": 0,
+      "planned_vector_cells": 6000,
+      "modeled_peak_entries": 74781,
+      "temporal_proofs": 1211
+    },
+    "F3_all_ten_frozen_reference": {
+      "A": {
+        "outcome": "blocked_by_capacity",
+        "reason": "composition temporary memory estimate exceeded",
+        "source": "docs/SF_O12_5F_3_COST.json; not rerun"
+      },
+      "B": {
+        "outcome": "blocked_by_capacity",
+        "reason": "composition temporary memory estimate exceeded",
+        "source": "docs/SF_O12_5F_3_COST.json; not rerun"
+      },
+      "C": {
+        "outcome": "blocked_by_capacity",
+        "reason": "composition temporary memory estimate exceeded",
+        "source": "docs/SF_O12_5F_3_COST.json; not rerun"
+      },
+      "D": {
+        "outcome": "blocked_by_capacity",
+        "reason": "composition temporary memory estimate exceeded",
+        "source": "docs/SF_O12_5F_3_COST.json; not rerun"
+      },
+      "E": {
+        "outcome": "blocked_by_capacity",
+        "reason": "composition vector-cell memory budget exceeded",
+        "source": "docs/SF_O12_5F_3_COST.json; not rerun"
+      },
+      "F": {
+        "outcome": "blocked_by_capacity",
+        "reason": "composition temporary memory estimate exceeded",
+        "source": "docs/SF_O12_5F_3_COST.json; not rerun"
+      },
+      "G": {
+        "outcome": "blocked_by_capacity",
+        "reason": "composition temporary memory estimate exceeded",
+        "source": "docs/SF_O12_5F_3_COST.json; not rerun"
+      },
+      "H": {
+        "outcome": "blocked_by_capacity",
+        "reason": "composition temporary memory estimate exceeded",
+        "source": "docs/SF_O12_5F_3_COST.json; not rerun"
+      },
+      "Ichimoku": {
+        "outcome": "blocked_by_capacity",
+        "reason": "composition temporary memory estimate exceeded",
+        "source": "docs/SF_O12_5F_3_COST.json; not rerun"
+      },
+      "Recurring": {
+        "outcome": "blocked_by_capacity",
+        "reason": "composition temporary memory estimate exceeded",
+        "source": "docs/SF_O12_5F_3_COST.json; not rerun"
+      }
+    }
+  },
+  "prototypes": {
+    "measured": {
+      "600": {
+        "sma": {
+          "measured": true,
+          "observations": 600,
+          "period": 20,
+          "seconds": 0.020630699999856006,
+          "python_traced_peak_bytes": 5000,
+          "last": "101.43",
+          "available_outputs": 581,
+          "retention_bound_entries": 24,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        },
+        "ema": {
+          "measured": true,
+          "observations": 600,
+          "period": 20,
+          "seconds": 0.015932700000121258,
+          "python_traced_peak_bytes": 3697,
+          "last": "101.4282119067965225707260620567733",
+          "available_outputs": 581,
+          "retention_bound_entries": 26,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        },
+        "extremes": {
+          "measured": true,
+          "observations": 600,
+          "period": 20,
+          "seconds": 0.002637999999933527,
+          "python_traced_peak_bytes": 3816,
+          "last": "(Decimal('102.8'), Decimal('100'))",
+          "available_outputs": 581,
+          "retention_bound_entries": 44,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        },
+        "boolean": {
+          "measured": true,
+          "observations": 600,
+          "period": 20,
+          "seconds": 0.0005578999998760992,
+          "python_traced_peak_bytes": 1648,
+          "last": "6",
+          "available_outputs": 581,
+          "retention_bound_entries": 24,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        }
+      },
+      "2000": {
+        "sma": {
+          "measured": true,
+          "observations": 2000,
+          "period": 20,
+          "seconds": 0.06812820000004649,
+          "python_traced_peak_bytes": 5000,
+          "last": "101.375",
+          "available_outputs": 1981,
+          "retention_bound_entries": 24,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        },
+        "ema": {
+          "measured": true,
+          "observations": 2000,
+          "period": 20,
+          "seconds": 0.05397960000027524,
+          "python_traced_peak_bytes": 3689,
+          "last": "101.3010938209427977953532135674488",
+          "available_outputs": 1981,
+          "retention_bound_entries": 26,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        },
+        "extremes": {
+          "measured": true,
+          "observations": 2000,
+          "period": 20,
+          "seconds": 0.010864600000331848,
+          "python_traced_peak_bytes": 4344,
+          "last": "(Decimal('102.7'), Decimal('100.1'))",
+          "available_outputs": 1981,
+          "retention_bound_entries": 44,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        },
+        "boolean": {
+          "measured": true,
+          "observations": 2000,
+          "period": 20,
+          "seconds": 0.0025814000000536907,
+          "python_traced_peak_bytes": 1648,
+          "last": "7",
+          "available_outputs": 1981,
+          "retention_bound_entries": 24,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        }
+      },
+      "5000": {
+        "sma": {
+          "measured": true,
+          "observations": 5000,
+          "period": 20,
+          "seconds": 0.17066909999994095,
+          "python_traced_peak_bytes": 5000,
+          "last": "101.34",
+          "available_outputs": 4981,
+          "retention_bound_entries": 24,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        },
+        "ema": {
+          "measured": true,
+          "observations": 5000,
+          "period": 20,
+          "seconds": 0.1363122999996449,
+          "python_traced_peak_bytes": 3681,
+          "last": "101.4659018908086916575325014467043",
+          "available_outputs": 4981,
+          "retention_bound_entries": 26,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        },
+        "extremes": {
+          "measured": true,
+          "observations": 5000,
+          "period": 20,
+          "seconds": 0.028002699999888137,
+          "python_traced_peak_bytes": 4344,
+          "last": "(Decimal('102.8'), Decimal('100'))",
+          "available_outputs": 4981,
+          "retention_bound_entries": 44,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        },
+        "boolean": {
+          "measured": true,
+          "observations": 5000,
+          "period": 20,
+          "seconds": 0.0070719000000281085,
+          "python_traced_peak_bytes": 1648,
+          "last": "7",
+          "available_outputs": 4981,
+          "retention_bound_entries": 24,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        }
+      },
+      "10000": {
+        "sma": {
+          "measured": true,
+          "observations": 10000,
+          "period": 20,
+          "seconds": 0.35509879999972327,
+          "python_traced_peak_bytes": 5000,
+          "last": "101.475",
+          "available_outputs": 9981,
+          "retention_bound_entries": 24,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        },
+        "ema": {
+          "measured": true,
+          "observations": 10000,
+          "period": 20,
+          "seconds": 0.2812269999999444,
+          "python_traced_peak_bytes": 3673,
+          "last": "101.3718512549073154598114527037931",
+          "available_outputs": 9981,
+          "retention_bound_entries": 26,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        },
+        "extremes": {
+          "measured": true,
+          "observations": 10000,
+          "period": 20,
+          "seconds": 0.05905110000003333,
+          "python_traced_peak_bytes": 4344,
+          "last": "(Decimal('102.8'), Decimal('100.2'))",
+          "available_outputs": 9981,
+          "retention_bound_entries": 44,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        },
+        "boolean": {
+          "measured": true,
+          "observations": 10000,
+          "period": 20,
+          "seconds": 0.014714299999923242,
+          "python_traced_peak_bytes": 1648,
+          "last": "7",
+          "available_outputs": 9981,
+          "retention_bound_entries": 24,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        }
+      },
+      "50000": {
+        "sma": {
+          "measured": true,
+          "observations": 50000,
+          "period": 20,
+          "seconds": 1.7732378999999128,
+          "python_traced_peak_bytes": 5000,
+          "last": "101.25",
+          "available_outputs": 49981,
+          "retention_bound_entries": 24,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        },
+        "ema": {
+          "measured": true,
+          "observations": 50000,
+          "period": 20,
+          "seconds": 1.3849725000000035,
+          "python_traced_peak_bytes": 3665,
+          "last": "101.3044330463283451311013847995303",
+          "available_outputs": 49981,
+          "retention_bound_entries": 26,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        },
+        "extremes": {
+          "measured": true,
+          "observations": 50000,
+          "period": 20,
+          "seconds": 0.2935375000001841,
+          "python_traced_peak_bytes": 4344,
+          "last": "(Decimal('102.5'), Decimal('100'))",
+          "available_outputs": 49981,
+          "retention_bound_entries": 44,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        },
+        "boolean": {
+          "measured": true,
+          "observations": 50000,
+          "period": 20,
+          "seconds": 0.07395390000010593,
+          "python_traced_peak_bytes": 1648,
+          "last": "7",
+          "available_outputs": 49981,
+          "retention_bound_entries": 24,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        }
+      },
+      "100000": {
+        "sma": {
+          "measured": true,
+          "observations": 100000,
+          "period": 20,
+          "seconds": 3.5338974999999664,
+          "python_traced_peak_bytes": 5000,
+          "last": "101.295",
+          "available_outputs": 99981,
+          "retention_bound_entries": 24,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        },
+        "ema": {
+          "measured": true,
+          "observations": 100000,
+          "period": 20,
+          "seconds": 2.745978699999796,
+          "python_traced_peak_bytes": 3657,
+          "last": "101.4208689745042254298891077712455",
+          "available_outputs": 99981,
+          "retention_bound_entries": 26,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        },
+        "extremes": {
+          "measured": true,
+          "observations": 100000,
+          "period": 20,
+          "seconds": 0.5705573000000186,
+          "python_traced_peak_bytes": 4344,
+          "last": "(Decimal('102.8'), Decimal('100'))",
+          "available_outputs": 99981,
+          "retention_bound_entries": 44,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        },
+        "boolean": {
+          "measured": true,
+          "observations": 100000,
+          "period": 20,
+          "seconds": 0.15117380000037883,
+          "python_traced_peak_bytes": 1648,
+          "last": "7",
+          "available_outputs": 99981,
+          "retention_bound_entries": 24,
+          "scope": "numeric prototype only; excludes canonical data/calendars/audit/proofs and production admission"
+        }
+      }
+    },
+    "precision": {
+      "SMA": {
+        "classification": "exact",
+        "mismatches": 0,
+        "tested_observations": 600
+      },
+      "EMA": {
+        "classification": "exact",
+        "mismatches": 0,
+        "tested_observations": 600
+      },
+      "SMA_cancellation": {
+        "classification": "divergent",
+        "input": [
+          "1E+25",
+          "1E-20",
+          "-1E+25",
+          "7"
+        ],
+        "approved": [
+          "None",
+          "None",
+          "0E-8",
+          "-3333333333333333333333331.00000000"
+        ],
+        "prototype": [
+          "None",
+          "None",
+          "3.333333333333333333333333333333333E-21",
+          "-3333333333333333333333331.000000000"
+        ],
+        "criterion": "exact equality of Decimal outputs; no tolerance"
+      },
+      "float_seed": {
+        "classification": "divergent",
+        "float_exact_decimal": "101.4299999999999926103555480949580669403076171875",
+        "approved": "101.43",
+        "absolute_error": "7.389644451905041933059692383E-15",
+        "criterion": "exact Decimal equality; no tolerance justified for substituting frozen formula"
+      }
+    },
+    "no_canonical_integration": true
+  },
+  "sharing": {
+    "1": {
+      "mode": "measured_structural_experiment",
+      "candidates": 1,
+      "declared_dependencies": 4,
+      "unique_dependencies": 4,
+      "potential_reuses": 0,
+      "sharing_ratio": 0.0,
+      "full_serialized_bytes": 1301,
+      "resolvable_shared_bundle_bytes": 1864,
+      "serialized_saving_ratio": -0.43274404304381253,
+      "identification_intern_verify_seconds": 0.00010320000001229346,
+      "hypothetical_vector_cells_unshared": 2400,
+      "hypothetical_vector_cells_shared": 2400,
+      "caveat": "Structural dependency and serialization experiment only. No batch evaluation, native execution, shared operational state, or evidence of1000-strategy capacity."
+    },
+    "10": {
+      "mode": "measured_structural_experiment",
+      "candidates": 10,
+      "declared_dependencies": 40,
+      "unique_dependencies": 11,
+      "potential_reuses": 29,
+      "sharing_ratio": 0.725,
+      "full_serialized_bytes": 13001,
+      "resolvable_shared_bundle_bytes": 7024,
+      "serialized_saving_ratio": 0.4597338666256442,
+      "identification_intern_verify_seconds": 0.0003873000000567117,
+      "hypothetical_vector_cells_unshared": 24000,
+      "hypothetical_vector_cells_shared": 6600,
+      "caveat": "Structural dependency and serialization experiment only. No batch evaluation, native execution, shared operational state, or evidence of1000-strategy capacity."
+    },
+    "32": {
+      "mode": "measured_structural_experiment",
+      "candidates": 32,
+      "declared_dependencies": 128,
+      "unique_dependencies": 11,
+      "potential_reuses": 117,
+      "sharing_ratio": 0.9140625,
+      "full_serialized_bytes": 41601,
+      "resolvable_shared_bundle_bytes": 12920,
+      "serialized_saving_ratio": 0.6894305425350352,
+      "identification_intern_verify_seconds": 0.0009742000002006534,
+      "hypothetical_vector_cells_unshared": 76800,
+      "hypothetical_vector_cells_shared": 6600,
+      "caveat": "Structural dependency and serialization experiment only. No batch evaluation, native execution, shared operational state, or evidence of1000-strategy capacity."
+    },
+    "100": {
+      "mode": "measured_structural_experiment",
+      "candidates": 100,
+      "declared_dependencies": 400,
+      "unique_dependencies": 11,
+      "potential_reuses": 389,
+      "sharing_ratio": 0.9725,
+      "full_serialized_bytes": 130001,
+      "resolvable_shared_bundle_bytes": 31144,
+      "serialized_saving_ratio": 0.7604326120568303,
+      "identification_intern_verify_seconds": 0.0028791999998247775,
+      "hypothetical_vector_cells_unshared": 240000,
+      "hypothetical_vector_cells_shared": 6600,
+      "caveat": "Structural dependency and serialization experiment only. No batch evaluation, native execution, shared operational state, or evidence of1000-strategy capacity."
+    },
+    "1000": {
+      "mode": "static_projection",
+      "candidates": 1000,
+      "declared_dependencies": 4000,
+      "unique_dependencies": 11,
+      "potential_reuses": 3989,
+      "sharing_ratio": 0.99725,
+      "full_serialized_bytes": 1300001,
+      "resolvable_shared_bundle_bytes": 272344,
+      "serialized_saving_ratio": 0.7905047765347872,
+      "identification_intern_verify_seconds": 0.031209900000249036,
+      "hypothetical_vector_cells_unshared": 2400000,
+      "hypothetical_vector_cells_shared": 6600,
+      "caveat": "Structural dependency and serialization experiment only. No batch evaluation, native execution, shared operational state, or evidence of1000-strategy capacity."
+    }
+  },
+  "static_scale": {
+    "600": {
+      "mode": "static_lower_bound",
+      "M5_observations": 600,
+      "M1_source_rows": 3000,
+      "source_times_and_hashes_entries": 6000,
+      "minimum_source_modeled_bytes": 3072000,
+      "exceeds100000_entry_budget_from_sources_alone": false,
+      "note": "Canonical M1 fixture: source arrays alone, excludes calendar plans, vectors, AST/proofs. No execution attempted for10000+; at10000 arrays consume all budget before other allocations."
+    },
+    "2000": {
+      "mode": "static_lower_bound",
+      "M5_observations": 2000,
+      "M1_source_rows": 10000,
+      "source_times_and_hashes_entries": 20000,
+      "minimum_source_modeled_bytes": 10240000,
+      "exceeds100000_entry_budget_from_sources_alone": false,
+      "note": "Canonical M1 fixture: source arrays alone, excludes calendar plans, vectors, AST/proofs. No execution attempted for10000+; at10000 arrays consume all budget before other allocations."
+    },
+    "5000": {
+      "mode": "static_lower_bound",
+      "M5_observations": 5000,
+      "M1_source_rows": 25000,
+      "source_times_and_hashes_entries": 50000,
+      "minimum_source_modeled_bytes": 25600000,
+      "exceeds100000_entry_budget_from_sources_alone": false,
+      "note": "Canonical M1 fixture: source arrays alone, excludes calendar plans, vectors, AST/proofs. No execution attempted for10000+; at10000 arrays consume all budget before other allocations."
+    },
+    "10000": {
+      "mode": "static_lower_bound",
+      "M5_observations": 10000,
+      "M1_source_rows": 50000,
+      "source_times_and_hashes_entries": 100000,
+      "minimum_source_modeled_bytes": 51200000,
+      "exceeds100000_entry_budget_from_sources_alone": false,
+      "note": "Canonical M1 fixture: source arrays alone, excludes calendar plans, vectors, AST/proofs. No execution attempted for10000+; at10000 arrays consume all budget before other allocations."
+    },
+    "50000": {
+      "mode": "static_lower_bound",
+      "M5_observations": 50000,
+      "M1_source_rows": 250000,
+      "source_times_and_hashes_entries": 500000,
+      "minimum_source_modeled_bytes": 256000000,
+      "exceeds100000_entry_budget_from_sources_alone": true,
+      "note": "Canonical M1 fixture: source arrays alone, excludes calendar plans, vectors, AST/proofs. No execution attempted for10000+; at10000 arrays consume all budget before other allocations."
+    },
+    "100000": {
+      "mode": "static_lower_bound",
+      "M5_observations": 100000,
+      "M1_source_rows": 500000,
+      "source_times_and_hashes_entries": 1000000,
+      "minimum_source_modeled_bytes": 512000000,
+      "exceeds100000_entry_budget_from_sources_alone": true,
+      "note": "Canonical M1 fixture: source arrays alone, excludes calendar plans, vectors, AST/proofs. No execution attempted for10000+; at10000 arrays consume all budget before other allocations."
+    }
+  },
+  "limits": {
+    "work": 2000000,
+    "entries": 100000,
+    "estimated_bytes_per_entry": 512,
+    "temporal_records": 4096,
+    "joint_expansion": 4096,
+    "temporal_canonical_bytes": 1048576,
+    "canonical_value_bytes": 131072
+  },
+  "measured_vs_projection": "Canonical600/2000 selected cases and historical two5000 + A2000 measured;10000+ canonical not attempted. Numeric prototypes measured independently up to100000;1000 candidates static projection only.",
+  "production_claim": false,
+  "runtime_modified": false,
+  "operational_memory_implemented": false,
+  "critical_repetition": {
+    "scenario": "Ichimoku2000",
+    "samples": 2,
+    "reason": "Second bounded probe resolves exact failed capacity decomposition; same outcome and required entries.",
+    "first_required_entries": 101966
+  },
+  "higher_event_identity_diagnostic": {
+    "measured": true,
+    "fixture": "selection_fixture48; 24 closes9 then24 closes11; open10, high=max(open,close)+1, low=min(open,close)-1",
+    "decisions": [
+      "2026-01-06T10:00:00Z",
+      "2026-01-06T10:05:00Z"
+    ],
+    "H1_cross_values": [
+      true,
+      true
+    ],
+    "cross_query_anchor_equal": true,
+    "interaction_event_identity_equal": true,
+    "cross_document": {
+      "version": "sf-expression-16",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-9",
+      "evaluation": "strict_selection_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "h1": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "H1",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "H1",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        }
+      },
+      "expression": {
+        "kind": "cross_above",
+        "formula": "closed-cross-previous-le-current-gt-1",
+        "instrument": "PETR4",
+        "timeframe": "H1",
+        "sampling": "closed_expected",
+        "args": [
+          {
+            "kind": "series_ref",
+            "node": "h1",
+            "buffer": "value",
+            "shift": 1
+          },
+          {
+            "kind": "constant",
+            "type": "price",
+            "instrument": "PETR4",
+            "value": 10
+          }
+        ]
+      }
+    },
+    "interaction_document": {
+      "version": "sf-expression-16",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-9",
+      "evaluation": "strict_selection_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {},
+      "expression": {
+        "kind": "touch",
+        "formula": "prior-open-closed-range-intersection-1",
+        "instrument": "PETR4",
+        "timeframe": "H1",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "args": [
+          {
+            "kind": "constant",
+            "type": "price",
+            "instrument": "PETR4",
+            "value": 10
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          }
+        ],
+        "reference": "fixed",
+        "direction": "any",
+        "direction_basis": "open"
+      }
+    },
+    "cross_observations": [
+      {
+        "query": "911493289e2435688d7f9d74617d5cdf39984a6a5563a4e4f1c4fd5635807794",
+        "anchor": "2026-01-06T10:00:00+00:00",
+        "decision": "2026-01-06T10:00:00+00:00"
+      },
+      {
+        "query": "911493289e2435688d7f9d74617d5cdf39984a6a5563a4e4f1c4fd5635807794",
+        "anchor": "2026-01-06T10:00:00+00:00",
+        "decision": "2026-01-06T10:05:00+00:00"
+      }
+    ],
+    "interaction_event_identities": [
+      "d05c9b8985c4bbe234b328635bb9337082ef9f323544ff0544c4083d9a45cd38",
+      "d05c9b8985c4bbe234b328635bb9337082ef9f323544ff0544c4083d9a45cd38"
+    ],
+    "interpretation": "Frozen A/D queries can repeat a known boolean across lower-timeframe decisions: one native identity, not two events. Future operational consumer deduplicates query+anchor or D event_identity; E time_gate emits only at native close. No operational counter implemented."
+  }
+}

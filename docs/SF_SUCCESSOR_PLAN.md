@@ -906,3 +906,50 @@ Sem refatoração geral, truncamento ou ampliação de cotas. F não iniciada ne
 Critérios, exemplos, inventário e evidências: [SF_O12_6E_SELECTIONS.md](SF_O12_6E_SELECTIONS.md).
 E encerra para avaliação humana, sem MT5/Rico, execução nativa, subagentes, merge,
 MQL5 novo, CAS/templates ou alteração de GeraSet/Uni.mql5.
+
+
+## SF-O12.6F — Integração e diagnóstico de escala (04/12/2026)
+
+SF-O12.6E aprovada tecnicamente offline; base `3f662dc`. Autorização integral em
+[SF_O12_6F_AUTHORIZATION.md](SF_O12_6F_AUTHORIZATION.md). Catálogo 53 públicos/30
+privados, contratos A–E, fórmulas, identidades, calendários, CAS e templates preservados.
+Inventário gerado dos registros e catálogos executáveis, com tipos/dependências dos
+grafos compilados; nenhuma ferramenta ou kernel técnico novo.
+
+Os 28 casos integrados foram executados pela fachada v8, com oráculos explícitos,
+integridade e replay. Incluem unidades e referências matemáticas, volume/OBV, médias,
+sequências, confirmação estrutural H1 e interação M5, horários, períodos e Ichimoku.
+False não é Missing; causalidade é verificada antes/depois da disponibilidade e com
+futuro válido. A matriz formal Setup019 continua no prefixo original; este registro
+somente consolida sua cobertura. O12.7/O12.8/O12.9, homologação nativa e esclarecimento
+de fórmulas proprietárias continuam pendentes; nenhum setup completo ou EA exclusivo.
+
+Reproduções seletivas: F.3 A/Ichimoku bloqueados em 5.000; A bloqueado em 1 MiB após
+1.211 provas; Ichimoku E em 2.000 tenta 101.966 entradas, incluindo reserva temporária
+27.958, sem nenhum pass de kernel concluído. Os demais dez diagnósticos históricos
+não foram repetidos indiscriminadamente. Custos separam memória modelada, RSS amostrado,
+provas, vetores, contexto, kernels e tempos inclusivos. Nenhuma cota foi ampliada.
+
+Protótipos numéricos isolados em tests: SMA/EMA, extremos móveis, contagens e registros
+compartilhados. Vetores comuns coincidem; contraexemplo SMA por cancelamento e diferença
+float demonstram que velocidade não comprova equivalência. Checkpoints exigem prefixo
+resolvível; nenhum protótipo foi integrado ao runtime. Medições numéricas até 100.000
+excluem dados/calendário/provas canônicos. Em 10.000+ canônicos, limites inferiores de
+fontes já impedem a execução; diagnóstico estático separado de medição efetiva.
+
+Experimentos estruturais com 1/10/32/100 candidatos mostram potencial de compartilhamento;
+1.000 é somente projeção estática, sem lote executado ou alegação de capacidade real.
+Sem cache global nem compartilhamento de estado operacional.
+
+**Recomendação de continuidade: opção 2 — subetapa específica de escalabilidade antes
+da O12.7**, com autorização humana separada e marcos de demanda/retenção, provas
+resolvíveis, precisão, checkpoint e rollback. Alternativas e consequências em
+[SF_O12_6F_ARCHITECTURE_OPTIONS.md](SF_O12_6F_ARCHITECTURE_OPTIONS.md).
+Preparação operacional e viabilidade MQL5 são documentais; não se implementaram
+memória de negociação, ordens, risco, geração/compilação MQL5 ou refatoração geral.
+
+Única correção localizada: o teste da fronteira E verifica a ausência do relatório F
+no commit aprovado da E, preservando ID e critério histórico. Nenhum runtime alterado.
+Regressão e critérios A–AR: [SF_O12_6F_INTEGRATION.md](SF_O12_6F_INTEGRATION.md).
+F encerra para avaliação humana. O12.7 e qualquer refatoração/subetapa recomendada
+permanecem não iniciadas. Zero subagentes, MT5/Rico, execução nativa, merge ou migração.

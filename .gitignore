@@ -407,3 +407,18 @@ logs/
 !/docs/SF_O12_6E_COST.json
 !/docs/SF_O12_6E_EXAMPLES.json
 !/docs/SF_O12_6E_VALIDATION.json
+
+# SF-O12.6F integrated validation and isolated architecture diagnostics
+!/docs/SF_O12_6F_AUTHORIZATION.md
+!/docs/SF_O12_6F_INTEGRATION.md
+!/docs/SF_O12_6F_VALIDATION.json
+!/docs/SF_O12_6F_SCALE_DIAGNOSTIC.md
+!/docs/SF_O12_6F_COST.json
+!/docs/SF_O12_6F_ARCHITECTURE_OPTIONS.md
+!/docs/SF_O12_6F_INVENTORY.json
+!/docs/SF_O12_6F_CASES.json
+!/tests/factory_integration_fixtures.py
+!/tests/offline_scale_prototypes.py
+!/tests/test_factory_integration.py
+!/tests/measure_factory_integration.py
+!/tests/validate_factory_integration.py
