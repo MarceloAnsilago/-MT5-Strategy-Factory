@@ -365,3 +365,13 @@ logs/
 !/docs/SF_O12_6A_EXAMPLES.json
 !/docs/SF_O12_6A_COST.json
 !/docs/SF_O12_6A_VALIDATION.json
+
+# SF-O12.6B boolean sequences and offline evidence
+!/tests/sequence_fixtures.py
+!/tests/test_sequences.py
+!/tests/measure_sequences.py
+!/tests/validate_sequences.py
+!/docs/SF_O12_6B_SEQUENCES.md
+!/docs/SF_O12_6B_EXAMPLES.json
+!/docs/SF_O12_6B_COST.json
+!/docs/SF_O12_6B_VALIDATION.json

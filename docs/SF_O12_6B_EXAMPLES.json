@@ -1,0 +1,2648 @@
+{
+  "version": "sf-o12-6b-examples-1",
+  "synthetic_only": true,
+  "indicator_counts": {
+    "public": 53,
+    "private": 30
+  },
+  "sequence_catalogue": {
+    "version": "sf-sequence-1",
+    "temporal_base": "sf-temporal-1",
+    "operators": {
+      "consecutive_true": {
+        "formula": "strict-all-observations-1",
+        "availability": "strict_full_window",
+        "parameter": "observations 1..64",
+        "alias_of": "all_true"
+      },
+      "count_true": {
+        "formula": "strict-true-observation-count-1",
+        "availability": "strict_full_window",
+        "parameter": "observations 1..64",
+        "alias_of": null
+      },
+      "bars_since": {
+        "formula": "strict-inclusive-most-recent-1",
+        "availability": "strict_full_window",
+        "parameter": "inclusive offset 1..255",
+        "alias_of": null
+      },
+      "all_true": {
+        "formula": "strict-all-observations-1",
+        "availability": "strict_full_window",
+        "parameter": "observations 1..64",
+        "alias_of": null
+      },
+      "any_true": {
+        "formula": "strict-any-observation-1",
+        "availability": "strict_full_window",
+        "parameter": "observations 1..64",
+        "alias_of": null
+      }
+    },
+    "limits": {
+      "sequences": 12,
+      "total_temporal": 16,
+      "combined_depth": 3,
+      "window": 64,
+      "max_lookback": 255,
+      "unique_records": 4096,
+      "expansion": 4096
+    }
+  },
+  "decision": "2026-01-13T11:00:00+00:00",
+  "documents": {
+    "adx_persistence": {
+      "version": "sf-expression-13",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-6",
+      "evaluation": "strict_sequence_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "source": {
+          "kind": "ohlc_source",
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "value": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "ADX",
+          "formula": "adx-ohlc-1",
+          "parameters": {
+            "period": 7
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "ohlc"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "consecutive_true",
+        "formula": "strict-all-observations-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "gt",
+          "args": [
+            {
+              "kind": "series_ref",
+              "node": "value",
+              "buffer": "main",
+              "shift": 1
+            },
+            {
+              "kind": "constant",
+              "type": "scalar",
+              "instrument": null,
+              "value": 25
+            }
+          ]
+        },
+        "period": 5
+      }
+    },
+    "rsi_count": {
+      "version": "sf-expression-13",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-6",
+      "evaluation": "strict_sequence_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "source": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "value": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "RSI",
+          "formula": "rsi-price-close-1",
+          "parameters": {
+            "period": 7
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "value"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "ge",
+        "args": [
+          {
+            "kind": "count_true",
+            "formula": "strict-true-observation-count-1",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "sampling": "closed_expected",
+            "availability": "strict_full_window",
+            "arg": {
+              "kind": "lt",
+              "args": [
+                {
+                  "kind": "series_ref",
+                  "node": "value",
+                  "buffer": "main",
+                  "shift": 1
+                },
+                {
+                  "kind": "constant",
+                  "type": "scalar",
+                  "instrument": null,
+                  "value": 30
+                }
+              ]
+            },
+            "period": 10
+          },
+          {
+            "kind": "constant",
+            "type": "integer",
+            "instrument": null,
+            "value": 3
+          }
+        ]
+      }
+    },
+    "supertrend_recent": {
+      "version": "sf-expression-13",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-6",
+      "evaluation": "strict_sequence_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "source": {
+          "kind": "ohlc_source",
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "value": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "SUPERTREND",
+          "formula": "factory-supertrend-legacy-atr-down-seed-1",
+          "parameters": {
+            "period": 14,
+            "multiplier": "3"
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "ohlc"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "bars_since",
+        "formula": "strict-inclusive-most-recent-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "cross_below",
+          "formula": "closed-cross-previous-ge-current-lt-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "args": [
+            {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "close",
+              "shift": 1,
+              "mode": "closed"
+            },
+            {
+              "kind": "series_ref",
+              "node": "value",
+              "buffer": "main",
+              "shift": 1
+            }
+          ]
+        },
+        "max_lookback": 20
+      }
+    },
+    "obv_rising": {
+      "version": "sf-expression-13",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-6",
+      "evaluation": "strict_sequence_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "volume": {
+          "kind": "volume_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "source": {
+            "aggregation": "sum",
+            "availability": "synthetic_nominal_close_states",
+            "coverage_from": "2026-01-05T09:00:00+00:00",
+            "coverage_until": "2026-01-13T11:00:00+00:00",
+            "dataset_id": "library-capacity-600",
+            "id": "real",
+            "instrument": "PETR4",
+            "nature": "traded_quantity",
+            "origin": "tests/fixtures/research/volume_v1.json",
+            "provider": "synthetic-volume-fixture",
+            "revision": "r1",
+            "support": "supported",
+            "timeframe": "M1",
+            "unit": "shares",
+            "version": "sf-volume-source-1"
+          }
+        },
+        "source": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "value": {
+          "kind": "indicator",
+          "indicator": "OBV",
+          "formula": "obv-origin-delta-sign-1",
+          "parameters": {
+            "origin": "2026-01-05T09:05:00+00:00",
+            "volume_policy": "real_quantity"
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "value"
+            },
+            {
+              "node": "volume",
+              "buffer": "value"
+            }
+          ],
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        }
+      },
+      "expression": {
+        "kind": "consecutive_true",
+        "formula": "strict-all-observations-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "rising",
+          "formula": "closed-strict-rising-transitions-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "arg": {
+            "kind": "series_ref",
+            "node": "value",
+            "buffer": "main",
+            "shift": 1
+          },
+          "period": 2
+        },
+        "period": 3
+      }
+    },
+    "percent_b_persistence": {
+      "version": "sf-expression-13",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-6",
+      "evaluation": "strict_sequence_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "source": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "value": {
+          "kind": "indicator",
+          "indicator": "BOLLINGER_PERCENT_B",
+          "formula": "bollinger-position-100-1",
+          "parameters": {
+            "period": 7,
+            "multiplier": "1",
+            "mean_method": "SMA",
+            "dispersion": "population"
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "value"
+            }
+          ],
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        }
+      },
+      "expression": {
+        "kind": "consecutive_true",
+        "formula": "strict-all-observations-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "lt",
+          "args": [
+            {
+              "kind": "series_ref",
+              "node": "value",
+              "buffer": "main",
+              "shift": 1
+            },
+            {
+              "kind": "constant",
+              "type": "scalar",
+              "instrument": null,
+              "value": 20
+            }
+          ]
+        },
+        "period": 3
+      }
+    },
+    "compound_persistence": {
+      "version": "sf-expression-13",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-6",
+      "evaluation": "strict_sequence_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "source": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "ema20": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "EMA",
+          "formula": "ema-numeric-1",
+          "parameters": {
+            "period": 20
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "value"
+            }
+          ]
+        },
+        "ema50": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "EMA",
+          "formula": "ema-numeric-1",
+          "parameters": {
+            "period": 50
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "value"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "all_true",
+        "formula": "strict-all-observations-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "and",
+          "args": [
+            {
+              "kind": "gt",
+              "args": [
+                {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                },
+                {
+                  "kind": "series_ref",
+                  "node": "ema20",
+                  "buffer": "main",
+                  "shift": 1
+                }
+              ]
+            },
+            {
+              "kind": "gt",
+              "args": [
+                {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "close",
+                  "shift": 1,
+                  "mode": "closed"
+                },
+                {
+                  "kind": "series_ref",
+                  "node": "ema50",
+                  "buffer": "main",
+                  "shift": 1
+                }
+              ]
+            }
+          ]
+        },
+        "period": 4
+      }
+    },
+    "ema_recent_cross": {
+      "version": "sf-expression-13",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-6",
+      "evaluation": "strict_sequence_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "source": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "ema9": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "EMA",
+          "formula": "ema-numeric-1",
+          "parameters": {
+            "period": 9
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "value"
+            }
+          ]
+        },
+        "ema21": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "EMA",
+          "formula": "ema-numeric-1",
+          "parameters": {
+            "period": 21
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "value"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "any_true",
+        "formula": "strict-any-observation-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "cross_above",
+          "formula": "closed-cross-previous-le-current-gt-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "args": [
+            {
+              "kind": "series_ref",
+              "node": "ema9",
+              "buffer": "main",
+              "shift": 1
+            },
+            {
+              "kind": "series_ref",
+              "node": "ema21",
+              "buffer": "main",
+              "shift": 1
+            }
+          ]
+        },
+        "period": 5
+      }
+    },
+    "consecutive_true": {
+      "version": "sf-expression-13",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-6",
+      "evaluation": "strict_sequence_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "leaf_M5_close": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        }
+      },
+      "expression": {
+        "kind": "consecutive_true",
+        "formula": "strict-all-observations-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "gt",
+          "args": [
+            {
+              "kind": "series_ref",
+              "node": "leaf_M5_close",
+              "buffer": "value",
+              "shift": 1
+            },
+            {
+              "kind": "constant",
+              "type": "price",
+              "instrument": "PETR4",
+              "value": 15
+            }
+          ]
+        },
+        "period": 20
+      }
+    },
+    "count_true": {
+      "version": "sf-expression-13",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-6",
+      "evaluation": "strict_sequence_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "leaf_M5_close": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        }
+      },
+      "expression": {
+        "kind": "count_true",
+        "formula": "strict-true-observation-count-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "gt",
+          "args": [
+            {
+              "kind": "series_ref",
+              "node": "leaf_M5_close",
+              "buffer": "value",
+              "shift": 1
+            },
+            {
+              "kind": "constant",
+              "type": "price",
+              "instrument": "PETR4",
+              "value": 15
+            }
+          ]
+        },
+        "period": 20
+      }
+    },
+    "bars_since": {
+      "version": "sf-expression-13",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-6",
+      "evaluation": "strict_sequence_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "leaf_M5_close": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        }
+      },
+      "expression": {
+        "kind": "bars_since",
+        "formula": "strict-inclusive-most-recent-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "gt",
+          "args": [
+            {
+              "kind": "series_ref",
+              "node": "leaf_M5_close",
+              "buffer": "value",
+              "shift": 1
+            },
+            {
+              "kind": "constant",
+              "type": "price",
+              "instrument": "PETR4",
+              "value": 15
+            }
+          ]
+        },
+        "max_lookback": 20
+      }
+    },
+    "all_any_shared": {
+      "version": "sf-expression-13",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-6",
+      "evaluation": "strict_sequence_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "leaf_M5_close": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        }
+      },
+      "expression": {
+        "kind": "and",
+        "args": [
+          {
+            "kind": "all_true",
+            "formula": "strict-all-observations-1",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "sampling": "closed_expected",
+            "availability": "strict_full_window",
+            "arg": {
+              "kind": "gt",
+              "args": [
+                {
+                  "kind": "series_ref",
+                  "node": "leaf_M5_close",
+                  "buffer": "value",
+                  "shift": 1
+                },
+                {
+                  "kind": "constant",
+                  "type": "price",
+                  "instrument": "PETR4",
+                  "value": 15
+                }
+              ]
+            },
+            "period": 20
+          },
+          {
+            "kind": "any_true",
+            "formula": "strict-any-observation-1",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "sampling": "closed_expected",
+            "availability": "strict_full_window",
+            "arg": {
+              "kind": "gt",
+              "args": [
+                {
+                  "kind": "series_ref",
+                  "node": "leaf_M5_close",
+                  "buffer": "value",
+                  "shift": 1
+                },
+                {
+                  "kind": "constant",
+                  "type": "price",
+                  "instrument": "PETR4",
+                  "value": 15
+                }
+              ]
+            },
+            "period": 20
+          }
+        ]
+      }
+    },
+    "multiple_windows": {
+      "version": "sf-expression-13",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-6",
+      "evaluation": "strict_sequence_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "leaf_M5_close": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        }
+      },
+      "expression": {
+        "kind": "and",
+        "args": [
+          {
+            "kind": "ge",
+            "args": [
+              {
+                "kind": "count_true",
+                "formula": "strict-true-observation-count-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "sampling": "closed_expected",
+                "availability": "strict_full_window",
+                "arg": {
+                  "kind": "gt",
+                  "args": [
+                    {
+                      "kind": "series_ref",
+                      "node": "leaf_M5_close",
+                      "buffer": "value",
+                      "shift": 1
+                    },
+                    {
+                      "kind": "constant",
+                      "type": "price",
+                      "instrument": "PETR4",
+                      "value": 15
+                    }
+                  ]
+                },
+                "period": 5
+              },
+              {
+                "kind": "constant",
+                "type": "integer",
+                "instrument": null,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "kind": "ge",
+            "args": [
+              {
+                "kind": "count_true",
+                "formula": "strict-true-observation-count-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "sampling": "closed_expected",
+                "availability": "strict_full_window",
+                "arg": {
+                  "kind": "gt",
+                  "args": [
+                    {
+                      "kind": "series_ref",
+                      "node": "leaf_M5_close",
+                      "buffer": "value",
+                      "shift": 1
+                    },
+                    {
+                      "kind": "constant",
+                      "type": "price",
+                      "instrument": "PETR4",
+                      "value": 15
+                    }
+                  ]
+                },
+                "period": 20
+              },
+              {
+                "kind": "constant",
+                "type": "integer",
+                "instrument": null,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "kind": "ge",
+            "args": [
+              {
+                "kind": "count_true",
+                "formula": "strict-true-observation-count-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "sampling": "closed_expected",
+                "availability": "strict_full_window",
+                "arg": {
+                  "kind": "gt",
+                  "args": [
+                    {
+                      "kind": "series_ref",
+                      "node": "leaf_M5_close",
+                      "buffer": "value",
+                      "shift": 1
+                    },
+                    {
+                      "kind": "constant",
+                      "type": "price",
+                      "instrument": "PETR4",
+                      "value": 15
+                    }
+                  ]
+                },
+                "period": 64
+              },
+              {
+                "kind": "constant",
+                "type": "integer",
+                "instrument": null,
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "nested_incremental": {
+      "version": "sf-expression-13",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-6",
+      "evaluation": "strict_sequence_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "leaf_M5_close": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        }
+      },
+      "expression": {
+        "kind": "count_true",
+        "formula": "strict-true-observation-count-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "ge",
+          "args": [
+            {
+              "kind": "count_true",
+              "formula": "strict-true-observation-count-1",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "sampling": "closed_expected",
+              "availability": "strict_full_window",
+              "arg": {
+                "kind": "gt",
+                "args": [
+                  {
+                    "kind": "series_ref",
+                    "node": "leaf_M5_close",
+                    "buffer": "value",
+                    "shift": 1
+                  },
+                  {
+                    "kind": "constant",
+                    "type": "price",
+                    "instrument": "PETR4",
+                    "value": 15
+                  }
+                ]
+              },
+              "period": 5
+            },
+            {
+              "kind": "constant",
+              "type": "integer",
+              "instrument": null,
+              "value": 3
+            }
+          ]
+        },
+        "period": 40
+      }
+    },
+    "mtf_sequence": {
+      "version": "sf-expression-13",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-6",
+      "evaluation": "strict_sequence_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "h1": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "H1",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "H1",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "ema": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "H1",
+          "indicator": "EMA",
+          "formula": "ema-numeric-1",
+          "parameters": {
+            "period": 20
+          },
+          "inputs": [
+            {
+              "node": "h1",
+              "buffer": "value"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "consecutive_true",
+        "formula": "strict-all-observations-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "gt",
+          "args": [
+            {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "close",
+              "shift": 1,
+              "mode": "closed"
+            },
+            {
+              "kind": "series_ref",
+              "node": "ema",
+              "buffer": "main",
+              "shift": 1
+            }
+          ]
+        },
+        "period": 5
+      }
+    },
+    "multi_provenance": {
+      "version": "sf-expression-13",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-6",
+      "evaluation": "strict_sequence_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "volume": {
+          "kind": "volume_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "source": {
+            "aggregation": "sum",
+            "availability": "synthetic_nominal_close_states",
+            "coverage_from": "2026-01-05T09:00:00+00:00",
+            "coverage_until": "2026-01-13T11:00:00+00:00",
+            "dataset_id": "library-capacity-600",
+            "id": "real",
+            "instrument": "PETR4",
+            "nature": "traded_quantity",
+            "origin": "tests/fixtures/research/volume_v1.json",
+            "provider": "synthetic-volume-fixture",
+            "revision": "r1",
+            "support": "supported",
+            "timeframe": "M1",
+            "unit": "shares",
+            "version": "sf-volume-source-1"
+          }
+        },
+        "ticks": {
+          "kind": "volume_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "source": {
+            "aggregation": "sum",
+            "availability": "synthetic_nominal_close_states",
+            "coverage_from": "2026-01-05T09:00:00+00:00",
+            "coverage_until": "2026-01-13T11:00:00+00:00",
+            "dataset_id": "sequence_capacity_ticks",
+            "id": "ticks",
+            "instrument": "PETR4",
+            "nature": "tick_count",
+            "origin": "tests/fixtures/research/volume_v1.json",
+            "provider": "synthetic-volume-fixture",
+            "revision": "r1",
+            "support": "supported",
+            "timeframe": "M1",
+            "unit": "ticks",
+            "version": "sf-volume-source-1"
+          }
+        },
+        "mean": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "SMA",
+          "formula": "sma-numeric-1",
+          "parameters": {
+            "period": 9
+          },
+          "inputs": [
+            {
+              "node": "volume",
+              "buffer": "value"
+            }
+          ]
+        },
+        "rvol": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "RVOL",
+          "formula": "window-relative-volume-1",
+          "parameters": {
+            "period": 7,
+            "method": "SMA",
+            "reference": "including",
+            "volume_policy": "tick_proxy"
+          },
+          "inputs": [
+            {
+              "node": "ticks",
+              "buffer": "value"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "count_true",
+        "formula": "strict-true-observation-count-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "and",
+          "args": [
+            {
+              "kind": "gt",
+              "args": [
+                {
+                  "kind": "series_ref",
+                  "node": "volume",
+                  "buffer": "value",
+                  "shift": 1
+                },
+                {
+                  "kind": "series_ref",
+                  "node": "mean",
+                  "buffer": "main",
+                  "shift": 1
+                }
+              ]
+            },
+            {
+              "kind": "ge",
+              "args": [
+                {
+                  "kind": "series_ref",
+                  "node": "rvol",
+                  "buffer": "main",
+                  "shift": 1
+                },
+                {
+                  "kind": "constant",
+                  "type": "scalar",
+                  "instrument": null,
+                  "value": 0
+                }
+              ]
+            }
+          ]
+        },
+        "period": 20
+      }
+    },
+    "nested_overlap_stress": {
+      "version": "sf-expression-13",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-6",
+      "evaluation": "strict_sequence_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "leaf_M5_close": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        }
+      },
+      "expression": {
+        "kind": "count_true",
+        "formula": "strict-true-observation-count-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "all_true",
+          "formula": "strict-all-observations-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "arg": {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "leaf_M5_close",
+                "buffer": "value",
+                "shift": 1
+              },
+              {
+                "kind": "constant",
+                "type": "price",
+                "instrument": "PETR4",
+                "value": 15
+              }
+            ]
+          },
+          "period": 20
+        },
+        "period": 40
+      }
+    },
+    "parameterized_count": {
+      "version": "sf-expression-13",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-6",
+      "evaluation": "strict_sequence_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {
+        "window": {
+          "type": "integer",
+          "instrument": null,
+          "mode": "variable",
+          "value": 10,
+          "domain": [
+            5,
+            10,
+            20
+          ]
+        },
+        "threshold": {
+          "type": "integer",
+          "instrument": null,
+          "mode": "variable",
+          "value": 3,
+          "domain": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "constraints": [
+        {
+          "left": "threshold",
+          "op": "lt",
+          "right": "window"
+        }
+      ],
+      "nodes": {
+        "leaf_M5_close": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        }
+      },
+      "expression": {
+        "kind": "ge",
+        "args": [
+          {
+            "kind": "count_true",
+            "formula": "strict-true-observation-count-1",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "sampling": "closed_expected",
+            "availability": "strict_full_window",
+            "arg": {
+              "kind": "gt",
+              "args": [
+                {
+                  "kind": "series_ref",
+                  "node": "leaf_M5_close",
+                  "buffer": "value",
+                  "shift": 1
+                },
+                {
+                  "kind": "constant",
+                  "type": "price",
+                  "instrument": "PETR4",
+                  "value": 15
+                }
+              ]
+            },
+            "period": {
+              "parameter": "window"
+            }
+          },
+          {
+            "kind": "parameter",
+            "name": "threshold"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": {
+    "adx_persistence": {
+      "version": "sf-sequence-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "consecutive_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 5
+            }
+          ],
+          "source_buffers": [
+            {
+              "node": "source",
+              "buffer": "ohlc",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            },
+            {
+              "node": "value",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 14,
+              "maximum_domain_minimum": 14
+            },
+            {
+              "node": "value",
+              "buffer": "plus_di",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 14,
+              "maximum_domain_minimum": 14
+            },
+            {
+              "node": "value",
+              "buffer": "minus_di",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 14,
+              "maximum_domain_minimum": 14
+            }
+          ]
+        }
+      ]
+    },
+    "rsi_count": {
+      "version": "sf-sequence-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "count_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 10
+            }
+          ],
+          "source_buffers": [
+            {
+              "node": "source",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            },
+            {
+              "node": "value",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 8,
+              "maximum_domain_minimum": 8
+            }
+          ]
+        }
+      ]
+    },
+    "supertrend_recent": {
+      "version": "sf-sequence-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "bars_since",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 21
+            },
+            {
+              "kind": "cross_below",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 2
+            }
+          ],
+          "source_buffers": [
+            {
+              "node": "source",
+              "buffer": "ohlc",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            },
+            {
+              "node": "SFINT_2",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 14,
+              "maximum_domain_minimum": 14
+            },
+            {
+              "node": "SFINT_3",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            },
+            {
+              "node": "SFINT_4",
+              "buffer": "basic_upper",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 14,
+              "maximum_domain_minimum": 14
+            },
+            {
+              "node": "SFINT_4",
+              "buffer": "basic_lower",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 14,
+              "maximum_domain_minimum": 14
+            },
+            {
+              "node": "SFINT_5",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 14,
+              "maximum_domain_minimum": 14
+            },
+            {
+              "node": "SFINT_5",
+              "buffer": "upper",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 14,
+              "maximum_domain_minimum": 14
+            },
+            {
+              "node": "SFINT_5",
+              "buffer": "lower",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 14,
+              "maximum_domain_minimum": 14
+            },
+            {
+              "node": "SFINT_5",
+              "buffer": "up",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 14,
+              "maximum_domain_minimum": 14
+            },
+            {
+              "node": "value",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 14,
+              "maximum_domain_minimum": 14
+            },
+            {
+              "node": "value",
+              "buffer": "upper",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 14,
+              "maximum_domain_minimum": 14
+            },
+            {
+              "node": "value",
+              "buffer": "lower",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 14,
+              "maximum_domain_minimum": 14
+            },
+            {
+              "node": "value",
+              "buffer": "up",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 14,
+              "maximum_domain_minimum": 14
+            },
+            {
+              "node": "value",
+              "buffer": "basic_upper",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 14,
+              "maximum_domain_minimum": 14
+            },
+            {
+              "node": "value",
+              "buffer": "basic_lower",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 14,
+              "maximum_domain_minimum": 14
+            }
+          ]
+        }
+      ]
+    },
+    "obv_rising": {
+      "version": "sf-sequence-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "consecutive_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 3
+            },
+            {
+              "kind": "rising",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 3
+            }
+          ],
+          "source_buffers": [
+            {
+              "node": "source",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            },
+            {
+              "node": "volume",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            },
+            {
+              "node": "SFINT_3",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 2,
+              "maximum_domain_minimum": 2
+            },
+            {
+              "node": "SFINT_4",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 2,
+              "maximum_domain_minimum": 2
+            },
+            {
+              "node": "value",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 2,
+              "maximum_domain_minimum": 2
+            }
+          ]
+        }
+      ]
+    },
+    "percent_b_persistence": {
+      "version": "sf-sequence-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "consecutive_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 3
+            }
+          ],
+          "source_buffers": [
+            {
+              "node": "source",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            },
+            {
+              "node": "SFINT_2",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            },
+            {
+              "node": "SFINT_3",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            },
+            {
+              "node": "SFINT_4",
+              "buffer": "middle",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            },
+            {
+              "node": "SFINT_4",
+              "buffer": "upper",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            },
+            {
+              "node": "SFINT_4",
+              "buffer": "lower",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            },
+            {
+              "node": "SFINT_4",
+              "buffer": "width",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            },
+            {
+              "node": "value",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            }
+          ]
+        }
+      ]
+    },
+    "compound_persistence": {
+      "version": "sf-sequence-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "all_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 4
+            }
+          ],
+          "source_buffers": [
+            {
+              "node": "source",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            },
+            {
+              "node": "ema20",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 20,
+              "maximum_domain_minimum": 20
+            },
+            {
+              "node": "ema50",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 50,
+              "maximum_domain_minimum": 50
+            }
+          ]
+        }
+      ]
+    },
+    "ema_recent_cross": {
+      "version": "sf-sequence-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "any_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 5
+            },
+            {
+              "kind": "cross_above",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 2
+            }
+          ],
+          "source_buffers": [
+            {
+              "node": "source",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            },
+            {
+              "node": "ema21",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 21,
+              "maximum_domain_minimum": 21
+            },
+            {
+              "node": "ema9",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 9,
+              "maximum_domain_minimum": 9
+            }
+          ]
+        }
+      ]
+    },
+    "consecutive_true": {
+      "version": "sf-sequence-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "consecutive_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 20
+            }
+          ],
+          "source_buffers": [
+            {
+              "node": "leaf_M5_close",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            }
+          ]
+        }
+      ]
+    },
+    "count_true": {
+      "version": "sf-sequence-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "count_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 20
+            }
+          ],
+          "source_buffers": [
+            {
+              "node": "leaf_M5_close",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            }
+          ]
+        }
+      ]
+    },
+    "bars_since": {
+      "version": "sf-sequence-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "bars_since",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 21
+            }
+          ],
+          "source_buffers": [
+            {
+              "node": "leaf_M5_close",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            }
+          ]
+        }
+      ]
+    },
+    "all_any_shared": {
+      "version": "sf-sequence-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "all_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 20
+            },
+            {
+              "kind": "any_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 20
+            }
+          ],
+          "source_buffers": [
+            {
+              "node": "leaf_M5_close",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            }
+          ]
+        }
+      ]
+    },
+    "multiple_windows": {
+      "version": "sf-sequence-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "count_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 5
+            },
+            {
+              "kind": "count_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 20
+            },
+            {
+              "kind": "count_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 64
+            }
+          ],
+          "source_buffers": [
+            {
+              "node": "leaf_M5_close",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            }
+          ]
+        }
+      ]
+    },
+    "nested_incremental": {
+      "version": "sf-sequence-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "count_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 40
+            },
+            {
+              "kind": "count_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 5
+            }
+          ],
+          "source_buffers": [
+            {
+              "node": "leaf_M5_close",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            }
+          ]
+        }
+      ]
+    },
+    "mtf_sequence": {
+      "version": "sf-sequence-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "consecutive_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 5
+            }
+          ],
+          "source_buffers": [
+            {
+              "node": "h1",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "H1",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            },
+            {
+              "node": "ema",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "H1",
+              "minimum": 20,
+              "maximum_domain_minimum": 20
+            }
+          ]
+        }
+      ]
+    },
+    "multi_provenance": {
+      "version": "sf-sequence-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "count_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 20
+            }
+          ],
+          "source_buffers": [
+            {
+              "node": "ticks",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            },
+            {
+              "node": "SFINT_4",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            },
+            {
+              "node": "SFINT_5",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            },
+            {
+              "node": "volume",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            },
+            {
+              "node": "mean",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 9,
+              "maximum_domain_minimum": 9
+            },
+            {
+              "node": "rvol",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            }
+          ]
+        }
+      ]
+    },
+    "nested_overlap_stress": {
+      "version": "sf-sequence-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "count_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 40
+            },
+            {
+              "kind": "all_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 20
+            }
+          ],
+          "source_buffers": [
+            {
+              "node": "leaf_M5_close",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            }
+          ]
+        }
+      ]
+    },
+    "parameterized_count": {
+      "version": "sf-sequence-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "count_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 20
+            }
+          ],
+          "source_buffers": [
+            {
+              "node": "leaf_M5_close",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "boolean_bundle_sample": {
+    "version": "sf-library-snapshot-5",
+    "expression_identity": "0f8abf051a6f3c4b41309d1e7a0d1e614f11475ee26799eea6d8d72e859fdc2f",
+    "calendar_identity": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+    "decision": "2026-01-05T09:15:00+00:00",
+    "observations": [
+      {
+        "query": "dc5d3cc9a6acfdbd08e0efcdcf9d510c6c108d3cdaeabeadef3bd03a161a8890",
+        "decision": "2026-01-05T09:05:00+00:00",
+        "slot": "recurrent_fixtures:r1:2026-01-05:main:M5:2026-01-05T09:00:00+00:00",
+        "observed_until": "2026-01-05T09:05:00+00:00",
+        "value": "20",
+        "history_sha256": "7d57cf5647379db61974d1db9a259df2fc34bb43860abeb2f6e9f0d97619e074"
+      },
+      {
+        "query": "bab0e50570b32c8f43fa8bfc052b5c0e41cbf1411a89eec1c4257ef595456860",
+        "decision": "2026-01-05T09:10:00+00:00",
+        "slot": "recurrent_fixtures:r1:2026-01-05:main:M5:2026-01-05T09:05:00+00:00",
+        "observed_until": "2026-01-05T09:10:00+00:00",
+        "value": "10",
+        "history_sha256": "63d2df01ac342896f5c74fcaa5923569c02eacf3759f7e6d9860cea4e8823d66"
+      },
+      {
+        "query": "41016e395f74cf8a30bc74a153e60f6892e346dcb41d2022e7e879d81d657c72",
+        "decision": "2026-01-05T09:15:00+00:00",
+        "slot": "recurrent_fixtures:r1:2026-01-05:main:M5:2026-01-05T09:10:00+00:00",
+        "observed_until": "2026-01-05T09:15:00+00:00",
+        "value": "20",
+        "history_sha256": "632fc6131d1d36c9ca0f5ae2f5ac09b4451c73b78d02b21fcf87bfa5c137aab7"
+      }
+    ],
+    "buffers": [
+      {
+        "source": "723f525c97b7d551f3d65a13e66e651e884ad3086a48ea80a654179fb5694fde",
+        "buffer": "value",
+        "identity": "b42569c425185ff20216a954be78e2b24d208c3d5806a0c5bc05369d31eb0b73",
+        "slot": "recurrent_fixtures:r1:2026-01-05:main:M5:2026-01-05T09:00:00+00:00",
+        "decision": "2026-01-05T09:05:00+00:00",
+        "available_at": "2026-01-05T09:05:00+00:00",
+        "value": "2E+1",
+        "minimum_history": 1,
+        "warmup": 1,
+        "convergence": null,
+        "dependencies": [],
+        "causal_sha256": "33ef6912f0da519b56edfd55ec2d10f3c1aaee04332cbcb3007512e09ed96ba1"
+      },
+      {
+        "source": "723f525c97b7d551f3d65a13e66e651e884ad3086a48ea80a654179fb5694fde",
+        "buffer": "value",
+        "identity": "b42569c425185ff20216a954be78e2b24d208c3d5806a0c5bc05369d31eb0b73",
+        "slot": "recurrent_fixtures:r1:2026-01-05:main:M5:2026-01-05T09:05:00+00:00",
+        "decision": "2026-01-05T09:10:00+00:00",
+        "available_at": "2026-01-05T09:10:00+00:00",
+        "value": "1E+1",
+        "minimum_history": 1,
+        "warmup": 1,
+        "convergence": null,
+        "dependencies": [],
+        "causal_sha256": "d548b743cbcc60d68fd19edf49cd45cb03bc1fd6ddd6ca5550f6e4899b13d942"
+      },
+      {
+        "source": "723f525c97b7d551f3d65a13e66e651e884ad3086a48ea80a654179fb5694fde",
+        "buffer": "value",
+        "identity": "b42569c425185ff20216a954be78e2b24d208c3d5806a0c5bc05369d31eb0b73",
+        "slot": "recurrent_fixtures:r1:2026-01-05:main:M5:2026-01-05T09:10:00+00:00",
+        "decision": "2026-01-05T09:15:00+00:00",
+        "available_at": "2026-01-05T09:15:00+00:00",
+        "value": "2E+1",
+        "minimum_history": 1,
+        "warmup": 1,
+        "convergence": null,
+        "dependencies": [],
+        "causal_sha256": "e7a9c0e3b2a8c40dbe7c74c5995aa6e19b6978524543ced9d1cb55de38befcb0"
+      }
+    ],
+    "unavailable": [],
+    "volume_sources": [],
+    "work": 238,
+    "vector_cells": 3,
+    "estimated_vector_bytes": 1536,
+    "temporary_peak_entries": 207,
+    "estimated_temporary_bytes": 105984,
+    "node_evaluations": [
+      [
+        "723f525c97b7d551f3d65a13e66e651e884ad3086a48ea80a654179fb5694fde",
+        1
+      ]
+    ],
+    "kernel_calls": [],
+    "kernel_passes": [],
+    "reused_nodes": 0,
+    "memo_hits": 0,
+    "temporal_proofs": [
+      {
+        "identity": "dbd45e6141cc0cadc8ab93e098cc37fc7bcb3b997e1b3bb58aaf053cc486f395",
+        "query": "79cec8a7dc85eea7e9ae853166a7b3a018421aaa998061ca43ceb9bd5221482f",
+        "kind": "count_true",
+        "formula": "strict-true-observation-count-1",
+        "definition": "ff2f47d67c12a69ab7eea1324bde73f3381ee18f52e01d8f8a8b37a13f0b93e8",
+        "instrument": "PETR4",
+        "sampling_timeframe": "M5",
+        "calendar_identity": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+        "decision": "2026-01-05T09:15:00+00:00",
+        "anchor": "2026-01-05T09:15:00+00:00",
+        "available_at": "2026-01-05T09:15:00+00:00",
+        "window": 3,
+        "availability": "strict_full_window",
+        "observations": [
+          "284c9e84b6a88f1375dfaf85655cbcd514a3fc263e0c4db5f7bb385d3317cef2",
+          "47ec577f3993e7fbee0574b768d02c3fc5a0b718b677c78f6b6894cb28b17431",
+          "b609046f0927467724387ca96ae3fc1742c1f21db250e7219f4fcfcc69fd8b9c"
+        ],
+        "status": "available",
+        "value": 2,
+        "reason": null
+      }
+    ],
+    "temporal_requests": 1,
+    "temporal_queries": 1,
+    "temporal_shared": 0,
+    "boolean_definitions": [
+      {
+        "identity": "ff2f47d67c12a69ab7eea1324bde73f3381ee18f52e01d8f8a8b37a13f0b93e8",
+        "contract": "sf-boolean-series-1",
+        "graph_identity": "f5377b91f3e5b3b9b7851e843051788817188d31d03cbcf14d6fe40b63b53ef8",
+        "instrument": "PETR4",
+        "sampling_timeframe": "M5",
+        "calendar_identity": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+        "parameters_identity": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "expression": {
+          "kind": "gt",
+          "args": [
+            {
+              "kind": "causal_buffer",
+              "identity": "b42569c425185ff20216a954be78e2b24d208c3d5806a0c5bc05369d31eb0b73",
+              "shift": 1
+            },
+            {
+              "kind": "constant",
+              "type": "price",
+              "instrument": "PETR4",
+              "value": "15"
+            }
+          ]
+        },
+        "dependencies": [
+          "b42569c425185ff20216a954be78e2b24d208c3d5806a0c5bc05369d31eb0b73"
+        ],
+        "provenance": [
+          [
+            "PETR4",
+            "M5",
+            "price_or_quantity",
+            "typed_buffer",
+            "b42569c425185ff20216a954be78e2b24d208c3d5806a0c5bc05369d31eb0b73"
+          ]
+        ]
+      }
+    ],
+    "boolean_observations": [
+      {
+        "identity": "284c9e84b6a88f1375dfaf85655cbcd514a3fc263e0c4db5f7bb385d3317cef2",
+        "definition": "ff2f47d67c12a69ab7eea1324bde73f3381ee18f52e01d8f8a8b37a13f0b93e8",
+        "instrument": "PETR4",
+        "sampling_timeframe": "M5",
+        "calendar_identity": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+        "slot": "recurrent_fixtures:r1:2026-01-05:main:M5:2026-01-05T09:00:00+00:00",
+        "ordinal": 0,
+        "reference": "2026-01-05T09:05:00+00:00",
+        "available_at": "2026-01-05T09:05:00+00:00",
+        "expression_identity": "ff2f47d67c12a69ab7eea1324bde73f3381ee18f52e01d8f8a8b37a13f0b93e8",
+        "parameters_identity": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "status": "available",
+        "value": true,
+        "reason": null,
+        "provenance": [
+          [
+            "PETR4",
+            "M5",
+            "price_or_quantity",
+            "typed_buffer",
+            "b42569c425185ff20216a954be78e2b24d208c3d5806a0c5bc05369d31eb0b73"
+          ]
+        ],
+        "source_prefix": "959665a0acde3a5e8b65db837728b70bd972bc1b6614509ed22003020ad32b6f"
+      },
+      {
+        "identity": "47ec577f3993e7fbee0574b768d02c3fc5a0b718b677c78f6b6894cb28b17431",
+        "definition": "ff2f47d67c12a69ab7eea1324bde73f3381ee18f52e01d8f8a8b37a13f0b93e8",
+        "instrument": "PETR4",
+        "sampling_timeframe": "M5",
+        "calendar_identity": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+        "slot": "recurrent_fixtures:r1:2026-01-05:main:M5:2026-01-05T09:05:00+00:00",
+        "ordinal": 1,
+        "reference": "2026-01-05T09:10:00+00:00",
+        "available_at": "2026-01-05T09:10:00+00:00",
+        "expression_identity": "ff2f47d67c12a69ab7eea1324bde73f3381ee18f52e01d8f8a8b37a13f0b93e8",
+        "parameters_identity": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "status": "available",
+        "value": false,
+        "reason": null,
+        "provenance": [
+          [
+            "PETR4",
+            "M5",
+            "price_or_quantity",
+            "typed_buffer",
+            "b42569c425185ff20216a954be78e2b24d208c3d5806a0c5bc05369d31eb0b73"
+          ]
+        ],
+        "source_prefix": "4f34668e884fecb0ab67e551f2cd1b31118d5efc0f3de49c6c96c7f151769092"
+      },
+      {
+        "identity": "b609046f0927467724387ca96ae3fc1742c1f21db250e7219f4fcfcc69fd8b9c",
+        "definition": "ff2f47d67c12a69ab7eea1324bde73f3381ee18f52e01d8f8a8b37a13f0b93e8",
+        "instrument": "PETR4",
+        "sampling_timeframe": "M5",
+        "calendar_identity": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+        "slot": "recurrent_fixtures:r1:2026-01-05:main:M5:2026-01-05T09:10:00+00:00",
+        "ordinal": 2,
+        "reference": "2026-01-05T09:15:00+00:00",
+        "available_at": "2026-01-05T09:15:00+00:00",
+        "expression_identity": "ff2f47d67c12a69ab7eea1324bde73f3381ee18f52e01d8f8a8b37a13f0b93e8",
+        "parameters_identity": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "status": "available",
+        "value": true,
+        "reason": null,
+        "provenance": [
+          [
+            "PETR4",
+            "M5",
+            "price_or_quantity",
+            "typed_buffer",
+            "b42569c425185ff20216a954be78e2b24d208c3d5806a0c5bc05369d31eb0b73"
+          ]
+        ],
+        "source_prefix": "1272dcea39d2054d3543dd15e57738291584e8948cb06c467cf62ae9b5f63af1"
+      }
+    ],
+    "boolean_graph": {
+      "version": "sf-expression-13",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-6",
+      "evaluation": "strict_sequence_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "leaf_M5_close": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        }
+      },
+      "expression": {
+        "kind": "count_true",
+        "formula": "strict-true-observation-count-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "gt",
+          "args": [
+            {
+              "kind": "series_ref",
+              "node": "leaf_M5_close",
+              "buffer": "value",
+              "shift": 1
+            },
+            {
+              "kind": "constant",
+              "type": "price",
+              "instrument": "PETR4",
+              "value": "15"
+            }
+          ]
+        },
+        "period": 3
+      }
+    }
+  },
+  "sample_boolean_vector_chronological": [
+    true,
+    false,
+    true
+  ],
+  "sample_result": 2
+}

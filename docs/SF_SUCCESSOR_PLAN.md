@@ -746,3 +746,44 @@ de estados e provas. A referência F.3 continua sendo 10/10 disponíveis em 600,
 2.000 e 0/10 em 5.000 observações. A não eleva tetos nem trunca recorrências; seus custos
 adicionais e bloqueios estão em [SF_O12_6A_TEMPORAL.md](SF_O12_6A_TEMPORAL.md).
 Nenhuma implementação exclusiva para Setup019. B aguarda autorização após avaliação humana de A.
+
+## SF-O12.6B — Sequências booleanas e persistência (04/12/2026)
+
+SF-O12.6A aprovada offline; base `ef7abceb6d69df3b2e22bdeb54eb81b562761dc6`.
+Entrega exclusiva B para avaliação humana, em extensão opt-in: sf-library-5,
+sf-expression-13, sf-types-6, sf-buffer-demand-5, sf-library-snapshot-5,
+sf-sequence-1 e sf-boolean-series-1. Contratos anteriores e registro de indicadores
+53 públicos/30 privados preservados. C–F permanecem não iniciadas.
+
+ConsecutiveTrue/AllTrue compartilham semântica e implementação; CountTrue conta
+observações, AnyTrue verifica existência e BarsSince busca offsets inclusivos limitados.
+Todas exigem disponibilidade integral da janela. Ausência de ocorrência em BarsSince
+é indisponibilidade específica, sem sentinela numérica. Observações e provas são
+compartilhadas localmente; janelas adjacentes usam atualização incremental equivalente.
+As séries booleanas são consultas limitadas, sem liberação como fontes numéricas.
+
+Complemento aditivo à matriz Setup019, preservando integralmente seu bloqueio formal:
+
+| Capacidade | Cobertura em B | Pendência preservada |
+|---|---|---|
+| Bollinger %B abaixo de nível por três observações | ConsecutiveTrue com nível escalar tipado | Homologação específica |
+| ADX crescente em sequência | ConsecutiveTrue(Rising(ADX,N),M) | Equivalência ADX Profit |
+| Condições compostas persistentes | AllTrue/ConsecutiveTrue sobre AND/OR/NOT | Horários e estado operacional |
+| Cruzamentos recentes | AnyTrue/BarsSince sobre CrossAbove/CrossBelow | Seleção temporal e execução |
+| Quantidade de condições/ocorrências | CountTrue, com distinção condição/evento | Contrato completo de estratégia |
+
+Não se declara qualquer setup completo. Ordens, candles em formação, horários, estados,
+stops, targets e risco permanecem fora desta entrega. Nenhum EA exclusivo foi criado.
+
+Retenção de provas: agregados referenciam observações completas compartilhadas e definições
+resolvíveis, com verificação de integridade e replay causal usando o dataset fixado.
+Não há descarte de evidências nem alteração dos snapshots antigos. O gargalo de A em
+2.000 observações continua reproduzível e de prioridade alta; esta extensão limitada não
+constitui solução geral para vários anos. Cotas de memória/trabalho/canonicalização mantidas.
+
+Preparação de C apenas documental: estruturas deverão separar candle de origem, candle
+de confirmação e instante de disponibilidade, sem revelar antes da confirmação o evento
+estrutural futuro. Sequências poderão servir como condições de confirmação/persistência;
+máximas/mínimas locais, pivôs e fractais não foram implementados. Detalhes, custos e
+limitações: [SF_O12_6B_SEQUENCES.md](SF_O12_6B_SEQUENCES.md).
+B encerra para avaliação humana. Não iniciar C automaticamente.
