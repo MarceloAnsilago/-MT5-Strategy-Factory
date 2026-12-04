@@ -633,3 +633,27 @@ Implementados OBV com origem, VWAP candle session/origin/rolling, RVOL por janel
 Pendências: RVOL por horário equivalente na O12.6; volume em formação na etapa temporal correspondente; homologação de fontes reais na etapa nativa apropriada; equivalência MQL5 na O12.11; agressão dependente de fonte comprovada e contrato próprio. Sem delta/CVD sintético, footprint, book, Times & Trades ou distribuição intrabar inventada. Publicação tardia/backfill não homologados pelo contrato sintético de fechamento nominal.
 
 SF-O12.5F permanece futura: SAR, HiLo, Supertrend, Ichimoku condicionado ao contrato temporal; revisão de disponibilidade independente/planejamento sob demanda; categorias evolutivas; limites de estratégias compostas; revisão de fórmulas e consolidação do registro. Não antecipados. Entrega E aguarda avaliação humana; nenhuma implementação de F ou operação nativa/financeira é autorizada por este registro.
+
+## SF-O12.5F — Subdivisão e entrega exclusiva F.1 (04/12/2026)
+
+SF-O12.5E aprovada offline pelo responsável; base `e9bedae`, branch sf-o12-offline.
+
+| Subetapa | Escopo | Estado |
+|---|---|---|
+| F.1 | Consolidação arquitetural | Implementada offline; aguarda avaliação humana |
+| F.2 | Indicadores pendentes | Não iniciada; depende de autorização própria |
+| F.3 | Validação integrada e encerramento | Não iniciada; depende de autorização própria |
+
+Fachada opt-in sf-library-1/sf-buffer-demand-1 sobre expression-9/indicators-6/types-3,
+inventário gerado de 49 públicos e 26 privados, planejamento por buffer, compartilhamento
+através de encaminhamentos e categorias restritas a métodos/dispersion. Contratos anteriores,
+matriz Setup019, g1, calendário, fontes/datasets de volume, CAS e evidências preservados.
+Limites anteriores mantidos. Seis cenários de capacidade executam; E/H bloqueados na
+admissão (33/39 nós expandidos, 21/27 kernels declarados), sem reduzir as especificações.
+Recuperação de janelas, comparações explícitas entre proveniências e perfis ampliados são
+diagnósticos/propostas, sem mudança automática de política. Nenhum SAR, HiLo, Supertrend,
+Ichimoku ou operador da O12.6 implementado. Requisitos e bloqueios de F.2, medições e decisões:
+[SF_O12_5F_1_ARCHITECTURE.md](SF_O12_5F_1_ARCHITECTURE.md).
+
+Entrega limitada a F.1 para avaliação humana; F.2/F.3 e SF-O12.6 não iniciadas. Zero operação
+nativa, subagentes, uso Rico/MT5 MCP, alteração GeraSet/Uni.mql5 ou merge.

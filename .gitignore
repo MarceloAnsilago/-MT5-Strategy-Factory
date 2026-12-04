@@ -322,3 +322,13 @@ logs/
 /tests/fixtures/research/*
 !/tests/fixtures/research/volume_v1.json
 !/config/generator/volume_v9_examples.json
+
+# SF-O12.5F.1 offline architecture evidence
+!/docs/SF_O12_5F_1_ARCHITECTURE.md
+!/docs/SF_O12_5F_1_INVENTORY.json
+!/docs/SF_O12_5F_1_COST.json
+!/docs/SF_O12_5F_1_VALIDATION.json
+!/tests/test_indicator_library.py
+!/tests/library_scenarios.py
+!/tests/measure_library.py
+!/tests/validate_library.py
