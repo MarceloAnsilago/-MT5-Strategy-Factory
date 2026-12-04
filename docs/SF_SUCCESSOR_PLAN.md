@@ -708,3 +708,41 @@ SF-O12.6 não iniciada: cruzamentos/Delta/Rising/Falling/ROC universal/Slope tem
 sequências booleanas, toques/rompimentos/retestes, pivôs/fractais, seleção por horário/posição
 na sessão e deslocamentos causais Ichimoku continuam encaminhados aos contratos temporais.
 Sem subagentes, Rico/MT5 MCP, execução nativa, merge, ordens, risco, motor criativo ou MQL5 novo.
+
+## SF-O12.6A — Operadores temporais universais (04/12/2026)
+
+F.3 aprovada offline; base `fa739f14e30f34eb913ad73db8aef177026f0854`.
+A atualização abaixo é aditiva; os registros anteriores e o bloqueio formal do Setup019 permanecem válidos.
+
+| Subetapa | Escopo | Estado |
+|---|---|---|
+| SF-O12.6A | Operadores temporais universais | Implementação offline para avaliação humana |
+| SF-O12.6B | Sequências booleanas | Preparação documental; não implementada |
+| SF-O12.6C | Estruturas de mercado | Não iniciada |
+| SF-O12.6D | Interações com níveis | Não iniciada |
+| SF-O12.6E | Seleção temporal e alinhamento | Não iniciada |
+| SF-O12.6F | Validação integrada | Não iniciada |
+
+Fachada opt-in sf-library-4/expression-12/types-5/buffer-demand-4 e sf-temporal-1.
+CrossAbove/CrossBelow, Delta, ROC de caminho estritamente positivo, Rising/Falling,
+SlopeEndpoints, Changed e AtOffset avaliam expressões inteiras em observações fechadas
+esperadas. Registro de indicadores permanece 53 públicos/30 privados. Sem migração automática.
+
+Complemento de cobertura Setup019, sem retirar seu bloqueio formal:
+
+| Requisito | Cobertura após A | Pendência |
+|---|---|---|
+| Delta de preço/indicador/expressão | Disponível offline | Homologação nativa |
+| Inclinação temporal por observação | SlopeEndpoints; distinta do OLS | Equivalências de plataforma |
+| Crescimento/queda consecutiva numérica | Rising/Falling estritos | Sequências booleanas em B |
+| Variação relativa | ROC com domínio positivo explícito | Variante assinada não implementada |
+| Cruzamentos/alteração/deslocamento | Operadores genéricos causais | Seleção discreta por horário em E |
+| Posição na sessão/horários relativos | Não coberta por A | E |
+| Estado operacional/stops/targets/risco | Não cobertos | Etapas operacionais próprias |
+| ADX Profit | Equivalência não demonstrada | Referência e homologação específicas |
+
+Prioridade alta antes da homologação em escala: retenção seletiva/streaming com preservação
+de estados e provas. A referência F.3 continua sendo 10/10 disponíveis em 600, 8/10 em
+2.000 e 0/10 em 5.000 observações. A não eleva tetos nem trunca recorrências; seus custos
+adicionais e bloqueios estão em [SF_O12_6A_TEMPORAL.md](SF_O12_6A_TEMPORAL.md).
+Nenhuma implementação exclusiva para Setup019. B aguarda autorização após avaliação humana de A.

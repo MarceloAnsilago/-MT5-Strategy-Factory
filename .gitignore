@@ -356,3 +356,12 @@ logs/
 !/tests/test_integrated_library.py
 !/tests/measure_integrated.py
 !/tests/validate_integrated.py
+# SF-O12.6A temporal operators and offline evidence
+!/tests/temporal_fixtures.py
+!/tests/test_temporal.py
+!/tests/measure_temporal.py
+!/tests/validate_temporal.py
+!/docs/SF_O12_6A_TEMPORAL.md
+!/docs/SF_O12_6A_EXAMPLES.json
+!/docs/SF_O12_6A_COST.json
+!/docs/SF_O12_6A_VALIDATION.json
