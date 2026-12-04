@@ -1,0 +1,3551 @@
+{
+  "version": "sf-o12-6d-examples-1",
+  "synthetic_only": true,
+  "indicator_counts": {
+    "public": 53,
+    "private": 30
+  },
+  "interaction_catalogue": {
+    "version": "sf-interaction-1",
+    "operators": {
+      "zone_value": "prior-open-arithmetic-zone-view-1",
+      "touch": "prior-open-closed-range-intersection-1",
+      "breakout": "prior-open-same-boundary-close-cross-1",
+      "rejection": "prior-open-far-edge-and-close-return-1",
+      "retest": "strict-prior-breakout-frozen-zone-return-1",
+      "touch_episodes": "strict-one-noncontact-rearm-1"
+    },
+    "limits": {
+      "interactions": 12,
+      "interaction_depth": 2,
+      "historical_depth": 3,
+      "total_operators": 16,
+      "retest": 16,
+      "contact_window": 32,
+      "frozen": 64,
+      "combined_records": 4096,
+      "expansion": 4096
+    },
+    "conventions": {
+      "knowledge": "all level/width expressions evaluated at analyzed candle open",
+      "retest": "latest prior breakout; frozen zone; full window",
+      "episodes": "one noncontact observation rearms",
+      "zone": "arithmetic; no new vector kernel"
+    },
+    "compositions": {
+      "TouchCountCandles": "CountTrue(Touch(...),N)",
+      "TouchCountEpisodes": "touch_episodes",
+      "proximity": "existing abs/sub/div",
+      "breakout_filters": "existing price/body/range/volume/trend/sequence expressions"
+    }
+  },
+  "decision": "2026-01-13T11:00:00+00:00",
+  "documents": {
+    "touch_ema": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "source": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "value": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "EMA",
+          "formula": "ema-numeric-1",
+          "parameters": {
+            "period": 7
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "value"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "touch",
+        "formula": "prior-open-closed-range-intersection-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "args": [
+          {
+            "kind": "series_ref",
+            "node": "value",
+            "buffer": "main",
+            "shift": 1
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          }
+        ],
+        "reference": "prior_open",
+        "direction": "any",
+        "direction_basis": "open"
+      }
+    },
+    "rejection_bollinger": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "source": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "value": {
+          "kind": "indicator",
+          "indicator": "BOLLINGER",
+          "formula": "bollinger-mean-arithmetic-dispersion-1",
+          "parameters": {
+            "period": 7,
+            "multiplier": "1",
+            "mean_method": "SMA",
+            "dispersion": "population"
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "value"
+            }
+          ],
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        }
+      },
+      "expression": {
+        "kind": "rejection",
+        "formula": "prior-open-far-edge-and-close-return-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "args": [
+          {
+            "kind": "series_ref",
+            "node": "value",
+            "buffer": "upper",
+            "shift": 1
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          }
+        ],
+        "reference": "prior_open",
+        "direction": "up"
+      }
+    },
+    "touch_pivot": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "leaf_M5_low": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "low",
+            "shift": 1,
+            "mode": "closed"
+          }
+        }
+      },
+      "expression": {
+        "kind": "touch",
+        "formula": "prior-open-closed-range-intersection-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "args": [
+          {
+            "kind": "confirmed_pivot",
+            "formula": "strict-full-confirmation-window-nth-1",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "sampling": "closed_expected",
+            "availability": "strict_full_window",
+            "arg": {
+              "kind": "pivot_low",
+              "formula": "strict-pivot-low-1",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "sampling": "closed_expected",
+              "availability": "strict_full_window",
+              "arg": {
+                "kind": "series_ref",
+                "node": "leaf_M5_low",
+                "buffer": "value",
+                "shift": 1
+              },
+              "equality": "strict",
+              "left": 1,
+              "right": 1
+            },
+            "order": 1,
+            "max_lookback": 8
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          }
+        ],
+        "reference": "structural",
+        "direction": "any",
+        "direction_basis": "open"
+      }
+    },
+    "touch_daily_retracement": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {},
+      "expression": {
+        "kind": "touch",
+        "formula": "prior-open-closed-range-intersection-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "args": [
+          {
+            "kind": "add",
+            "args": [
+              {
+                "kind": "period_ref",
+                "instrument": "PETR4",
+                "timeframe": "D1",
+                "series": "low",
+                "shift": 1,
+                "mode": "closed",
+                "select": "aggregate",
+                "candle_timeframe": "M5"
+              },
+              {
+                "kind": "mul",
+                "args": [
+                  {
+                    "kind": "sub",
+                    "args": [
+                      {
+                        "kind": "period_ref",
+                        "instrument": "PETR4",
+                        "timeframe": "D1",
+                        "series": "high",
+                        "shift": 1,
+                        "mode": "closed",
+                        "select": "aggregate",
+                        "candle_timeframe": "M5"
+                      },
+                      {
+                        "kind": "period_ref",
+                        "instrument": "PETR4",
+                        "timeframe": "D1",
+                        "series": "low",
+                        "shift": 1,
+                        "mode": "closed",
+                        "select": "aggregate",
+                        "candle_timeframe": "M5"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "constant",
+                    "type": "scalar",
+                    "instrument": null,
+                    "value": "0.5"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          }
+        ],
+        "reference": "prior_open",
+        "direction": "any",
+        "direction_basis": "open"
+      }
+    },
+    "breakout_previous_session": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {},
+      "expression": {
+        "kind": "breakout",
+        "formula": "prior-open-same-boundary-close-cross-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "args": [
+          {
+            "kind": "period_ref",
+            "instrument": "PETR4",
+            "timeframe": "SESSION",
+            "series": "high",
+            "shift": 1,
+            "mode": "closed",
+            "select": "aggregate",
+            "candle_timeframe": "M5"
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          }
+        ],
+        "reference": "prior_open",
+        "direction": "up"
+      }
+    },
+    "retest_structural": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "leaf_M5_high": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "high",
+            "shift": 1,
+            "mode": "closed"
+          }
+        }
+      },
+      "expression": {
+        "kind": "retest",
+        "formula": "strict-prior-breakout-frozen-zone-return-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "breakout",
+          "formula": "prior-open-same-boundary-close-cross-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "args": [
+            {
+              "kind": "confirmed_pivot",
+              "formula": "strict-full-confirmation-window-nth-1",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "sampling": "closed_expected",
+              "availability": "strict_full_window",
+              "arg": {
+                "kind": "pivot_high",
+                "formula": "strict-pivot-high-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "sampling": "closed_expected",
+                "availability": "strict_full_window",
+                "arg": {
+                  "kind": "series_ref",
+                  "node": "leaf_M5_high",
+                  "buffer": "value",
+                  "shift": 1
+                },
+                "equality": "strict",
+                "left": 1,
+                "right": 1
+              },
+              "order": 1,
+              "max_lookback": 8
+            },
+            {
+              "kind": "constant",
+              "type": "distance",
+              "instrument": "PETR4",
+              "value": 0
+            },
+            {
+              "kind": "constant",
+              "type": "distance",
+              "instrument": "PETR4",
+              "value": 0
+            }
+          ],
+          "reference": "structural",
+          "direction": "up"
+        },
+        "max_lookback": 3,
+        "confirmation": "close_beyond",
+        "invalidation": "opposite_close"
+      }
+    },
+    "frozen_support_episodes": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "leaf_M5_low": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "low",
+            "shift": 1,
+            "mode": "closed"
+          }
+        }
+      },
+      "expression": {
+        "kind": "ge",
+        "args": [
+          {
+            "kind": "touch_episodes",
+            "formula": "strict-one-noncontact-rearm-1",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "sampling": "closed_expected",
+            "availability": "strict_full_window",
+            "arg": {
+              "kind": "touch",
+              "formula": "prior-open-closed-range-intersection-1",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "sampling": "closed_expected",
+              "availability": "strict_full_window",
+              "args": [
+                {
+                  "kind": "confirmed_pivot",
+                  "formula": "strict-full-confirmation-window-nth-1",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "sampling": "closed_expected",
+                  "availability": "strict_full_window",
+                  "arg": {
+                    "kind": "pivot_low",
+                    "formula": "strict-pivot-low-1",
+                    "instrument": "PETR4",
+                    "timeframe": "M5",
+                    "sampling": "closed_expected",
+                    "availability": "strict_full_window",
+                    "arg": {
+                      "kind": "series_ref",
+                      "node": "leaf_M5_low",
+                      "buffer": "value",
+                      "shift": 1
+                    },
+                    "equality": "strict",
+                    "left": 1,
+                    "right": 1
+                  },
+                  "order": 1,
+                  "max_lookback": 8
+                },
+                {
+                  "kind": "constant",
+                  "type": "distance",
+                  "instrument": "PETR4",
+                  "value": 0
+                },
+                {
+                  "kind": "constant",
+                  "type": "distance",
+                  "instrument": "PETR4",
+                  "value": 0
+                }
+              ],
+              "reference": "structural",
+              "direction": "any",
+              "direction_basis": "open"
+            },
+            "period": 5,
+            "boundary": "intersecting",
+            "identity_policy": "freeze_window"
+          },
+          {
+            "kind": "constant",
+            "type": "integer",
+            "instrument": null,
+            "value": 3
+          }
+        ]
+      }
+    },
+    "touch_adx_rising": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "source": {
+          "kind": "ohlc_source",
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "value": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "ADX",
+          "formula": "adx-ohlc-1",
+          "parameters": {
+            "period": 7
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "ohlc"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "and",
+        "args": [
+          {
+            "kind": "touch",
+            "formula": "prior-open-closed-range-intersection-1",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "sampling": "closed_expected",
+            "availability": "strict_full_window",
+            "args": [
+              {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "close",
+                "shift": 1,
+                "mode": "closed"
+              },
+              {
+                "kind": "constant",
+                "type": "distance",
+                "instrument": "PETR4",
+                "value": 0
+              },
+              {
+                "kind": "constant",
+                "type": "distance",
+                "instrument": "PETR4",
+                "value": 0
+              }
+            ],
+            "reference": "prior_open",
+            "direction": "any",
+            "direction_basis": "open"
+          },
+          {
+            "kind": "rising",
+            "formula": "closed-strict-rising-transitions-1",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "sampling": "closed_expected",
+            "arg": {
+              "kind": "series_ref",
+              "node": "value",
+              "buffer": "main",
+              "shift": 1
+            },
+            "period": 3
+          }
+        ]
+      }
+    },
+    "rejection_rsi": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "source": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "value": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "RSI",
+          "formula": "rsi-price-close-1",
+          "parameters": {
+            "period": 7
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "value"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "and",
+        "args": [
+          {
+            "kind": "rejection",
+            "formula": "prior-open-far-edge-and-close-return-1",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "sampling": "closed_expected",
+            "availability": "strict_full_window",
+            "args": [
+              {
+                "kind": "confirmed_pivot",
+                "formula": "strict-full-confirmation-window-nth-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "sampling": "closed_expected",
+                "availability": "strict_full_window",
+                "arg": {
+                  "kind": "pivot_high",
+                  "formula": "strict-pivot-high-1",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "sampling": "closed_expected",
+                  "availability": "strict_full_window",
+                  "arg": {
+                    "kind": "price_ref",
+                    "instrument": "PETR4",
+                    "timeframe": "M5",
+                    "series": "high",
+                    "shift": 1,
+                    "mode": "closed"
+                  },
+                  "equality": "strict",
+                  "left": 1,
+                  "right": 1
+                },
+                "order": 1,
+                "max_lookback": 8
+              },
+              {
+                "kind": "constant",
+                "type": "distance",
+                "instrument": "PETR4",
+                "value": 0
+              },
+              {
+                "kind": "constant",
+                "type": "distance",
+                "instrument": "PETR4",
+                "value": 0
+              }
+            ],
+            "reference": "structural",
+            "direction": "up"
+          },
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "value",
+                "buffer": "main",
+                "shift": 1
+              },
+              {
+                "kind": "constant",
+                "type": "scalar",
+                "instrument": null,
+                "value": 70
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "breakout_volume": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "volume": {
+          "kind": "volume_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "source": {
+            "aggregation": "sum",
+            "availability": "synthetic_nominal_close_states",
+            "coverage_from": "2026-01-05T09:00:00+00:00",
+            "coverage_until": "2026-01-13T11:00:00+00:00",
+            "dataset_id": "library-capacity-600",
+            "id": "real",
+            "instrument": "PETR4",
+            "nature": "traded_quantity",
+            "origin": "tests/fixtures/research/volume_v1.json",
+            "provider": "synthetic-volume-fixture",
+            "revision": "r1",
+            "support": "supported",
+            "timeframe": "M1",
+            "unit": "shares",
+            "version": "sf-volume-source-1"
+          }
+        },
+        "mean": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "SMA",
+          "formula": "sma-numeric-1",
+          "parameters": {
+            "period": 9
+          },
+          "inputs": [
+            {
+              "node": "volume",
+              "buffer": "value"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "and",
+        "args": [
+          {
+            "kind": "breakout",
+            "formula": "prior-open-same-boundary-close-cross-1",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "sampling": "closed_expected",
+            "availability": "strict_full_window",
+            "args": [
+              {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "close",
+                "shift": 1,
+                "mode": "closed"
+              },
+              {
+                "kind": "constant",
+                "type": "distance",
+                "instrument": "PETR4",
+                "value": 0
+              },
+              {
+                "kind": "constant",
+                "type": "distance",
+                "instrument": "PETR4",
+                "value": 0
+              }
+            ],
+            "reference": "prior_open",
+            "direction": "up"
+          },
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "volume",
+                "buffer": "value",
+                "shift": 1
+              },
+              {
+                "kind": "series_ref",
+                "node": "mean",
+                "buffer": "main",
+                "shift": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "retest_trend": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "leaf_M5_high": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "high",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "leaf_M5_low": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "low",
+            "shift": 1,
+            "mode": "closed"
+          }
+        }
+      },
+      "expression": {
+        "kind": "and",
+        "args": [
+          {
+            "kind": "retest",
+            "formula": "strict-prior-breakout-frozen-zone-return-1",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "sampling": "closed_expected",
+            "availability": "strict_full_window",
+            "arg": {
+              "kind": "breakout",
+              "formula": "prior-open-same-boundary-close-cross-1",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "sampling": "closed_expected",
+              "availability": "strict_full_window",
+              "args": [
+                {
+                  "kind": "constant",
+                  "type": "price",
+                  "instrument": "PETR4",
+                  "value": 10
+                },
+                {
+                  "kind": "constant",
+                  "type": "distance",
+                  "instrument": "PETR4",
+                  "value": 0
+                },
+                {
+                  "kind": "constant",
+                  "type": "distance",
+                  "instrument": "PETR4",
+                  "value": 0
+                }
+              ],
+              "reference": "fixed",
+              "direction": "up"
+            },
+            "max_lookback": 3,
+            "confirmation": "close_beyond",
+            "invalidation": "opposite_close"
+          },
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "confirmed_pivot",
+                "formula": "strict-full-confirmation-window-nth-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "sampling": "closed_expected",
+                "availability": "strict_full_window",
+                "arg": {
+                  "kind": "pivot_high",
+                  "formula": "strict-pivot-high-1",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "sampling": "closed_expected",
+                  "availability": "strict_full_window",
+                  "arg": {
+                    "kind": "series_ref",
+                    "node": "leaf_M5_high",
+                    "buffer": "value",
+                    "shift": 1
+                  },
+                  "equality": "strict",
+                  "left": 1,
+                  "right": 1
+                },
+                "order": 1,
+                "max_lookback": 8
+              },
+              {
+                "kind": "confirmed_pivot",
+                "formula": "strict-full-confirmation-window-nth-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "sampling": "closed_expected",
+                "availability": "strict_full_window",
+                "arg": {
+                  "kind": "pivot_high",
+                  "formula": "strict-pivot-high-1",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "sampling": "closed_expected",
+                  "availability": "strict_full_window",
+                  "arg": {
+                    "kind": "series_ref",
+                    "node": "leaf_M5_high",
+                    "buffer": "value",
+                    "shift": 1
+                  },
+                  "equality": "strict",
+                  "left": 1,
+                  "right": 1
+                },
+                "order": 2,
+                "max_lookback": 8
+              }
+            ]
+          },
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "confirmed_pivot",
+                "formula": "strict-full-confirmation-window-nth-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "sampling": "closed_expected",
+                "availability": "strict_full_window",
+                "arg": {
+                  "kind": "pivot_low",
+                  "formula": "strict-pivot-low-1",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "sampling": "closed_expected",
+                  "availability": "strict_full_window",
+                  "arg": {
+                    "kind": "series_ref",
+                    "node": "leaf_M5_low",
+                    "buffer": "value",
+                    "shift": 1
+                  },
+                  "equality": "strict",
+                  "left": 1,
+                  "right": 1
+                },
+                "order": 1,
+                "max_lookback": 8
+              },
+              {
+                "kind": "confirmed_pivot",
+                "formula": "strict-full-confirmation-window-nth-1",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "sampling": "closed_expected",
+                "availability": "strict_full_window",
+                "arg": {
+                  "kind": "pivot_low",
+                  "formula": "strict-pivot-low-1",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "sampling": "closed_expected",
+                  "availability": "strict_full_window",
+                  "arg": {
+                    "kind": "series_ref",
+                    "node": "leaf_M5_low",
+                    "buffer": "value",
+                    "shift": 1
+                  },
+                  "equality": "strict",
+                  "left": 1,
+                  "right": 1
+                },
+                "order": 2,
+                "max_lookback": 8
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "bars_since_breakout": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {},
+      "expression": {
+        "kind": "bars_since",
+        "formula": "strict-inclusive-most-recent-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "breakout",
+          "formula": "prior-open-same-boundary-close-cross-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "args": [
+            {
+              "kind": "constant",
+              "type": "price",
+              "instrument": "PETR4",
+              "value": 10
+            },
+            {
+              "kind": "constant",
+              "type": "distance",
+              "instrument": "PETR4",
+              "value": 0
+            },
+            {
+              "kind": "constant",
+              "type": "distance",
+              "instrument": "PETR4",
+              "value": 0
+            }
+          ],
+          "reference": "fixed",
+          "direction": "up"
+        },
+        "max_lookback": 5
+      }
+    },
+    "count_rejections": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {},
+      "expression": {
+        "kind": "count_true",
+        "formula": "strict-true-observation-count-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "rejection",
+          "formula": "prior-open-far-edge-and-close-return-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "args": [
+            {
+              "kind": "constant",
+              "type": "price",
+              "instrument": "PETR4",
+              "value": 10
+            },
+            {
+              "kind": "constant",
+              "type": "distance",
+              "instrument": "PETR4",
+              "value": 0
+            },
+            {
+              "kind": "constant",
+              "type": "distance",
+              "instrument": "PETR4",
+              "value": 0
+            }
+          ],
+          "reference": "fixed",
+          "direction": "up"
+        },
+        "period": 5
+      }
+    },
+    "touch_isolated": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {},
+      "expression": {
+        "kind": "touch",
+        "formula": "prior-open-closed-range-intersection-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "args": [
+          {
+            "kind": "constant",
+            "type": "price",
+            "instrument": "PETR4",
+            "value": 110
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          }
+        ],
+        "reference": "fixed",
+        "direction": "any",
+        "direction_basis": "open"
+      }
+    },
+    "breakout_isolated": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {},
+      "expression": {
+        "kind": "breakout",
+        "formula": "prior-open-same-boundary-close-cross-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "args": [
+          {
+            "kind": "constant",
+            "type": "price",
+            "instrument": "PETR4",
+            "value": 110
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          }
+        ],
+        "reference": "fixed",
+        "direction": "up"
+      }
+    },
+    "rejection_isolated": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {},
+      "expression": {
+        "kind": "rejection",
+        "formula": "prior-open-far-edge-and-close-return-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "args": [
+          {
+            "kind": "constant",
+            "type": "price",
+            "instrument": "PETR4",
+            "value": 110
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          }
+        ],
+        "reference": "fixed",
+        "direction": "up"
+      }
+    },
+    "retest_search": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {},
+      "expression": {
+        "kind": "retest",
+        "formula": "strict-prior-breakout-frozen-zone-return-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "breakout",
+          "formula": "prior-open-same-boundary-close-cross-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "args": [
+            {
+              "kind": "constant",
+              "type": "price",
+              "instrument": "PETR4",
+              "value": 110
+            },
+            {
+              "kind": "constant",
+              "type": "distance",
+              "instrument": "PETR4",
+              "value": 0
+            },
+            {
+              "kind": "constant",
+              "type": "distance",
+              "instrument": "PETR4",
+              "value": 0
+            }
+          ],
+          "reference": "fixed",
+          "direction": "up"
+        },
+        "max_lookback": 8,
+        "confirmation": "close_beyond",
+        "invalidation": "opposite_close"
+      }
+    },
+    "episode_count": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {},
+      "expression": {
+        "kind": "touch_episodes",
+        "formula": "strict-one-noncontact-rearm-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "touch",
+          "formula": "prior-open-closed-range-intersection-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "args": [
+            {
+              "kind": "constant",
+              "type": "price",
+              "instrument": "PETR4",
+              "value": 110
+            },
+            {
+              "kind": "constant",
+              "type": "distance",
+              "instrument": "PETR4",
+              "value": 0
+            },
+            {
+              "kind": "constant",
+              "type": "distance",
+              "instrument": "PETR4",
+              "value": 0
+            }
+          ],
+          "reference": "fixed",
+          "direction": "any",
+          "direction_basis": "open"
+        },
+        "period": 20,
+        "boundary": "intersecting",
+        "identity_policy": "stable_identity"
+      }
+    },
+    "shared_zone": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {},
+      "expression": {
+        "kind": "and",
+        "args": [
+          {
+            "kind": "touch",
+            "formula": "prior-open-closed-range-intersection-1",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "sampling": "closed_expected",
+            "availability": "strict_full_window",
+            "args": [
+              {
+                "kind": "constant",
+                "type": "price",
+                "instrument": "PETR4",
+                "value": 110
+              },
+              {
+                "kind": "constant",
+                "type": "distance",
+                "instrument": "PETR4",
+                "value": 1
+              },
+              {
+                "kind": "constant",
+                "type": "distance",
+                "instrument": "PETR4",
+                "value": 1
+              }
+            ],
+            "reference": "fixed",
+            "direction": "any",
+            "direction_basis": "open"
+          },
+          {
+            "kind": "rejection",
+            "formula": "prior-open-far-edge-and-close-return-1",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "sampling": "closed_expected",
+            "availability": "strict_full_window",
+            "args": [
+              {
+                "kind": "constant",
+                "type": "price",
+                "instrument": "PETR4",
+                "value": 110
+              },
+              {
+                "kind": "constant",
+                "type": "distance",
+                "instrument": "PETR4",
+                "value": 1
+              },
+              {
+                "kind": "constant",
+                "type": "distance",
+                "instrument": "PETR4",
+                "value": 1
+              }
+            ],
+            "reference": "fixed",
+            "direction": "up"
+          }
+        ]
+      }
+    },
+    "mtf_touch": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "leaf_H1_close": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "H1",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "H1",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        }
+      },
+      "expression": {
+        "kind": "touch",
+        "formula": "prior-open-closed-range-intersection-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "args": [
+          {
+            "kind": "series_ref",
+            "node": "leaf_H1_close",
+            "buffer": "value",
+            "shift": 1
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          }
+        ],
+        "reference": "prior_open",
+        "direction": "any",
+        "direction_basis": "open"
+      }
+    },
+    "touch_sequence": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {},
+      "expression": {
+        "kind": "all_true",
+        "formula": "strict-all-observations-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "touch",
+          "formula": "prior-open-closed-range-intersection-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "args": [
+            {
+              "kind": "constant",
+              "type": "price",
+              "instrument": "PETR4",
+              "value": 110
+            },
+            {
+              "kind": "constant",
+              "type": "distance",
+              "instrument": "PETR4",
+              "value": 0
+            },
+            {
+              "kind": "constant",
+              "type": "distance",
+              "instrument": "PETR4",
+              "value": 0
+            }
+          ],
+          "reference": "fixed",
+          "direction": "any",
+          "direction_basis": "open"
+        },
+        "period": 5
+      }
+    },
+    "composite_level": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "source": {
+          "kind": "numeric_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "expression": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          }
+        },
+        "dema": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "DEMA",
+          "formula": "dema-distance-factored-1",
+          "parameters": {
+            "period": 14
+          },
+          "inputs": [
+            {
+              "node": "source",
+              "buffer": "value"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "touch",
+        "formula": "prior-open-closed-range-intersection-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "args": [
+          {
+            "kind": "series_ref",
+            "node": "dema",
+            "buffer": "main",
+            "shift": 1
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          },
+          {
+            "kind": "constant",
+            "type": "distance",
+            "instrument": "PETR4",
+            "value": 0
+          }
+        ],
+        "reference": "prior_open",
+        "direction": "any",
+        "direction_basis": "open"
+      }
+    },
+    "multi_provenance": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {
+        "volume": {
+          "kind": "volume_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "source": {
+            "aggregation": "sum",
+            "availability": "synthetic_nominal_close_states",
+            "coverage_from": "2026-01-05T09:00:00+00:00",
+            "coverage_until": "2026-01-13T11:00:00+00:00",
+            "dataset_id": "library-capacity-600",
+            "id": "real",
+            "instrument": "PETR4",
+            "nature": "traded_quantity",
+            "origin": "tests/fixtures/research/volume_v1.json",
+            "provider": "synthetic-volume-fixture",
+            "revision": "r1",
+            "support": "supported",
+            "timeframe": "M1",
+            "unit": "shares",
+            "version": "sf-volume-source-1"
+          }
+        },
+        "ticks": {
+          "kind": "volume_source",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "source": {
+            "aggregation": "sum",
+            "availability": "synthetic_nominal_close_states",
+            "coverage_from": "2026-01-05T09:00:00+00:00",
+            "coverage_until": "2026-01-13T11:00:00+00:00",
+            "dataset_id": "sequence_capacity_ticks",
+            "id": "ticks",
+            "instrument": "PETR4",
+            "nature": "tick_count",
+            "origin": "tests/fixtures/research/volume_v1.json",
+            "provider": "synthetic-volume-fixture",
+            "revision": "r1",
+            "support": "supported",
+            "timeframe": "M1",
+            "unit": "ticks",
+            "version": "sf-volume-source-1"
+          }
+        },
+        "mean": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "SMA",
+          "formula": "sma-numeric-1",
+          "parameters": {
+            "period": 9
+          },
+          "inputs": [
+            {
+              "node": "volume",
+              "buffer": "value"
+            }
+          ]
+        },
+        "rvol": {
+          "kind": "indicator",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "indicator": "RVOL",
+          "formula": "window-relative-volume-1",
+          "parameters": {
+            "period": 7,
+            "method": "SMA",
+            "reference": "including",
+            "volume_policy": "tick_proxy"
+          },
+          "inputs": [
+            {
+              "node": "ticks",
+              "buffer": "value"
+            }
+          ]
+        }
+      },
+      "expression": {
+        "kind": "and",
+        "args": [
+          {
+            "kind": "touch",
+            "formula": "prior-open-closed-range-intersection-1",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "sampling": "closed_expected",
+            "availability": "strict_full_window",
+            "args": [
+              {
+                "kind": "constant",
+                "type": "price",
+                "instrument": "PETR4",
+                "value": 110
+              },
+              {
+                "kind": "constant",
+                "type": "distance",
+                "instrument": "PETR4",
+                "value": 0
+              },
+              {
+                "kind": "constant",
+                "type": "distance",
+                "instrument": "PETR4",
+                "value": 0
+              }
+            ],
+            "reference": "fixed",
+            "direction": "any",
+            "direction_basis": "open"
+          },
+          {
+            "kind": "gt",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "volume",
+                "buffer": "value",
+                "shift": 1
+              },
+              {
+                "kind": "series_ref",
+                "node": "mean",
+                "buffer": "main",
+                "shift": 1
+              }
+            ]
+          },
+          {
+            "kind": "ge",
+            "args": [
+              {
+                "kind": "series_ref",
+                "node": "rvol",
+                "buffer": "main",
+                "shift": 1
+              },
+              {
+                "kind": "constant",
+                "type": "scalar",
+                "instrument": null,
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "parameterized_episodes": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "4904ed8d801d5f82081f342c9739df8b47e299aa5097d590123b8448423b595b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {
+        "width": {
+          "type": "distance",
+          "instrument": "PETR4",
+          "mode": "variable",
+          "value": "1",
+          "domain": [
+            "0",
+            "1",
+            "2"
+          ]
+        },
+        "window": {
+          "type": "integer",
+          "instrument": null,
+          "mode": "variable",
+          "value": 5,
+          "domain": [
+            3,
+            5,
+            10
+          ]
+        }
+      },
+      "constraints": [],
+      "nodes": {},
+      "expression": {
+        "kind": "touch_episodes",
+        "formula": "strict-one-noncontact-rearm-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "touch",
+          "formula": "prior-open-closed-range-intersection-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "args": [
+            {
+              "kind": "constant",
+              "type": "price",
+              "instrument": "PETR4",
+              "value": 10
+            },
+            {
+              "kind": "parameter",
+              "name": "width"
+            },
+            {
+              "kind": "parameter",
+              "name": "width"
+            }
+          ],
+          "reference": "fixed",
+          "direction": "any",
+          "direction_basis": "open"
+        },
+        "period": {
+          "parameter": "window"
+        },
+        "boundary": "intersecting",
+        "identity_policy": "stable_identity"
+      }
+    }
+  },
+  "requirements": {
+    "touch_ema": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "touch",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            }
+          ],
+          "root_history_context": [
+            "PETR4",
+            "M5"
+          ],
+          "minimum_same_context_root_observations": 8,
+          "maximum_same_context_root_observations": 8,
+          "source_buffers": [
+            {
+              "node": "source",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            },
+            {
+              "node": "value",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            }
+          ]
+        }
+      ]
+    },
+    "rejection_bollinger": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "rejection",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            }
+          ],
+          "root_history_context": [
+            "PETR4",
+            "M5"
+          ],
+          "minimum_same_context_root_observations": 8,
+          "maximum_same_context_root_observations": 8,
+          "source_buffers": [
+            {
+              "node": "source",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            },
+            {
+              "node": "SFINT_2",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            },
+            {
+              "node": "SFINT_3",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            },
+            {
+              "node": "SFINT_4",
+              "buffer": "middle",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            },
+            {
+              "node": "SFINT_4",
+              "buffer": "upper",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            },
+            {
+              "node": "SFINT_4",
+              "buffer": "lower",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            },
+            {
+              "node": "SFINT_4",
+              "buffer": "width",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            },
+            {
+              "node": "value",
+              "buffer": "middle",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            },
+            {
+              "node": "value",
+              "buffer": "upper",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            },
+            {
+              "node": "value",
+              "buffer": "lower",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            },
+            {
+              "node": "value",
+              "buffer": "width",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            }
+          ]
+        }
+      ]
+    },
+    "touch_pivot": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "touch",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            },
+            {
+              "kind": "confirmed_pivot",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 9
+            },
+            {
+              "kind": "pivot_low",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 3
+            }
+          ],
+          "root_history_context": [
+            "PETR4",
+            "M5"
+          ],
+          "minimum_same_context_root_observations": 12,
+          "maximum_same_context_root_observations": 12,
+          "source_buffers": [
+            {
+              "node": "leaf_M5_low",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            }
+          ]
+        }
+      ]
+    },
+    "touch_daily_retracement": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "touch",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            }
+          ],
+          "root_history_context": null,
+          "minimum_same_context_root_observations": null,
+          "maximum_same_context_root_observations": null,
+          "source_buffers": []
+        }
+      ]
+    },
+    "breakout_previous_session": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "breakout",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            }
+          ],
+          "root_history_context": null,
+          "minimum_same_context_root_observations": null,
+          "maximum_same_context_root_observations": null,
+          "source_buffers": []
+        }
+      ]
+    },
+    "retest_structural": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "retest",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 4,
+              "knowledge": "at analyzed candle opening"
+            },
+            {
+              "kind": "breakout",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            },
+            {
+              "kind": "confirmed_pivot",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 9
+            },
+            {
+              "kind": "pivot_high",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 3
+            }
+          ],
+          "root_history_context": [
+            "PETR4",
+            "M5"
+          ],
+          "minimum_same_context_root_observations": 15,
+          "maximum_same_context_root_observations": 15,
+          "source_buffers": [
+            {
+              "node": "leaf_M5_high",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            }
+          ]
+        }
+      ]
+    },
+    "frozen_support_episodes": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "touch_episodes",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 6,
+              "knowledge": "at analyzed candle opening"
+            },
+            {
+              "kind": "touch",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            },
+            {
+              "kind": "confirmed_pivot",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 9
+            },
+            {
+              "kind": "pivot_low",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 3
+            }
+          ],
+          "root_history_context": [
+            "PETR4",
+            "M5"
+          ],
+          "minimum_same_context_root_observations": 16,
+          "maximum_same_context_root_observations": 16,
+          "source_buffers": [
+            {
+              "node": "leaf_M5_low",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            }
+          ]
+        }
+      ]
+    },
+    "touch_adx_rising": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "touch",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            },
+            {
+              "kind": "rising",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 4
+            }
+          ],
+          "root_history_context": [
+            "PETR4",
+            "M5"
+          ],
+          "minimum_same_context_root_observations": 17,
+          "maximum_same_context_root_observations": 17,
+          "source_buffers": [
+            {
+              "node": "source",
+              "buffer": "ohlc",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            },
+            {
+              "node": "value",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 14,
+              "maximum_domain_minimum": 14
+            },
+            {
+              "node": "value",
+              "buffer": "plus_di",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 14,
+              "maximum_domain_minimum": 14
+            },
+            {
+              "node": "value",
+              "buffer": "minus_di",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 14,
+              "maximum_domain_minimum": 14
+            }
+          ]
+        }
+      ]
+    },
+    "rejection_rsi": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "rejection",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            },
+            {
+              "kind": "confirmed_pivot",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 9
+            },
+            {
+              "kind": "pivot_high",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 3
+            }
+          ],
+          "root_history_context": [
+            "PETR4",
+            "M5"
+          ],
+          "minimum_same_context_root_observations": 12,
+          "maximum_same_context_root_observations": 12,
+          "source_buffers": [
+            {
+              "node": "source",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            },
+            {
+              "node": "value",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 8,
+              "maximum_domain_minimum": 8
+            }
+          ]
+        }
+      ]
+    },
+    "breakout_volume": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "breakout",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            }
+          ],
+          "root_history_context": [
+            "PETR4",
+            "M5"
+          ],
+          "minimum_same_context_root_observations": 9,
+          "maximum_same_context_root_observations": 9,
+          "source_buffers": [
+            {
+              "node": "volume",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            },
+            {
+              "node": "mean",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 9,
+              "maximum_domain_minimum": 9
+            }
+          ]
+        }
+      ]
+    },
+    "retest_trend": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "retest",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 4,
+              "knowledge": "at analyzed candle opening"
+            },
+            {
+              "kind": "breakout",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            },
+            {
+              "kind": "confirmed_pivot",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 9
+            },
+            {
+              "kind": "pivot_high",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 3
+            },
+            {
+              "kind": "confirmed_pivot",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 9
+            },
+            {
+              "kind": "pivot_high",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 3
+            },
+            {
+              "kind": "confirmed_pivot",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 9
+            },
+            {
+              "kind": "pivot_low",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 3
+            },
+            {
+              "kind": "confirmed_pivot",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 9
+            },
+            {
+              "kind": "pivot_low",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 3
+            }
+          ],
+          "root_history_context": [
+            "PETR4",
+            "M5"
+          ],
+          "minimum_same_context_root_observations": 11,
+          "maximum_same_context_root_observations": 11,
+          "source_buffers": [
+            {
+              "node": "leaf_M5_high",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            },
+            {
+              "node": "leaf_M5_low",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            }
+          ]
+        }
+      ]
+    },
+    "bars_since_breakout": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "bars_since",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 6
+            },
+            {
+              "kind": "breakout",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            }
+          ],
+          "root_history_context": [
+            "PETR4",
+            "M5"
+          ],
+          "minimum_same_context_root_observations": 7,
+          "maximum_same_context_root_observations": 7,
+          "source_buffers": []
+        }
+      ]
+    },
+    "count_rejections": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "count_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 5
+            },
+            {
+              "kind": "rejection",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            }
+          ],
+          "root_history_context": [
+            "PETR4",
+            "M5"
+          ],
+          "minimum_same_context_root_observations": 5,
+          "maximum_same_context_root_observations": 5,
+          "source_buffers": []
+        }
+      ]
+    },
+    "touch_isolated": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "touch",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            }
+          ],
+          "root_history_context": [
+            "PETR4",
+            "M5"
+          ],
+          "minimum_same_context_root_observations": 1,
+          "maximum_same_context_root_observations": 1,
+          "source_buffers": []
+        }
+      ]
+    },
+    "breakout_isolated": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "breakout",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            }
+          ],
+          "root_history_context": [
+            "PETR4",
+            "M5"
+          ],
+          "minimum_same_context_root_observations": 2,
+          "maximum_same_context_root_observations": 2,
+          "source_buffers": []
+        }
+      ]
+    },
+    "rejection_isolated": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "rejection",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            }
+          ],
+          "root_history_context": [
+            "PETR4",
+            "M5"
+          ],
+          "minimum_same_context_root_observations": 1,
+          "maximum_same_context_root_observations": 1,
+          "source_buffers": []
+        }
+      ]
+    },
+    "retest_search": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "retest",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 9,
+              "knowledge": "at analyzed candle opening"
+            },
+            {
+              "kind": "breakout",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            }
+          ],
+          "root_history_context": [
+            "PETR4",
+            "M5"
+          ],
+          "minimum_same_context_root_observations": 10,
+          "maximum_same_context_root_observations": 10,
+          "source_buffers": []
+        }
+      ]
+    },
+    "episode_count": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "touch_episodes",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 21,
+              "knowledge": "at analyzed candle opening"
+            },
+            {
+              "kind": "touch",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            }
+          ],
+          "root_history_context": [
+            "PETR4",
+            "M5"
+          ],
+          "minimum_same_context_root_observations": 20,
+          "maximum_same_context_root_observations": 20,
+          "source_buffers": []
+        }
+      ]
+    },
+    "shared_zone": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "touch",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            },
+            {
+              "kind": "rejection",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            }
+          ],
+          "root_history_context": [
+            "PETR4",
+            "M5"
+          ],
+          "minimum_same_context_root_observations": 1,
+          "maximum_same_context_root_observations": 1,
+          "source_buffers": []
+        }
+      ]
+    },
+    "mtf_touch": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "touch",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            }
+          ],
+          "root_history_context": null,
+          "minimum_same_context_root_observations": null,
+          "maximum_same_context_root_observations": null,
+          "source_buffers": [
+            {
+              "node": "leaf_H1_close",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "H1",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            }
+          ]
+        }
+      ]
+    },
+    "touch_sequence": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "all_true",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 5
+            },
+            {
+              "kind": "touch",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            }
+          ],
+          "root_history_context": [
+            "PETR4",
+            "M5"
+          ],
+          "minimum_same_context_root_observations": 5,
+          "maximum_same_context_root_observations": 5,
+          "source_buffers": []
+        }
+      ]
+    },
+    "composite_level": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "touch",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            }
+          ],
+          "root_history_context": [
+            "PETR4",
+            "M5"
+          ],
+          "minimum_same_context_root_observations": 28,
+          "maximum_same_context_root_observations": 28,
+          "source_buffers": [
+            {
+              "node": "source",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            },
+            {
+              "node": "SFINT_0",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 14,
+              "maximum_domain_minimum": 14
+            },
+            {
+              "node": "SFINT_1",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 27,
+              "maximum_domain_minimum": 27
+            },
+            {
+              "node": "dema",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 27,
+              "maximum_domain_minimum": 27
+            }
+          ]
+        }
+      ]
+    },
+    "multi_provenance": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "touch",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            }
+          ],
+          "root_history_context": [
+            "PETR4",
+            "M5"
+          ],
+          "minimum_same_context_root_observations": 9,
+          "maximum_same_context_root_observations": 9,
+          "source_buffers": [
+            {
+              "node": "ticks",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            },
+            {
+              "node": "SFINT_4",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            },
+            {
+              "node": "SFINT_5",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            },
+            {
+              "node": "volume",
+              "buffer": "value",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 1,
+              "maximum_domain_minimum": 1
+            },
+            {
+              "node": "mean",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 9,
+              "maximum_domain_minimum": 9
+            },
+            {
+              "node": "rvol",
+              "buffer": "main",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "minimum": 7,
+              "maximum_domain_minimum": 7
+            }
+          ]
+        }
+      ]
+    },
+    "parameterized_episodes": {
+      "version": "sf-interaction-1",
+      "history_units": "per explicit context; no cross-timeframe scalar total",
+      "variants": [
+        {
+          "assignment": {},
+          "operators": [
+            {
+              "kind": "touch_episodes",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 11,
+              "knowledge": "at analyzed candle opening"
+            },
+            {
+              "kind": "touch",
+              "instrument": "PETR4",
+              "sampling_timeframe": "M5",
+              "maximum_path_observations": 1,
+              "knowledge": "at analyzed candle opening"
+            }
+          ],
+          "root_history_context": [
+            "PETR4",
+            "M5"
+          ],
+          "minimum_same_context_root_observations": 5,
+          "maximum_same_context_root_observations": 10,
+          "source_buffers": []
+        }
+      ]
+    }
+  },
+  "interaction_bundle_sample": {
+    "version": "sf-library-snapshot-7",
+    "expression_identity": "79304d66ede9177603fff0ee246250af591b5751948923b95777e0c41f4bcddd",
+    "calendar_identity": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+    "decision": "2026-01-05T09:20:00+00:00",
+    "observations": [],
+    "buffers": [],
+    "unavailable": [],
+    "volume_sources": [],
+    "work": 724,
+    "vector_cells": 0,
+    "estimated_vector_bytes": 0,
+    "temporary_peak_entries": 545,
+    "estimated_temporary_bytes": 279040,
+    "node_evaluations": [],
+    "kernel_calls": [],
+    "kernel_passes": [],
+    "reused_nodes": 0,
+    "memo_hits": 2,
+    "temporal_proofs": [
+      {
+        "identity": "85cafe335291964ad209e353c5196d7745a37bc86535fe04e067f4b75a74b424",
+        "query": "545c45bb092b75fec11dcf7bda2456ba9a0084cf0b8ae1422ee76e6cda0cff27",
+        "graph_identity": "1f46ff31f21882a3415cfec3f291a593cbda5efc017e304c66f93f6e266994f2",
+        "kind": "breakout",
+        "instrument": "PETR4",
+        "sampling_timeframe": "M5",
+        "calendar_identity": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+        "decision": "2026-01-05T09:20:00+00:00",
+        "anchor": "2026-01-05T09:10:00+00:00",
+        "status": "available",
+        "value": true,
+        "reason": null,
+        "data": {
+          "candle": "d253a57591d091b0742f4053e190b721f0551620499e2c4d2c8e81f9183cc999",
+          "zone": "8203337318a6c5d22bf78c533ce9db34e0b6872cc809dc3abccae074c8423e1f",
+          "previous": "3eb67e033c82ecb8eeebb2bbb4076baeb4472b8c76a6a270636a9e7819a809ba",
+          "direction": "up",
+          "formula": "prior-open-same-boundary-close-cross-1",
+          "availability": "strict_full_window",
+          "event_identity": "495b7e92bcd217b07769895ecefb6b810cb2b1aa9f174d931d4abc70cbf93b4b"
+        }
+      },
+      {
+        "identity": "3bd3216e30aa3abeabeb54a8d54313cec89469e17e087e8ca4a012e07c0e143e",
+        "query": "545c45bb092b75fec11dcf7bda2456ba9a0084cf0b8ae1422ee76e6cda0cff27",
+        "graph_identity": "1f46ff31f21882a3415cfec3f291a593cbda5efc017e304c66f93f6e266994f2",
+        "kind": "breakout",
+        "instrument": "PETR4",
+        "sampling_timeframe": "M5",
+        "calendar_identity": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+        "decision": "2026-01-05T09:20:00+00:00",
+        "anchor": "2026-01-05T09:15:00+00:00",
+        "status": "available",
+        "value": false,
+        "reason": null,
+        "data": {
+          "candle": "df06808d45ca70969957e96da849842840e3b955f9412af7f369b526d88cbf78",
+          "zone": "c860df9fc41fb47d33f3c99444236a6bab4aa819b4527c3c7904bb4048666ad1",
+          "previous": "d253a57591d091b0742f4053e190b721f0551620499e2c4d2c8e81f9183cc999",
+          "direction": "up",
+          "formula": "prior-open-same-boundary-close-cross-1",
+          "availability": "strict_full_window",
+          "event_identity": "219344e3ef4b1e27e664a434c69cfa495e4cf19f9d800a0725580ae8e0b02c7f"
+        }
+      },
+      {
+        "identity": "63764245844bd8ccdd754334a0c6ebc497f8086259a8a8637f8bbf57634fa0fe",
+        "query": "afa09a02c2b746f6da17e0a74c025324ceee096eef69fc9c380c68d5d3131101",
+        "graph_identity": "1f46ff31f21882a3415cfec3f291a593cbda5efc017e304c66f93f6e266994f2",
+        "kind": "retest",
+        "instrument": "PETR4",
+        "sampling_timeframe": "M5",
+        "calendar_identity": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+        "decision": "2026-01-05T09:20:00+00:00",
+        "anchor": "2026-01-05T09:20:00+00:00",
+        "status": "available",
+        "value": true,
+        "reason": null,
+        "data": {
+          "candle": "94fdfec3cda8b32afe4dfb0e4c8f6e20e8015cac2d7cdad7398cc62a98c54c4c",
+          "candidates": [
+            "85cafe335291964ad209e353c5196d7745a37bc86535fe04e067f4b75a74b424",
+            "3bd3216e30aa3abeabeb54a8d54313cec89469e17e087e8ca4a012e07c0e143e"
+          ],
+          "max_lookback": 2,
+          "selected": "85cafe335291964ad209e353c5196d7745a37bc86535fe04e067f4b75a74b424",
+          "frozen": "c48f8c5a88df694bc6c705acadfd5e780306bea11716ddee8df7f6e95a6f7c04",
+          "contact": "3bdbe017cc8d973a850ea2176237ad6ac29dc1e110eab1ae5ae2042b7163bc1d",
+          "confirmation": "close_beyond",
+          "invalidation": "opposite_close",
+          "direction": "up",
+          "outcome": "return_confirmed",
+          "later_candles": [
+            "df06808d45ca70969957e96da849842840e3b955f9412af7f369b526d88cbf78",
+            "94fdfec3cda8b32afe4dfb0e4c8f6e20e8015cac2d7cdad7398cc62a98c54c4c"
+          ],
+          "formula": "strict-prior-breakout-frozen-zone-return-1",
+          "availability": "strict_full_window",
+          "event_identity": "b983fc0ece20480c913397e79de2ed49f150eedccb1a1e854f21bafad168678b"
+        }
+      }
+    ],
+    "temporal_requests": 3,
+    "temporal_queries": 3,
+    "temporal_shared": 0,
+    "boolean_definitions": [],
+    "boolean_observations": [],
+    "boolean_graph": null,
+    "structural_sources": [],
+    "structural_observations": [],
+    "confirmed_structures": [],
+    "structural_graph": null,
+    "zone_definitions": [
+      {
+        "identity": "d12c9adacef8eafb77b3986d9c648b835ba948b304fa540d1ec0a8d14f551bfa",
+        "data": {
+          "graph_identity": "1f46ff31f21882a3415cfec3f291a593cbda5efc017e304c66f93f6e266994f2",
+          "parameters_identity": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+          "reference": "fixed",
+          "args": [
+            {
+              "kind": "constant",
+              "type": "price",
+              "instrument": "PETR4",
+              "value": "10"
+            },
+            {
+              "kind": "constant",
+              "type": "distance",
+              "instrument": "PETR4",
+              "value": "0"
+            },
+            {
+              "kind": "constant",
+              "type": "distance",
+              "instrument": "PETR4",
+              "value": "0"
+            }
+          ],
+          "value_types": [
+            {
+              "kind": "price",
+              "instrument": "PETR4",
+              "volume": null,
+              "origins": [],
+              "contexts": [],
+              "rate_context": null,
+              "observation_context": null,
+              "structural_value": null,
+              "structural_context": null
+            },
+            {
+              "kind": "distance",
+              "instrument": "PETR4",
+              "volume": null,
+              "origins": [],
+              "contexts": [],
+              "rate_context": null,
+              "observation_context": null,
+              "structural_value": null,
+              "structural_context": null
+            },
+            {
+              "kind": "distance",
+              "instrument": "PETR4",
+              "volume": null,
+              "origins": [],
+              "contexts": [],
+              "rate_context": null,
+              "observation_context": null,
+              "structural_value": null,
+              "structural_context": null
+            }
+          ],
+          "dependencies": []
+        }
+      }
+    ],
+    "zones": [
+      {
+        "identity": "8203337318a6c5d22bf78c533ce9db34e0b6872cc809dc3abccae074c8423e1f",
+        "data": {
+          "definition": "d12c9adacef8eafb77b3986d9c648b835ba948b304fa540d1ec0a8d14f551bfa",
+          "known_at": "2026-01-05T09:05:00+00:00",
+          "read_at": "2026-01-05T09:05:00+00:00",
+          "status": "available",
+          "reason": null,
+          "values": [
+            "1E+1",
+            "0",
+            "0"
+          ],
+          "structural_points": [],
+          "level_identity": "20086814d7ff9eac396abf2827f0830097774b616e97daf3583dfb61fa6cd282",
+          "level": "1E+1",
+          "lower": "1E+1",
+          "upper": "1E+1"
+        }
+      },
+      {
+        "identity": "c860df9fc41fb47d33f3c99444236a6bab4aa819b4527c3c7904bb4048666ad1",
+        "data": {
+          "definition": "d12c9adacef8eafb77b3986d9c648b835ba948b304fa540d1ec0a8d14f551bfa",
+          "known_at": "2026-01-05T09:10:00+00:00",
+          "read_at": "2026-01-05T09:10:00+00:00",
+          "status": "available",
+          "reason": null,
+          "values": [
+            "1E+1",
+            "0",
+            "0"
+          ],
+          "structural_points": [],
+          "level_identity": "20086814d7ff9eac396abf2827f0830097774b616e97daf3583dfb61fa6cd282",
+          "level": "1E+1",
+          "lower": "1E+1",
+          "upper": "1E+1"
+        }
+      }
+    ],
+    "interaction_candles": [
+      {
+        "identity": "3eb67e033c82ecb8eeebb2bbb4076baeb4472b8c76a6a270636a9e7819a809ba",
+        "data": {
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+          "slot": "recurrent_fixtures:r1:2026-01-05:main:M5:2026-01-05T09:00:00+00:00",
+          "ordinal": 0,
+          "start": "2026-01-05T09:00:00+00:00",
+          "end": "2026-01-05T09:05:00+00:00",
+          "available_at": "2026-01-05T09:05:00+00:00",
+          "open": "9",
+          "high": "9.5",
+          "low": "8",
+          "close": "9",
+          "source_prefix": "da23d2bb48e5f114432d551771499abe1046a875f128ac0d0d20c1f8d5622f30"
+        }
+      },
+      {
+        "identity": "94fdfec3cda8b32afe4dfb0e4c8f6e20e8015cac2d7cdad7398cc62a98c54c4c",
+        "data": {
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+          "slot": "recurrent_fixtures:r1:2026-01-05:main:M5:2026-01-05T09:15:00+00:00",
+          "ordinal": 3,
+          "start": "2026-01-05T09:15:00+00:00",
+          "end": "2026-01-05T09:20:00+00:00",
+          "available_at": "2026-01-05T09:20:00+00:00",
+          "open": "12",
+          "high": "12",
+          "low": "1E+1",
+          "close": "11",
+          "source_prefix": "7941206ae41f477b3c91c6e2f05ca10e6310999f89f6de4691ebdee6df958dc5"
+        }
+      },
+      {
+        "identity": "d253a57591d091b0742f4053e190b721f0551620499e2c4d2c8e81f9183cc999",
+        "data": {
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+          "slot": "recurrent_fixtures:r1:2026-01-05:main:M5:2026-01-05T09:05:00+00:00",
+          "ordinal": 1,
+          "start": "2026-01-05T09:05:00+00:00",
+          "end": "2026-01-05T09:10:00+00:00",
+          "available_at": "2026-01-05T09:10:00+00:00",
+          "open": "9",
+          "high": "12",
+          "low": "9",
+          "close": "11",
+          "source_prefix": "eba4680f58d83d1f09ca9c969dc71536083538a4145fd0fb30d7540dbe49c3dc"
+        }
+      },
+      {
+        "identity": "df06808d45ca70969957e96da849842840e3b955f9412af7f369b526d88cbf78",
+        "data": {
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+          "slot": "recurrent_fixtures:r1:2026-01-05:main:M5:2026-01-05T09:10:00+00:00",
+          "ordinal": 2,
+          "start": "2026-01-05T09:10:00+00:00",
+          "end": "2026-01-05T09:15:00+00:00",
+          "available_at": "2026-01-05T09:15:00+00:00",
+          "open": "11",
+          "high": "13",
+          "low": "11",
+          "close": "12",
+          "source_prefix": "5b2c92210996be68aa1526d96603d870b2b46860ca1e4def4552a1ce4605bd52"
+        }
+      }
+    ],
+    "contacts": [
+      {
+        "identity": "3bdbe017cc8d973a850ea2176237ad6ac29dc1e110eab1ae5ae2042b7163bc1d",
+        "data": {
+          "candle": "94fdfec3cda8b32afe4dfb0e4c8f6e20e8015cac2d7cdad7398cc62a98c54c4c",
+          "zone": "8203337318a6c5d22bf78c533ce9db34e0b6872cc809dc3abccae074c8423e1f",
+          "previous": null,
+          "direction": "any",
+          "basis": "open",
+          "basis_value": "12",
+          "result": true,
+          "semantics": "closed_OHLC_geometry_only"
+        }
+      }
+    ],
+    "frozen_references": [
+      {
+        "identity": "c48f8c5a88df694bc6c705acadfd5e780306bea11716ddee8df7f6e95a6f7c04",
+        "data": {
+          "zone": "8203337318a6c5d22bf78c533ce9db34e0b6872cc809dc3abccae074c8423e1f",
+          "scope": "breakout",
+          "freeze_at": "2026-01-05T09:10:00+00:00",
+          "trigger": "85cafe335291964ad209e353c5196d7745a37bc86535fe04e067f4b75a74b424",
+          "level_identity": "20086814d7ff9eac396abf2827f0830097774b616e97daf3583dfb61fa6cd282",
+          "original_known_at": "2026-01-05T09:05:00+00:00"
+        }
+      }
+    ],
+    "interaction_graph": {
+      "version": "sf-expression-15",
+      "registry": "sf-indicators-7",
+      "types": "sf-types-8",
+      "evaluation": "strict_interaction_snapshot",
+      "calendar": {
+        "version": "sf-calendar-1",
+        "identity": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b"
+      },
+      "primary": {
+        "instrument": "PETR4",
+        "timeframe": "M5"
+      },
+      "parameters": {},
+      "constraints": [],
+      "nodes": {},
+      "expression": {
+        "kind": "retest",
+        "formula": "strict-prior-breakout-frozen-zone-return-1",
+        "instrument": "PETR4",
+        "timeframe": "M5",
+        "sampling": "closed_expected",
+        "availability": "strict_full_window",
+        "arg": {
+          "kind": "breakout",
+          "formula": "prior-open-same-boundary-close-cross-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "args": [
+            {
+              "kind": "constant",
+              "type": "price",
+              "instrument": "PETR4",
+              "value": "10"
+            },
+            {
+              "kind": "constant",
+              "type": "distance",
+              "instrument": "PETR4",
+              "value": "0"
+            },
+            {
+              "kind": "constant",
+              "type": "distance",
+              "instrument": "PETR4",
+              "value": "0"
+            }
+          ],
+          "reference": "fixed",
+          "direction": "up"
+        },
+        "max_lookback": 2,
+        "confirmation": "close_beyond",
+        "invalidation": "opposite_close"
+      }
+    }
+  },
+  "sample_rows": [
+    {
+      "open": 9,
+      "high": 9.5,
+      "low": 8,
+      "close": 9
+    },
+    {
+      "open": 9,
+      "high": 12,
+      "low": 9,
+      "close": 11
+    },
+    {
+      "open": 11,
+      "high": 13,
+      "low": 11,
+      "close": 12
+    },
+    {
+      "open": 12,
+      "high": 12,
+      "low": 10,
+      "close": 11
+    }
+  ],
+  "sample_retest": true,
+  "episode_vector": [
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+  ],
+  "contact_candles": 5,
+  "intersecting_episodes": 2
+}

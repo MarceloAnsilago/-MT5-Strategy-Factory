@@ -385,3 +385,13 @@ logs/
 !/docs/SF_O12_6C_COST.json
 !/docs/SF_O12_6C_EXAMPLES.json
 !/docs/SF_O12_6C_VALIDATION.json
+
+# SF-O12.6D prior-known level interactions and evidence
+!/tests/interaction_fixtures.py
+!/tests/test_interactions.py
+!/tests/measure_interactions.py
+!/tests/validate_interactions.py
+!/docs/SF_O12_6D_INTERACTIONS.md
+!/docs/SF_O12_6D_EXAMPLES.json
+!/docs/SF_O12_6D_COST.json
+!/docs/SF_O12_6D_VALIDATION.json

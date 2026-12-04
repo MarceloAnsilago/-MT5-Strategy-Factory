@@ -824,3 +824,43 @@ fechamento. Esses operadores não foram implementados. O CrossAbove existente so
 confirmado continua sendo comparação temporal genérica, sem antecipar mecanismos de D.
 Detalhes: [SF_O12_6C_STRUCTURES.md](SF_O12_6C_STRUCTURES.md).
 C encerra para avaliação humana. Não iniciar D automaticamente.
+
+## SF-O12.6D — Interações causais com níveis e zonas (04/12/2026)
+
+SF-O12.6C aprovada offline; base `580aeb7f43d36172dc8fba30122573d8ef25bd7d`.
+Entrega exclusiva D para avaliação humana: sf-library-7/expression-15/types-8,
+buffer-demand-7/snapshot-7 e sf-interaction-1. Catálogo de indicadores 53/30 e todos
+os contratos/evidências anteriores preservados, sem migração automática.
+
+Touch, Breakout, Rejection, Retest e contagem de episódios consomem níveis/zonas
+com conhecimento comprovado até a abertura do candle analisado. O reteste congela
+a zona no rompimento anterior. CountTrue(Touch,N) conta candles; touch_episodes
+distingue episódios iniciados na janela dos que a intersectam. Zonas usam aritmética
+existente, com vista causal para nível/limites. Não há reconstrução de trajetória intrabar.
+
+Complemento aditivo de cobertura, preservando integralmente a matriz/bloqueio Setup019:
+
+| Capacidade | Cobertura D | Pendência preservada |
+|---|---|---|
+| Rompimento de máxima/mínima anterior | Dois fechamentos versus mesma zona previamente conhecida | Validade financeira/execução |
+| Toque em retração e aproximação de médias | Touch geométrico e distância matemática, distintos | Horários e forming |
+| Rejeição de bandas e reteste de nível | Geometria OHLC explícita; zona congelada no evento | Trajetória/negócios efetivos |
+| Contagem de contatos | Candles e episódios separados; identidade explícita | Rearmes avançados |
+| Interações com filtros | Tendência, amplitude/corpo, volume e sequências existentes | Estratégia completa, ordens, estado e risco |
+
+Nenhum EA exclusivo ou regra ausente de estratégia foi inventado. Interações de OHLC
+não representam ordens executadas, tick replay ou validade financeira comprovada.
+
+**SF-O12.6F — avaliação específica de escalabilidade obrigatória antes do encerramento
+da O12.6:** diagnosticar retenção de vetores/provas, bytes canonicalizados, consultas,
+referências congeladas e picos modelados, confrontando os bloqueios F.3/A e o impacto
+incremental de B–D. Propor encaminhamento fundamentado e separar capacidade offline de
+homologação em escala. Prioridade alta. Este registro não autoriza ampliar cotas,
+truncar recorrências, descartar provas ou iniciar refatoração geral automaticamente.
+
+Preparação de E apenas documental: seleção de candles por horário, primeira/última
+observação e ordinal da sessão, horários não consecutivos/relativos, referências de
+períodos e alinhamento causal Ichimoku devem fornecer origem e disponibilidade explícitas
+às interações. Encaminhamentos do Setup019 permanecem. Essas ferramentas não foram
+implementadas. Detalhes: [SF_O12_6D_INTERACTIONS.md](SF_O12_6D_INTERACTIONS.md).
+D encerra para avaliação humana. Não iniciar E automaticamente.
