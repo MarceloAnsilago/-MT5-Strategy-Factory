@@ -864,3 +864,45 @@ períodos e alinhamento causal Ichimoku devem fornecer origem e disponibilidade 
 às interações. Encaminhamentos do Setup019 permanecem. Essas ferramentas não foram
 implementadas. Detalhes: [SF_O12_6D_INTERACTIONS.md](SF_O12_6D_INTERACTIONS.md).
 D encerra para avaliação humana. Não iniciar E automaticamente.
+
+
+## SF-O12.6E — Seleção temporal e alinhamento causal (04/12/2026)
+
+SF-O12.6D aprovada offline; base `fe26305c5f3e55ab1ff112029816630c318e8ddb`.
+Extensão opt-in sf-library-8/expression-16/types-9/buffer-demand-8/snapshot-8 e
+sf-session-selection-1. sf-types-9 acrescenta duração explícita em segundos; os
+contratos anteriores e os 53 indicadores públicos/30 privados permanecem congelados.
+Autorização integral recuperável em [SF_O12_6E_AUTHORIZATION.md](SF_O12_6E_AUTHORIZATION.md).
+
+select_at seleciona abertura civil exata ou ordinal esperado, sessão/segmento explícitos,
+último previsto e último fechado. time_gate/session_gate fornecem eventos discretos no
+fechamento nativo com base na abertura; session_metric separa cronologia, negociação
+prevista e contagem. same_time_volume usa todas as sessões previstas anteriores e
+fonte explícita, sem incluir o atual na média. Faixas de abertura, referências de
+períodos e Ichimoku alinhado são composições dos componentes aprovados.
+
+Complemento aditivo de cobertura Setup019; o bloco formal e seu bloqueio permanecem íntegros:
+
+| Capacidade | Cobertura após E | Pendência preservada |
+|---|---|---|
+| Horários não consecutivos e ordinais | select_at e time_gate, calendário esperado | Homologação nativa |
+| Horários relativos a abertura/fechamento | Segundos cronológicos/de negociação e observações explícitas | Calendário previsto não certifica realização de mercado |
+| Thresholds e parâmetros por horário | if_then_else estrito, preservando unidades | Sem períodos recursivos dinâmicos |
+| ADX e médias de períodos independentes | Nós previamente declarados e saídas selecionadas | ADX Profit sem equivalência demonstrada |
+| Delta, SlopeEndpoints, Rising/Falling e ROC | Ferramentas A preservadas e combináveis com filtros E | Fórmulas/contextos próprios, sem ignorar candles intermediários |
+| Faixas de abertura e interações | Extremos/seleções + D na abertura analisada | Sem reconstrução intrabar |
+| Volume comparável e nuvem Ichimoku | Fonte registrada e alinhamento por AtOffset | Sem equivalência integral de plataforma |
+| Forming adicional, memória operacional, ordens/stops/targets/risco | Não cobertos | Etapas operacionais próprias; setup permanece incompleto |
+
+Provas resolvíveis, integridade e replay causal; nenhuma migração automática ou novo
+kernel técnico. Custos em 600/2.000: 12/12 disponíveis em 600; em 2.000, oito disponíveis,
+três ainda não fechados no horário requerido e Ichimoku bloqueado pelo teto de memória.
+Não se alteraram consultas para forçar disponibilidade. F.3 em 5.000 e o gargalo A de
+1 MiB após 1.211 provas permanecem prioridade alta, sem repetição desses diagnósticos.
+
+Preparação documental A–E e avaliação de escala propostas para SF-O12.6F: vetores,
+estados recursivos, provas, canonicalização, compartilhamento e planejamento de demanda.
+Sem refatoração geral, truncamento ou ampliação de cotas. F não iniciada nem autorizada.
+Critérios, exemplos, inventário e evidências: [SF_O12_6E_SELECTIONS.md](SF_O12_6E_SELECTIONS.md).
+E encerra para avaliação humana, sem MT5/Rico, execução nativa, subagentes, merge,
+MQL5 novo, CAS/templates ou alteração de GeraSet/Uni.mql5.

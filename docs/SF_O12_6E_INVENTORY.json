@@ -1,0 +1,148 @@
+{
+  "version": "sf-o12-6e-inventory-1",
+  "base": "fe26305c5f3e55ab1ff112029816630c318e8ddb",
+  "date": "2026-12-04",
+  "contracts_preserved": [
+    "sf-library-7",
+    "sf-expression-15",
+    "sf-types-8",
+    "sf-buffer-demand-7",
+    "sf-library-snapshot-7",
+    "sf-interaction-1",
+    "sf-structural-1",
+    "sf-sequence-1",
+    "sf-boolean-series-1",
+    "sf-temporal-1",
+    "sf-indicators-7",
+    "sf-calendar-1",
+    "sf-volume-source-1",
+    "sf-volume-dataset-1"
+  ],
+  "contracts_added": [
+    "sf-library-8",
+    "sf-expression-16",
+    "sf-types-9",
+    "sf-buffer-demand-8",
+    "sf-library-snapshot-8",
+    "sf-session-selection-1"
+  ],
+  "registry_counts": {
+    "public": 53,
+    "private": 30
+  },
+  "capabilities": {
+    "A": {
+      "operators": [
+        "cross_above",
+        "cross_below",
+        "delta",
+        "roc_temporal",
+        "rising",
+        "falling",
+        "slope_endpoints",
+        "changed",
+        "at_offset"
+      ],
+      "dependency": "frozen temporal runtime; native expected closed observations",
+      "provenance": "typed whole-expression buffers and causal prefixes"
+    },
+    "B": {
+      "operators": [
+        "consecutive_true",
+        "count_true",
+        "bars_since",
+        "all_true",
+        "any_true"
+      ],
+      "dependency": "A plus shared boolean observations",
+      "provenance": "resolvable definitions and expected observation windows"
+    },
+    "C": {
+      "operators": [
+        "pivot_high",
+        "pivot_low",
+        "fractal_high",
+        "fractal_low",
+        "confirmed_pivot",
+        "pivot_at_origin",
+        "structural_line"
+      ],
+      "dependency": "B plus strict confirmation windows",
+      "provenance": "separate origin, confirmation and availability"
+    },
+    "D": {
+      "operators": [
+        "zone_value",
+        "touch",
+        "breakout",
+        "rejection",
+        "retest",
+        "touch_episodes"
+      ],
+      "dependency": "C plus prior-open known levels",
+      "provenance": "closed OHLC geometry and frozen original references"
+    },
+    "E": {
+      "operators": [
+        "select_at",
+        "time_gate",
+        "same_time_volume",
+        "session_metric",
+        "session_gate"
+      ],
+      "dependency": "D, versioned IANA calendar, registered volume sources",
+      "provenance": "session date and civil timestamp, exact slot, ordinal and all comparable sessions"
+    }
+  },
+  "reused_compositions": [
+    "period_ref D1/W1/MN1/SESSION",
+    "FirstCandle/LastClosedCandle",
+    "Highest/Lowest opening ranges",
+    "strict if_then_else thresholds and distinct indicator periods",
+    "raw Ichimoku and causal AtOffset cloud",
+    "current close versus historical price for Chikou",
+    "A-D expressions filtered by native time gates"
+  ],
+  "restrictions": [
+    "root session consumers; no selector numeric-source vectors",
+    "no discontinuous recursive indicators or structural source sampling",
+    "no historical selected structural-value identity",
+    "strict all conditional branches",
+    "native event sampling for boolean sequences",
+    "explicit volume nature/unit/provider and all scheduled comparable sessions",
+    "calendar revision and pinned timezone fingerprint",
+    "no cross-timeframe scalar history total"
+  ],
+  "initial_untracked_reused": [
+    "strategy_factory/indicator_library_v8.py",
+    "strategy_factory/library_plan_v8.py",
+    "strategy_factory/library_executor_v8.py",
+    "strategy_factory/selection_graph.py",
+    "strategy_factory/research/selection_contract.py"
+  ],
+  "deferred": [
+    "general selective retention and streaming",
+    "recurrence state truncation prohibited",
+    "arbitrary production calendars and platform equivalence",
+    "forming expansion",
+    "persistent operational state, orders, risk, MQL5, UI",
+    "SF-O12.6F execution"
+  ],
+  "scalability_preparation": {
+    "F3": "ten blocked scenarios at 5000, frozen evidence",
+    "A": "1 MiB after 1211 proofs at 2000, frozen evidence",
+    "BCD": "shared local evidence without general retention",
+    "E": "bounded per-session plans and shared selections; Ichimoku still memory-blocked at 2000",
+    "F_required_review": [
+      "vector retention",
+      "recursive states",
+      "causal proof retention",
+      "canonicalization",
+      "sharing",
+      "demand planning",
+      "long history"
+    ]
+  },
+  "authorization": "docs/SF_O12_6E_AUTHORIZATION.md",
+  "sf_o12_6f_started": false
+}

@@ -1,0 +1,3065 @@
+{
+  "version": "sf-o12-6e-cost-1",
+  "date": "2026-12-04",
+  "fixture": "tests/selection_fixtures.py: 24 M5 per synthetic daily session; audited M1 OHLC and explicit volume sidecar",
+  "sizes": {
+    "600": {
+      "single_time": {
+        "outcome": "available",
+        "value": "689",
+        "reasons": [],
+        "work": 3919,
+        "modeled_entries": 7436,
+        "estimated_bytes": 3807232,
+        "declared_queries": 1,
+        "declared_selection_queries": 1,
+        "effective_queries": 1,
+        "shared_queries": 0,
+        "sessions_examined": 1,
+        "selected_observations": 1,
+        "unique_selection_proofs": 2,
+        "unique_temporal_proofs": 1,
+        "temporal_canonical_bytes": 3427,
+        "metrics": {
+          "temporal_requests": 1,
+          "ast_calls": 2,
+          "ast_hash_calls": 2,
+          "sequence_canonicalization_seconds": 0.000274900000249545,
+          "sessions_examined": 1,
+          "source_proof_seconds": 4.99000000218075e-05,
+          "interaction_proof_seconds": 0.00020249999988664058,
+          "selected_observations": 1,
+          "temporal_effective_queries": 1,
+          "temporal_key_hash_bytes": 3427,
+          "selection_unique_proofs": 2,
+          "selection_unique_queries": 1,
+          "selection_inclusive_seconds": 0.002038399999946705
+        },
+        "validation_seconds": 0.0006154000000151427,
+        "planning_seconds": 8.279999997284904e-05,
+        "execution_seconds": 0.10017250000009881,
+        "admission": [
+          {
+            "validation_seconds": 0.0001449999999749707,
+            "expansion_seconds": 2.779999999802385e-05,
+            "structural_references": 2,
+            "expanded_nodes": 0,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 2,
+            "canonical_seconds": 6.08000000283937e-05,
+            "graph_seconds": 0.00017189999994116079,
+            "hash_bytes": 473,
+            "hash_calls": 2,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 1,
+            "root_maximum_history": 1
+          }
+        ],
+        "context_seconds": 0.09786800000006224,
+        "selection_inclusive_seconds": 0.002038399999946705,
+        "source_proof_seconds": 4.99000000218075e-05,
+        "vector_kernel_seconds": 0,
+        "interaction_proof_seconds": 0.00020249999988664058,
+        "canonicalization_seconds": 0.000274900000249545,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "multiple_times": {
+        "outcome": "available",
+        "value": "12",
+        "reasons": [],
+        "work": 4132,
+        "modeled_entries": 7598,
+        "estimated_bytes": 3890176,
+        "declared_queries": 2,
+        "declared_selection_queries": 2,
+        "effective_queries": 2,
+        "shared_queries": 0,
+        "sessions_examined": 2,
+        "selected_observations": 2,
+        "unique_selection_proofs": 4,
+        "unique_temporal_proofs": 2,
+        "temporal_canonical_bytes": 6532,
+        "metrics": {
+          "ast_calls": 5,
+          "ast_hash_calls": 5,
+          "temporal_requests": 2,
+          "sequence_canonicalization_seconds": 0.0005392999996729486,
+          "sessions_examined": 2,
+          "source_proof_seconds": 8.660000003146706e-05,
+          "interaction_proof_seconds": 0.0003907000000253902,
+          "selected_observations": 2,
+          "temporal_effective_queries": 2,
+          "temporal_key_hash_bytes": 6532,
+          "selection_unique_proofs": 4,
+          "selection_unique_queries": 2,
+          "selection_inclusive_seconds": 0.0016159000001607637
+        },
+        "validation_seconds": 0.0009471999999277614,
+        "planning_seconds": 0.0001449999999749707,
+        "execution_seconds": 0.09586160000003474,
+        "admission": [
+          {
+            "validation_seconds": 0.00013740000008510833,
+            "expansion_seconds": 2.6499999876250513e-05,
+            "structural_references": 3,
+            "expanded_nodes": 0,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 5,
+            "canonical_seconds": 0.00011610000001383014,
+            "graph_seconds": 0.0004085000000486616,
+            "hash_bytes": 946,
+            "hash_calls": 4,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 1,
+            "root_maximum_history": 1
+          }
+        ],
+        "context_seconds": 0.093769199999997,
+        "selection_inclusive_seconds": 0.0016159000001607637,
+        "source_proof_seconds": 8.660000003146706e-05,
+        "vector_kernel_seconds": 0,
+        "interaction_proof_seconds": 0.0003907000000253902,
+        "canonicalization_seconds": 0.0005392999996729486,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "ordinals": {
+        "outcome": "available",
+        "value": "2",
+        "reasons": [],
+        "work": 4175,
+        "modeled_entries": 7594,
+        "estimated_bytes": 3888128,
+        "declared_queries": 2,
+        "declared_selection_queries": 2,
+        "effective_queries": 2,
+        "shared_queries": 0,
+        "sessions_examined": 2,
+        "selected_observations": 2,
+        "unique_selection_proofs": 4,
+        "unique_temporal_proofs": 2,
+        "temporal_canonical_bytes": 6411,
+        "metrics": {
+          "ast_calls": 5,
+          "ast_hash_calls": 5,
+          "temporal_requests": 2,
+          "sequence_canonicalization_seconds": 0.00046399999951063364,
+          "sessions_examined": 2,
+          "source_proof_seconds": 0.00012460000016289996,
+          "interaction_proof_seconds": 0.0003661999999167165,
+          "selected_observations": 2,
+          "temporal_effective_queries": 2,
+          "temporal_key_hash_bytes": 6411,
+          "selection_unique_proofs": 4,
+          "selection_unique_queries": 2,
+          "selection_inclusive_seconds": 0.001453099999935148
+        },
+        "validation_seconds": 0.0009110000000873697,
+        "planning_seconds": 0.00013179999996282277,
+        "execution_seconds": 0.09563739999998688,
+        "admission": [
+          {
+            "validation_seconds": 0.00011170000016136328,
+            "expansion_seconds": 2.419999987068877e-05,
+            "structural_references": 3,
+            "expanded_nodes": 0,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 5,
+            "canonical_seconds": 0.00010819999988598283,
+            "graph_seconds": 0.00032040000019151194,
+            "hash_bytes": 906,
+            "hash_calls": 4,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 1,
+            "root_maximum_history": 1
+          }
+        ],
+        "context_seconds": 0.09388829999988957,
+        "selection_inclusive_seconds": 0.001453099999935148,
+        "source_proof_seconds": 0.00012460000016289996,
+        "vector_kernel_seconds": 0,
+        "interaction_proof_seconds": 0.0003661999999167165,
+        "canonicalization_seconds": 0.00046399999951063364,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "windows": {
+        "outcome": "available",
+        "value": "True",
+        "reasons": [],
+        "work": 3842,
+        "modeled_entries": 7374,
+        "estimated_bytes": 3775488,
+        "declared_queries": 1,
+        "declared_selection_queries": 1,
+        "effective_queries": 1,
+        "shared_queries": 0,
+        "sessions_examined": 1,
+        "selected_observations": 0,
+        "unique_selection_proofs": 1,
+        "unique_temporal_proofs": 1,
+        "temporal_canonical_bytes": 2404,
+        "metrics": {
+          "temporal_requests": 1,
+          "ast_calls": 1,
+          "ast_hash_calls": 1,
+          "sequence_canonicalization_seconds": 0.0001750999999785563,
+          "sessions_examined": 1,
+          "interaction_proof_seconds": 0.00012260000016794947,
+          "temporal_effective_queries": 1,
+          "temporal_key_hash_bytes": 2404,
+          "selection_unique_proofs": 1,
+          "selection_unique_queries": 1,
+          "selection_inclusive_seconds": 0.0007015999999566702
+        },
+        "validation_seconds": 0.0004295999999612832,
+        "planning_seconds": 4.8299999889422907e-05,
+        "execution_seconds": 0.09362119999991592,
+        "admission": [
+          {
+            "validation_seconds": 0.00011680000011438096,
+            "expansion_seconds": 1.7299999854003545e-05,
+            "structural_references": 1,
+            "expanded_nodes": 0,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 1,
+            "canonical_seconds": 3.779999997277628e-05,
+            "graph_seconds": 8.430000002590532e-05,
+            "hash_bytes": 320,
+            "hash_calls": 1,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 1,
+            "root_maximum_history": 1
+          }
+        ],
+        "context_seconds": 0.09272749999990992,
+        "selection_inclusive_seconds": 0.0007015999999566702,
+        "source_proof_seconds": 0,
+        "vector_kernel_seconds": 0,
+        "interaction_proof_seconds": 0.00012260000016794947,
+        "canonicalization_seconds": 0.0001750999999785563,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "compound_selected": {
+        "outcome": "available",
+        "value": "5",
+        "reasons": [],
+        "work": 3988,
+        "modeled_entries": 7475,
+        "estimated_bytes": 3827200,
+        "declared_queries": 1,
+        "declared_selection_queries": 1,
+        "effective_queries": 1,
+        "shared_queries": 0,
+        "sessions_examined": 1,
+        "selected_observations": 1,
+        "unique_selection_proofs": 2,
+        "unique_temporal_proofs": 1,
+        "temporal_canonical_bytes": 3977,
+        "metrics": {
+          "temporal_requests": 1,
+          "ast_calls": 4,
+          "ast_hash_calls": 4,
+          "sequence_canonicalization_seconds": 0.0003665000003820751,
+          "sessions_examined": 1,
+          "source_proof_seconds": 7.949999985612521e-05,
+          "interaction_proof_seconds": 0.00023060000012264936,
+          "selected_observations": 1,
+          "temporal_effective_queries": 1,
+          "temporal_key_hash_bytes": 3977,
+          "selection_unique_proofs": 2,
+          "selection_unique_queries": 1,
+          "selection_inclusive_seconds": 0.0011497999998937303
+        },
+        "validation_seconds": 0.0006609000001844834,
+        "planning_seconds": 0.00010650000012901728,
+        "execution_seconds": 0.09406079999985195,
+        "admission": [
+          {
+            "validation_seconds": 8.35999999253545e-05,
+            "expansion_seconds": 1.8400000044493936e-05,
+            "structural_references": 3,
+            "expanded_nodes": 0,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 4,
+            "canonical_seconds": 9.010000007947383e-05,
+            "graph_seconds": 0.0002676999999948748,
+            "hash_bytes": 674,
+            "hash_calls": 3,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 1,
+            "root_maximum_history": 1
+          }
+        ],
+        "context_seconds": 0.09270470000001296,
+        "selection_inclusive_seconds": 0.0011497999998937303,
+        "source_proof_seconds": 7.949999985612521e-05,
+        "vector_kernel_seconds": 0,
+        "interaction_proof_seconds": 0.00023060000012264936,
+        "canonicalization_seconds": 0.0003665000003820751,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "opening_range": {
+        "outcome": "available",
+        "value": "7",
+        "reasons": [],
+        "work": 4257,
+        "modeled_entries": 7655,
+        "estimated_bytes": 3919360,
+        "declared_queries": 2,
+        "declared_selection_queries": 2,
+        "effective_queries": 2,
+        "shared_queries": 0,
+        "sessions_examined": 2,
+        "selected_observations": 2,
+        "unique_selection_proofs": 4,
+        "unique_temporal_proofs": 2,
+        "temporal_canonical_bytes": 7271,
+        "metrics": {
+          "ast_calls": 11,
+          "ast_hash_calls": 7,
+          "temporal_requests": 2,
+          "sequence_canonicalization_seconds": 0.0006842999996479193,
+          "sessions_examined": 2,
+          "extrema_window_seconds": 0.00019309999993311067,
+          "source_proof_seconds": 0.00021169999990888755,
+          "extrema_inclusive_seconds": 0.0005477000001974375,
+          "interaction_proof_seconds": 0.0005095000001347216,
+          "selected_observations": 2,
+          "temporal_effective_queries": 2,
+          "temporal_key_hash_bytes": 7271,
+          "selection_unique_proofs": 4,
+          "selection_unique_queries": 2,
+          "selection_inclusive_seconds": 0.001973499999849082
+        },
+        "validation_seconds": 0.0009288999999625958,
+        "planning_seconds": 0.00020710000012513774,
+        "execution_seconds": 0.0944021000000248,
+        "admission": [
+          {
+            "validation_seconds": 9.1999999995096e-05,
+            "expansion_seconds": 1.6799999912109342e-05,
+            "structural_references": 6,
+            "expanded_nodes": 0,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 7,
+            "canonical_seconds": 0.00018389999968349002,
+            "graph_seconds": 0.00040279999984704773,
+            "hash_bytes": 1449,
+            "hash_calls": 6,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 3,
+            "root_maximum_history": 3
+          }
+        ],
+        "context_seconds": 0.0920926999999665,
+        "selection_inclusive_seconds": 0.001973499999849082,
+        "source_proof_seconds": 0.00021169999990888755,
+        "vector_kernel_seconds": 0,
+        "interaction_proof_seconds": 0.0005095000001347216,
+        "canonicalization_seconds": 0.0006842999996479193,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "multitimeframe": {
+        "outcome": "available",
+        "value": "682.0000000000000000000000000000000",
+        "reasons": [],
+        "work": 7039,
+        "modeled_entries": 6709,
+        "estimated_bytes": 3435008,
+        "declared_queries": 1,
+        "declared_selection_queries": 1,
+        "effective_queries": 1,
+        "shared_queries": 0,
+        "sessions_examined": 1,
+        "selected_observations": 1,
+        "unique_selection_proofs": 2,
+        "unique_temporal_proofs": 1,
+        "temporal_canonical_bytes": 3827,
+        "metrics": {
+          "ast_calls": 52,
+          "ast_hash_calls": 3,
+          "source_proof_seconds": 0.001681099999586877,
+          "vector_kernel_seconds": 0.0005413999999746011,
+          "temporal_requests": 1,
+          "sequence_canonicalization_seconds": 0.0002682000001641427,
+          "sessions_examined": 1,
+          "buffer_proof_seconds": 3.050000009352516e-05,
+          "interaction_proof_seconds": 0.00017610000008971838,
+          "selected_observations": 1,
+          "temporal_effective_queries": 1,
+          "temporal_key_hash_bytes": 3827,
+          "selection_unique_proofs": 2,
+          "selection_unique_queries": 1,
+          "selection_inclusive_seconds": 0.000649199999998018
+        },
+        "validation_seconds": 0.007114699999874574,
+        "planning_seconds": 0.00032190000001719454,
+        "execution_seconds": 0.09991820000004736,
+        "admission": [
+          {
+            "validation_seconds": 0.00024659999985487957,
+            "expansion_seconds": 4.560000002129527e-05,
+            "structural_references": 3,
+            "expanded_nodes": 2,
+            "edges": 1,
+            "declared_kernels": 1,
+            "joint_nodes": 5,
+            "canonical_seconds": 0.00027720000070985407,
+            "graph_seconds": 0.006244100000003527,
+            "hash_bytes": 2815,
+            "hash_calls": 11,
+            "root_history_context": null,
+            "root_minimum_history": null,
+            "root_maximum_history": null
+          }
+        ],
+        "context_seconds": 0.09318110000003799,
+        "selection_inclusive_seconds": 0.000649199999998018,
+        "source_proof_seconds": 0.001681099999586877,
+        "vector_kernel_seconds": 0.0005413999999746011,
+        "interaction_proof_seconds": 0.00017610000008971838,
+        "canonicalization_seconds": 0.0002682000001641427,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "same_time_volume": {
+        "outcome": "available",
+        "value": "1.086956521739130434782608695652174",
+        "reasons": [],
+        "work": 14641,
+        "modeled_entries": 9085,
+        "estimated_bytes": 4651520,
+        "declared_queries": 1,
+        "declared_selection_queries": 1,
+        "effective_queries": 1,
+        "shared_queries": 0,
+        "sessions_examined": 4,
+        "selected_observations": 4,
+        "unique_selection_proofs": 5,
+        "unique_temporal_proofs": 1,
+        "temporal_canonical_bytes": 8310,
+        "metrics": {
+          "temporal_requests": 1,
+          "ast_calls": 5,
+          "ast_hash_calls": 2,
+          "sequence_canonicalization_seconds": 0.0004979000002549583,
+          "sessions_examined": 4,
+          "buffer_proof_seconds": 9.490000002188026e-05,
+          "interaction_proof_seconds": 0.0004636000001028151,
+          "selected_observations": 4,
+          "temporal_effective_queries": 1,
+          "temporal_key_hash_bytes": 8310,
+          "selection_unique_proofs": 5,
+          "selection_unique_queries": 1,
+          "selection_inclusive_seconds": 0.0017831000000114727
+        },
+        "validation_seconds": 0.0007132000000638072,
+        "planning_seconds": 0.00018479999994269747,
+        "execution_seconds": 0.3224579000000176,
+        "admission": [
+          {
+            "validation_seconds": 0.00010390000011284428,
+            "expansion_seconds": 2.6800000114235445e-05,
+            "structural_references": 2,
+            "expanded_nodes": 1,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 3,
+            "canonical_seconds": 0.00015669999993406236,
+            "graph_seconds": 0.00029180000001360895,
+            "hash_bytes": 2205,
+            "hash_calls": 6,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 1,
+            "root_maximum_history": 1
+          }
+        ],
+        "context_seconds": 0.24395939999999428,
+        "selection_inclusive_seconds": 0.0017831000000114727,
+        "source_proof_seconds": 0,
+        "vector_kernel_seconds": 0,
+        "interaction_proof_seconds": 0.0004636000001028151,
+        "canonicalization_seconds": 0.0004979000002549583,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "same_ordinal_volume": {
+        "outcome": "available",
+        "value": "1.086956521739130434782608695652174",
+        "reasons": [],
+        "work": 14713,
+        "modeled_entries": 9085,
+        "estimated_bytes": 4651520,
+        "declared_queries": 1,
+        "declared_selection_queries": 1,
+        "effective_queries": 1,
+        "shared_queries": 0,
+        "sessions_examined": 4,
+        "selected_observations": 4,
+        "unique_selection_proofs": 5,
+        "unique_temporal_proofs": 1,
+        "temporal_canonical_bytes": 8304,
+        "metrics": {
+          "temporal_requests": 1,
+          "ast_calls": 5,
+          "ast_hash_calls": 2,
+          "sequence_canonicalization_seconds": 0.0005590000000665896,
+          "sessions_examined": 4,
+          "buffer_proof_seconds": 9.110000019063591e-05,
+          "interaction_proof_seconds": 0.0005323999998836371,
+          "selected_observations": 4,
+          "temporal_effective_queries": 1,
+          "temporal_key_hash_bytes": 8304,
+          "selection_unique_proofs": 5,
+          "selection_unique_queries": 1,
+          "selection_inclusive_seconds": 0.0017151000001831562
+        },
+        "validation_seconds": 0.0009855999999217602,
+        "planning_seconds": 0.00019189999989066564,
+        "execution_seconds": 0.3167625000000953,
+        "admission": [
+          {
+            "validation_seconds": 0.00010940000015580154,
+            "expansion_seconds": 3.28000000990869e-05,
+            "structural_references": 2,
+            "expanded_nodes": 1,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 3,
+            "canonical_seconds": 0.0003930000000309519,
+            "graph_seconds": 0.0005436999999801628,
+            "hash_bytes": 2203,
+            "hash_calls": 6,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 1,
+            "root_maximum_history": 1
+          }
+        ],
+        "context_seconds": 0.23994080000011309,
+        "selection_inclusive_seconds": 0.0017151000001831562,
+        "source_proof_seconds": 0,
+        "vector_kernel_seconds": 0,
+        "interaction_proof_seconds": 0.0005323999998836371,
+        "canonicalization_seconds": 0.0005590000000665896,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "ichimoku_aligned": {
+        "outcome": "available",
+        "value": "True",
+        "reasons": [],
+        "work": 234045,
+        "modeled_entries": 32986,
+        "estimated_bytes": 16888832,
+        "declared_queries": 2,
+        "declared_selection_queries": 0,
+        "effective_queries": 2,
+        "shared_queries": 0,
+        "sessions_examined": 0,
+        "selected_observations": 0,
+        "unique_selection_proofs": 0,
+        "unique_temporal_proofs": 2,
+        "temporal_canonical_bytes": 2744,
+        "metrics": {
+          "ast_calls": 15567,
+          "ast_hash_calls": 21,
+          "source_proof_seconds": 0.04203659999825504,
+          "extrema_window_seconds": 0.009972600000537568,
+          "buffer_proof_seconds": 0.0193622999956915,
+          "extrema_inclusive_seconds": 0.05151929999647109,
+          "vector_kernel_seconds": 0.01691970000024412,
+          "temporal_requests": 2,
+          "sequence_canonicalization_seconds": 0.00016240000013567624,
+          "temporal_effective_queries": 2,
+          "temporal_entries": 58,
+          "temporal_key_hash_bytes": 2744
+        },
+        "validation_seconds": 0.02713420000009137,
+        "planning_seconds": 0.0018506999999772233,
+        "execution_seconds": 0.24843980000014199,
+        "admission": [
+          {
+            "validation_seconds": 0.00019410000004427275,
+            "expansion_seconds": 9.909999994306418e-05,
+            "structural_references": 15,
+            "expanded_nodes": 14,
+            "edges": 19,
+            "declared_kernels": 4,
+            "joint_nodes": 36,
+            "canonical_seconds": 0.0022407000014936784,
+            "graph_seconds": 0.026245900000049005,
+            "hash_bytes": 25542,
+            "hash_calls": 112,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 6,
+            "root_maximum_history": 6
+          }
+        ],
+        "context_seconds": 0.08844939999994494,
+        "selection_inclusive_seconds": 0,
+        "source_proof_seconds": 0.04203659999825504,
+        "vector_kernel_seconds": 0.01691970000024412,
+        "interaction_proof_seconds": 0,
+        "canonicalization_seconds": 0.00016240000013567624,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "temporal_interaction": {
+        "outcome": "available",
+        "value": "False",
+        "reasons": [],
+        "work": 4299,
+        "modeled_entries": 7707,
+        "estimated_bytes": 3945984,
+        "declared_queries": 2,
+        "declared_selection_queries": 1,
+        "effective_queries": 2,
+        "shared_queries": 0,
+        "sessions_examined": 1,
+        "selected_observations": 1,
+        "unique_selection_proofs": 2,
+        "unique_temporal_proofs": 2,
+        "temporal_canonical_bytes": 8403,
+        "metrics": {
+          "temporal_requests": 2,
+          "ast_calls": 5,
+          "ast_hash_calls": 5,
+          "sequence_canonicalization_seconds": 0.0006240000004709145,
+          "interaction_proof_seconds": 0.0005252999997082952,
+          "sessions_examined": 1,
+          "source_proof_seconds": 3.779999997277628e-05,
+          "selected_observations": 1,
+          "temporal_effective_queries": 2,
+          "temporal_key_hash_bytes": 8403,
+          "selection_unique_proofs": 2,
+          "selection_unique_queries": 1,
+          "selection_inclusive_seconds": 0.000581899999815505,
+          "level_evaluation_seconds": 0.0006137999998827581,
+          "interaction_evaluation_inclusive_seconds": 0.0019598999999743683,
+          "frozen_references": 0,
+          "interaction_requests": 1
+        },
+        "validation_seconds": 0.0008467000000109692,
+        "planning_seconds": 0.00014600000008613279,
+        "execution_seconds": 0.09433480000006966,
+        "admission": [
+          {
+            "validation_seconds": 0.00012229999992996454,
+            "expansion_seconds": 1.8800000134433503e-05,
+            "structural_references": 3,
+            "expanded_nodes": 0,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 5,
+            "canonical_seconds": 0.0001274000001103559,
+            "graph_seconds": 0.00036780000004910107,
+            "hash_bytes": 1192,
+            "hash_calls": 3,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 2,
+            "root_maximum_history": 2
+          }
+        ],
+        "context_seconds": 0.09204350000004524,
+        "selection_inclusive_seconds": 0.000581899999815505,
+        "source_proof_seconds": 3.779999997277628e-05,
+        "vector_kernel_seconds": 0,
+        "interaction_proof_seconds": 0.0005252999997082952,
+        "canonicalization_seconds": 0.0006240000004709145,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "time_sequence": {
+        "outcome": "available",
+        "value": "1",
+        "reasons": [],
+        "work": 4987,
+        "modeled_entries": 8245,
+        "estimated_bytes": 4221440,
+        "declared_queries": 2,
+        "declared_selection_queries": 1,
+        "effective_queries": 9,
+        "shared_queries": 0,
+        "sessions_examined": 8,
+        "selected_observations": 0,
+        "unique_selection_proofs": 8,
+        "unique_temporal_proofs": 9,
+        "temporal_canonical_bytes": 18887,
+        "metrics": {
+          "temporal_requests": 9,
+          "ast_calls": 9,
+          "ast_hash_calls": 2,
+          "sequence_canonicalization_seconds": 0.00114419999886195,
+          "sessions_examined": 8,
+          "interaction_proof_seconds": 0.0008790999997927429,
+          "temporal_effective_queries": 9,
+          "temporal_key_hash_bytes": 18887,
+          "selection_unique_proofs": 8,
+          "selection_unique_queries": 8,
+          "selection_inclusive_seconds": 0.001971299999695475,
+          "boolean_evaluation_seconds": 0.002132599999413287,
+          "boolean_proof_seconds": 0.00038199999971766374,
+          "boolean_unique_observations": 8,
+          "direct_aggregations": 1,
+          "sequence_aggregation_seconds": 1.9400000155656016e-05,
+          "sequence_proof_seconds": 7.279999999809661e-05
+        },
+        "validation_seconds": 0.0006138000001101318,
+        "planning_seconds": 0.00010009999982685258,
+        "execution_seconds": 0.09897269999987657,
+        "admission": [
+          {
+            "validation_seconds": 0.0001979999999548454,
+            "expansion_seconds": 1.889999998638814e-05,
+            "structural_references": 2,
+            "expanded_nodes": 0,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 2,
+            "canonical_seconds": 8.259999981419242e-05,
+            "graph_seconds": 0.00014669999995930993,
+            "hash_bytes": 716,
+            "hash_calls": 2,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 8,
+            "root_maximum_history": 8
+          }
+        ],
+        "context_seconds": 0.0955816999999115,
+        "selection_inclusive_seconds": 0.001971299999695475,
+        "source_proof_seconds": 0,
+        "vector_kernel_seconds": 0,
+        "interaction_proof_seconds": 0.0008790999997927429,
+        "canonicalization_seconds": 0.00114419999886195,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      }
+    },
+    "2000": {
+      "single_time": {
+        "outcome": "unavailable",
+        "value": "None",
+        "reasons": [
+          "selected_candle_not_closed"
+        ],
+        "work": 10197,
+        "modeled_entries": 20160,
+        "estimated_bytes": 10321920,
+        "declared_queries": 1,
+        "declared_selection_queries": 1,
+        "effective_queries": 1,
+        "shared_queries": 0,
+        "sessions_examined": 1,
+        "selected_observations": 0,
+        "unique_selection_proofs": 1,
+        "unique_temporal_proofs": 1,
+        "temporal_canonical_bytes": 2282,
+        "metrics": {
+          "temporal_requests": 1,
+          "ast_calls": 1,
+          "ast_hash_calls": 1,
+          "sequence_canonicalization_seconds": 0.00018249999993713573,
+          "sessions_examined": 1,
+          "interaction_proof_seconds": 0.0001019000001178938,
+          "temporal_effective_queries": 1,
+          "temporal_key_hash_bytes": 2282,
+          "selection_unique_proofs": 1,
+          "selection_unique_queries": 1,
+          "selection_inclusive_seconds": 0.00042680000001382723
+        },
+        "validation_seconds": 0.0005667999998877349,
+        "planning_seconds": 7.439999990310753e-05,
+        "execution_seconds": 0.3011202999998659,
+        "admission": [
+          {
+            "validation_seconds": 0.00012850000007347262,
+            "expansion_seconds": 2.5300000061179162e-05,
+            "structural_references": 2,
+            "expanded_nodes": 0,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 2,
+            "canonical_seconds": 5.899999973735248e-05,
+            "graph_seconds": 0.00015419999999721767,
+            "hash_bytes": 473,
+            "hash_calls": 2,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 1,
+            "root_maximum_history": 1
+          }
+        ],
+        "context_seconds": 0.3004912000001241,
+        "selection_inclusive_seconds": 0.00042680000001382723,
+        "source_proof_seconds": 0,
+        "vector_kernel_seconds": 0,
+        "interaction_proof_seconds": 0.0001019000001178938,
+        "canonicalization_seconds": 0.00018249999993713573,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "multiple_times": {
+        "outcome": "unavailable",
+        "value": "None",
+        "reasons": [
+          "selected_candle_not_closed"
+        ],
+        "work": 12495,
+        "modeled_entries": 24324,
+        "estimated_bytes": 12453888,
+        "declared_queries": 2,
+        "declared_selection_queries": 2,
+        "effective_queries": 2,
+        "shared_queries": 0,
+        "sessions_examined": 2,
+        "selected_observations": 1,
+        "unique_selection_proofs": 3,
+        "unique_temporal_proofs": 2,
+        "temporal_canonical_bytes": 5389,
+        "metrics": {
+          "ast_calls": 4,
+          "ast_hash_calls": 4,
+          "temporal_requests": 2,
+          "sequence_canonicalization_seconds": 0.00041190000001734006,
+          "sessions_examined": 2,
+          "interaction_proof_seconds": 0.0002896000000873755,
+          "temporal_effective_queries": 2,
+          "temporal_key_hash_bytes": 5389,
+          "selection_unique_proofs": 3,
+          "selection_unique_queries": 2,
+          "selection_inclusive_seconds": 0.004956399999855421,
+          "source_proof_seconds": 4.660000013245735e-05,
+          "selected_observations": 1
+        },
+        "validation_seconds": 0.0010096999999404943,
+        "planning_seconds": 0.000133499999947162,
+        "execution_seconds": 0.3057463000000098,
+        "admission": [
+          {
+            "validation_seconds": 0.00013069999999970605,
+            "expansion_seconds": 2.4599999960628338e-05,
+            "structural_references": 3,
+            "expanded_nodes": 0,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 5,
+            "canonical_seconds": 0.00011969999991379154,
+            "graph_seconds": 0.0003424999999879219,
+            "hash_bytes": 946,
+            "hash_calls": 4,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 1,
+            "root_maximum_history": 1
+          }
+        ],
+        "context_seconds": 0.3004296000001432,
+        "selection_inclusive_seconds": 0.004956399999855421,
+        "source_proof_seconds": 4.660000013245735e-05,
+        "vector_kernel_seconds": 0,
+        "interaction_proof_seconds": 0.0002896000000873755,
+        "canonicalization_seconds": 0.00041190000001734006,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "ordinals": {
+        "outcome": "available",
+        "value": "2",
+        "reasons": [],
+        "work": 12635,
+        "modeled_entries": 24396,
+        "estimated_bytes": 12490752,
+        "declared_queries": 2,
+        "declared_selection_queries": 2,
+        "effective_queries": 2,
+        "shared_queries": 0,
+        "sessions_examined": 2,
+        "selected_observations": 2,
+        "unique_selection_proofs": 4,
+        "unique_temporal_proofs": 2,
+        "temporal_canonical_bytes": 6415,
+        "metrics": {
+          "ast_calls": 5,
+          "ast_hash_calls": 5,
+          "temporal_requests": 2,
+          "sequence_canonicalization_seconds": 0.0004672000000027765,
+          "sessions_examined": 2,
+          "source_proof_seconds": 8.249999996223778e-05,
+          "interaction_proof_seconds": 0.00036210000007486087,
+          "selected_observations": 2,
+          "temporal_effective_queries": 2,
+          "temporal_key_hash_bytes": 6415,
+          "selection_unique_proofs": 4,
+          "selection_unique_queries": 2,
+          "selection_inclusive_seconds": 0.001892200000156663
+        },
+        "validation_seconds": 0.0008186999998542888,
+        "planning_seconds": 0.0001288999999360385,
+        "execution_seconds": 0.3111011999999391,
+        "admission": [
+          {
+            "validation_seconds": 9.180000006381306e-05,
+            "expansion_seconds": 2.2700000045006163e-05,
+            "structural_references": 3,
+            "expanded_nodes": 0,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 5,
+            "canonical_seconds": 0.00010579999980109278,
+            "graph_seconds": 0.0003592000000480766,
+            "hash_bytes": 906,
+            "hash_calls": 4,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 1,
+            "root_maximum_history": 1
+          }
+        ],
+        "context_seconds": 0.3087832999999591,
+        "selection_inclusive_seconds": 0.001892200000156663,
+        "source_proof_seconds": 8.249999996223778e-05,
+        "vector_kernel_seconds": 0,
+        "interaction_proof_seconds": 0.00036210000007486087,
+        "canonicalization_seconds": 0.0004672000000027765,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "windows": {
+        "outcome": "available",
+        "value": "False",
+        "reasons": [],
+        "work": 12302,
+        "modeled_entries": 24176,
+        "estimated_bytes": 12378112,
+        "declared_queries": 1,
+        "declared_selection_queries": 1,
+        "effective_queries": 1,
+        "shared_queries": 0,
+        "sessions_examined": 1,
+        "selected_observations": 0,
+        "unique_selection_proofs": 1,
+        "unique_temporal_proofs": 1,
+        "temporal_canonical_bytes": 2404,
+        "metrics": {
+          "temporal_requests": 1,
+          "ast_calls": 1,
+          "ast_hash_calls": 1,
+          "sequence_canonicalization_seconds": 0.00020670000003519817,
+          "sessions_examined": 1,
+          "interaction_proof_seconds": 0.00012159999982941372,
+          "temporal_effective_queries": 1,
+          "temporal_key_hash_bytes": 2404,
+          "selection_unique_proofs": 1,
+          "selection_unique_queries": 1,
+          "selection_inclusive_seconds": 0.001044999999976426
+        },
+        "validation_seconds": 0.0006118000001151813,
+        "planning_seconds": 4.6300000121846097e-05,
+        "execution_seconds": 0.3172707999999602,
+        "admission": [
+          {
+            "validation_seconds": 0.0002979000000777887,
+            "expansion_seconds": 2.369999992879457e-05,
+            "structural_references": 1,
+            "expanded_nodes": 0,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 1,
+            "canonical_seconds": 3.5700000125871156e-05,
+            "graph_seconds": 8.479999996779952e-05,
+            "hash_bytes": 320,
+            "hash_calls": 1,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 1,
+            "root_maximum_history": 1
+          }
+        ],
+        "context_seconds": 0.31598460000009254,
+        "selection_inclusive_seconds": 0.001044999999976426,
+        "source_proof_seconds": 0,
+        "vector_kernel_seconds": 0,
+        "interaction_proof_seconds": 0.00012159999982941372,
+        "canonicalization_seconds": 0.00020670000003519817,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "compound_selected": {
+        "outcome": "available",
+        "value": "5",
+        "reasons": [],
+        "work": 12448,
+        "modeled_entries": 24277,
+        "estimated_bytes": 12429824,
+        "declared_queries": 1,
+        "declared_selection_queries": 1,
+        "effective_queries": 1,
+        "shared_queries": 0,
+        "sessions_examined": 1,
+        "selected_observations": 1,
+        "unique_selection_proofs": 2,
+        "unique_temporal_proofs": 1,
+        "temporal_canonical_bytes": 3977,
+        "metrics": {
+          "temporal_requests": 1,
+          "ast_calls": 4,
+          "ast_hash_calls": 4,
+          "sequence_canonicalization_seconds": 0.0003294000000551023,
+          "sessions_examined": 1,
+          "source_proof_seconds": 7.360000017797574e-05,
+          "interaction_proof_seconds": 0.00023380000016004487,
+          "selected_observations": 1,
+          "temporal_effective_queries": 1,
+          "temporal_key_hash_bytes": 3977,
+          "selection_unique_proofs": 2,
+          "selection_unique_queries": 1,
+          "selection_inclusive_seconds": 0.0015602999999373424
+        },
+        "validation_seconds": 0.0006318000000646862,
+        "planning_seconds": 0.00010539999993852689,
+        "execution_seconds": 0.30893190000006143,
+        "admission": [
+          {
+            "validation_seconds": 7.919999984551396e-05,
+            "expansion_seconds": 1.929999984895403e-05,
+            "structural_references": 3,
+            "expanded_nodes": 0,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 4,
+            "canonical_seconds": 8.909999996831175e-05,
+            "graph_seconds": 0.00025689999984024325,
+            "hash_bytes": 674,
+            "hash_calls": 3,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 1,
+            "root_maximum_history": 1
+          }
+        ],
+        "context_seconds": 0.3071374000001015,
+        "selection_inclusive_seconds": 0.0015602999999373424,
+        "source_proof_seconds": 7.360000017797574e-05,
+        "vector_kernel_seconds": 0,
+        "interaction_proof_seconds": 0.00023380000016004487,
+        "canonicalization_seconds": 0.0003294000000551023,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "opening_range": {
+        "outcome": "available",
+        "value": "7",
+        "reasons": [],
+        "work": 12717,
+        "modeled_entries": 24457,
+        "estimated_bytes": 12521984,
+        "declared_queries": 2,
+        "declared_selection_queries": 2,
+        "effective_queries": 2,
+        "shared_queries": 0,
+        "sessions_examined": 2,
+        "selected_observations": 2,
+        "unique_selection_proofs": 4,
+        "unique_temporal_proofs": 2,
+        "temporal_canonical_bytes": 7281,
+        "metrics": {
+          "ast_calls": 11,
+          "ast_hash_calls": 7,
+          "temporal_requests": 2,
+          "sequence_canonicalization_seconds": 0.0005831000000853237,
+          "sessions_examined": 2,
+          "extrema_window_seconds": 0.0006678999998257495,
+          "source_proof_seconds": 0.000204800000119576,
+          "extrema_inclusive_seconds": 0.0009974000001875538,
+          "interaction_proof_seconds": 0.000425100000029488,
+          "selected_observations": 2,
+          "temporal_effective_queries": 2,
+          "temporal_key_hash_bytes": 7281,
+          "selection_unique_proofs": 4,
+          "selection_unique_queries": 2,
+          "selection_inclusive_seconds": 0.002294400000209862
+        },
+        "validation_seconds": 0.0009324999998625572,
+        "planning_seconds": 0.00020650000010391523,
+        "execution_seconds": 0.31404269999984535,
+        "admission": [
+          {
+            "validation_seconds": 9.890000001178123e-05,
+            "expansion_seconds": 2.310000013494573e-05,
+            "structural_references": 6,
+            "expanded_nodes": 0,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 7,
+            "canonical_seconds": 0.00017890000003717432,
+            "graph_seconds": 0.0003944000000046799,
+            "hash_bytes": 1449,
+            "hash_calls": 6,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 3,
+            "root_maximum_history": 3
+          }
+        ],
+        "context_seconds": 0.31140129999994315,
+        "selection_inclusive_seconds": 0.002294400000209862,
+        "source_proof_seconds": 0.000204800000119576,
+        "vector_kernel_seconds": 0,
+        "interaction_proof_seconds": 0.000425100000029488,
+        "canonicalization_seconds": 0.0005831000000853237,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "multitimeframe": {
+        "outcome": "unavailable",
+        "value": "None",
+        "reasons": [
+          "selected_candle_not_closed"
+        ],
+        "work": 22590,
+        "modeled_entries": 22335,
+        "estimated_bytes": 11435520,
+        "declared_queries": 1,
+        "declared_selection_queries": 1,
+        "effective_queries": 1,
+        "shared_queries": 0,
+        "sessions_examined": 1,
+        "selected_observations": 0,
+        "unique_selection_proofs": 1,
+        "unique_temporal_proofs": 1,
+        "temporal_canonical_bytes": 2594,
+        "metrics": {
+          "ast_calls": 167,
+          "ast_hash_calls": 2,
+          "source_proof_seconds": 0.005773400000634865,
+          "vector_kernel_seconds": 0.000937199999953009,
+          "temporal_requests": 1,
+          "sequence_canonicalization_seconds": 0.0002700999998523912,
+          "sessions_examined": 1,
+          "interaction_proof_seconds": 0.00017759999991540099,
+          "temporal_effective_queries": 1,
+          "temporal_key_hash_bytes": 2594,
+          "selection_unique_proofs": 1,
+          "selection_unique_queries": 1,
+          "selection_inclusive_seconds": 0.0005480999998326297
+        },
+        "validation_seconds": 0.007751399999960995,
+        "planning_seconds": 0.00030790000005254115,
+        "execution_seconds": 0.3333546999999726,
+        "admission": [
+          {
+            "validation_seconds": 0.0003606000000218046,
+            "expansion_seconds": 3.6799999861614197e-05,
+            "structural_references": 3,
+            "expanded_nodes": 2,
+            "edges": 1,
+            "declared_kernels": 1,
+            "joint_nodes": 5,
+            "canonical_seconds": 0.0003283999997165665,
+            "graph_seconds": 0.0070109999999203865,
+            "hash_bytes": 2815,
+            "hash_calls": 11,
+            "root_history_context": null,
+            "root_minimum_history": null,
+            "root_maximum_history": null
+          }
+        ],
+        "context_seconds": 0.3129214000000502,
+        "selection_inclusive_seconds": 0.0005480999998326297,
+        "source_proof_seconds": 0.005773400000634865,
+        "vector_kernel_seconds": 0.000937199999953009,
+        "interaction_proof_seconds": 0.00017759999991540099,
+        "canonicalization_seconds": 0.0002700999998523912,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "same_time_volume": {
+        "outcome": "available",
+        "value": "1.024590163934426229508196721311475",
+        "reasons": [],
+        "work": 46901,
+        "modeled_entries": 28687,
+        "estimated_bytes": 14687744,
+        "declared_queries": 1,
+        "declared_selection_queries": 1,
+        "effective_queries": 1,
+        "shared_queries": 0,
+        "sessions_examined": 4,
+        "selected_observations": 4,
+        "unique_selection_proofs": 5,
+        "unique_temporal_proofs": 1,
+        "temporal_canonical_bytes": 8305,
+        "metrics": {
+          "temporal_requests": 1,
+          "ast_calls": 5,
+          "ast_hash_calls": 2,
+          "sequence_canonicalization_seconds": 0.0005058000001554319,
+          "sessions_examined": 4,
+          "buffer_proof_seconds": 9.210000007442432e-05,
+          "interaction_proof_seconds": 0.00046080000015535916,
+          "selected_observations": 4,
+          "temporal_effective_queries": 1,
+          "temporal_key_hash_bytes": 8305,
+          "selection_unique_proofs": 5,
+          "selection_unique_queries": 1,
+          "selection_inclusive_seconds": 0.0018130000000837754
+        },
+        "validation_seconds": 0.0008130999999593769,
+        "planning_seconds": 0.00018739999995887047,
+        "execution_seconds": 1.0728039000000535,
+        "admission": [
+          {
+            "validation_seconds": 0.00011580000000321888,
+            "expansion_seconds": 3.15999998292682e-05,
+            "structural_references": 2,
+            "expanded_nodes": 1,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 3,
+            "canonical_seconds": 0.0002097999997658917,
+            "graph_seconds": 0.0003570000001218432,
+            "hash_bytes": 2205,
+            "hash_calls": 6,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 1,
+            "root_maximum_history": 1
+          }
+        ],
+        "context_seconds": 0.8169032000000698,
+        "selection_inclusive_seconds": 0.0018130000000837754,
+        "source_proof_seconds": 0,
+        "vector_kernel_seconds": 0,
+        "interaction_proof_seconds": 0.00046080000015535916,
+        "canonicalization_seconds": 0.0005058000001554319,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "same_ordinal_volume": {
+        "outcome": "available",
+        "value": "1.024590163934426229508196721311475",
+        "reasons": [],
+        "work": 46973,
+        "modeled_entries": 28687,
+        "estimated_bytes": 14687744,
+        "declared_queries": 1,
+        "declared_selection_queries": 1,
+        "effective_queries": 1,
+        "shared_queries": 0,
+        "sessions_examined": 4,
+        "selected_observations": 4,
+        "unique_selection_proofs": 5,
+        "unique_temporal_proofs": 1,
+        "temporal_canonical_bytes": 8299,
+        "metrics": {
+          "temporal_requests": 1,
+          "ast_calls": 5,
+          "ast_hash_calls": 2,
+          "sequence_canonicalization_seconds": 0.0004940999997415929,
+          "sessions_examined": 4,
+          "buffer_proof_seconds": 8.720000005268957e-05,
+          "interaction_proof_seconds": 0.00045579999982692243,
+          "selected_observations": 4,
+          "temporal_effective_queries": 1,
+          "temporal_key_hash_bytes": 8299,
+          "selection_unique_proofs": 5,
+          "selection_unique_queries": 1,
+          "selection_inclusive_seconds": 0.0016937000000325497
+        },
+        "validation_seconds": 0.0007676000000174099,
+        "planning_seconds": 0.0002458000001297478,
+        "execution_seconds": 1.0817065999999613,
+        "admission": [
+          {
+            "validation_seconds": 0.0001168999999663356,
+            "expansion_seconds": 3.3799999982875306e-05,
+            "structural_references": 2,
+            "expanded_nodes": 1,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 3,
+            "canonical_seconds": 0.0001653000001624605,
+            "graph_seconds": 0.00031160000003183086,
+            "hash_bytes": 2203,
+            "hash_calls": 6,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 1,
+            "root_maximum_history": 1
+          }
+        ],
+        "context_seconds": 0.8228428000002168,
+        "selection_inclusive_seconds": 0.0016937000000325497,
+        "source_proof_seconds": 0,
+        "vector_kernel_seconds": 0,
+        "interaction_proof_seconds": 0.00045579999982692243,
+        "canonicalization_seconds": 0.0004940999997415929,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "ichimoku_aligned": {
+        "outcome": "blocked_by_capacity",
+        "reason": "composition temporary memory estimate exceeded",
+        "metrics": {
+          "ast_calls": 23976,
+          "ast_hash_calls": 6,
+          "source_proof_seconds": 0.12417200000436424,
+          "extrema_window_seconds": 0.015415200001825724,
+          "buffer_proof_seconds": 0.06446429999778047,
+          "extrema_inclusive_seconds": 0.13169250000714783,
+          "blocked_required_entries": 101966
+        },
+        "work": 259773,
+        "required_entries_at_failure": 101966,
+        "temporal_canonical_bytes": 0,
+        "declared_queries": 2,
+        "validation_seconds": 0.027377200000046287,
+        "planning_seconds": 0.0018633999998201034,
+        "execution_seconds": 0.6675890999999865,
+        "admission": [
+          {
+            "validation_seconds": 0.00014600000008613279,
+            "expansion_seconds": 9.070000010069634e-05,
+            "structural_references": 15,
+            "expanded_nodes": 14,
+            "edges": 19,
+            "declared_kernels": 4,
+            "joint_nodes": 36,
+            "canonical_seconds": 0.0022447000014835794,
+            "graph_seconds": 0.02654019999999946,
+            "hash_bytes": 25542,
+            "hash_calls": 112,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 6,
+            "root_maximum_history": 6
+          }
+        ],
+        "context_seconds": 0.3064386999999442,
+        "selection_inclusive_seconds": 0,
+        "source_proof_seconds": 0.12417200000436424,
+        "vector_kernel_seconds": 0,
+        "interaction_proof_seconds": 0,
+        "canonicalization_seconds": 0,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "temporal_interaction": {
+        "outcome": "available",
+        "value": "False",
+        "reasons": [],
+        "work": 12759,
+        "modeled_entries": 24509,
+        "estimated_bytes": 12548608,
+        "declared_queries": 2,
+        "declared_selection_queries": 1,
+        "effective_queries": 2,
+        "shared_queries": 0,
+        "sessions_examined": 1,
+        "selected_observations": 1,
+        "unique_selection_proofs": 2,
+        "unique_temporal_proofs": 2,
+        "temporal_canonical_bytes": 8417,
+        "metrics": {
+          "temporal_requests": 2,
+          "ast_calls": 5,
+          "ast_hash_calls": 5,
+          "sequence_canonicalization_seconds": 0.0006464000000505621,
+          "interaction_proof_seconds": 0.0005489999996370898,
+          "sessions_examined": 1,
+          "source_proof_seconds": 4.069999999956053e-05,
+          "selected_observations": 1,
+          "temporal_effective_queries": 2,
+          "temporal_key_hash_bytes": 8417,
+          "selection_unique_proofs": 2,
+          "selection_unique_queries": 1,
+          "selection_inclusive_seconds": 0.0005982999998650484,
+          "level_evaluation_seconds": 0.0006307000001015695,
+          "interaction_evaluation_inclusive_seconds": 0.00256560000002537,
+          "frozen_references": 0,
+          "interaction_requests": 1
+        },
+        "validation_seconds": 0.0008781999999882828,
+        "planning_seconds": 0.0001434000000699598,
+        "execution_seconds": 0.31581770000002507,
+        "admission": [
+          {
+            "validation_seconds": 0.00012510000010479416,
+            "expansion_seconds": 2.1600000081889448e-05,
+            "structural_references": 3,
+            "expanded_nodes": 0,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 5,
+            "canonical_seconds": 0.00012780000020029547,
+            "graph_seconds": 0.00038790000007793424,
+            "hash_bytes": 1192,
+            "hash_calls": 3,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 2,
+            "root_maximum_history": 2
+          }
+        ],
+        "context_seconds": 0.3128983999999946,
+        "selection_inclusive_seconds": 0.0005982999998650484,
+        "source_proof_seconds": 4.069999999956053e-05,
+        "vector_kernel_seconds": 0,
+        "interaction_proof_seconds": 0.0005489999996370898,
+        "canonicalization_seconds": 0.0006464000000505621,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      },
+      "time_sequence": {
+        "outcome": "available",
+        "value": "3",
+        "reasons": [],
+        "work": 13447,
+        "modeled_entries": 25047,
+        "estimated_bytes": 12824064,
+        "declared_queries": 2,
+        "declared_selection_queries": 1,
+        "effective_queries": 9,
+        "shared_queries": 0,
+        "sessions_examined": 8,
+        "selected_observations": 0,
+        "unique_selection_proofs": 8,
+        "unique_temporal_proofs": 9,
+        "temporal_canonical_bytes": 18883,
+        "metrics": {
+          "temporal_requests": 9,
+          "ast_calls": 9,
+          "ast_hash_calls": 2,
+          "sequence_canonicalization_seconds": 0.0012145000005148177,
+          "sessions_examined": 8,
+          "interaction_proof_seconds": 0.0008881999999630352,
+          "temporal_effective_queries": 9,
+          "temporal_key_hash_bytes": 18883,
+          "selection_unique_proofs": 8,
+          "selection_unique_queries": 8,
+          "selection_inclusive_seconds": 0.0019251000001077045,
+          "boolean_evaluation_seconds": 0.002085400000169102,
+          "boolean_proof_seconds": 0.00044260000004214817,
+          "boolean_unique_observations": 8,
+          "direct_aggregations": 1,
+          "sequence_aggregation_seconds": 1.0199999906035373e-05,
+          "sequence_proof_seconds": 6.839999991825607e-05
+        },
+        "validation_seconds": 0.0004971000000750792,
+        "planning_seconds": 9.520000003249152e-05,
+        "execution_seconds": 0.30824520000010125,
+        "admission": [
+          {
+            "validation_seconds": 8.410000009462237e-05,
+            "expansion_seconds": 2.1399999923232826e-05,
+            "structural_references": 2,
+            "expanded_nodes": 0,
+            "edges": 0,
+            "declared_kernels": 0,
+            "joint_nodes": 2,
+            "canonical_seconds": 7.88999998349027e-05,
+            "graph_seconds": 0.00014119999991635268,
+            "hash_bytes": 716,
+            "hash_calls": 2,
+            "root_history_context": [
+              "PETR4",
+              "M5"
+            ],
+            "root_minimum_history": 8,
+            "root_maximum_history": 8
+          }
+        ],
+        "context_seconds": 0.3044262000000799,
+        "selection_inclusive_seconds": 0.0019251000001077045,
+        "source_proof_seconds": 0,
+        "vector_kernel_seconds": 0,
+        "interaction_proof_seconds": 0.0008881999999630352,
+        "canonicalization_seconds": 0.0012145000005148177,
+        "memory": "modeled entries, not RSS; 512 estimated bytes per entry"
+      }
+    }
+  },
+  "scenario_documents": {
+    "600": {
+      "single_time": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {},
+        "expression": {
+          "kind": "select_at",
+          "formula": "whole-expression-at-exact-session-slot-end-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "arg": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          },
+          "session": 0,
+          "selector": {
+            "by": "open_time",
+            "time": "10:00",
+            "day_offset": 0,
+            "fold": null
+          }
+        }
+      },
+      "multiple_times": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {},
+        "expression": {
+          "kind": "sub",
+          "args": [
+            {
+              "kind": "select_at",
+              "formula": "whole-expression-at-exact-session-slot-end-1",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "sampling": "closed_expected",
+              "availability": "strict_full_window",
+              "arg": {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "close",
+                "shift": 1,
+                "mode": "closed"
+              },
+              "session": 0,
+              "selector": {
+                "by": "open_time",
+                "time": "10:00",
+                "day_offset": 0,
+                "fold": null
+              }
+            },
+            {
+              "kind": "select_at",
+              "formula": "whole-expression-at-exact-session-slot-end-1",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "sampling": "closed_expected",
+              "availability": "strict_full_window",
+              "arg": {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "close",
+                "shift": 1,
+                "mode": "closed"
+              },
+              "session": 0,
+              "selector": {
+                "by": "open_time",
+                "time": "09:00",
+                "day_offset": 0,
+                "fold": null
+              }
+            }
+          ]
+        }
+      },
+      "ordinals": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {},
+        "expression": {
+          "kind": "sub",
+          "args": [
+            {
+              "kind": "select_at",
+              "formula": "whole-expression-at-exact-session-slot-end-1",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "sampling": "closed_expected",
+              "availability": "strict_full_window",
+              "arg": {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "close",
+                "shift": 1,
+                "mode": "closed"
+              },
+              "session": 0,
+              "selector": {
+                "by": "ordinal",
+                "ordinal": 3,
+                "segment": 0
+              }
+            },
+            {
+              "kind": "select_at",
+              "formula": "whole-expression-at-exact-session-slot-end-1",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "sampling": "closed_expected",
+              "availability": "strict_full_window",
+              "arg": {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "close",
+                "shift": 1,
+                "mode": "closed"
+              },
+              "session": 0,
+              "selector": {
+                "by": "ordinal",
+                "ordinal": 1,
+                "segment": 0
+              }
+            }
+          ]
+        }
+      },
+      "windows": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {},
+        "expression": {
+          "kind": "time_gate",
+          "formula": "native-closed-open-time-membership-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "basis": "native_closed_bar_open",
+          "times": [],
+          "ordinals": [],
+          "windows": [
+            {
+              "start": "09:00",
+              "end": "09:30"
+            },
+            {
+              "start": "10:30",
+              "end": "11:00"
+            }
+          ],
+          "weekdays": []
+        }
+      },
+      "compound_selected": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {},
+        "expression": {
+          "kind": "select_at",
+          "formula": "whole-expression-at-exact-session-slot-end-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "arg": {
+            "kind": "sub",
+            "args": [
+              {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "high",
+                "shift": 1,
+                "mode": "closed"
+              },
+              {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "low",
+                "shift": 1,
+                "mode": "closed"
+              }
+            ]
+          },
+          "session": 0,
+          "selector": {
+            "by": "ordinal",
+            "ordinal": 3,
+            "segment": 0
+          }
+        }
+      },
+      "opening_range": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {},
+        "expression": {
+          "kind": "sub",
+          "args": [
+            {
+              "kind": "select_at",
+              "formula": "whole-expression-at-exact-session-slot-end-1",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "sampling": "closed_expected",
+              "availability": "strict_full_window",
+              "arg": {
+                "kind": "highest",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "period": 3,
+                "offset": 0,
+                "series": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "high",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "session": 0,
+              "selector": {
+                "by": "ordinal",
+                "ordinal": 3,
+                "segment": 0
+              }
+            },
+            {
+              "kind": "select_at",
+              "formula": "whole-expression-at-exact-session-slot-end-1",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "sampling": "closed_expected",
+              "availability": "strict_full_window",
+              "arg": {
+                "kind": "lowest",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "period": 3,
+                "offset": 0,
+                "series": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "low",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "session": 0,
+              "selector": {
+                "by": "ordinal",
+                "ordinal": 3,
+                "segment": 0
+              }
+            }
+          ]
+        }
+      },
+      "multitimeframe": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {
+          "source": {
+            "kind": "numeric_source",
+            "instrument": "PETR4",
+            "timeframe": "H1",
+            "expression": {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "H1",
+              "series": "close",
+              "shift": 1,
+              "mode": "closed"
+            }
+          },
+          "value": {
+            "kind": "indicator",
+            "instrument": "PETR4",
+            "timeframe": "H1",
+            "indicator": "EMA",
+            "formula": "ema-numeric-1",
+            "parameters": {
+              "period": 2
+            },
+            "inputs": [
+              {
+                "node": "source",
+                "buffer": "value"
+              }
+            ]
+          }
+        },
+        "expression": {
+          "kind": "select_at",
+          "formula": "whole-expression-at-exact-session-slot-end-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "arg": {
+            "kind": "series_ref",
+            "node": "value",
+            "buffer": "main",
+            "shift": 1
+          },
+          "session": 0,
+          "selector": {
+            "by": "ordinal",
+            "ordinal": 13,
+            "segment": 0
+          }
+        }
+      },
+      "same_time_volume": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {
+          "volume": {
+            "kind": "volume_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "source": {
+              "aggregation": "sum",
+              "availability": "synthetic_nominal_close_states",
+              "coverage_from": "2026-01-05T09:00:00+00:00",
+              "coverage_until": "2026-01-29T11:00:00+00:00",
+              "dataset_id": "selection_fixture",
+              "id": "real",
+              "instrument": "PETR4",
+              "nature": "traded_quantity",
+              "origin": "tests/fixtures/research/volume_v1.json",
+              "provider": "synthetic-volume-fixture",
+              "revision": "r1",
+              "support": "supported",
+              "timeframe": "M1",
+              "unit": "shares",
+              "version": "sf-volume-source-1"
+            }
+          }
+        },
+        "expression": {
+          "kind": "same_time_volume",
+          "formula": "prior-session-comparable-volume-mean-excluding-current-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "arg": {
+            "kind": "series_ref",
+            "node": "volume",
+            "buffer": "value",
+            "shift": 1
+          },
+          "sessions": 3,
+          "match": "open_time",
+          "eligible": "all_previous_scheduled_sessions_strict"
+        }
+      },
+      "same_ordinal_volume": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {
+          "volume": {
+            "kind": "volume_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "source": {
+              "aggregation": "sum",
+              "availability": "synthetic_nominal_close_states",
+              "coverage_from": "2026-01-05T09:00:00+00:00",
+              "coverage_until": "2026-01-29T11:00:00+00:00",
+              "dataset_id": "selection_fixture",
+              "id": "real",
+              "instrument": "PETR4",
+              "nature": "traded_quantity",
+              "origin": "tests/fixtures/research/volume_v1.json",
+              "provider": "synthetic-volume-fixture",
+              "revision": "r1",
+              "support": "supported",
+              "timeframe": "M1",
+              "unit": "shares",
+              "version": "sf-volume-source-1"
+            }
+          }
+        },
+        "expression": {
+          "kind": "same_time_volume",
+          "formula": "prior-session-comparable-volume-mean-excluding-current-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "arg": {
+            "kind": "series_ref",
+            "node": "volume",
+            "buffer": "value",
+            "shift": 1
+          },
+          "sessions": 3,
+          "match": "ordinal",
+          "eligible": "all_previous_scheduled_sessions_strict"
+        }
+      },
+      "ichimoku_aligned": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {
+          "high": {
+            "kind": "numeric_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "expression": {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "high",
+              "shift": 1,
+              "mode": "closed"
+            }
+          },
+          "low": {
+            "kind": "numeric_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "expression": {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "low",
+              "shift": 1,
+              "mode": "closed"
+            }
+          },
+          "close": {
+            "kind": "numeric_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "expression": {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "close",
+              "shift": 1,
+              "mode": "closed"
+            }
+          },
+          "value": {
+            "kind": "indicator",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "indicator": "ICHIMOKU_RAW",
+            "formula": "factory-ichimoku-unshifted-midpoints-1",
+            "parameters": {
+              "tenkan": 2,
+              "kijun": 3,
+              "span_b": 4
+            },
+            "inputs": [
+              {
+                "node": "high",
+                "buffer": "value"
+              },
+              {
+                "node": "low",
+                "buffer": "value"
+              },
+              {
+                "node": "close",
+                "buffer": "value"
+              }
+            ]
+          }
+        },
+        "expression": {
+          "kind": "gt",
+          "args": [
+            {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "close",
+              "shift": 1,
+              "mode": "closed"
+            },
+            {
+              "kind": "max",
+              "args": [
+                {
+                  "kind": "at_offset",
+                  "formula": "closed-whole-expression-relative-offset-1",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "sampling": "closed_expected",
+                  "arg": {
+                    "kind": "series_ref",
+                    "node": "value",
+                    "buffer": "span_a",
+                    "shift": 1
+                  },
+                  "offset": 2
+                },
+                {
+                  "kind": "at_offset",
+                  "formula": "closed-whole-expression-relative-offset-1",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "sampling": "closed_expected",
+                  "arg": {
+                    "kind": "series_ref",
+                    "node": "value",
+                    "buffer": "span_b",
+                    "shift": 1
+                  },
+                  "offset": 2
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "temporal_interaction": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {},
+        "expression": {
+          "kind": "touch",
+          "formula": "prior-open-closed-range-intersection-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "args": [
+            {
+              "kind": "select_at",
+              "formula": "whole-expression-at-exact-session-slot-end-1",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "sampling": "closed_expected",
+              "availability": "strict_full_window",
+              "arg": {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "high",
+                "shift": 1,
+                "mode": "closed"
+              },
+              "session": 0,
+              "selector": {
+                "by": "ordinal",
+                "ordinal": 1,
+                "segment": 0
+              }
+            },
+            {
+              "kind": "constant",
+              "type": "distance",
+              "instrument": "PETR4",
+              "value": 0
+            },
+            {
+              "kind": "constant",
+              "type": "distance",
+              "instrument": "PETR4",
+              "value": 0
+            }
+          ],
+          "reference": "prior_open",
+          "direction": "any",
+          "direction_basis": "open"
+        }
+      },
+      "time_sequence": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {},
+        "expression": {
+          "kind": "count_true",
+          "formula": "strict-true-observation-count-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "arg": {
+            "kind": "time_gate",
+            "formula": "native-closed-open-time-membership-1",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "sampling": "closed_expected",
+            "availability": "strict_full_window",
+            "basis": "native_closed_bar_open",
+            "times": [],
+            "ordinals": [
+              1,
+              3,
+              7,
+              24
+            ],
+            "windows": [],
+            "weekdays": []
+          },
+          "period": 8
+        }
+      }
+    },
+    "2000": {
+      "single_time": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {},
+        "expression": {
+          "kind": "select_at",
+          "formula": "whole-expression-at-exact-session-slot-end-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "arg": {
+            "kind": "price_ref",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "series": "close",
+            "shift": 1,
+            "mode": "closed"
+          },
+          "session": 0,
+          "selector": {
+            "by": "open_time",
+            "time": "10:00",
+            "day_offset": 0,
+            "fold": null
+          }
+        }
+      },
+      "multiple_times": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {},
+        "expression": {
+          "kind": "sub",
+          "args": [
+            {
+              "kind": "select_at",
+              "formula": "whole-expression-at-exact-session-slot-end-1",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "sampling": "closed_expected",
+              "availability": "strict_full_window",
+              "arg": {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "close",
+                "shift": 1,
+                "mode": "closed"
+              },
+              "session": 0,
+              "selector": {
+                "by": "open_time",
+                "time": "10:00",
+                "day_offset": 0,
+                "fold": null
+              }
+            },
+            {
+              "kind": "select_at",
+              "formula": "whole-expression-at-exact-session-slot-end-1",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "sampling": "closed_expected",
+              "availability": "strict_full_window",
+              "arg": {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "close",
+                "shift": 1,
+                "mode": "closed"
+              },
+              "session": 0,
+              "selector": {
+                "by": "open_time",
+                "time": "09:00",
+                "day_offset": 0,
+                "fold": null
+              }
+            }
+          ]
+        }
+      },
+      "ordinals": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {},
+        "expression": {
+          "kind": "sub",
+          "args": [
+            {
+              "kind": "select_at",
+              "formula": "whole-expression-at-exact-session-slot-end-1",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "sampling": "closed_expected",
+              "availability": "strict_full_window",
+              "arg": {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "close",
+                "shift": 1,
+                "mode": "closed"
+              },
+              "session": 0,
+              "selector": {
+                "by": "ordinal",
+                "ordinal": 3,
+                "segment": 0
+              }
+            },
+            {
+              "kind": "select_at",
+              "formula": "whole-expression-at-exact-session-slot-end-1",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "sampling": "closed_expected",
+              "availability": "strict_full_window",
+              "arg": {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "close",
+                "shift": 1,
+                "mode": "closed"
+              },
+              "session": 0,
+              "selector": {
+                "by": "ordinal",
+                "ordinal": 1,
+                "segment": 0
+              }
+            }
+          ]
+        }
+      },
+      "windows": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {},
+        "expression": {
+          "kind": "time_gate",
+          "formula": "native-closed-open-time-membership-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "basis": "native_closed_bar_open",
+          "times": [],
+          "ordinals": [],
+          "windows": [
+            {
+              "start": "09:00",
+              "end": "09:30"
+            },
+            {
+              "start": "10:30",
+              "end": "11:00"
+            }
+          ],
+          "weekdays": []
+        }
+      },
+      "compound_selected": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {},
+        "expression": {
+          "kind": "select_at",
+          "formula": "whole-expression-at-exact-session-slot-end-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "arg": {
+            "kind": "sub",
+            "args": [
+              {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "high",
+                "shift": 1,
+                "mode": "closed"
+              },
+              {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "low",
+                "shift": 1,
+                "mode": "closed"
+              }
+            ]
+          },
+          "session": 0,
+          "selector": {
+            "by": "ordinal",
+            "ordinal": 3,
+            "segment": 0
+          }
+        }
+      },
+      "opening_range": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {},
+        "expression": {
+          "kind": "sub",
+          "args": [
+            {
+              "kind": "select_at",
+              "formula": "whole-expression-at-exact-session-slot-end-1",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "sampling": "closed_expected",
+              "availability": "strict_full_window",
+              "arg": {
+                "kind": "highest",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "period": 3,
+                "offset": 0,
+                "series": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "high",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "session": 0,
+              "selector": {
+                "by": "ordinal",
+                "ordinal": 3,
+                "segment": 0
+              }
+            },
+            {
+              "kind": "select_at",
+              "formula": "whole-expression-at-exact-session-slot-end-1",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "sampling": "closed_expected",
+              "availability": "strict_full_window",
+              "arg": {
+                "kind": "lowest",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "period": 3,
+                "offset": 0,
+                "series": {
+                  "kind": "price_ref",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "series": "low",
+                  "shift": 1,
+                  "mode": "closed"
+                }
+              },
+              "session": 0,
+              "selector": {
+                "by": "ordinal",
+                "ordinal": 3,
+                "segment": 0
+              }
+            }
+          ]
+        }
+      },
+      "multitimeframe": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {
+          "source": {
+            "kind": "numeric_source",
+            "instrument": "PETR4",
+            "timeframe": "H1",
+            "expression": {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "H1",
+              "series": "close",
+              "shift": 1,
+              "mode": "closed"
+            }
+          },
+          "value": {
+            "kind": "indicator",
+            "instrument": "PETR4",
+            "timeframe": "H1",
+            "indicator": "EMA",
+            "formula": "ema-numeric-1",
+            "parameters": {
+              "period": 2
+            },
+            "inputs": [
+              {
+                "node": "source",
+                "buffer": "value"
+              }
+            ]
+          }
+        },
+        "expression": {
+          "kind": "select_at",
+          "formula": "whole-expression-at-exact-session-slot-end-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "arg": {
+            "kind": "series_ref",
+            "node": "value",
+            "buffer": "main",
+            "shift": 1
+          },
+          "session": 0,
+          "selector": {
+            "by": "ordinal",
+            "ordinal": 13,
+            "segment": 0
+          }
+        }
+      },
+      "same_time_volume": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {
+          "volume": {
+            "kind": "volume_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "source": {
+              "aggregation": "sum",
+              "availability": "synthetic_nominal_close_states",
+              "coverage_from": "2026-01-05T09:00:00+00:00",
+              "coverage_until": "2026-03-29T09:40:00+00:00",
+              "dataset_id": "selection_fixture",
+              "id": "real",
+              "instrument": "PETR4",
+              "nature": "traded_quantity",
+              "origin": "tests/fixtures/research/volume_v1.json",
+              "provider": "synthetic-volume-fixture",
+              "revision": "r1",
+              "support": "supported",
+              "timeframe": "M1",
+              "unit": "shares",
+              "version": "sf-volume-source-1"
+            }
+          }
+        },
+        "expression": {
+          "kind": "same_time_volume",
+          "formula": "prior-session-comparable-volume-mean-excluding-current-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "arg": {
+            "kind": "series_ref",
+            "node": "volume",
+            "buffer": "value",
+            "shift": 1
+          },
+          "sessions": 3,
+          "match": "open_time",
+          "eligible": "all_previous_scheduled_sessions_strict"
+        }
+      },
+      "same_ordinal_volume": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {
+          "volume": {
+            "kind": "volume_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "source": {
+              "aggregation": "sum",
+              "availability": "synthetic_nominal_close_states",
+              "coverage_from": "2026-01-05T09:00:00+00:00",
+              "coverage_until": "2026-03-29T09:40:00+00:00",
+              "dataset_id": "selection_fixture",
+              "id": "real",
+              "instrument": "PETR4",
+              "nature": "traded_quantity",
+              "origin": "tests/fixtures/research/volume_v1.json",
+              "provider": "synthetic-volume-fixture",
+              "revision": "r1",
+              "support": "supported",
+              "timeframe": "M1",
+              "unit": "shares",
+              "version": "sf-volume-source-1"
+            }
+          }
+        },
+        "expression": {
+          "kind": "same_time_volume",
+          "formula": "prior-session-comparable-volume-mean-excluding-current-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "arg": {
+            "kind": "series_ref",
+            "node": "volume",
+            "buffer": "value",
+            "shift": 1
+          },
+          "sessions": 3,
+          "match": "ordinal",
+          "eligible": "all_previous_scheduled_sessions_strict"
+        }
+      },
+      "ichimoku_aligned": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {
+          "high": {
+            "kind": "numeric_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "expression": {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "high",
+              "shift": 1,
+              "mode": "closed"
+            }
+          },
+          "low": {
+            "kind": "numeric_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "expression": {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "low",
+              "shift": 1,
+              "mode": "closed"
+            }
+          },
+          "close": {
+            "kind": "numeric_source",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "expression": {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "close",
+              "shift": 1,
+              "mode": "closed"
+            }
+          },
+          "value": {
+            "kind": "indicator",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "indicator": "ICHIMOKU_RAW",
+            "formula": "factory-ichimoku-unshifted-midpoints-1",
+            "parameters": {
+              "tenkan": 2,
+              "kijun": 3,
+              "span_b": 4
+            },
+            "inputs": [
+              {
+                "node": "high",
+                "buffer": "value"
+              },
+              {
+                "node": "low",
+                "buffer": "value"
+              },
+              {
+                "node": "close",
+                "buffer": "value"
+              }
+            ]
+          }
+        },
+        "expression": {
+          "kind": "gt",
+          "args": [
+            {
+              "kind": "price_ref",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "series": "close",
+              "shift": 1,
+              "mode": "closed"
+            },
+            {
+              "kind": "max",
+              "args": [
+                {
+                  "kind": "at_offset",
+                  "formula": "closed-whole-expression-relative-offset-1",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "sampling": "closed_expected",
+                  "arg": {
+                    "kind": "series_ref",
+                    "node": "value",
+                    "buffer": "span_a",
+                    "shift": 1
+                  },
+                  "offset": 2
+                },
+                {
+                  "kind": "at_offset",
+                  "formula": "closed-whole-expression-relative-offset-1",
+                  "instrument": "PETR4",
+                  "timeframe": "M5",
+                  "sampling": "closed_expected",
+                  "arg": {
+                    "kind": "series_ref",
+                    "node": "value",
+                    "buffer": "span_b",
+                    "shift": 1
+                  },
+                  "offset": 2
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "temporal_interaction": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {},
+        "expression": {
+          "kind": "touch",
+          "formula": "prior-open-closed-range-intersection-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "args": [
+            {
+              "kind": "select_at",
+              "formula": "whole-expression-at-exact-session-slot-end-1",
+              "instrument": "PETR4",
+              "timeframe": "M5",
+              "sampling": "closed_expected",
+              "availability": "strict_full_window",
+              "arg": {
+                "kind": "price_ref",
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "series": "high",
+                "shift": 1,
+                "mode": "closed"
+              },
+              "session": 0,
+              "selector": {
+                "by": "ordinal",
+                "ordinal": 1,
+                "segment": 0
+              }
+            },
+            {
+              "kind": "constant",
+              "type": "distance",
+              "instrument": "PETR4",
+              "value": 0
+            },
+            {
+              "kind": "constant",
+              "type": "distance",
+              "instrument": "PETR4",
+              "value": 0
+            }
+          ],
+          "reference": "prior_open",
+          "direction": "any",
+          "direction_basis": "open"
+        }
+      },
+      "time_sequence": {
+        "version": "sf-expression-16",
+        "registry": "sf-indicators-7",
+        "types": "sf-types-9",
+        "evaluation": "strict_selection_snapshot",
+        "calendar": {
+          "version": "sf-calendar-1",
+          "identity": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7"
+        },
+        "primary": {
+          "instrument": "PETR4",
+          "timeframe": "M5"
+        },
+        "parameters": {},
+        "constraints": [],
+        "nodes": {},
+        "expression": {
+          "kind": "count_true",
+          "formula": "strict-true-observation-count-1",
+          "instrument": "PETR4",
+          "timeframe": "M5",
+          "sampling": "closed_expected",
+          "availability": "strict_full_window",
+          "arg": {
+            "kind": "time_gate",
+            "formula": "native-closed-open-time-membership-1",
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "sampling": "closed_expected",
+            "availability": "strict_full_window",
+            "basis": "native_closed_bar_open",
+            "times": [],
+            "ordinals": [
+              1,
+              3,
+              7,
+              24
+            ],
+            "windows": [],
+            "weekdays": []
+          },
+          "period": 8
+        }
+      }
+    }
+  },
+  "limits": {
+    "work": 2000000,
+    "entries": 100000,
+    "bytes_per_entry": 512,
+    "combined_records": 4096,
+    "joint_expansion": 4096,
+    "temporal_canonical_bytes": 1048576,
+    "canonical_value_bytes": 131072
+  },
+  "scale_history": "F.3 5000 and A 1211 proofs/1MiB remain frozen diagnostics. No general retention refactor and no F execution."
+}

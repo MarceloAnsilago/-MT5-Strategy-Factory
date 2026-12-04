@@ -395,3 +395,15 @@ logs/
 !/docs/SF_O12_6D_EXAMPLES.json
 !/docs/SF_O12_6D_COST.json
 !/docs/SF_O12_6D_VALIDATION.json
+
+# SF-O12.6E session selection, causal alignment and offline evidence
+!/tests/selection_fixtures.py
+!/tests/test_selections.py
+!/tests/measure_selections.py
+!/tests/validate_selections.py
+!/docs/SF_O12_6E_AUTHORIZATION.md
+!/docs/SF_O12_6E_SELECTIONS.md
+!/docs/SF_O12_6E_INVENTORY.json
+!/docs/SF_O12_6E_COST.json
+!/docs/SF_O12_6E_EXAMPLES.json
+!/docs/SF_O12_6E_VALIDATION.json
