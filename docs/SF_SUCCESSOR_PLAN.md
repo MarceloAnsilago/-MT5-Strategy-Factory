@@ -953,3 +953,40 @@ no commit aprovado da E, preservando ID e critério histórico. Nenhum runtime a
 Regressão e critérios A–AR: [SF_O12_6F_INTEGRATION.md](SF_O12_6F_INTEGRATION.md).
 F encerra para avaliação humana. O12.7 e qualquer refatoração/subetapa recomendada
 permanecem não iniciadas. Zero subagentes, MT5/Rico, execução nativa, merge ou migração.
+
+
+## Aprovação SF-O12.6F e proposta SF-O12.6G (04/12/2026)
+
+O responsável aprovou tecnicamente a F offline com base no commit `e61509d`:
+**28 casos integrados e 1.085 testes distintos aprovados**. Aprovação registrada em
+[SF_O12_6F_APPROVAL.md](SF_O12_6F_APPROVAL.md). Os 201 históricos, contratos, fórmulas,
+catálogo 53/30, CAS/templates e evidências permanecem preservados. A aprovação não
+resolve os gargalos de escalabilidade nem representa homologação de produção.
+
+Acrescenta-se a proposta **SF-O12.6G — Escalabilidade**, anterior à O12.7:
+
+| Subetapa proposta | Escopo | Dependência preliminar | Estado |
+|---|---|---|---|
+| G.1 | Retenção, demanda e orçamento de memória | Diagnóstico F, planos/aliases e vidas úteis | Proposta; não iniciada |
+| G.2 | Segmentação e compartilhamento de provas | G.1 avaliada; identidades e replay resolvível | Proposta; não iniciada |
+| G.3 | Processamento incremental e equivalência matemática | G.1 e política de prova/checkpoint G.2 | Proposta; não iniciada |
+| G.4 | Validação offline progressiva de escala | Entregas autorizadas e avaliadas G.1–G.3 | Proposta; não iniciada |
+
+Dependências, critérios preliminares e riscos constam em
+[SF_O12_6G_PROPOSAL.md](SF_O12_6G_PROPOSAL.md). O runtime integral aprovado permanece
+oráculo de equivalência e rollback. Manter fórmulas, precisão, disponibilidade, provas
+e orçamentos; não truncar recorrências, descartar evidências ou ampliar cotas.
+Continuam pendentes canonicalização A/1.211 provas, memória Ichimoku/2.000 e bloqueios
+F.3/5.000. Protótipos numéricos não demonstram capacidade canônica nem equivalência geral.
+
+O consumidor operacional futuro deverá deduplicar eventos multitimeframe por
+query/anchor ou event_identity. Reconsultar um valor booleano conhecido não cria novo
+evento; esse consumo operacional ainda não foi implementado.
+
+Próxima autorização necessária: G.1 com escopo e critérios finais explícitos; sem avanço
+automático para G.2–G.4 ou O12.7. A entrega atual autoriza apenas encerramento documental,
+verificações pertinentes de integridade, commit e push. Nenhuma G ou O12.7 iniciada;
+nenhum runtime, fórmula ou orçamento modificado, suíte integral repetida, compilação,
+backtest, subagente ou merge. Retomada preparada para 05/12/2026 em
+[SF_O12_RETOMADA_2026_12_05.md](SF_O12_RETOMADA_2026_12_05.md).
+Encerrar os trabalhos de 04/12 após esta publicação documental e aguardar nova instrução.

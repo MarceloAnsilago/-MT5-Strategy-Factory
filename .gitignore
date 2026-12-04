@@ -422,3 +422,9 @@ logs/
 !/tests/test_factory_integration.py
 !/tests/measure_factory_integration.py
 !/tests/validate_factory_integration.py
+
+# SF-O12.6F approved documentary closure and proposed G follow-up
+!/docs/SF_O12_6F_APPROVAL.md
+!/docs/SF_O12_6G_PROPOSAL.md
+!/docs/SF_O12_RETOMADA_2026_12_05.md
+!/docs/SF_O12_6F_CLOSURE_INTEGRITY.json

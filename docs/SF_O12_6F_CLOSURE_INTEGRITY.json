@@ -1,0 +1,74 @@
+{
+  "version": "sf-o12-6f-documentary-closure-integrity-1",
+  "date": "2026-12-04",
+  "timezone": "America/Sao_Paulo",
+  "resume_date": "2026-12-05",
+  "approved_base": "e61509d5ceddc5bb98eb9e69ceb01c3c0e75fcc4",
+  "scope": "documentary closure and proposed continuation only",
+  "approval": {
+    "integrated_cases": 28,
+    "distinct_tests": 1085,
+    "source": "docs/SF_O12_6F_VALIDATION.json",
+    "new_test_execution": false
+  },
+  "historical_files_before_after": [
+    201,
+    201
+  ],
+  "registry_counts": {
+    "public": 53,
+    "private": 30
+  },
+  "tracked_baseline_changes": [
+    ".gitignore",
+    "docs/SF_SUCCESSOR_PLAN.md"
+  ],
+  "baseline_changes_append_only": true,
+  "frozen_F_sources_verified": {
+    "tests/factory_integration_fixtures.py": "59995c79318ec5fe019c11224403bc576ecc85c4abcdbef156650d3c56203c22",
+    "tests/offline_scale_prototypes.py": "6bcb9696c7993fa49f50ae7fc748bd7295c782ec95c3c7996abe64104f0b1494",
+    "tests/measure_factory_integration.py": "ce4792dbd50c017a0a5fb522fd86a54cb7f0b6102a4f56110c28549f898d0d1b",
+    "tests/test_factory_integration.py": "4de7e7bafc6bee4d6cbbbf65b14c5e476122a4244ffcdff98def806d3d57078f",
+    "tests/validate_factory_integration.py": "5344fb6d6159b1ab75eefb5c6290896c777e09739fb26fe57de3f26e14245436",
+    "docs/SF_O12_6F_AUTHORIZATION.md": "1e816a1b99f443f186817b00c12e57d9198fbf7c9edc9149596cd5346fa6012d",
+    "docs/SF_O12_6F_INTEGRATION.md": "c4aa3d08a66adcf87f25bb022f9619a26192c1b24b247f9e4984691e04a9a65e",
+    "docs/SF_O12_6F_SCALE_DIAGNOSTIC.md": "79d336dd099bad6d6cd8adedcef0336f1106c757838dd2f60029e5b86b69f751",
+    "docs/SF_O12_6F_ARCHITECTURE_OPTIONS.md": "4886c4e2d8a86bd6b37e42f772f17902e458271ee1f44c89d8465fc7e4382c86",
+    "docs/SF_O12_6F_INVENTORY.json": "f0d51082ffb4f042890404c44825aa73b0708a98a3a9aa7fc23bb57d214aac95",
+    "docs/SF_O12_6F_CASES.json": "ab38ec2c882e950defb75deb492787d11ad39899aaeba7234502fe20e6546753",
+    "docs/SF_O12_6F_COST.json": "b4940781e1a044d5c14feebefd39b9fae681c6d65a65135e50198b476e880747",
+    "tests/test_selections.py": "b1e5ec70af5c9860cacf75bd6e310a01f5fabb0c5c171e1f3a89a930ca65e289"
+  },
+  "new_document_sha256_lf": {
+    "docs/SF_O12_6F_APPROVAL.md": "1eed8726ab7049586b11f48cc81ac9bbdd4f4a8c65a2496fb2b7167befda4a9e",
+    "docs/SF_O12_6G_PROPOSAL.md": "cc28547d19922939c964d6bbb9ae900b428c21d9c464c4ffc20397ea37d73407",
+    "docs/SF_O12_RETOMADA_2026_12_05.md": "a983012ad9bb06b6b3dc83b9d581895b38f339528d0c7486be489ab73567df49"
+  },
+  "document_links_verified": 20,
+  "encoding": "UTF-8 without BOM",
+  "scalability_blockers_pending": true,
+  "G": {
+    "status": "proposal_only_not_started",
+    "substeps": [
+      "G.1 retention/demand/memory",
+      "G.2 proof segmentation/sharing",
+      "G.3 incremental processing/mathematical equivalence",
+      "G.4 progressive offline scale validation"
+    ],
+    "next_authorization_required": "Explicit G.1 scope and final criteria; no automatic G.2-G.4 authorization"
+  },
+  "integral_runtime_preserved_as_equivalence_reference_and_rollback": true,
+  "future_operational_multitimeframe_event_deduplication_required": true,
+  "runtime_changed": false,
+  "formulas_changed": false,
+  "budgets_changed": false,
+  "previous_evidence_changed": false,
+  "full_suite_repeated": false,
+  "native_compilations": 0,
+  "native_backtests": 0,
+  "subagents": 0,
+  "merge": false,
+  "sf_o12_7_started": false,
+  "publication": "Commit/push/clean Git confirmed after validation in final response; no self-referential commit hash in this file.",
+  "end_of_day": "Stop after documentary publication; await new user instruction."
+}
