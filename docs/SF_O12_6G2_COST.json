@@ -1,0 +1,2156 @@
+{
+  "contract": "sf-evidence-segments-1",
+  "sizes": {
+    "600": {
+      "simple": {
+        "integral": {
+          "status": "available",
+          "value": "112.1428571428571428571428571428571",
+          "seconds": 1.4361661000000367,
+          "python_current_bytes": 1409753,
+          "python_peak_bytes": 1483444,
+          "retained_python_object_graph_bytes": 369558,
+          "rss_before": 46620672,
+          "rss_after": 47865856,
+          "proofs_declared": 601,
+          "unique_proof_payloads": 601,
+          "expanded_proof_bytes": 199790,
+          "expanded_snapshot_bytes": 202891,
+          "resolution_seconds": 3.000000106112566e-07,
+          "verification_seconds": 0.007090500000003885,
+          "replay_seconds": 0.14081989999999678,
+          "metrics": {
+            "work": 18609,
+            "modeled_peak": 14431
+          },
+          "comparison": "exact_semantic_evidence"
+        },
+        "g1": {
+          "status": "available",
+          "value": "112.1428571428571428571428571428571",
+          "seconds": 1.4305712000000312,
+          "python_current_bytes": 1180774,
+          "python_peak_bytes": 1266879,
+          "retained_python_object_graph_bytes": 370909,
+          "rss_before": 48910336,
+          "rss_after": 48361472,
+          "proofs_declared": 601,
+          "unique_proof_payloads": 601,
+          "expanded_proof_bytes": 199790,
+          "expanded_snapshot_bytes": 203304,
+          "resolution_seconds": 3.999998625658918e-07,
+          "verification_seconds": 0.006752999999889653,
+          "replay_seconds": 0.14276700000004894,
+          "metrics": {
+            "work": 18609,
+            "modeled_peak": 14452
+          },
+          "comparison": "exact_semantic_evidence"
+        },
+        "g2": {
+          "status": "available",
+          "value": "112.1428571428571428571428571428571",
+          "seconds": 1.9599256000001333,
+          "python_current_bytes": 2332765,
+          "python_peak_bytes": 2613906,
+          "retained_python_object_graph_bytes": 5595,
+          "rss_before": 49016832,
+          "rss_after": 51142656,
+          "proofs_declared": 601,
+          "unique_proof_payloads": 601,
+          "expanded_proof_bytes": 199790,
+          "expanded_snapshot_bytes": 203307,
+          "resolution_seconds": 0.03348000000005413,
+          "verification_seconds": 0.03320979999989504,
+          "replay_seconds": 0.2870434999999816,
+          "metrics": {
+            "declared_records": 9886,
+            "unique_records": 3823,
+            "shared_references": 6063,
+            "canonical_bytes": 194468,
+            "legacy_hash_bytes": 0,
+            "identity_hash_bytes": 1084256,
+            "storage_bytes": 195052,
+            "arena_modeled_entries": 8794,
+            "evaluation_modeled_peak": 15224,
+            "evidence_work": 30549,
+            "total_work": 49158,
+            "identification_seconds": 0.15589849999196304,
+            "canonicalization_seconds": 0.09404099999210302,
+            "pack_seconds": 0.501405099999829,
+            "legacy_metrics": {
+              "retention_contract": "sf-retention-1",
+              "ast_calls": 601,
+              "ast_hash_calls": 2,
+              "source_proof_seconds": 0.23935420001134844,
+              "scratch_peak_entries": 4228,
+              "vector_kernel_seconds": 0.019786300000305346,
+              "retained_buffers": 1,
+              "released_nodes": 1,
+              "released_cells": 600,
+              "retention_events": [
+                [
+                  1,
+                  "0a2267ef9ffd87a779386ec3d207112cb4826af48cd802fa3021ebffdacbe145",
+                  600
+                ]
+              ],
+              "retained_vector_cells": 600,
+              "peak_vector_cells": 1200,
+              "pinned_nodes": [
+                "77070c49086f9bf08729b64ec25c588d7dcd98908e16434de42fba0f26b26fae"
+              ],
+              "scratch_policy": "unchanged frozen conservative bound",
+              "buffer_proof_seconds": 0.00016619999996692059
+            }
+          }
+        }
+      },
+      "ichimoku_multiple_buffers": {
+        "integral": {
+          "status": "available",
+          "value": "True",
+          "seconds": 2.7285708000001705,
+          "python_current_bytes": 3311274,
+          "python_peak_bytes": 3444346,
+          "retained_python_object_graph_bytes": 1127188,
+          "rss_before": 51355648,
+          "rss_after": 53669888,
+          "proofs_declared": 2405,
+          "unique_proof_payloads": 2405,
+          "expanded_proof_bytes": 993681,
+          "expanded_snapshot_bytes": 1001178,
+          "resolution_seconds": 4.0000008993956726e-07,
+          "verification_seconds": 0.02836650000017471,
+          "replay_seconds": 0.3169567999998435,
+          "metrics": {
+            "work": 234028,
+            "modeled_peak": 32988
+          },
+          "comparison": "exact_semantic_evidence"
+        },
+        "g1": {
+          "status": "available",
+          "value": "True",
+          "seconds": 2.760582000000113,
+          "python_current_bytes": 3069440,
+          "python_peak_bytes": 3392784,
+          "retained_python_object_graph_bytes": 1129655,
+          "rss_before": 54702080,
+          "rss_after": 56934400,
+          "proofs_declared": 2405,
+          "unique_proof_payloads": 2405,
+          "expanded_proof_bytes": 993681,
+          "expanded_snapshot_bytes": 1002410,
+          "resolution_seconds": 3.000000106112566e-07,
+          "verification_seconds": 0.027996699999903285,
+          "replay_seconds": 0.3140576000000692,
+          "metrics": {
+            "work": 234028,
+            "modeled_peak": 28962
+          },
+          "comparison": "exact_semantic_evidence"
+        },
+        "g2": {
+          "status": "available",
+          "value": "True",
+          "seconds": 5.135380500000338,
+          "python_current_bytes": 5544737,
+          "python_peak_bytes": 5846364,
+          "retained_python_object_graph_bytes": 8777,
+          "rss_before": 49688576,
+          "rss_after": 56545280,
+          "proofs_declared": 2405,
+          "unique_proof_payloads": 2405,
+          "expanded_proof_bytes": 993681,
+          "expanded_snapshot_bytes": 1002407,
+          "resolution_seconds": 0.09240600000021004,
+          "verification_seconds": 0.12028730000020005,
+          "replay_seconds": 0.870260899999721,
+          "metrics": {
+            "declared_records": 53732,
+            "unique_records": 9981,
+            "shared_references": 43751,
+            "canonical_bytes": 515319,
+            "legacy_hash_bytes": 2738,
+            "identity_hash_bytes": 5751979,
+            "storage_bytes": 516168,
+            "arena_modeled_entries": 21737,
+            "evaluation_modeled_peak": 29736,
+            "evidence_work": 163647,
+            "total_work": 397664,
+            "identification_seconds": 0.9453643000451848,
+            "canonicalization_seconds": 0.2901287000172488,
+            "pack_seconds": 2.3009531000002426,
+            "legacy_metrics": {
+              "retention_contract": "sf-retention-1",
+              "ast_calls": 15567,
+              "ast_hash_calls": 21,
+              "source_proof_seconds": 0.46571319998884064,
+              "extrema_window_seconds": 0.04866770000217002,
+              "buffer_proof_seconds": 0.16189209998810838,
+              "extrema_inclusive_seconds": 0.4358762999931969,
+              "scratch_peak_entries": 8386,
+              "vector_kernel_seconds": 0.2026042999996207,
+              "retained_buffers": 4,
+              "released_nodes": 10,
+              "released_cells": 6000,
+              "retention_events": [
+                [
+                  4,
+                  "63ab82eeaaada453fadeca39f6116d3bbf633f46af39513c3ad489ff45395754",
+                  600
+                ],
+                [
+                  4,
+                  "f7e17f0dad672922f758d607a841befa5de901784a94c233b4e85d131bb6e381",
+                  600
+                ],
+                [
+                  7,
+                  "2d07193db293c9e0149c1a41299c2ae7231fa0333c17ddb18d458ed261c33b63",
+                  600
+                ],
+                [
+                  7,
+                  "5dea29958bfe48e6cd4c632aa69133a9a64b589e3c9376871441fa83d313424f",
+                  600
+                ],
+                [
+                  10,
+                  "42abd22f87d90f86c26bc912d71adbdb83aa2cb73694944c1009ae89268abd39",
+                  600
+                ],
+                [
+                  10,
+                  "6802e5c7d53664a4c3fe27c0b09549e093cbc4d8265ee29ad5561c501261ebc2",
+                  600
+                ],
+                [
+                  11,
+                  "0428e588f39f81f8bfdb806e49f27b3b7150aa42538f696cd6a62ea992d57e77",
+                  600
+                ],
+                [
+                  11,
+                  "f068b25c111e0dd299c547b9d32090418ea19edc69c2bd149c8ea3fad9893241",
+                  600
+                ],
+                [
+                  12,
+                  "821049221a8c48e25b57f90acc4b83b6c6350fb31e9709a25f04428ef1ae570d",
+                  600
+                ],
+                [
+                  12,
+                  "e51257e73f16b30b7ab3548a9efb9c818c526e24fba08d989969cf3a2f2baaa9",
+                  600
+                ]
+              ],
+              "retained_vector_cells": 2400,
+              "peak_vector_cells": 4200,
+              "pinned_nodes": [
+                "5b88d1fa808a6c97476c7550948c6cbf7a81d4ee60942ffb34ce9315025d5a61",
+                "5ed0d34d3e12ec9c5e11486ea1914d3257e8ab0c7a68c649171d05d8f5675969",
+                "7171c5eb3f72a8dc78c691f991534f9165ae80128be5b9617a7e10272726a2f3"
+              ],
+              "scratch_policy": "unchanged frozen conservative bound",
+              "temporal_requests": 2,
+              "sequence_canonicalization_seconds": 0.011789499999395048,
+              "temporal_effective_queries": 2,
+              "temporal_entries": 4,
+              "temporal_key_hash_bytes": 5276
+            }
+          }
+        }
+      },
+      "multiple_buffers": {
+        "integral": {
+          "status": "available",
+          "value": "8.8433071660240922123641416598324",
+          "seconds": 1.8256928999999218,
+          "python_current_bytes": 1440635,
+          "python_peak_bytes": 1642277,
+          "retained_python_object_graph_bytes": 372060,
+          "rss_before": 60354560,
+          "rss_after": 59957248,
+          "proofs_declared": 602,
+          "unique_proof_payloads": 602,
+          "expanded_proof_bytes": 200382,
+          "expanded_snapshot_bytes": 204307,
+          "resolution_seconds": 3.000000106112566e-07,
+          "verification_seconds": 0.018987899999956426,
+          "replay_seconds": 0.18993159999990894,
+          "metrics": {
+            "work": 121235,
+            "modeled_peak": 21519
+          },
+          "comparison": "exact_semantic_evidence"
+        },
+        "g1": {
+          "status": "available",
+          "value": "8.8433071660240922123641416598324",
+          "seconds": 1.8342716999998174,
+          "python_current_bytes": 1254327,
+          "python_peak_bytes": 1626423,
+          "retained_python_object_graph_bytes": 373767,
+          "rss_before": 58437632,
+          "rss_after": 59486208,
+          "proofs_declared": 602,
+          "unique_proof_payloads": 602,
+          "expanded_proof_bytes": 200382,
+          "expanded_snapshot_bytes": 204948,
+          "resolution_seconds": 3.000000106112566e-07,
+          "verification_seconds": 0.01913990000002741,
+          "replay_seconds": 0.19123420000005353,
+          "metrics": {
+            "work": 121235,
+            "modeled_peak": 19782
+          },
+          "comparison": "exact_semantic_evidence"
+        },
+        "g2": {
+          "status": "available",
+          "value": "8.8433071660240922123641416598324",
+          "seconds": 2.323874899999737,
+          "python_current_bytes": 2192527,
+          "python_peak_bytes": 2474579,
+          "retained_python_object_graph_bytes": 6233,
+          "rss_before": 55701504,
+          "rss_after": 57073664,
+          "proofs_declared": 602,
+          "unique_proof_payloads": 602,
+          "expanded_proof_bytes": 200382,
+          "expanded_snapshot_bytes": 204949,
+          "resolution_seconds": 0.03325630000017554,
+          "verification_seconds": 0.05810169999995196,
+          "replay_seconds": 0.3743907999996736,
+          "metrics": {
+            "declared_records": 9978,
+            "unique_records": 3862,
+            "shared_references": 6116,
+            "canonical_bytes": 196923,
+            "legacy_hash_bytes": 0,
+            "identity_hash_bytes": 1093849,
+            "storage_bytes": 197507,
+            "arena_modeled_entries": 8877,
+            "evaluation_modeled_peak": 20554,
+            "evidence_work": 30821,
+            "total_work": 152056,
+            "identification_seconds": 0.15669769999522032,
+            "canonicalization_seconds": 0.09302380001236088,
+            "pack_seconds": 0.5005249000000731,
+            "legacy_metrics": {
+              "retention_contract": "sf-retention-1",
+              "ast_calls": 603,
+              "ast_hash_calls": 4,
+              "source_proof_seconds": 0.22649450000835714,
+              "scratch_peak_entries": 8316,
+              "vector_kernel_seconds": 0.2678025999998681,
+              "retained_buffers": 2,
+              "released_nodes": 4,
+              "released_cells": 3000,
+              "retention_events": [
+                [
+                  2,
+                  "0a2267ef9ffd87a779386ec3d207112cb4826af48cd802fa3021ebffdacbe145",
+                  600
+                ],
+                [
+                  3,
+                  "5a559066d704c4e8b9be2464bef9fe80b03c9e6ea680935707acc5e1e5055bb2",
+                  600
+                ],
+                [
+                  3,
+                  "77070c49086f9bf08729b64ec25c588d7dcd98908e16434de42fba0f26b26fae",
+                  600
+                ],
+                [
+                  4,
+                  "5d8b376ab4e480b51e8ed37503727e117773c08dc2cc31584f0395a561974bf6",
+                  1200
+                ]
+              ],
+              "retained_vector_cells": 1200,
+              "peak_vector_cells": 2400,
+              "pinned_nodes": [
+                "32ffc757d38507b6fddacf81f14e8978f6ebe4977b50cfaa1eca6578db279d5e"
+              ],
+              "scratch_policy": "unchanged frozen conservative bound",
+              "buffer_proof_seconds": 0.00028579999934663647
+            }
+          }
+        }
+      },
+      "selection": {
+        "integral": {
+          "status": "available",
+          "value": "7",
+          "seconds": 0.9745755999999801,
+          "python_current_bytes": 537077,
+          "python_peak_bytes": 551809,
+          "retained_python_object_graph_bytes": 20465,
+          "rss_before": 58966016,
+          "rss_after": 59490304,
+          "proofs_declared": 5,
+          "unique_proof_payloads": 4,
+          "expanded_proof_bytes": 4361,
+          "expanded_snapshot_bytes": 6827,
+          "resolution_seconds": 2.0000015865662135e-07,
+          "verification_seconds": 0.0008815000001050066,
+          "replay_seconds": 0.09623140000007879,
+          "metrics": {
+            "work": 4259,
+            "modeled_peak": 7693
+          },
+          "comparison": "exact_semantic_evidence"
+        },
+        "g1": {
+          "status": "available",
+          "value": "7",
+          "seconds": 0.9845313000000715,
+          "python_current_bytes": 529243,
+          "python_peak_bytes": 542291,
+          "retained_python_object_graph_bytes": 21563,
+          "rss_before": 59490304,
+          "rss_after": 58875904,
+          "proofs_declared": 5,
+          "unique_proof_payloads": 4,
+          "expanded_proof_bytes": 4361,
+          "expanded_snapshot_bytes": 7068,
+          "resolution_seconds": 1.999999312829459e-07,
+          "verification_seconds": 0.0008722000000034313,
+          "replay_seconds": 0.09645990000012716,
+          "metrics": {
+            "work": 4259,
+            "modeled_peak": 7693
+          },
+          "comparison": "exact_semantic_evidence"
+        },
+        "g2": {
+          "status": "available",
+          "value": "7",
+          "seconds": 1.0370680000000903,
+          "python_current_bytes": 583380,
+          "python_peak_bytes": 607383,
+          "retained_python_object_graph_bytes": 5990,
+          "rss_before": 55148544,
+          "rss_after": 54022144,
+          "proofs_declared": 5,
+          "unique_proof_payloads": 4,
+          "expanded_proof_bytes": 4361,
+          "expanded_snapshot_bytes": 7064,
+          "resolution_seconds": 0.012071800000285293,
+          "verification_seconds": 0.003297400000064954,
+          "replay_seconds": 0.12029970000003232,
+          "metrics": {
+            "declared_records": 963,
+            "unique_records": 240,
+            "shared_references": 723,
+            "canonical_bytes": 8312,
+            "legacy_hash_bytes": 3974,
+            "identity_hash_bytes": 94070,
+            "storage_bytes": 8734,
+            "arena_modeled_entries": 1265,
+            "evaluation_modeled_peak": 8705,
+            "evidence_work": 2877,
+            "total_work": 7120,
+            "identification_seconds": 0.0171136999938426,
+            "canonicalization_seconds": 0.005911800000376388,
+            "pack_seconds": 0.025054899999759073,
+            "legacy_metrics": {
+              "retention_contract": "sf-retention-1",
+              "retained_buffers": 0,
+              "released_nodes": 0,
+              "released_cells": 0,
+              "retention_events": [],
+              "retained_vector_cells": 0,
+              "peak_vector_cells": 0,
+              "pinned_nodes": [],
+              "scratch_policy": "unchanged frozen conservative bound",
+              "temporal_requests": 1,
+              "ast_calls": 4,
+              "ast_hash_calls": 4,
+              "sequence_canonicalization_seconds": 0.025177300000450487,
+              "sessions_examined": 1,
+              "source_proof_seconds": 0.0008253000000877364,
+              "interaction_proof_seconds": 0.01260770000044431,
+              "selected_observations": 1,
+              "temporal_effective_queries": 1,
+              "temporal_key_hash_bytes": 4633,
+              "selection_unique_proofs": 2,
+              "selection_unique_queries": 1,
+              "selection_inclusive_seconds": 0.03264249999983804
+            }
+          }
+        }
+      },
+      "temporal_vector_consumer": {
+        "integral": {
+          "status": "available",
+          "value": "0.6666666666666666666666666666666667",
+          "seconds": 2.3280611000000135,
+          "python_current_bytes": 2826457,
+          "python_peak_bytes": 2890653,
+          "retained_python_object_graph_bytes": 1367241,
+          "rss_before": 58003456,
+          "rss_after": 60010496,
+          "proofs_declared": 1801,
+          "unique_proof_payloads": 1801,
+          "expanded_proof_bytes": 1064392,
+          "expanded_snapshot_bytes": 1069237,
+          "resolution_seconds": 3.000000106112566e-07,
+          "verification_seconds": 0.028537099999994098,
+          "replay_seconds": 0.2742120000000341,
+          "metrics": {
+            "work": 48585,
+            "modeled_peak": 34203
+          },
+          "comparison": "exact_semantic_evidence"
+        },
+        "g1": {
+          "status": "available",
+          "value": "0.6666666666666666666666666666666667",
+          "seconds": 2.3549441000000115,
+          "python_current_bytes": 2816737,
+          "python_peak_bytes": 2893861,
+          "retained_python_object_graph_bytes": 1368540,
+          "rss_before": 58470400,
+          "rss_after": 59576320,
+          "proofs_declared": 1801,
+          "unique_proof_payloads": 1801,
+          "expanded_proof_bytes": 1064392,
+          "expanded_snapshot_bytes": 1069722,
+          "resolution_seconds": 3.000000106112566e-07,
+          "verification_seconds": 0.028461700000207202,
+          "replay_seconds": 0.2776816000000508,
+          "metrics": {
+            "work": 48585,
+            "modeled_peak": 34236
+          },
+          "comparison": "exact_semantic_evidence"
+        },
+        "g2": {
+          "status": "available",
+          "value": "0.6666666666666666666666666666666667",
+          "seconds": 7.406720099999802,
+          "python_current_bytes": 5210392,
+          "python_peak_bytes": 5508809,
+          "retained_python_object_graph_bytes": 6179,
+          "rss_before": 54022144,
+          "rss_after": 56074240,
+          "proofs_declared": 1801,
+          "unique_proof_payloads": 1801,
+          "expanded_proof_bytes": 1064392,
+          "expanded_snapshot_bytes": 1069721,
+          "resolution_seconds": 0.09384640000007494,
+          "verification_seconds": 0.10564639999984138,
+          "replay_seconds": 1.2594856999999138,
+          "metrics": {
+            "declared_records": 114343,
+            "unique_records": 11231,
+            "shared_references": 103112,
+            "canonical_bytes": 530479,
+            "legacy_hash_bytes": 519285,
+            "identity_hash_bytes": 12077100,
+            "storage_bytes": 529079,
+            "arena_modeled_entries": 24267,
+            "evaluation_modeled_peak": 31795,
+            "evidence_work": 358313,
+            "total_work": 400914,
+            "identification_seconds": 1.9102744999759125,
+            "canonicalization_seconds": 0.35348480000266136,
+            "pack_seconds": 2.372924399999647,
+            "legacy_metrics": {
+              "retention_contract": "sf-retention-1",
+              "ast_calls": 2399,
+              "ast_hash_calls": 4,
+              "source_proof_seconds": 0.23231810000288533,
+              "temporal_requests": 600,
+              "sequence_canonicalization_seconds": 1.6824065999949198,
+              "temporal_effective_queries": 600,
+              "temporal_entries": 1200,
+              "temporal_key_hash_bytes": 257479,
+              "buffer_proof_seconds": 0.08780610000258093,
+              "scratch_peak_entries": 4205,
+              "vector_kernel_seconds": 0.017124800000146934,
+              "retained_buffers": 2,
+              "released_nodes": 1,
+              "released_cells": 600,
+              "retention_events": [
+                [
+                  2,
+                  "b4b16ff568147be923481b314555c9ee4152c03c648deba9631b91eb7910d6e3",
+                  600
+                ]
+              ],
+              "retained_vector_cells": 1200,
+              "peak_vector_cells": 1800,
+              "pinned_nodes": [
+                "0a2267ef9ffd87a779386ec3d207112cb4826af48cd802fa3021ebffdacbe145",
+                "1847b180329334044d2c249237e50b7c85c9f05a1cf99130caafc9035e833ce0"
+              ],
+              "scratch_policy": "unchanged frozen conservative bound"
+            }
+          }
+        }
+      }
+    },
+    "2000": {
+      "simple": {
+        "integral": {
+          "status": "available",
+          "value": "108",
+          "seconds": 4.704356599999983,
+          "python_current_bytes": 4554872,
+          "python_peak_bytes": 4778461,
+          "retained_python_object_graph_bytes": 1219726,
+          "rss_before": 76111872,
+          "rss_after": 78712832,
+          "proofs_declared": 2001,
+          "unique_proof_payloads": 2001,
+          "expanded_proof_bytes": 670561,
+          "expanded_snapshot_bytes": 675032,
+          "resolution_seconds": 3.000000106112566e-07,
+          "verification_seconds": 0.007019899999932022,
+          "replay_seconds": 0.4491683999999623,
+          "metrics": {
+            "work": 62023,
+            "modeled_peak": 48031
+          },
+          "comparison": "exact_semantic_evidence"
+        },
+        "g1": {
+          "status": "available",
+          "value": "108",
+          "seconds": 4.667185100000097,
+          "python_current_bytes": 3745482,
+          "python_peak_bytes": 4020481,
+          "retained_python_object_graph_bytes": 1221077,
+          "rss_before": 77398016,
+          "rss_after": 78340096,
+          "proofs_declared": 2001,
+          "unique_proof_payloads": 2001,
+          "expanded_proof_bytes": 670561,
+          "expanded_snapshot_bytes": 675451,
+          "resolution_seconds": 3.000000106112566e-07,
+          "verification_seconds": 0.006736899999850721,
+          "replay_seconds": 0.4414353999998184,
+          "metrics": {
+            "work": 62023,
+            "modeled_peak": 48052
+          },
+          "comparison": "exact_semantic_evidence"
+        },
+        "g2": {
+          "status": "available",
+          "value": "108",
+          "seconds": 6.392572399999608,
+          "python_current_bytes": 7642129,
+          "python_peak_bytes": 7938206,
+          "retained_python_object_graph_bytes": 5515,
+          "rss_before": 72724480,
+          "rss_after": 73302016,
+          "proofs_declared": 2001,
+          "unique_proof_payloads": 2001,
+          "expanded_proof_bytes": 670561,
+          "expanded_snapshot_bytes": 675452,
+          "resolution_seconds": 0.0997986000002129,
+          "verification_seconds": 0.07808989999966798,
+          "replay_seconds": 0.8564400000000205,
+          "metrics": {
+            "declared_records": 32286,
+            "unique_records": 12222,
+            "shared_references": 20064,
+            "canonical_bytes": 642464,
+            "legacy_hash_bytes": 0,
+            "identity_hash_bytes": 3554201,
+            "storage_bytes": 643466,
+            "arena_modeled_entries": 26467,
+            "evaluation_modeled_peak": 48824,
+            "evidence_work": 99847,
+            "total_work": 161870,
+            "identification_seconds": 0.5252005000256759,
+            "canonicalization_seconds": 0.3156868000023678,
+            "pack_seconds": 1.7053470000000743,
+            "legacy_metrics": {
+              "retention_contract": "sf-retention-1",
+              "ast_calls": 2001,
+              "ast_hash_calls": 2,
+              "source_proof_seconds": 0.7915462999790179,
+              "scratch_peak_entries": 14028,
+              "vector_kernel_seconds": 0.06570210000018051,
+              "retained_buffers": 1,
+              "released_nodes": 1,
+              "released_cells": 2000,
+              "retention_events": [
+                [
+                  1,
+                  "ccc60cd73843d798fcdec38773d33e4bc1958590627ff19d4f5940b4f5167c53",
+                  2000
+                ]
+              ],
+              "retained_vector_cells": 2000,
+              "peak_vector_cells": 4000,
+              "pinned_nodes": [
+                "68d877e082339945114e24542d57457586040b08ffc18283c654604d7a1c42ca"
+              ],
+              "scratch_policy": "unchanged frozen conservative bound",
+              "buffer_proof_seconds": 0.00016050000022005406
+            }
+          }
+        }
+      },
+      "ichimoku_multiple_buffers": {
+        "integral": {
+          "status": "capacity_blocked",
+          "reason": "composition temporary memory estimate exceeded",
+          "seconds": 7.062866700000086,
+          "partial": {
+            "planned_vector_cells": 28000,
+            "retained_vector_nodes": 4,
+            "source_proofs": 4000,
+            "buffer_proofs": 4000,
+            "memo_entries": 12000,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 101966,
+            "context_components": {
+              "source_times": 10000,
+              "source_hashes": 10000,
+              "bar_cache": 2000,
+              "slot_plans": 2001,
+              "slot_ends": 2001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 6,
+            "capacity": {
+              "entries": 101966,
+              "scratch": 27958
+            },
+            "temporal_proofs": 0,
+            "temporal_canonical_bytes": 0
+          },
+          "python_current_bytes": 8682360,
+          "python_peak_bytes": 8940745,
+          "rss_before": 80953344,
+          "rss_after": 80502784
+        },
+        "g1": {
+          "status": "available",
+          "value": "False",
+          "seconds": 8.742027800000187,
+          "python_current_bytes": 9409661,
+          "python_peak_bytes": 10488263,
+          "retained_python_object_graph_bytes": 3721905,
+          "rss_before": 79294464,
+          "rss_after": 85815296,
+          "proofs_declared": 8005,
+          "unique_proof_payloads": 8005,
+          "expanded_proof_bytes": 3328140,
+          "expanded_snapshot_bytes": 3342480,
+          "resolution_seconds": 7.999999525054591e-07,
+          "verification_seconds": 0.028628200000184734,
+          "replay_seconds": 0.8689421999999922,
+          "metrics": {
+            "work": 781442,
+            "modeled_peak": 96162
+          }
+        },
+        "g2": {
+          "status": "capacity_blocked",
+          "reason": "archive packing modeled memory limit",
+          "seconds": 9.172075899999982,
+          "partial": {
+            "unique_records": 1094,
+            "canonical_bytes": 54511,
+            "legacy_hash_bytes": 2746,
+            "identity_hash_bytes": 576042,
+            "evidence_work": 16637,
+            "arena_modeled_entries": 3063
+          },
+          "python_current_bytes": 9686881,
+          "python_peak_bytes": 10490793,
+          "rss_before": 73297920,
+          "rss_after": 76046336
+        }
+      },
+      "multiple_buffers": {
+        "integral": {
+          "status": "available",
+          "value": "10.9021623019079502760299609831226",
+          "seconds": 5.67904499999986,
+          "python_current_bytes": 4672765,
+          "python_peak_bytes": 5322255,
+          "retained_python_object_graph_bytes": 1222260,
+          "rss_before": 82640896,
+          "rss_after": 83324928,
+          "proofs_declared": 2002,
+          "unique_proof_payloads": 2002,
+          "expanded_proof_bytes": 671188,
+          "expanded_snapshot_bytes": 676513,
+          "resolution_seconds": 4.0000008993956726e-07,
+          "verification_seconds": 0.020211799999970026,
+          "replay_seconds": 0.5440327999999681,
+          "metrics": {
+            "work": 405449,
+            "modeled_peak": 71919
+          },
+          "comparison": "exact_semantic_evidence"
+        },
+        "g1": {
+          "status": "available",
+          "value": "10.9021623019079502760299609831226",
+          "seconds": 5.783004000000119,
+          "python_current_bytes": 4001125,
+          "python_peak_bytes": 5256759,
+          "retained_python_object_graph_bytes": 1223967,
+          "rss_before": 81686528,
+          "rss_after": 83582976,
+          "proofs_declared": 2002,
+          "unique_proof_payloads": 2002,
+          "expanded_proof_bytes": 671188,
+          "expanded_snapshot_bytes": 677162,
+          "resolution_seconds": 3.000000106112566e-07,
+          "verification_seconds": 0.019305999999915002,
+          "replay_seconds": 0.5435582000000068,
+          "metrics": {
+            "work": 405449,
+            "modeled_peak": 65982
+          },
+          "comparison": "exact_semantic_evidence"
+        },
+        "g2": {
+          "status": "available",
+          "value": "10.9021623019079502760299609831226",
+          "seconds": 7.554383400000006,
+          "python_current_bytes": 7151757,
+          "python_peak_bytes": 7455452,
+          "retained_python_object_graph_bytes": 6169,
+          "rss_before": 74518528,
+          "rss_after": 74256384,
+          "proofs_declared": 2002,
+          "unique_proof_payloads": 2002,
+          "expanded_proof_bytes": 671188,
+          "expanded_snapshot_bytes": 677162,
+          "resolution_seconds": 0.09860130000015488,
+          "verification_seconds": 0.10139780000008614,
+          "replay_seconds": 0.9507837000001018,
+          "metrics": {
+            "declared_records": 32378,
+            "unique_records": 12262,
+            "shared_references": 20116,
+            "canonical_bytes": 647980,
+            "legacy_hash_bytes": 0,
+            "identity_hash_bytes": 3563862,
+            "storage_bytes": 648983,
+            "arena_modeled_entries": 26558,
+            "evaluation_modeled_peak": 66754,
+            "evidence_work": 100121,
+            "total_work": 505570,
+            "identification_seconds": 0.5210157000392428,
+            "canonicalization_seconds": 0.3127935000125035,
+            "pack_seconds": 1.6969984000002114,
+            "legacy_metrics": {
+              "retention_contract": "sf-retention-1",
+              "ast_calls": 2003,
+              "ast_hash_calls": 4,
+              "source_proof_seconds": 0.7930573999856279,
+              "scratch_peak_entries": 27916,
+              "vector_kernel_seconds": 0.9250950000000557,
+              "retained_buffers": 2,
+              "released_nodes": 4,
+              "released_cells": 10000,
+              "retention_events": [
+                [
+                  2,
+                  "ccc60cd73843d798fcdec38773d33e4bc1958590627ff19d4f5940b4f5167c53",
+                  2000
+                ],
+                [
+                  3,
+                  "68d877e082339945114e24542d57457586040b08ffc18283c654604d7a1c42ca",
+                  2000
+                ],
+                [
+                  3,
+                  "eb40efbdef93ff0efed1c019f1da02a7b8865ba36a90e1ec638a79023dbf5a4e",
+                  2000
+                ],
+                [
+                  4,
+                  "97f43418bdbbd55e9191336e66119a04593b4a4a5ad9b953ed2ade35eda2dea6",
+                  4000
+                ]
+              ],
+              "retained_vector_cells": 4000,
+              "peak_vector_cells": 8000,
+              "pinned_nodes": [
+                "992e87d933ddb3a4a273147c7bbaa67033a63ac2f4373aba1fd8283d373c9491"
+              ],
+              "scratch_policy": "unchanged frozen conservative bound",
+              "buffer_proof_seconds": 0.00030259999994086684
+            }
+          }
+        }
+      },
+      "selection": {
+        "integral": {
+          "status": "available",
+          "value": "7",
+          "seconds": 3.21189430000004,
+          "python_current_bytes": 1473022,
+          "python_peak_bytes": 1503172,
+          "retained_python_object_graph_bytes": 20477,
+          "rss_before": 81817600,
+          "rss_after": 83255296,
+          "proofs_declared": 5,
+          "unique_proof_payloads": 4,
+          "expanded_proof_bytes": 4379,
+          "expanded_snapshot_bytes": 6849,
+          "resolution_seconds": 3.000000106112566e-07,
+          "verification_seconds": 0.0008780000000569999,
+          "replay_seconds": 0.3174017000001186,
+          "metrics": {
+            "work": 12674,
+            "modeled_peak": 24493
+          },
+          "comparison": "exact_semantic_evidence"
+        },
+        "g1": {
+          "status": "available",
+          "value": "7",
+          "seconds": 3.267221900000095,
+          "python_current_bytes": 1472398,
+          "python_peak_bytes": 1500011,
+          "retained_python_object_graph_bytes": 21575,
+          "rss_before": 83255296,
+          "rss_after": 83255296,
+          "proofs_declared": 5,
+          "unique_proof_payloads": 4,
+          "expanded_proof_bytes": 4379,
+          "expanded_snapshot_bytes": 7088,
+          "resolution_seconds": 1.999999312829459e-07,
+          "verification_seconds": 0.0008519000000433152,
+          "replay_seconds": 0.31101940000007744,
+          "metrics": {
+            "work": 12674,
+            "modeled_peak": 24493
+          },
+          "comparison": "exact_semantic_evidence"
+        },
+        "g2": {
+          "status": "available",
+          "value": "7",
+          "seconds": 3.2510717999998633,
+          "python_current_bytes": 1531438,
+          "python_peak_bytes": 1555228,
+          "retained_python_object_graph_bytes": 5926,
+          "rss_before": 76963840,
+          "rss_after": 74821632,
+          "proofs_declared": 5,
+          "unique_proof_payloads": 4,
+          "expanded_proof_bytes": 4379,
+          "expanded_snapshot_bytes": 7085,
+          "resolution_seconds": 0.01184689999990951,
+          "verification_seconds": 0.0033124000001407694,
+          "replay_seconds": 0.33668970000007903,
+          "metrics": {
+            "declared_records": 963,
+            "unique_records": 240,
+            "shared_references": 723,
+            "canonical_bytes": 8322,
+            "legacy_hash_bytes": 3983,
+            "identity_hash_bytes": 94100,
+            "storage_bytes": 8744,
+            "arena_modeled_entries": 1265,
+            "evaluation_modeled_peak": 25505,
+            "evidence_work": 2878,
+            "total_work": 15535,
+            "identification_seconds": 0.017079599998851336,
+            "canonicalization_seconds": 0.006237499998405838,
+            "pack_seconds": 0.025093100000049162,
+            "legacy_metrics": {
+              "retention_contract": "sf-retention-1",
+              "retained_buffers": 0,
+              "released_nodes": 0,
+              "released_cells": 0,
+              "retention_events": [],
+              "retained_vector_cells": 0,
+              "peak_vector_cells": 0,
+              "pinned_nodes": [],
+              "scratch_policy": "unchanged frozen conservative bound",
+              "temporal_requests": 1,
+              "ast_calls": 4,
+              "ast_hash_calls": 4,
+              "sequence_canonicalization_seconds": 0.025492100000064966,
+              "sessions_examined": 1,
+              "source_proof_seconds": 0.000795899999957328,
+              "interaction_proof_seconds": 0.012819699999909062,
+              "selected_observations": 1,
+              "temporal_effective_queries": 1,
+              "temporal_key_hash_bytes": 4640,
+              "selection_unique_proofs": 2,
+              "selection_unique_queries": 1,
+              "selection_inclusive_seconds": 0.03388549999999668
+            }
+          }
+        }
+      },
+      "temporal_vector_consumer": {
+        "integral": {
+          "status": "capacity_blocked",
+          "reason": "absolute canonicalization byte budget",
+          "seconds": 6.452362599999788,
+          "partial": {
+            "planned_vector_cells": 6000,
+            "retained_vector_nodes": 1,
+            "source_proofs": 2000,
+            "buffer_proofs": 1212,
+            "memo_entries": 4423,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 74781,
+            "context_components": {
+              "source_times": 10000,
+              "source_hashes": 10000,
+              "bar_cache": 2000,
+              "slot_plans": 2001,
+              "slot_ends": 2001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 3,
+            "capacity": {},
+            "temporal_proofs": 1211,
+            "temporal_canonical_bytes": 1047919
+          },
+          "python_current_bytes": 6793269,
+          "python_peak_bytes": 6793269,
+          "rss_before": 83263488,
+          "rss_after": 82833408
+        },
+        "g1": {
+          "status": "capacity_blocked",
+          "reason": "absolute canonicalization byte budget",
+          "seconds": 6.401922400000103,
+          "partial": {
+            "planned_vector_cells": 4000,
+            "retained_vector_nodes": 1,
+            "source_proofs": 2000,
+            "buffer_proofs": 1212,
+            "memo_entries": 4423,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 72813,
+            "context_components": {
+              "source_times": 10000,
+              "source_hashes": 10000,
+              "bar_cache": 2000,
+              "slot_plans": 2001,
+              "slot_ends": 2001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 3,
+            "capacity": {},
+            "temporal_proofs": 1211,
+            "temporal_canonical_bytes": 1047919
+          },
+          "python_current_bytes": 6798911,
+          "python_peak_bytes": 6798935,
+          "rss_before": 81731584,
+          "rss_after": 83165184
+        },
+        "g2": {
+          "status": "capacity_blocked",
+          "reason": "composition temporary memory estimate exceeded",
+          "seconds": 16.564538099999936,
+          "partial": {
+            "planned_vector_cells": 6000,
+            "retained_vector_nodes": 2,
+            "source_proofs": 2000,
+            "buffer_proofs": 2000,
+            "memo_entries": 6000,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 102989,
+            "context_components": {
+              "source_times": 10000,
+              "source_hashes": 10000,
+              "bar_cache": 2000,
+              "slot_plans": 2001,
+              "slot_ends": 2001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 3,
+            "capacity": {
+              "entries": 102989,
+              "scratch": 14005
+            },
+            "temporal_proofs": 2000,
+            "temporal_canonical_bytes": 868822,
+            "unique_records": 20240,
+            "canonical_bytes": 868822,
+            "legacy_hash_bytes": 1730552,
+            "identity_hash_bytes": 20112121,
+            "evidence_work": 616050,
+            "arena_modeled_entries": 42945
+          },
+          "python_current_bytes": 10661541,
+          "python_peak_bytes": 10661541,
+          "rss_before": 74850304,
+          "rss_after": 77053952
+        }
+      }
+    },
+    "5000": {
+      "simple": {
+        "integral": {
+          "status": "capacity_blocked",
+          "reason": "composition temporary memory estimate exceeded",
+          "seconds": 11.701275699999997,
+          "partial": {
+            "planned_vector_cells": 10000,
+            "retained_vector_nodes": 1,
+            "source_proofs": 5000,
+            "buffer_proofs": 0,
+            "memo_entries": 5000,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 120031,
+            "context_components": {
+              "source_times": 25000,
+              "source_hashes": 25000,
+              "bar_cache": 5000,
+              "slot_plans": 5001,
+              "slot_ends": 5001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 1,
+            "capacity": {
+              "entries": 120031,
+              "scratch": 35028
+            },
+            "temporal_proofs": 0,
+            "temporal_canonical_bytes": 0
+          },
+          "python_current_bytes": 10545840,
+          "python_peak_bytes": 10545840,
+          "rss_before": 113696768,
+          "rss_after": 113127424
+        },
+        "g1": {
+          "status": "capacity_blocked",
+          "reason": "composition temporary memory estimate exceeded",
+          "seconds": 11.554544300000089,
+          "partial": {
+            "planned_vector_cells": 10000,
+            "retained_vector_nodes": 1,
+            "source_proofs": 5000,
+            "buffer_proofs": 0,
+            "memo_entries": 5000,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 120052,
+            "context_components": {
+              "source_times": 25000,
+              "source_hashes": 25000,
+              "bar_cache": 5000,
+              "slot_plans": 5001,
+              "slot_ends": 5001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 1,
+            "capacity": {
+              "entries": 120052,
+              "scratch": 35028
+            },
+            "temporal_proofs": 0,
+            "temporal_canonical_bytes": 0
+          },
+          "python_current_bytes": 8647772,
+          "python_peak_bytes": 8647796,
+          "rss_before": 111894528,
+          "rss_after": 113504256
+        },
+        "g2": {
+          "status": "capacity_blocked",
+          "reason": "composition temporary memory estimate exceeded",
+          "seconds": 11.587527300000147,
+          "partial": {
+            "planned_vector_cells": 10000,
+            "retained_vector_nodes": 1,
+            "source_proofs": 5000,
+            "buffer_proofs": 0,
+            "memo_entries": 5000,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 120824,
+            "context_components": {
+              "source_times": 25000,
+              "source_hashes": 25000,
+              "bar_cache": 5000,
+              "slot_plans": 5001,
+              "slot_ends": 5001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 1,
+            "capacity": {
+              "entries": 120824,
+              "scratch": 35028
+            },
+            "temporal_proofs": 0,
+            "temporal_canonical_bytes": 1730,
+            "unique_records": 0,
+            "canonical_bytes": 1730,
+            "legacy_hash_bytes": 0,
+            "identity_hash_bytes": 0,
+            "evidence_work": 0,
+            "arena_modeled_entries": 772
+          },
+          "python_current_bytes": 10553298,
+          "python_peak_bytes": 10553298,
+          "rss_before": 101126144,
+          "rss_after": 102502400
+        }
+      },
+      "ichimoku_multiple_buffers": {
+        "integral": {
+          "status": "capacity_blocked",
+          "reason": "composition temporary memory estimate exceeded",
+          "seconds": 8.312997499999938,
+          "partial": {
+            "planned_vector_cells": 70000,
+            "retained_vector_nodes": 0,
+            "source_proofs": 0,
+            "buffer_proofs": 0,
+            "memo_entries": 0,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 130002,
+            "context_components": {
+              "source_times": 25000,
+              "source_hashes": 25000,
+              "bar_cache": 0,
+              "slot_plans": 5001,
+              "slot_ends": 5001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 0,
+            "capacity": {
+              "entries": 130002,
+              "scratch": 0
+            },
+            "temporal_proofs": 0,
+            "temporal_canonical_bytes": 0
+          },
+          "python_current_bytes": 3610088,
+          "python_peak_bytes": 3610088,
+          "rss_before": 112361472,
+          "rss_after": 114778112
+        },
+        "g1": {
+          "status": "capacity_blocked",
+          "reason": "composition temporary memory estimate exceeded",
+          "seconds": 12.720440099999905,
+          "partial": {
+            "planned_vector_cells": 10000,
+            "retained_vector_nodes": 1,
+            "source_proofs": 5000,
+            "buffer_proofs": 4952,
+            "memo_entries": 14903,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 100001,
+            "context_components": {
+              "source_times": 25000,
+              "source_hashes": 25000,
+              "bar_cache": 5000,
+              "slot_plans": 5001,
+              "slot_ends": 5001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 3,
+            "capacity": {
+              "entries": 100001,
+              "scratch": 0
+            },
+            "temporal_proofs": 0,
+            "temporal_canonical_bytes": 0
+          },
+          "python_current_bytes": 12624900,
+          "python_peak_bytes": 12624924,
+          "rss_before": 111718400,
+          "rss_after": 113975296
+        },
+        "g2": {
+          "status": "capacity_blocked",
+          "reason": "composition temporary memory estimate exceeded",
+          "seconds": 12.817095599999902,
+          "partial": {
+            "planned_vector_cells": 10000,
+            "retained_vector_nodes": 1,
+            "source_proofs": 5000,
+            "buffer_proofs": 4694,
+            "memo_entries": 14387,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 100001,
+            "context_components": {
+              "source_times": 25000,
+              "source_hashes": 25000,
+              "bar_cache": 5000,
+              "slot_plans": 5001,
+              "slot_ends": 5001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 3,
+            "capacity": {
+              "entries": 100001,
+              "scratch": 0
+            },
+            "temporal_proofs": 0,
+            "temporal_canonical_bytes": 2750,
+            "unique_records": 0,
+            "canonical_bytes": 2750,
+            "legacy_hash_bytes": 0,
+            "identity_hash_bytes": 0,
+            "evidence_work": 0,
+            "arena_modeled_entries": 774
+          },
+          "python_current_bytes": 12455908,
+          "python_peak_bytes": 12455908,
+          "rss_before": 101511168,
+          "rss_after": 103546880
+        }
+      },
+      "temporal_vector_consumer": {
+        "integral": {
+          "status": "capacity_blocked",
+          "reason": "composition temporary memory estimate exceeded",
+          "seconds": 11.684586000000081,
+          "partial": {
+            "planned_vector_cells": 15000,
+            "retained_vector_nodes": 1,
+            "source_proofs": 5000,
+            "buffer_proofs": 312,
+            "memo_entries": 5624,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 100011,
+            "context_components": {
+              "source_times": 25000,
+              "source_hashes": 25000,
+              "bar_cache": 5000,
+              "slot_plans": 5001,
+              "slot_ends": 5001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 3,
+            "capacity": {
+              "entries": 100011,
+              "scratch": 29
+            },
+            "temporal_proofs": 312,
+            "temporal_canonical_bytes": 270111
+          },
+          "python_current_bytes": 9551715,
+          "python_peak_bytes": 9569931,
+          "rss_before": 114085888,
+          "rss_after": 115400704
+        },
+        "g1": {
+          "status": "capacity_blocked",
+          "reason": "composition temporary memory estimate exceeded",
+          "seconds": 11.862885399999868,
+          "partial": {
+            "planned_vector_cells": 10000,
+            "retained_vector_nodes": 1,
+            "source_proofs": 5000,
+            "buffer_proofs": 467,
+            "memo_entries": 5934,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 100003,
+            "context_components": {
+              "source_times": 25000,
+              "source_hashes": 25000,
+              "bar_cache": 5000,
+              "slot_plans": 5001,
+              "slot_ends": 5001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 3,
+            "capacity": {
+              "entries": 100003,
+              "scratch": 29
+            },
+            "temporal_proofs": 467,
+            "temporal_canonical_bytes": 404217
+          },
+          "python_current_bytes": 10000695,
+          "python_peak_bytes": 10004283,
+          "rss_before": 114159616,
+          "rss_after": 116178944
+        },
+        "g2": {
+          "status": "capacity_blocked",
+          "reason": "composition temporary memory estimate exceeded",
+          "seconds": 14.518127899999854,
+          "partial": {
+            "planned_vector_cells": 10000,
+            "retained_vector_nodes": 1,
+            "source_proofs": 5000,
+            "buffer_proofs": 530,
+            "memo_entries": 6059,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 100010,
+            "context_components": {
+              "source_times": 25000,
+              "source_hashes": 25000,
+              "bar_cache": 5000,
+              "slot_plans": 5001,
+              "slot_ends": 5001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 3,
+            "capacity": {
+              "entries": 100010,
+              "scratch": 0
+            },
+            "temporal_proofs": 530,
+            "temporal_canonical_bytes": 227978,
+            "unique_records": 5541,
+            "canonical_bytes": 227978,
+            "legacy_hash_bytes": 458727,
+            "identity_hash_bytes": 5330721,
+            "evidence_work": 163290,
+            "arena_modeled_entries": 12296
+          },
+          "python_current_bytes": 10947779,
+          "python_peak_bytes": 11099699,
+          "rss_before": 100986880,
+          "rss_after": 104873984
+        }
+      }
+    }
+  },
+  "matrix": {
+    "1": {
+      "title": "low versus moving mean and two previous ranges",
+      "status": "exact_semantic_evidence",
+      "value": "True",
+      "new_root": "836b9fce1c3110d981781a2da89b74f75ac39b116443dbd9a9ad69a600472016",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 23830
+    },
+    "2": {
+      "title": "structural distance versus prior range",
+      "status": "exact_semantic_evidence",
+      "value": "True",
+      "new_root": "a3391f89696bb870f64c4b388274db10b2ac3595c363b4a6fafb6d8f9f3caf8e",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 19767
+    },
+    "3": {
+      "title": "two percent below previous five lows excluding current",
+      "status": "exact_semantic_evidence",
+      "value": "False",
+      "new_root": "fdd564e1107a15f2b84ea8014d1a5e8242a75f7be6035ecaadce01daf648affc",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 10635
+    },
+    "4": {
+      "title": "75 percent selected range projection",
+      "status": "exact_semantic_evidence",
+      "value": "3.75",
+      "new_root": "a03a8021f3a02ace6f24c2d5835cd1ea5c91d8cbbe609b1c15223def724d778d",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 8505
+    },
+    "5": {
+      "title": "OBV above own EMA and positive slope",
+      "status": "exact_semantic_evidence",
+      "value": "True",
+      "new_root": "2849a913b7cd4baf6f8fee9fbdddc36483cd5a62a54678e0988b858e7025be93",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 28495
+    },
+    "6": {
+      "title": "daily midpoint touch and two means",
+      "status": "exact_semantic_evidence",
+      "value": "False",
+      "new_root": "cd07ce3d3eda142d8a7d3ee7e59f5773bc169ec1b2fffe6d3b043101a89b895f",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 30316
+    },
+    "7": {
+      "title": "three consecutive composite truths",
+      "status": "exact_semantic_evidence",
+      "value": "True",
+      "new_root": "5ed4f2604b7879b6ef3b189fdcd0bcd31e00d243c72f96049b912eff055b8dda",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 27923
+    },
+    "8": {
+      "title": "reference half percent above identified high",
+      "status": "exact_semantic_evidence",
+      "value": "127.635",
+      "new_root": "3dc358d7bf5e1579322fbfdcbc277ac220e7054882ca6850a4d4f61593c5a80c",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 8507
+    },
+    "9": {
+      "title": "historical percentage distance",
+      "status": "exact_semantic_evidence",
+      "value": "18.400",
+      "new_root": "292bf3ac7829cf71f5f9ef3f2f4aec4a602410c4366c606ad59d5adf863afb16",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 9054
+    },
+    "10": {
+      "title": "previous session high breakout",
+      "status": "exact_semantic_evidence",
+      "value": "False",
+      "new_root": "d06d88959fd0c844b963193f7b9ec9c3a0dcf4b1e92b714ddb4d58ea8d5a271a",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 10070
+    },
+    "11": {
+      "title": "confirmed resistance retest",
+      "status": "exact_semantic_evidence",
+      "value": "True",
+      "new_root": "f683fe2f35f1f23279c820ae3250ec11a63cd031d2a9530cc714644d8c6ba37c",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 24442
+    },
+    "12": {
+      "title": "independent frozen support contacts",
+      "status": "exact_semantic_evidence",
+      "value": "1",
+      "new_root": "5bd9c0c36c69a56523708b897d058e0cc186be5a1f7079c5f2d95a29075b4ff8",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 17060
+    },
+    "13": {
+      "title": "previously known Bollinger rejection",
+      "status": "exact_semantic_evidence",
+      "value": "False",
+      "new_root": "a2880f348809504bc0d0181ff8d88c057ff14bc91986284728c04cea53140d60",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 27133
+    },
+    "14": {
+      "title": "moving mean cross and ADX",
+      "status": "exact_semantic_evidence",
+      "value": "False",
+      "new_root": "d7543d26032cd4c0e1665de5d26e4bf92f37f04446cf75ad3f2b841b4052ae15",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 26818
+    },
+    "15": {
+      "title": "independent ADX periods at nonconsecutive times",
+      "status": "exact_semantic_evidence",
+      "value": "True",
+      "new_root": "8c319ac1373d17c1a87006311a8e95a421b4c32b87dd9f14928e5a588b3fad1a",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 11713
+    },
+    "16": {
+      "title": "time-dependent range threshold",
+      "status": "exact_semantic_evidence",
+      "value": "True",
+      "new_root": "57583486ca852a9247781e62b0008be48b1a00cefeb16cf8767765b9330885dd",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 8405
+    },
+    "17": {
+      "title": "first-three opening range breakout",
+      "status": "exact_semantic_evidence",
+      "value": "True",
+      "new_root": "621804673dfdcd2e7e989cd9bc4bf244c134bc9d1e8aa9906d2ede9913ba8bf3",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 12923
+    },
+    "18": {
+      "title": "same-time relative volume and trend",
+      "status": "exact_semantic_evidence",
+      "value": "True",
+      "new_root": "0185a0968dd1c8438b3bf4c553b9374d95065527b7dcb1901119d7b32f1ded29",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 28500
+    },
+    "19": {
+      "title": "causally aligned H1 Ichimoku in M5",
+      "status": "exact_semantic_evidence",
+      "value": "True",
+      "new_root": "bc6c3012399aa80f57690b44b23f7604096e05acbb41318a5266e4c3645cb1ab",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 21106
+    },
+    "20": {
+      "title": "monthly reference in M5",
+      "status": "exact_semantic_evidence",
+      "value": "True",
+      "new_root": "7f8b84b3e0870afbc7a882c1639005b711b8846ddfbe0aa3c18380dbc786c688",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 8868
+    },
+    "21": {
+      "title": "confirmed H1 structure and later M5 interaction",
+      "status": "exact_semantic_evidence",
+      "value": "True",
+      "new_root": "565afa1089f8b2cc5810e9db3712a706227cf80314ecf96577bf76263bde5a14",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 16564
+    },
+    "22": {
+      "title": "compound-indicator delta",
+      "status": "exact_semantic_evidence",
+      "value": "2",
+      "new_root": "757203dcce9ce5950acc59126acc36da37aad384553e0e103c4041fa0160c7d8",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 38670
+    },
+    "23": {
+      "title": "rising/falling mathematical expression",
+      "status": "exact_semantic_evidence",
+      "value": "False",
+      "new_root": "af3df9829edb798de62a4913099245e30751d1e248496179f6e48f541f42aa05",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 12072
+    },
+    "24": {
+      "title": "endpoint slope distinct from OLS",
+      "status": "exact_semantic_evidence",
+      "value": "0.6",
+      "new_root": "cc95b420c47652527c8172c60ad1e8c477c871ea5999782566fab74aea986f9e",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 10799
+    },
+    "25": {
+      "title": "bars since opening-range breakout",
+      "status": "exact_semantic_evidence",
+      "value": "1",
+      "new_root": "345ea1dd949b8e849b5072154e4d9a13b589155d032a4b6f85cec4c899dd648a",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 19107
+    },
+    "26": {
+      "title": "count of prior-known rejections",
+      "status": "exact_semantic_evidence",
+      "value": "0",
+      "new_root": "bf69306f8f5a8514bf8e35c740ae41c63a95ac915380669cf221f87b3e45762f",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 16516
+    },
+    "27": {
+      "title": "boolean multiple provenances",
+      "status": "exact_semantic_evidence",
+      "value": "True",
+      "new_root": "c2c93d665dedf2c1dbac2af130a06a4e8a1f99070ccdeb9d8c766f35dcca40c9",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 30378
+    },
+    "28": {
+      "title": "calendar volume structure and time selection",
+      "status": "exact_semantic_evidence",
+      "value": "True",
+      "new_root": "40bdaad10c7e52a90660d4fbc35c72f2d88996edea0ca3977687612eee9284f8",
+      "fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "legacy_ids_preserved": true,
+      "storage_bytes": 23821
+    }
+  },
+  "dictionary_profiles": {
+    "repeated": {
+      "before_bytes": 42601,
+      "after_bytes": 1832,
+      "declared_records": 6001,
+      "unique_records": 11,
+      "references": 5990,
+      "canonical_bytes": 1395,
+      "identity_hash_bytes": 558655,
+      "work": 16502
+    },
+    "distinct": {
+      "before_bytes": 40201,
+      "after_bytes": 46575,
+      "declared_records": 601,
+      "unique_records": 601,
+      "references": 0,
+      "canonical_bytes": 46134,
+      "identity_hash_bytes": 91855,
+      "work": 2102
+    }
+  },
+  "semantics": "Single controlled sample per arm; evaluation includes tracing overhead. Dataset construction excluded. RSS is before evaluation and after resolution/verification/replay, not peak. Object graph size is CPython getsizeof with shared objects counted once, before verification. Tracemalloc is evaluation-only Python current/peak. Modeled entries, stored bytes and expanded hash work are distinct; blocked arms are not functionally comparable.",
+  "historical_A_2000": {
+    "outcome": "blocked_by_capacity",
+    "reason": "absolute canonicalization byte budget",
+    "seconds": 0.6678679999999986,
+    "partial_work": 95443,
+    "metrics": {
+      "ast_calls": 5634,
+      "ast_hash_calls": 3,
+      "source_proof_seconds": 0.07382530000154475,
+      "temporal_requests": 1212,
+      "temporal_effective_queries": 1211,
+      "temporal_entries": 35111,
+      "temporal_key_hash_bytes": 1047916,
+      "buffer_proof_seconds": 0.022724199999174743
+    },
+    "declared_queries": 1,
+    "requested_queries": 1212,
+    "effective_queries": 1211,
+    "shared_queries": 0,
+    "pending_queries": 1,
+    "complexity": {
+      "effective_nodes": 3,
+      "effective_kernels": 1,
+      "effective_edges": 2,
+      "effective_references": 3
+    },
+    "requested_buffers": 3,
+    "completed_kernel_passes": 0,
+    "planned_vector_cells": 6000,
+    "modeled_peak_entries": 74781,
+    "temporal_proofs": 1211
+  },
+  "sampling_note": "Only G.2 samples refreshed after tightening cumulative-work guards and accounting for full identity-hash domain bytes and three bounded staging buffers; frozen integral/G.1 samples reused without repeating their evaluations. Exact semantic equivalence is independently tested by the consolidated suite."
+}

@@ -1008,3 +1008,27 @@ canonicaliza??o A/1.211 provas permanecem; cat?logo 53/30 e 201 hist?ricos prese
 
 G.1 entregue para avalia??o humana, sem homologa??o de produ??o ou avan?o autom?tico.
 G.2/G.3/G.4 e O12.7 permanecem n?o iniciadas e dependem de autoriza??o pr?pria.
+
+## SF-O12.6G.2 — Organização experimental de evidências (05/12/2026)
+
+G.1 aprovada exclusivamente como opção experimental offline. A autorização integral
+da G.2 está em [SF_O12_6G2_AUTHORIZATION.md](SF_O12_6G2_AUTHORIZATION.md).
+Contrato opt-in `sf-evidence-segments-1`: registros imutáveis tipados, metadados
+compartilhados, DAG de referências, segmentos limitados, verificação e replay.
+Integral e G.1 permanecem independentes e inalterados; CAS preservado.
+
+Os 28 casos comparáveis coincidiram semanticamente com ambas as referências.
+Há redução observada de bytes/retorno quente, com sobrecarga de tempo e pico Python.
+A/2.000 produz as 2.000 provas dentro da cota canônica compartilhada, mas bloqueia
+depois por memória antes do kernel SMA. Ichimoku/2.000 bloqueia no empacotamento G.2;
+G.1 continua disponível. Em 5.000, os cenários medidos continuam bloqueados.
+Não se declara equivalência final de cenários que não concluem.
+
+Relatório e evidências: [SF_O12_6G2_REPORT.md](SF_O12_6G2_REPORT.md),
+[arquitetura](SF_O12_6G2_ARCHITECTURE.md), [matriz/custos](SF_O12_6G2_COST.json),
+[validação](SF_O12_6G2_VALIDATION.json). A corrupção documental da G.1 foi confirmada;
+a [errata UTF-8](SF_O12_6G1_ERRATA_UTF8.md) preserva os originais e seus hashes.
+
+G.2 entregue para avaliação humana com limitações explícitas. Catálogo 53/30 e
+201 históricos preservados. G.3, G.4 e O12.7 permanecem não iniciadas; não há avanço
+automático ou dependência necessária da G.3 demonstrada pelos bloqueios restantes.
