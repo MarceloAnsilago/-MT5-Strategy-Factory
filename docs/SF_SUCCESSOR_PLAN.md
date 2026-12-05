@@ -1032,3 +1032,29 @@ a [errata UTF-8](SF_O12_6G1_ERRATA_UTF8.md) preserva os originais e seus hashes.
 G.2 entregue para avaliação humana com limitações explícitas. Catálogo 53/30 e
 201 históricos preservados. G.3, G.4 e O12.7 permanecem não iniciadas; não há avanço
 automático ou dependência necessária da G.3 demonstrada pelos bloqueios restantes.
+
+## SF-O12.6G.2.1 — Fluxo progressivo de evidências (05/12/2026)
+
+G.2 aprovada experimentalmente em integridade/equivalência comparável/compactação,
+com ressalvas de desempenho e escala. Autorização integral da intervenção localizada:
+[SF_O12_6G21_AUTHORIZATION.md](SF_O12_6G21_AUTHORIZATION.md).
+
+Contrato opt-in `sf-evidence-stream-1`, reutilizando a G.2, com selagem progressiva,
+liberação de payloads, reutilização de identificações, índices numéricos compactos,
+buffers limitados e resolução sob demanda. Integral, G.1, G.2 e CAS preservados.
+Nenhum processamento incremental de indicador, fórmula nova ou estado operacional.
+
+Ichimoku/2.000 foi admitido e comparado exatamente com G.1; A/2.000 também concluiu,
+com oráculo matemático e replay, sem inventar comparação com referências bloqueadas.
+Os 28 casos integrados coincidiram com integral/G.1/G.2. Picos Python em 600 foram
+reduzidos; identificação redundante e armazenamento também caíram. Custos de leitura,
+verificação e replay são maiores e permanecem explícitos. Cotas foram preservadas.
+
+Relatório: [SF_O12_6G21_REPORT.md](SF_O12_6G21_REPORT.md),
+[arquitetura](SF_O12_6G21_ARCHITECTURE.md), [matriz/medições](SF_O12_6G21_COST.json)
+e [validação](SF_O12_6G21_VALIDATION.json). O limite inferior de SMA/5.000 ainda excede
+100.000 entradas; não houve ensaio de 5.000 sem admissibilidade demonstrada.
+
+Recomendação: opção 1, avançar para G.3 após avaliação humana e autorização própria.
+G.3, G.4 e O12.7 continuam não iniciadas. Margens estreitas e limites de evidências
+em tamanhos maiores exigem futura validação progressiva, sem promessa de homologação.
