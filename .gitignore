@@ -459,3 +459,14 @@ logs/
 !/tests/test_evidence_stream.py
 !/tests/measure_evidence_stream.py
 !/tests/validate_evidence_stream.py
+
+# SF-O12.6G.3 selected exact incremental mathematics
+!/docs/SF_O12_6G3_AUTHORIZATION.md
+!/docs/SF_O12_6G3_REPORT.md
+!/docs/SF_O12_6G3_ARCHITECTURE.md
+!/docs/SF_O12_6G3_INVENTORY.json
+!/docs/SF_O12_6G3_COST.json
+!/docs/SF_O12_6G3_VALIDATION.json
+!/tests/test_incremental_math.py
+!/tests/measure_incremental.py
+!/tests/validate_incremental.py

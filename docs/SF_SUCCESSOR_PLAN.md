@@ -1058,3 +1058,20 @@ e [validação](SF_O12_6G21_VALIDATION.json). O limite inferior de SMA/5.000 ain
 Recomendação: opção 1, avançar para G.3 após avaliação humana e autorização própria.
 G.3, G.4 e O12.7 continuam não iniciadas. Margens estreitas e limites de evidências
 em tamanhos maiores exigem futura validação progressiva, sem promessa de homologação.
+
+## SF-O12.6G.3 — estados matemáticos selecionados (2026-12-05)
+
+G.3 implementada experimentalmente offline sobre 6e76f21, em caminho opt-in novo.
+SMA/EMA/SMMA/SUM/CUMSUM/signed-volume usam estados limitados; Donchian/midpoint
+privados são pointwise. Checkpoints possuem prefixos resolvíveis e restauração
+por reexecução auditada. Operadores extremos/booleanos têm estados autônomos
+testados; seus despachos no grafo permanecem congelados. Fallback integral,
+ATR legado, histórico de saídas e cotas continuam preservados.
+
+Há redução demonstrada de scratch, com custo adicional de feeds/checkpoints e
+sem ganho geral de velocidade. A sonda dirigida SMA/5.000 foi admitida após
+justificativa técnica; não representa homologação ampla de escala. Consultar
+[relatório G.3](SF_O12_6G3_REPORT.md), [arquitetura](SF_O12_6G3_ARCHITECTURE.md),
+[inventário](SF_O12_6G3_INVENTORY.json), [custos](SF_O12_6G3_COST.json) e
+[validação](SF_O12_6G3_VALIDATION.json). Aguardar avaliação humana; G.4 e O12.7
+não iniciadas, exigindo autorização própria.

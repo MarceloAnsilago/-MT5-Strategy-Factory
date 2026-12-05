@@ -1,0 +1,1990 @@
+{
+  "version": "sf-incremental-inventory-1",
+  "counts": {
+    "public": 53,
+    "private": 30
+  },
+  "components": [
+    {
+      "name": "ACCUMULATION_DISTRIBUTION",
+      "visibility": "public",
+      "formula": "ad-origin-range-undefined-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": null,
+      "minimum_history": {
+        "rule": "expanded ancestry + local minimum - 1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "explicit origin zero-before-origin or explicit calendar session; complete smoothing window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "ADX",
+      "visibility": "public",
+      "formula": "adx-ohlc-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": null,
+      "minimum_history": {
+        "rule": "2*p",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "Wilder_DM_then_p_DX_mean",
+      "dependencies": {
+        "declared": [
+          "sf-indicators-1:ADX"
+        ],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "ADX_GENERIC",
+      "visibility": "public",
+      "formula": "adx-independent-means-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "max(dependency minima)+local minimum-1; expanded DAG is authoritative",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "dependency complete windows; SMA seed for EMA/SMMA; no restart",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "AROON",
+      "visibility": "public",
+      "formula": "aroon-inclusive-p-plus-one-recent-tie-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "max(dependency minima)+local minimum-1; expanded DAG is authoritative",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "dependency complete windows; SMA seed for EMA/SMMA; no restart",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "ATR",
+      "visibility": "public",
+      "formula": "atr-ohlc-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": null,
+      "minimum_history": {
+        "rule": "p",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "existing_reference_Wilder_first_bar_range",
+      "dependencies": {
+        "declared": [
+          "sf-indicators-1:ATR"
+        ],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "ATR legacy float/Wilder path unchanged"
+    },
+    {
+      "name": "AWESOME",
+      "visibility": "public",
+      "formula": "awesome-median-sma-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "max(dependency minima)+local minimum-1; expanded DAG is authoritative",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "dependency complete windows; SMA seed for EMA/SMMA; no restart",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "BOLLINGER",
+      "visibility": "public",
+      "formula": "bollinger-mean-arithmetic-dispersion-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "legacy": "preserved"
+      },
+      "minimum_history": {
+        "rule": "expanded DAG + local minimum",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "complete window; inherited MA/ATR seeds; previous close required for returns/TR",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "BOLLINGER_BANDWIDTH",
+      "visibility": "public",
+      "formula": "bollinger-width-positive-center-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "legacy": "preserved"
+      },
+      "minimum_history": {
+        "rule": "expanded DAG + local minimum",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "complete window; inherited MA/ATR seeds; previous close required for returns/TR",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "BOLLINGER_PERCENT_B",
+      "visibility": "public",
+      "formula": "bollinger-position-100-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "legacy": "preserved"
+      },
+      "minimum_history": {
+        "rule": "expanded DAG + local minimum",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "complete window; inherited MA/ATR seeds; previous close required for returns/TR",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "CCI",
+      "visibility": "public",
+      "formula": "cci-typical-sma-mad-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "max(dependency minima)+local minimum-1; expanded DAG is authoritative",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "dependency complete windows; SMA seed for EMA/SMMA; no restart",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "CHAIKIN_OSCILLATOR",
+      "visibility": "public",
+      "formula": "chaikin-origin-ema-difference-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": null,
+      "minimum_history": {
+        "rule": "expanded ancestry + local minimum - 1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "explicit origin zero-before-origin or explicit calendar session; complete smoothing window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "CMF",
+      "visibility": "public",
+      "formula": "chaikin-window-flow-ratio-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": null,
+      "minimum_history": {
+        "rule": "expanded ancestry + local minimum - 1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "explicit origin zero-before-origin or explicit calendar session; complete smoothing window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "CUMSUM",
+      "visibility": "public",
+      "formula": "origin-prefix-sum-1",
+      "status": "selected_graph_streaming",
+      "family": "prefix_accumulator_128",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "explicit_origin_to_decision",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "zero immediately before explicit origin",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "scalar total",
+      "notes": "Output histories retained for graph consumers; bounded math state does not imply bounded whole evaluation"
+    },
+    {
+      "name": "DEMA",
+      "visibility": "public",
+      "formula": "dema-distance-factored-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": {
+        "work": "explicit_DAG_components",
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "2*p-1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "first complete window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "DI_MINUS",
+      "visibility": "public",
+      "formula": "di-minus-ohlc-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": null,
+      "minimum_history": {
+        "rule": "p+1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "Wilder_p_directional_deltas",
+      "dependencies": {
+        "declared": [
+          "sf-indicators-1:DI_MINUS"
+        ],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "DI_PLUS",
+      "visibility": "public",
+      "formula": "di-plus-ohlc-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": null,
+      "minimum_history": {
+        "rule": "p+1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "Wilder_p_directional_deltas",
+      "dependencies": {
+        "declared": [
+          "sf-indicators-1:DI_PLUS"
+        ],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "DONCHIAN",
+      "visibility": "public",
+      "formula": "donchian-closed-offset-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "legacy": "preserved"
+      },
+      "minimum_history": {
+        "rule": "expanded DAG + local minimum",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "complete window; inherited MA/ATR seeds; previous close required for returns/TR",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "EMA",
+      "visibility": "public",
+      "formula": "ema-numeric-1",
+      "status": "selected_graph_streaming",
+      "family": "recurrence",
+      "precision": null,
+      "minimum_history": {
+        "rule": "p",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "SMA_then_alpha_2_over_p_plus_1",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "window p during seed, then scalar",
+      "notes": "Output histories retained for graph consumers; bounded math state does not imply bounded whole evaluation"
+    },
+    {
+      "name": "ENVELOPES",
+      "visibility": "public",
+      "formula": "envelopes-positive-mean-percent-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "legacy": "preserved"
+      },
+      "minimum_history": {
+        "rule": "expanded DAG + local minimum",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "complete window; inherited MA/ATR seeds; previous close required for returns/TR",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "FORCE_INDEX",
+      "visibility": "public",
+      "formula": "force-distance-volume-smoothed-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": null,
+      "minimum_history": {
+        "rule": "expanded ancestry + local minimum - 1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "explicit origin zero-before-origin or explicit calendar session; complete smoothing window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "HILO_ACTIVATOR",
+      "visibility": "public",
+      "formula": "factory-hilo-sierra-prior-sma-explicit-seed-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "magnitude": "1e30",
+        "legacy_ATR": "unchanged float/Wilder"
+      },
+      "minimum_history": {
+        "rule": "expanded Graph Buffer.minimum",
+        "resolver": "Graph Buffer.minimum/maximum_domain_minimum"
+      },
+      "seeds": "explicit initial_up with previous SMA, breakout overrides; neutral holds prior line",
+      "dependencies": {
+        "resolver": "recurrent_graph.expand + Buffer.dependencies",
+        "planning": "sf-buffer-demand-2"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "HISTORICAL_VOLATILITY",
+      "visibility": "public",
+      "formula": "return-volatility-unannualized-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "legacy": "preserved"
+      },
+      "minimum_history": {
+        "rule": "expanded DAG + local minimum",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "complete window; inherited MA/ATR seeds; previous close required for returns/TR",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "HMA",
+      "visibility": "public",
+      "formula": "hma-floor-periods-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": "explicit_DAG_components",
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "p+isqrt(p)-1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "first complete window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "ICHIMOKU_RAW",
+      "visibility": "public",
+      "formula": "factory-ichimoku-unshifted-midpoints-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "magnitude": "1e30",
+        "legacy_ATR": "unchanged float/Wilder"
+      },
+      "minimum_history": {
+        "rule": "expanded Graph Buffer.minimum",
+        "resolver": "Graph Buffer.minimum/maximum_domain_minimum"
+      },
+      "seeds": "first complete independent windows, no display displacement",
+      "dependencies": {
+        "resolver": "recurrent_graph.expand + Buffer.dependencies",
+        "planning": "sf-buffer-demand-2"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "KAMA",
+      "visibility": "public",
+      "formula": "kama-er-sma-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "p+1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "SMA(first p), first update at observation p+1",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "KELTNER",
+      "visibility": "public",
+      "formula": "keltner-legacy-atr-independent-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "legacy": "preserved"
+      },
+      "minimum_history": {
+        "rule": "expanded DAG + local minimum",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "complete window; inherited MA/ATR seeds; previous close required for returns/TR",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "LINEAR_REGRESSION",
+      "visibility": "public",
+      "formula": "ols-window-x0-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "p",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "first complete window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "MACD",
+      "visibility": "public",
+      "formula": "macd-independent-means-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "max(dependency minima)+local minimum-1; expanded DAG is authoritative",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "dependency complete windows; SMA seed for EMA/SMMA; no restart",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "MFI",
+      "visibility": "public",
+      "formula": "typical-price-classified-flow-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": null,
+      "minimum_history": {
+        "rule": "expanded ancestry + local minimum - 1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "explicit origin zero-before-origin or explicit calendar session; complete smoothing window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "MOMENTUM",
+      "visibility": "public",
+      "formula": "momentum-explicit-mode-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "max(dependency minima)+local minimum-1; expanded DAG is authoritative",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "dependency complete windows; SMA seed for EMA/SMMA; no restart",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "OBV",
+      "visibility": "public",
+      "formula": "obv-origin-delta-sign-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": null,
+      "minimum_history": {
+        "rule": "expanded ancestry + local minimum - 1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "explicit origin zero-before-origin or explicit calendar session; complete smoothing window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "PARABOLIC_SAR",
+      "visibility": "public",
+      "formula": "factory-sar-two-close-strict-clamp-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "magnitude": "1e30",
+        "legacy_ATR": "unchanged float/Wilder"
+      },
+      "minimum_history": {
+        "rule": "2",
+        "resolver": "Graph Buffer.minimum/maximum_domain_minimum"
+      },
+      "seeds": "two closes, equality up; two-bar lows/highs; initial AF",
+      "dependencies": {
+        "resolver": "recurrent_graph.expand + Buffer.dependencies",
+        "planning": "sf-buffer-demand-2"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "QUANTILE",
+      "visibility": "public",
+      "formula": "linear-type7-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "p",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "first complete window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "REGRESSION_CHANNEL",
+      "visibility": "public",
+      "formula": "ols-residual-channel-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "legacy": "preserved"
+      },
+      "minimum_history": {
+        "rule": "expanded DAG + local minimum",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "complete window; inherited MA/ATR seeds; previous close required for returns/TR",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "ROC",
+      "visibility": "public",
+      "formula": "roc-explicit-sign-policy-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "max(dependency minima)+local minimum-1; expanded DAG is authoritative",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "dependency complete windows; SMA seed for EMA/SMMA; no restart",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "RSI",
+      "visibility": "public",
+      "formula": "rsi-price-close-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": null,
+      "minimum_history": {
+        "rule": "p+1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "Wilder_p_deltas_flat_50",
+      "dependencies": {
+        "declared": [
+          "sf-indicators-1:RSI"
+        ],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "RVI",
+      "visibility": "public",
+      "formula": "relative-vigor-symmetric4-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "max(dependency minima)+local minimum-1; expanded DAG is authoritative",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "dependency complete windows; SMA seed for EMA/SMMA; no restart",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "RVOL",
+      "visibility": "public",
+      "formula": "window-relative-volume-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": null,
+      "minimum_history": {
+        "rule": "expanded ancestry + local minimum - 1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "explicit origin zero-before-origin or explicit calendar session; complete smoothing window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_ADX",
+      "visibility": "private",
+      "formula": "adx-buffer-join-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "max(dependency minima)+local minimum-1; expanded DAG is authoritative",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "dependency complete windows; SMA seed for EMA/SMMA; no restart",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_BANDS",
+      "visibility": "private",
+      "formula": "center-plus-minus-spread-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "legacy": "preserved"
+      },
+      "minimum_history": {
+        "rule": "expanded DAG + local minimum",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "complete window; inherited MA/ATR seeds; previous close required for returns/TR",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_BANDWIDTH",
+      "visibility": "private",
+      "formula": "width-normalizations-positive-center-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "legacy": "preserved"
+      },
+      "minimum_history": {
+        "rule": "expanded DAG + local minimum",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "complete window; inherited MA/ATR seeds; previous close required for returns/TR",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_DI",
+      "visibility": "private",
+      "formula": "directional-ratios-zero-neutral-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "max(dependency minima)+local minimum-1; expanded DAG is authoritative",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "dependency complete windows; SMA seed for EMA/SMMA; no restart",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_DIRECTION",
+      "visibility": "private",
+      "formula": "directional-deltas-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "max(dependency minima)+local minimum-1; expanded DAG is authoritative",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "dependency complete windows; SMA seed for EMA/SMMA; no restart",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_DONCHIAN",
+      "visibility": "private",
+      "formula": "extrema-midpoint-width-1",
+      "status": "selected_graph_streaming",
+      "family": "pointwise_or_one_predecessor",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "legacy": "preserved"
+      },
+      "minimum_history": {
+        "rule": "expanded DAG + local minimum",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "complete window; inherited MA/ATR seeds; previous close required for returns/TR",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "one predecessor or pointwise row",
+      "notes": "Output histories retained for graph consumers; bounded math state does not imply bounded whole evaluation"
+    },
+    {
+      "name": "SF_ENVELOPES",
+      "visibility": "private",
+      "formula": "positive-center-relative-bands-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "legacy": "preserved"
+      },
+      "minimum_history": {
+        "rule": "expanded DAG + local minimum",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "complete window; inherited MA/ATR seeds; previous close required for returns/TR",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_FORCE",
+      "visibility": "private",
+      "formula": "close-delta-volume-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": null,
+      "minimum_history": {
+        "rule": "expanded ancestry + local minimum - 1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "explicit origin zero-before-origin or explicit calendar session; complete smoothing window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_HILO_STATE",
+      "visibility": "private",
+      "formula": "prior-sma-breakout-line-carry-explicit-seed-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "magnitude": "1e30",
+        "legacy_ATR": "unchanged float/Wilder"
+      },
+      "minimum_history": {
+        "rule": "expanded Graph Buffer.minimum",
+        "resolver": "Graph Buffer.minimum/maximum_domain_minimum"
+      },
+      "seeds": "specified parent recurrence/complete dependency",
+      "dependencies": {
+        "resolver": "recurrent_graph.expand + Buffer.dependencies",
+        "planning": "sf-buffer-demand-2"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_MACD",
+      "visibility": "private",
+      "formula": "macd-buffer-join-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "max(dependency minima)+local minimum-1; expanded DAG is authoritative",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "dependency complete windows; SMA seed for EMA/SMMA; no restart",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_MEDIAN",
+      "visibility": "private",
+      "formula": "ohlc-median-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "max(dependency minima)+local minimum-1; expanded DAG is authoritative",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "dependency complete windows; SMA seed for EMA/SMMA; no restart",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_MFI_FLOW",
+      "visibility": "private",
+      "formula": "typical-price-directional-products-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": null,
+      "minimum_history": {
+        "rule": "expanded ancestry + local minimum - 1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "explicit origin zero-before-origin or explicit calendar session; complete smoothing window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_MFI_RATIO",
+      "visibility": "private",
+      "formula": "classified-flow-normalization-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": null,
+      "minimum_history": {
+        "rule": "expanded ancestry + local minimum - 1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "explicit origin zero-before-origin or explicit calendar session; complete smoothing window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_MONEY_FLOW",
+      "visibility": "private",
+      "formula": "range-position-signed-volume-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": null,
+      "minimum_history": {
+        "rule": "expanded ancestry + local minimum - 1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "explicit origin zero-before-origin or explicit calendar session; complete smoothing window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_OLS",
+      "visibility": "private",
+      "formula": "legacy-ols-plus-centered-residual-sse-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "legacy": "preserved"
+      },
+      "minimum_history": {
+        "rule": "expanded DAG + local minimum",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "complete window; inherited MA/ATR seeds; previous close required for returns/TR",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_PAIR",
+      "visibility": "private",
+      "formula": "oscillator-pair-join-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "max(dependency minima)+local minimum-1; expanded DAG is authoritative",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "dependency complete windows; SMA seed for EMA/SMMA; no restart",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_PERCENT_B",
+      "visibility": "private",
+      "formula": "position-within-bands-100-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "legacy": "preserved"
+      },
+      "minimum_history": {
+        "rule": "expanded DAG + local minimum",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "complete window; inherited MA/ATR seeds; previous close required for returns/TR",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_POSITION",
+      "visibility": "private",
+      "formula": "ohlc-position-range-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "max(dependency minima)+local minimum-1; expanded DAG is authoritative",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "dependency complete windows; SMA seed for EMA/SMMA; no restart",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_PRICE_MIDPOINT",
+      "visibility": "private",
+      "formula": "price-oriented-midpoint-1",
+      "status": "selected_graph_streaming",
+      "family": "pointwise_or_one_predecessor",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "magnitude": "1e30",
+        "legacy_ATR": "unchanged float/Wilder"
+      },
+      "minimum_history": {
+        "rule": "expanded Graph Buffer.minimum",
+        "resolver": "Graph Buffer.minimum/maximum_domain_minimum"
+      },
+      "seeds": "specified parent recurrence/complete dependency",
+      "dependencies": {
+        "resolver": "recurrent_graph.expand + Buffer.dependencies",
+        "planning": "sf-buffer-demand-2"
+      },
+      "local_memory": "one predecessor or pointwise row",
+      "notes": "Output histories retained for graph consumers; bounded math state does not imply bounded whole evaluation"
+    },
+    {
+      "name": "SF_RATIO",
+      "visibility": "private",
+      "formula": "ratio-undefined-zero-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "max(dependency minima)+local minimum-1; expanded DAG is authoritative",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "dependency complete windows; SMA seed for EMA/SMMA; no restart",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_RESIDUAL_SD",
+      "visibility": "private",
+      "formula": "residual-sse-divisor-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "legacy": "preserved"
+      },
+      "minimum_history": {
+        "rule": "expanded DAG + local minimum",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "complete window; inherited MA/ATR seeds; previous close required for returns/TR",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_RETURNS",
+      "visibility": "private",
+      "formula": "strict-positive-one-bar-returns-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "legacy": "preserved"
+      },
+      "minimum_history": {
+        "rule": "expanded DAG + local minimum",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "complete window; inherited MA/ATR seeds; previous close required for returns/TR",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_SESSION_SUM",
+      "visibility": "private",
+      "formula": "calendar-session-prefix-sum-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": null,
+      "minimum_history": {
+        "rule": "expanded ancestry + local minimum - 1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "explicit origin zero-before-origin or explicit calendar session; complete smoothing window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_SIGNED_VOLUME",
+      "visibility": "private",
+      "formula": "close-direction-volume-1",
+      "status": "selected_graph_streaming",
+      "family": "pointwise_or_one_predecessor",
+      "precision": null,
+      "minimum_history": {
+        "rule": "expanded ancestry + local minimum - 1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "explicit origin zero-before-origin or explicit calendar session; complete smoothing window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "one predecessor or pointwise row",
+      "notes": "Output histories retained for graph consumers; bounded math state does not imply bounded whole evaluation"
+    },
+    {
+      "name": "SF_SUPERTREND_BASIC",
+      "visibility": "private",
+      "formula": "median-legacy-atr-basic-bands-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "magnitude": "1e30",
+        "legacy_ATR": "unchanged float/Wilder"
+      },
+      "minimum_history": {
+        "rule": "expanded Graph Buffer.minimum",
+        "resolver": "Graph Buffer.minimum/maximum_domain_minimum"
+      },
+      "seeds": "specified parent recurrence/complete dependency",
+      "dependencies": {
+        "resolver": "recurrent_graph.expand + Buffer.dependencies",
+        "planning": "sf-buffer-demand-2"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_SUPERTREND_STATE",
+      "visibility": "private",
+      "formula": "supertrend-strict-recurring-bands-down-seed-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "magnitude": "1e30",
+        "legacy_ATR": "unchanged float/Wilder"
+      },
+      "minimum_history": {
+        "rule": "expanded Graph Buffer.minimum",
+        "resolver": "Graph Buffer.minimum/maximum_domain_minimum"
+      },
+      "seeds": "specified parent recurrence/complete dependency",
+      "dependencies": {
+        "resolver": "recurrent_graph.expand + Buffer.dependencies",
+        "planning": "sf-buffer-demand-2"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_VIGOR",
+      "visibility": "private",
+      "formula": "vigor-symmetric4-components-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "max(dependency minima)+local minimum-1; expanded DAG is authoritative",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "dependency complete windows; SMA seed for EMA/SMMA; no restart",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_VOLUME_RATIO",
+      "visibility": "private",
+      "formula": "compatible-volume-ratio-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": null,
+      "minimum_history": {
+        "rule": "expanded ancestry + local minimum - 1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "explicit origin zero-before-origin or explicit calendar session; complete smoothing window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_VWAP_RATIO",
+      "visibility": "private",
+      "formula": "price-quantity-sums-ratio-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": null,
+      "minimum_history": {
+        "rule": "expanded ancestry + local minimum - 1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "explicit origin zero-before-origin or explicit calendar session; complete smoothing window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SF_WEIGHT4",
+      "visibility": "private",
+      "formula": "symmetric4-1221-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "max(dependency minima)+local minimum-1; expanded DAG is authoritative",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "dependency complete windows; SMA seed for EMA/SMMA; no restart",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SLOPE",
+      "visibility": "public",
+      "formula": "ols-slope-per-bar-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "p",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "first complete window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "SMA",
+      "visibility": "public",
+      "formula": "sma-numeric-1",
+      "status": "selected_graph_streaming",
+      "family": "window_exact_recomputation_34",
+      "precision": null,
+      "minimum_history": {
+        "rule": "p",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "window_mean",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "p inputs; chronological sum",
+      "notes": "Output histories retained for graph consumers; bounded math state does not imply bounded whole evaluation"
+    },
+    {
+      "name": "SMMA",
+      "visibility": "public",
+      "formula": "smma-sma-seed-1",
+      "status": "selected_graph_streaming",
+      "family": "recurrence",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "p",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "SMA(p)",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "window p during seed, then scalar",
+      "notes": "Output histories retained for graph consumers; bounded math state does not imply bounded whole evaluation"
+    },
+    {
+      "name": "STDDEV",
+      "visibility": "public",
+      "formula": "centered-stddev-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "p",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "first complete window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "STOCHASTIC",
+      "visibility": "public",
+      "formula": "stochastic-position-smoothed-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "max(dependency minima)+local minimum-1; expanded DAG is authoritative",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "dependency complete windows; SMA seed for EMA/SMMA; no restart",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "SUM",
+      "visibility": "public",
+      "formula": "rolling-sum-1",
+      "status": "selected_graph_streaming",
+      "family": "rolling_sum_128",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "p",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "first complete window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "p inputs; chronological sum",
+      "notes": "Output histories retained for graph consumers; bounded math state does not imply bounded whole evaluation"
+    },
+    {
+      "name": "SUPERTREND",
+      "visibility": "public",
+      "formula": "factory-supertrend-legacy-atr-down-seed-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "magnitude": "1e30",
+        "legacy_ATR": "unchanged float/Wilder"
+      },
+      "minimum_history": {
+        "rule": "expanded Graph Buffer.minimum",
+        "resolver": "Graph Buffer.minimum/maximum_domain_minimum"
+      },
+      "seeds": "first complete legacy ATR: final=basic, down, main=upper",
+      "dependencies": {
+        "resolver": "recurrent_graph.expand + Buffer.dependencies",
+        "planning": "sf-buffer-demand-2"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "TEMA",
+      "visibility": "public",
+      "formula": "tema-distance-factored-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": {
+        "work": "explicit_DAG_components",
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "3*p-2",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "first complete window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "TRIX",
+      "visibility": "public",
+      "formula": "trix-triple-ema-roc-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "max(dependency minima)+local minimum-1; expanded DAG is authoritative",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "dependency complete windows; SMA seed for EMA/SMMA; no restart",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "TRUE_RANGE",
+      "visibility": "public",
+      "formula": "true-range-previous-close-required-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN",
+        "legacy": "preserved"
+      },
+      "minimum_history": {
+        "rule": "expanded DAG + local minimum",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "complete window; inherited MA/ATR seeds; previous close required for returns/TR",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "VAR",
+      "visibility": "public",
+      "formula": "centered-variance-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "p",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "first complete window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "VWAP",
+      "visibility": "public",
+      "formula": "candle-vwap-explicit-reset-1",
+      "status": "partial_recipe_selected_dependencies",
+      "family": "mixed_expanded_recipe",
+      "precision": null,
+      "minimum_history": {
+        "rule": "expanded ancestry + local minimum - 1",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "explicit origin zero-before-origin or explicit calendar session; complete smoothing window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "Method-dependent: WMA/other unselected dependencies fall back, never universal recipe conversion"
+    },
+    {
+      "name": "WILLIAMS_R",
+      "visibility": "public",
+      "formula": "williams-negative-position-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "max(dependency minima)+local minimum-1; expanded DAG is authoritative",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "dependency complete windows; SMA seed for EMA/SMMA; no restart",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "WMA",
+      "visibility": "public",
+      "formula": "wma-linear-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "p",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "first complete window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    },
+    {
+      "name": "ZSCORE",
+      "visibility": "public",
+      "formula": "centered-zscore-1",
+      "status": "integral_fallback",
+      "family": "frozen_unconverted",
+      "precision": {
+        "work": 128,
+        "output": 34,
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "minimum_history": {
+        "rule": "p",
+        "resolver": "compiled Buffer.minimum and maximum_domain_minimum; expanded DAG"
+      },
+      "seeds": "first complete window",
+      "dependencies": {
+        "declared": [],
+        "resolver": "volume_graph.expand + Node.dependencies",
+        "planning": "sf-buffer-demand-1: Buffer.dependencies; transparent forwarding"
+      },
+      "local_memory": "unchanged full frozen kernel allocation",
+      "notes": "No incremental equivalence asserted"
+    }
+  ],
+  "operators": {
+    "all_true": {
+      "status": "exact_standalone_state; graph operator remains frozen",
+      "window_maximum": 64,
+      "tie_policy": "strict boolean observations, not trading events"
+    },
+    "any_true": {
+      "status": "exact_standalone_state; graph operator remains frozen",
+      "window_maximum": 64,
+      "tie_policy": "strict boolean observations, not trading events"
+    },
+    "consecutive_true": {
+      "status": "exact_standalone_state; graph operator remains frozen",
+      "window_maximum": 64,
+      "tie_policy": "strict boolean observations, not trading events"
+    },
+    "count_true": {
+      "status": "exact_standalone_state; graph operator remains frozen",
+      "window_maximum": 64,
+      "tie_policy": "strict boolean observations, not trading events"
+    },
+    "highest": {
+      "status": "exact_standalone_state; graph operator remains frozen",
+      "window_maximum": 64,
+      "tie_policy": "first chronological equal value"
+    },
+    "lowest": {
+      "status": "exact_standalone_state; graph operator remains frozen",
+      "window_maximum": 64,
+      "tie_policy": "first chronological equal value"
+    }
+  },
+  "stateful_graph": [
+    "CUMSUM",
+    "EMA",
+    "SF_SIGNED_VOLUME",
+    "SMA",
+    "SMMA",
+    "SUM"
+  ],
+  "pointwise_graph": [
+    "SF_DONCHIAN",
+    "SF_PRICE_MIDPOINT"
+  ],
+  "precision": "SMA/EMA 34; SMMA/SUM/CUMSUM/private pointwise 128 internal, 34 output; no new Decimal-to-float path",
+  "scope": "synthetic offline exact selected algorithms; partial recipes classify potential selected dependencies, not individual homologation; no universal equivalence or native homologation"
+}
