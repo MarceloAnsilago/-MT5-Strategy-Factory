@@ -1,0 +1,3458 @@
+{
+  "version": "sf-scale-equivalence-1",
+  "historical_integrated_matrices": {
+    "g1": {
+      "source": "docs/SF_O12_6G1_COST.json",
+      "source_sha256_lf": "68e0dcf5e809d5cfcde3081c3d26a08c41e84376205f413f02d0c5eee0116a0d",
+      "cases": {
+        "1": {
+          "title": "low versus moving mean and two previous ranges",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "True",
+          "type": {
+            "kind": "boolean",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 48
+        },
+        "2": {
+          "title": "structural distance versus prior range",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "True",
+          "type": {
+            "kind": "boolean",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 0
+        },
+        "3": {
+          "title": "two percent below previous five lows excluding current",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "False",
+          "type": {
+            "kind": "boolean",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 0
+        },
+        "4": {
+          "title": "75 percent selected range projection",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "3.75",
+          "type": {
+            "kind": "distance",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 0
+        },
+        "5": {
+          "title": "OBV above own EMA and positive slope",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "True",
+          "type": {
+            "kind": "boolean",
+            "instrument": "PETR4",
+            "volume": {
+              "nature": "traded_quantity",
+              "unit": "shares",
+              "provenance": "3792b95d2981237aef0a0d522aed71004428af535675c659c883070f6eb90548"
+            },
+            "origins": [
+              {
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "nature": "traded_quantity",
+                "unit": "shares",
+                "provenance": "3792b95d2981237aef0a0d522aed71004428af535675c659c883070f6eb90548"
+              }
+            ],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 192
+        },
+        "6": {
+          "title": "daily midpoint touch and two means",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "False",
+          "type": {
+            "kind": "boolean",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "D1"
+              ],
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 48
+        },
+        "7": {
+          "title": "three consecutive composite truths",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "True",
+          "type": {
+            "kind": "boolean",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 48
+        },
+        "8": {
+          "title": "reference half percent above identified high",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "127.635",
+          "type": {
+            "kind": "price",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 0
+        },
+        "9": {
+          "title": "historical percentage distance",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "18.400",
+          "type": {
+            "kind": "percent",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 0
+        },
+        "10": {
+          "title": "previous session high breakout",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "False",
+          "type": {
+            "kind": "boolean",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "SESSION"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 0
+        },
+        "11": {
+          "title": "confirmed resistance retest",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "True",
+          "type": {
+            "kind": "boolean",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 0
+        },
+        "12": {
+          "title": "independent frozen support contacts",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "1",
+          "type": {
+            "kind": "integer",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": [
+              "PETR4",
+              "M5",
+              "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "count"
+            ],
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 0
+        },
+        "13": {
+          "title": "previously known Bollinger rejection",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "False",
+          "type": {
+            "kind": "boolean",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 192
+        },
+        "14": {
+          "title": "moving mean cross and ADX",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "False",
+          "type": {
+            "kind": "boolean",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 96
+        },
+        "15": {
+          "title": "independent ADX periods at nonconsecutive times",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "True",
+          "type": {
+            "kind": "boolean",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 48
+        },
+        "16": {
+          "title": "time-dependent range threshold",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "True",
+          "type": {
+            "kind": "boolean",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 0
+        },
+        "17": {
+          "title": "first-three opening range breakout",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "True",
+          "type": {
+            "kind": "boolean",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 0
+        },
+        "18": {
+          "title": "same-time relative volume and trend",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "True",
+          "type": {
+            "kind": "boolean",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [
+              {
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "nature": "traded_quantity",
+                "unit": "shares",
+                "provenance": "3792b95d2981237aef0a0d522aed71004428af535675c659c883070f6eb90548"
+              }
+            ],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 48
+        },
+        "19": {
+          "title": "causally aligned H1 Ichimoku in M5",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "True",
+          "type": {
+            "kind": "boolean",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "H1"
+              ],
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 100
+        },
+        "20": {
+          "title": "monthly reference in M5",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "True",
+          "type": {
+            "kind": "boolean",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ],
+              [
+                "PETR4",
+                "MN1"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 0
+        },
+        "21": {
+          "title": "confirmed H1 structure and later M5 interaction",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "True",
+          "type": {
+            "kind": "boolean",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "H1"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 0
+        },
+        "22": {
+          "title": "compound-indicator delta",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "2",
+          "type": {
+            "kind": "distance",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 48
+        },
+        "23": {
+          "title": "rising/falling mathematical expression",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "False",
+          "type": {
+            "kind": "boolean",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 0
+        },
+        "24": {
+          "title": "endpoint slope distinct from OLS",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "0.6",
+          "type": {
+            "kind": "price_per_bar",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": [
+              "PETR4",
+              "M5"
+            ],
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 4
+        },
+        "25": {
+          "title": "bars since opening-range breakout",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "1",
+          "type": {
+            "kind": "integer",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": [
+              "PETR4",
+              "M5",
+              "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7",
+              "offset"
+            ],
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 0
+        },
+        "26": {
+          "title": "count of prior-known rejections",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "0",
+          "type": {
+            "kind": "integer",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": [
+              "PETR4",
+              "M5",
+              "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7",
+              "count"
+            ],
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 0
+        },
+        "27": {
+          "title": "boolean multiple provenances",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "True",
+          "type": {
+            "kind": "boolean",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [
+              {
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "nature": "tick_count",
+                "unit": "ticks",
+                "provenance": "acb17d05bde636aed35a05ad82a29e27a80d4c3a69e0e5b21ce39ddf0bfa0798"
+              },
+              {
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "nature": "traded_quantity",
+                "unit": "shares",
+                "provenance": "3792b95d2981237aef0a0d522aed71004428af535675c659c883070f6eb90548"
+              }
+            ],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 0
+        },
+        "28": {
+          "title": "calendar volume structure and time selection",
+          "status": "exact",
+          "proof_fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "value": "True",
+          "type": {
+            "kind": "boolean",
+            "instrument": "PETR4",
+            "volume": null,
+            "origins": [
+              {
+                "instrument": "PETR4",
+                "timeframe": "M5",
+                "nature": "traded_quantity",
+                "unit": "shares",
+                "provenance": "3792b95d2981237aef0a0d522aed71004428af535675c659c883070f6eb90548"
+              }
+            ],
+            "contexts": [
+              [
+                "PETR4",
+                "M5"
+              ]
+            ],
+            "rate_context": null,
+            "observation_context": null,
+            "structural_value": null,
+            "structural_context": null
+          },
+          "work_equal": true,
+          "released_cells": 0
+        }
+      }
+    },
+    "g2": {
+      "source": "docs/SF_O12_6G2_COST.json",
+      "source_sha256_lf": "abc9a8b93bc3873c6e487ea20df22eea781d768203279ee573a7453f7ea2a7f8",
+      "cases": {
+        "1": {
+          "title": "low versus moving mean and two previous ranges",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "new_root": "836b9fce1c3110d981781a2da89b74f75ac39b116443dbd9a9ad69a600472016",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 23830
+        },
+        "2": {
+          "title": "structural distance versus prior range",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "new_root": "a3391f89696bb870f64c4b388274db10b2ac3595c363b4a6fafb6d8f9f3caf8e",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 19767
+        },
+        "3": {
+          "title": "two percent below previous five lows excluding current",
+          "status": "exact_semantic_evidence",
+          "value": "False",
+          "new_root": "fdd564e1107a15f2b84ea8014d1a5e8242a75f7be6035ecaadce01daf648affc",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 10635
+        },
+        "4": {
+          "title": "75 percent selected range projection",
+          "status": "exact_semantic_evidence",
+          "value": "3.75",
+          "new_root": "a03a8021f3a02ace6f24c2d5835cd1ea5c91d8cbbe609b1c15223def724d778d",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 8505
+        },
+        "5": {
+          "title": "OBV above own EMA and positive slope",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "new_root": "2849a913b7cd4baf6f8fee9fbdddc36483cd5a62a54678e0988b858e7025be93",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 28495
+        },
+        "6": {
+          "title": "daily midpoint touch and two means",
+          "status": "exact_semantic_evidence",
+          "value": "False",
+          "new_root": "cd07ce3d3eda142d8a7d3ee7e59f5773bc169ec1b2fffe6d3b043101a89b895f",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 30316
+        },
+        "7": {
+          "title": "three consecutive composite truths",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "new_root": "5ed4f2604b7879b6ef3b189fdcd0bcd31e00d243c72f96049b912eff055b8dda",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 27923
+        },
+        "8": {
+          "title": "reference half percent above identified high",
+          "status": "exact_semantic_evidence",
+          "value": "127.635",
+          "new_root": "3dc358d7bf5e1579322fbfdcbc277ac220e7054882ca6850a4d4f61593c5a80c",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 8507
+        },
+        "9": {
+          "title": "historical percentage distance",
+          "status": "exact_semantic_evidence",
+          "value": "18.400",
+          "new_root": "292bf3ac7829cf71f5f9ef3f2f4aec4a602410c4366c606ad59d5adf863afb16",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 9054
+        },
+        "10": {
+          "title": "previous session high breakout",
+          "status": "exact_semantic_evidence",
+          "value": "False",
+          "new_root": "d06d88959fd0c844b963193f7b9ec9c3a0dcf4b1e92b714ddb4d58ea8d5a271a",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 10070
+        },
+        "11": {
+          "title": "confirmed resistance retest",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "new_root": "f683fe2f35f1f23279c820ae3250ec11a63cd031d2a9530cc714644d8c6ba37c",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 24442
+        },
+        "12": {
+          "title": "independent frozen support contacts",
+          "status": "exact_semantic_evidence",
+          "value": "1",
+          "new_root": "5bd9c0c36c69a56523708b897d058e0cc186be5a1f7079c5f2d95a29075b4ff8",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 17060
+        },
+        "13": {
+          "title": "previously known Bollinger rejection",
+          "status": "exact_semantic_evidence",
+          "value": "False",
+          "new_root": "a2880f348809504bc0d0181ff8d88c057ff14bc91986284728c04cea53140d60",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 27133
+        },
+        "14": {
+          "title": "moving mean cross and ADX",
+          "status": "exact_semantic_evidence",
+          "value": "False",
+          "new_root": "d7543d26032cd4c0e1665de5d26e4bf92f37f04446cf75ad3f2b841b4052ae15",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 26818
+        },
+        "15": {
+          "title": "independent ADX periods at nonconsecutive times",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "new_root": "8c319ac1373d17c1a87006311a8e95a421b4c32b87dd9f14928e5a588b3fad1a",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 11713
+        },
+        "16": {
+          "title": "time-dependent range threshold",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "new_root": "57583486ca852a9247781e62b0008be48b1a00cefeb16cf8767765b9330885dd",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 8405
+        },
+        "17": {
+          "title": "first-three opening range breakout",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "new_root": "621804673dfdcd2e7e989cd9bc4bf244c134bc9d1e8aa9906d2ede9913ba8bf3",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 12923
+        },
+        "18": {
+          "title": "same-time relative volume and trend",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "new_root": "0185a0968dd1c8438b3bf4c553b9374d95065527b7dcb1901119d7b32f1ded29",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 28500
+        },
+        "19": {
+          "title": "causally aligned H1 Ichimoku in M5",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "new_root": "bc6c3012399aa80f57690b44b23f7604096e05acbb41318a5266e4c3645cb1ab",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 21106
+        },
+        "20": {
+          "title": "monthly reference in M5",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "new_root": "7f8b84b3e0870afbc7a882c1639005b711b8846ddfbe0aa3c18380dbc786c688",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 8868
+        },
+        "21": {
+          "title": "confirmed H1 structure and later M5 interaction",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "new_root": "565afa1089f8b2cc5810e9db3712a706227cf80314ecf96577bf76263bde5a14",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 16564
+        },
+        "22": {
+          "title": "compound-indicator delta",
+          "status": "exact_semantic_evidence",
+          "value": "2",
+          "new_root": "757203dcce9ce5950acc59126acc36da37aad384553e0e103c4041fa0160c7d8",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 38670
+        },
+        "23": {
+          "title": "rising/falling mathematical expression",
+          "status": "exact_semantic_evidence",
+          "value": "False",
+          "new_root": "af3df9829edb798de62a4913099245e30751d1e248496179f6e48f541f42aa05",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 12072
+        },
+        "24": {
+          "title": "endpoint slope distinct from OLS",
+          "status": "exact_semantic_evidence",
+          "value": "0.6",
+          "new_root": "cc95b420c47652527c8172c60ad1e8c477c871ea5999782566fab74aea986f9e",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 10799
+        },
+        "25": {
+          "title": "bars since opening-range breakout",
+          "status": "exact_semantic_evidence",
+          "value": "1",
+          "new_root": "345ea1dd949b8e849b5072154e4d9a13b589155d032a4b6f85cec4c899dd648a",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 19107
+        },
+        "26": {
+          "title": "count of prior-known rejections",
+          "status": "exact_semantic_evidence",
+          "value": "0",
+          "new_root": "bf69306f8f5a8514bf8e35c740ae41c63a95ac915380669cf221f87b3e45762f",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 16516
+        },
+        "27": {
+          "title": "boolean multiple provenances",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "new_root": "c2c93d665dedf2c1dbac2af130a06a4e8a1f99070ccdeb9d8c766f35dcca40c9",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 30378
+        },
+        "28": {
+          "title": "calendar volume structure and time selection",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "new_root": "40bdaad10c7e52a90660d4fbc35c72f2d88996edea0ca3977687612eee9284f8",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "legacy_ids_preserved": true,
+          "storage_bytes": 23821
+        }
+      }
+    },
+    "g21": {
+      "source": "docs/SF_O12_6G21_COST.json",
+      "source_sha256_lf": "16b868c1732e47cbcc7a69238390ca4baa2d56a2487ce60b4daa72df9022fefb",
+      "cases": {
+        "1": {
+          "title": "low versus moving mean and two previous ranges",
+          "status": "exact_against_integral_G1_G2",
+          "value": "True",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 13214
+        },
+        "2": {
+          "title": "structural distance versus prior range",
+          "status": "exact_against_integral_G1_G2",
+          "value": "True",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 12561
+        },
+        "3": {
+          "title": "two percent below previous five lows excluding current",
+          "status": "exact_against_integral_G1_G2",
+          "value": "False",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 7970
+        },
+        "4": {
+          "title": "75 percent selected range projection",
+          "status": "exact_against_integral_G1_G2",
+          "value": "3.75",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 6811
+        },
+        "5": {
+          "title": "OBV above own EMA and positive slope",
+          "status": "exact_against_integral_G1_G2",
+          "value": "True",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 16845
+        },
+        "6": {
+          "title": "daily midpoint touch and two means",
+          "status": "exact_against_integral_G1_G2",
+          "value": "False",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 18027
+        },
+        "7": {
+          "title": "three consecutive composite truths",
+          "status": "exact_against_integral_G1_G2",
+          "value": "True",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 15854
+        },
+        "8": {
+          "title": "reference half percent above identified high",
+          "status": "exact_against_integral_G1_G2",
+          "value": "127.635",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 6814
+        },
+        "9": {
+          "title": "historical percentage distance",
+          "status": "exact_against_integral_G1_G2",
+          "value": "18.400",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 7165
+        },
+        "10": {
+          "title": "previous session high breakout",
+          "status": "exact_against_integral_G1_G2",
+          "value": "False",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 7752
+        },
+        "11": {
+          "title": "confirmed resistance retest",
+          "status": "exact_against_integral_G1_G2",
+          "value": "True",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 15299
+        },
+        "12": {
+          "title": "independent frozen support contacts",
+          "status": "exact_against_integral_G1_G2",
+          "value": "1",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 11794
+        },
+        "13": {
+          "title": "previously known Bollinger rejection",
+          "status": "exact_against_integral_G1_G2",
+          "value": "False",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 15550
+        },
+        "14": {
+          "title": "moving mean cross and ADX",
+          "status": "exact_against_integral_G1_G2",
+          "value": "False",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 15247
+        },
+        "15": {
+          "title": "independent ADX periods at nonconsecutive times",
+          "status": "exact_against_integral_G1_G2",
+          "value": "True",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 8898
+        },
+        "16": {
+          "title": "time-dependent range threshold",
+          "status": "exact_against_integral_G1_G2",
+          "value": "True",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 6867
+        },
+        "17": {
+          "title": "first-three opening range breakout",
+          "status": "exact_against_integral_G1_G2",
+          "value": "True",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 9528
+        },
+        "18": {
+          "title": "same-time relative volume and trend",
+          "status": "exact_against_integral_G1_G2",
+          "value": "True",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 16713
+        },
+        "19": {
+          "title": "causally aligned H1 Ichimoku in M5",
+          "status": "exact_against_integral_G1_G2",
+          "value": "True",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 13491
+        },
+        "20": {
+          "title": "monthly reference in M5",
+          "status": "exact_against_integral_G1_G2",
+          "value": "True",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 7028
+        },
+        "21": {
+          "title": "confirmed H1 structure and later M5 interaction",
+          "status": "exact_against_integral_G1_G2",
+          "value": "True",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 11505
+        },
+        "22": {
+          "title": "compound-indicator delta",
+          "status": "exact_against_integral_G1_G2",
+          "value": "2",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 20310
+        },
+        "23": {
+          "title": "rising/falling mathematical expression",
+          "status": "exact_against_integral_G1_G2",
+          "value": "False",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 9059
+        },
+        "24": {
+          "title": "endpoint slope distinct from OLS",
+          "status": "exact_against_integral_G1_G2",
+          "value": "0.6",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 7913
+        },
+        "25": {
+          "title": "bars since opening-range breakout",
+          "status": "exact_against_integral_G1_G2",
+          "value": "1",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 12886
+        },
+        "26": {
+          "title": "count of prior-known rejections",
+          "status": "exact_against_integral_G1_G2",
+          "value": "0",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 11557
+        },
+        "27": {
+          "title": "boolean multiple provenances",
+          "status": "exact_against_integral_G1_G2",
+          "value": "True",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 17958
+        },
+        "28": {
+          "title": "calendar volume structure and time selection",
+          "status": "exact_against_integral_G1_G2",
+          "value": "True",
+          "fields": [
+            "selection_proofs",
+            "temporal_proofs",
+            "boolean_definitions",
+            "boolean_observations",
+            "structural_sources",
+            "structural_observations",
+            "confirmed_structures",
+            "zone_definitions",
+            "zones",
+            "interaction_candles",
+            "contacts",
+            "frozen_references",
+            "buffers",
+            "observations"
+          ],
+          "storage_bytes": 16534
+        }
+      }
+    },
+    "g3": {
+      "source": "docs/SF_O12_6G3_COST.json",
+      "source_sha256_lf": "149c92a546aa89ef3ef1f04c6659201a1f324189875dae5a8bbaa2108f854ba8",
+      "cases": {
+        "1": {
+          "title": "low versus moving mean and two previous ranges",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "updates": 48,
+          "fallbacks": []
+        },
+        "2": {
+          "title": "structural distance versus prior range",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "updates": 0,
+          "fallbacks": []
+        },
+        "3": {
+          "title": "two percent below previous five lows excluding current",
+          "status": "exact_semantic_evidence",
+          "value": "False",
+          "updates": 0,
+          "fallbacks": []
+        },
+        "4": {
+          "title": "75 percent selected range projection",
+          "status": "exact_semantic_evidence",
+          "value": "3.75",
+          "updates": 0,
+          "fallbacks": []
+        },
+        "5": {
+          "title": "OBV above own EMA and positive slope",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "updates": 142,
+          "fallbacks": []
+        },
+        "6": {
+          "title": "daily midpoint touch and two means",
+          "status": "exact_semantic_evidence",
+          "value": "False",
+          "updates": 96,
+          "fallbacks": []
+        },
+        "7": {
+          "title": "three consecutive composite truths",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "updates": 48,
+          "fallbacks": []
+        },
+        "8": {
+          "title": "reference half percent above identified high",
+          "status": "exact_semantic_evidence",
+          "value": "127.635",
+          "updates": 0,
+          "fallbacks": []
+        },
+        "9": {
+          "title": "historical percentage distance",
+          "status": "exact_semantic_evidence",
+          "value": "18.400",
+          "updates": 0,
+          "fallbacks": []
+        },
+        "10": {
+          "title": "previous session high breakout",
+          "status": "exact_semantic_evidence",
+          "value": "False",
+          "updates": 0,
+          "fallbacks": []
+        },
+        "11": {
+          "title": "confirmed resistance retest",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "updates": 0,
+          "fallbacks": []
+        },
+        "12": {
+          "title": "independent frozen support contacts",
+          "status": "exact_semantic_evidence",
+          "value": "1",
+          "updates": 0,
+          "fallbacks": []
+        },
+        "13": {
+          "title": "previously known Bollinger rejection",
+          "status": "exact_semantic_evidence",
+          "value": "False",
+          "updates": 48,
+          "fallbacks": [
+            [
+              "0c72abb588b500ff8f478ff3efbc2e91859c92682458e46e9421c0c63ecec2f5",
+              "STDDEV"
+            ],
+            [
+              "8353f854a067e014c16acf620eefd1ca8bf577b1379a10a53dee14fa5ff86a8d",
+              "SF_BANDS"
+            ]
+          ]
+        },
+        "14": {
+          "title": "moving mean cross and ADX",
+          "status": "exact_semantic_evidence",
+          "value": "False",
+          "updates": 96,
+          "fallbacks": [
+            [
+              "601b35f7c6b9e041903a4fb5316fa8dbc1aa12f3e34808ff991f91263c4fe1c8",
+              "ADX"
+            ]
+          ]
+        },
+        "15": {
+          "title": "independent ADX periods at nonconsecutive times",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "updates": 0,
+          "fallbacks": [
+            [
+              "1589b5cec7875e90b5131c1eecc7068eb80a9932d7836eb0d6605b1e4d60c940",
+              "ADX"
+            ],
+            [
+              "601b35f7c6b9e041903a4fb5316fa8dbc1aa12f3e34808ff991f91263c4fe1c8",
+              "ADX"
+            ]
+          ]
+        },
+        "16": {
+          "title": "time-dependent range threshold",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "updates": 0,
+          "fallbacks": []
+        },
+        "17": {
+          "title": "first-three opening range breakout",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "updates": 0,
+          "fallbacks": []
+        },
+        "18": {
+          "title": "same-time relative volume and trend",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "updates": 48,
+          "fallbacks": []
+        },
+        "19": {
+          "title": "causally aligned H1 Ichimoku in M5",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "updates": 32,
+          "fallbacks": []
+        },
+        "20": {
+          "title": "monthly reference in M5",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "updates": 0,
+          "fallbacks": []
+        },
+        "21": {
+          "title": "confirmed H1 structure and later M5 interaction",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "updates": 0,
+          "fallbacks": []
+        },
+        "22": {
+          "title": "compound-indicator delta",
+          "status": "exact_semantic_evidence",
+          "value": "2",
+          "updates": 94,
+          "fallbacks": []
+        },
+        "23": {
+          "title": "rising/falling mathematical expression",
+          "status": "exact_semantic_evidence",
+          "value": "False",
+          "updates": 0,
+          "fallbacks": []
+        },
+        "24": {
+          "title": "endpoint slope distinct from OLS",
+          "status": "exact_semantic_evidence",
+          "value": "0.6",
+          "updates": 0,
+          "fallbacks": [
+            [
+              "8ed3e7dc369b6e9d7704f0b8e35145eb77311a4332911786947304ac84a49911",
+              "SF_OLS"
+            ]
+          ]
+        },
+        "25": {
+          "title": "bars since opening-range breakout",
+          "status": "exact_semantic_evidence",
+          "value": "1",
+          "updates": 0,
+          "fallbacks": []
+        },
+        "26": {
+          "title": "count of prior-known rejections",
+          "status": "exact_semantic_evidence",
+          "value": "0",
+          "updates": 0,
+          "fallbacks": []
+        },
+        "27": {
+          "title": "boolean multiple provenances",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "updates": 0,
+          "fallbacks": []
+        },
+        "28": {
+          "title": "calendar volume structure and time selection",
+          "status": "exact_semantic_evidence",
+          "value": "True",
+          "updates": 0,
+          "fallbacks": []
+        }
+      }
+    }
+  },
+  "new_comparisons": [
+    {
+      "size": 600,
+      "scenario": "ADX_GENERIC",
+      "status": "available",
+      "phase": "complete",
+      "reference": "integral",
+      "equivalence": {
+        "status": "exact",
+        "proof_fields": [
+          "selection_proofs",
+          "temporal_proofs",
+          "boolean_definitions",
+          "boolean_observations",
+          "structural_sources",
+          "structural_observations",
+          "confirmed_structures",
+          "zone_definitions",
+          "zones",
+          "interaction_candles",
+          "contacts",
+          "frozen_references",
+          "buffers",
+          "observations"
+        ],
+        "value_type": true,
+        "unavailable": true
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 600,
+      "scenario": "multiple_buffers",
+      "status": "available",
+      "phase": "complete",
+      "reference": "integral",
+      "equivalence": {
+        "status": "exact",
+        "proof_fields": [
+          "selection_proofs",
+          "temporal_proofs",
+          "boolean_definitions",
+          "boolean_observations",
+          "structural_sources",
+          "structural_observations",
+          "confirmed_structures",
+          "zone_definitions",
+          "zones",
+          "interaction_candles",
+          "contacts",
+          "frozen_references",
+          "buffers",
+          "observations"
+        ],
+        "value_type": true,
+        "unavailable": true
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 600,
+      "scenario": "DONCHIAN",
+      "status": "available",
+      "phase": "complete",
+      "reference": "integral",
+      "equivalence": {
+        "status": "exact",
+        "proof_fields": [
+          "selection_proofs",
+          "temporal_proofs",
+          "boolean_definitions",
+          "boolean_observations",
+          "structural_sources",
+          "structural_observations",
+          "confirmed_structures",
+          "zone_definitions",
+          "zones",
+          "interaction_candles",
+          "contacts",
+          "frozen_references",
+          "buffers",
+          "observations"
+        ],
+        "value_type": true,
+        "unavailable": true
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 600,
+      "scenario": "ichimoku_multiple_buffers",
+      "status": "available",
+      "phase": "complete",
+      "reference": "integral",
+      "equivalence": {
+        "status": "exact",
+        "proof_fields": [
+          "selection_proofs",
+          "temporal_proofs",
+          "boolean_definitions",
+          "boolean_observations",
+          "structural_sources",
+          "structural_observations",
+          "confirmed_structures",
+          "zone_definitions",
+          "zones",
+          "interaction_candles",
+          "contacts",
+          "frozen_references",
+          "buffers",
+          "observations"
+        ],
+        "value_type": true,
+        "unavailable": true
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 600,
+      "scenario": "sequence",
+      "status": "available",
+      "phase": "complete",
+      "reference": "integral",
+      "equivalence": {
+        "status": "exact",
+        "proof_fields": [
+          "selection_proofs",
+          "temporal_proofs",
+          "boolean_definitions",
+          "boolean_observations",
+          "structural_sources",
+          "structural_observations",
+          "confirmed_structures",
+          "zone_definitions",
+          "zones",
+          "interaction_candles",
+          "contacts",
+          "frozen_references",
+          "buffers",
+          "observations"
+        ],
+        "value_type": true,
+        "unavailable": true
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 600,
+      "scenario": "structure",
+      "status": "available",
+      "phase": "complete",
+      "reference": "integral",
+      "equivalence": {
+        "status": "exact",
+        "proof_fields": [
+          "selection_proofs",
+          "temporal_proofs",
+          "boolean_definitions",
+          "boolean_observations",
+          "structural_sources",
+          "structural_observations",
+          "confirmed_structures",
+          "zone_definitions",
+          "zones",
+          "interaction_candles",
+          "contacts",
+          "frozen_references",
+          "buffers",
+          "observations"
+        ],
+        "value_type": true,
+        "unavailable": true
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 600,
+      "scenario": "interaction",
+      "status": "available",
+      "phase": "complete",
+      "reference": "integral",
+      "equivalence": {
+        "status": "exact",
+        "proof_fields": [
+          "selection_proofs",
+          "temporal_proofs",
+          "boolean_definitions",
+          "boolean_observations",
+          "structural_sources",
+          "structural_observations",
+          "confirmed_structures",
+          "zone_definitions",
+          "zones",
+          "interaction_candles",
+          "contacts",
+          "frozen_references",
+          "buffers",
+          "observations"
+        ],
+        "value_type": true,
+        "unavailable": true
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 600,
+      "scenario": "multitimeframe",
+      "status": "available",
+      "phase": "complete",
+      "reference": "integral",
+      "equivalence": {
+        "status": "exact",
+        "proof_fields": [
+          "selection_proofs",
+          "temporal_proofs",
+          "boolean_definitions",
+          "boolean_observations",
+          "structural_sources",
+          "structural_observations",
+          "confirmed_structures",
+          "zone_definitions",
+          "zones",
+          "interaction_candles",
+          "contacts",
+          "frozen_references",
+          "buffers",
+          "observations"
+        ],
+        "value_type": true,
+        "unavailable": true
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 600,
+      "scenario": "ATR",
+      "status": "available",
+      "phase": "complete",
+      "reference": "integral",
+      "equivalence": {
+        "status": "exact",
+        "proof_fields": [
+          "selection_proofs",
+          "temporal_proofs",
+          "boolean_definitions",
+          "boolean_observations",
+          "structural_sources",
+          "structural_observations",
+          "confirmed_structures",
+          "zone_definitions",
+          "zones",
+          "interaction_candles",
+          "contacts",
+          "frozen_references",
+          "buffers",
+          "observations"
+        ],
+        "value_type": true,
+        "unavailable": true
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 2000,
+      "scenario": "compound",
+      "status": "available",
+      "phase": "complete",
+      "reference": "integral",
+      "equivalence": {
+        "status": "exact",
+        "proof_fields": [
+          "selection_proofs",
+          "temporal_proofs",
+          "boolean_definitions",
+          "boolean_observations",
+          "structural_sources",
+          "structural_observations",
+          "confirmed_structures",
+          "zone_definitions",
+          "zones",
+          "interaction_candles",
+          "contacts",
+          "frozen_references",
+          "buffers",
+          "observations"
+        ],
+        "value_type": true,
+        "unavailable": true
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 2000,
+      "scenario": "obv_ema",
+      "status": "available",
+      "phase": "complete",
+      "reference": "integral",
+      "equivalence": {
+        "status": "exact",
+        "proof_fields": [
+          "selection_proofs",
+          "temporal_proofs",
+          "boolean_definitions",
+          "boolean_observations",
+          "structural_sources",
+          "structural_observations",
+          "confirmed_structures",
+          "zone_definitions",
+          "zones",
+          "interaction_candles",
+          "contacts",
+          "frozen_references",
+          "buffers",
+          "observations"
+        ],
+        "value_type": true,
+        "unavailable": true
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 2000,
+      "scenario": "ADX_GENERIC",
+      "status": "available",
+      "phase": "complete",
+      "reference": "integral",
+      "equivalence": {
+        "status": "exact",
+        "proof_fields": [
+          "selection_proofs",
+          "temporal_proofs",
+          "boolean_definitions",
+          "boolean_observations",
+          "structural_sources",
+          "structural_observations",
+          "confirmed_structures",
+          "zone_definitions",
+          "zones",
+          "interaction_candles",
+          "contacts",
+          "frozen_references",
+          "buffers",
+          "observations"
+        ],
+        "value_type": true,
+        "unavailable": true
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 2000,
+      "scenario": "multiple_buffers",
+      "status": "available",
+      "phase": "complete",
+      "reference": "integral",
+      "equivalence": {
+        "status": "exact",
+        "proof_fields": [
+          "selection_proofs",
+          "temporal_proofs",
+          "boolean_definitions",
+          "boolean_observations",
+          "structural_sources",
+          "structural_observations",
+          "confirmed_structures",
+          "zone_definitions",
+          "zones",
+          "interaction_candles",
+          "contacts",
+          "frozen_references",
+          "buffers",
+          "observations"
+        ],
+        "value_type": true,
+        "unavailable": true
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 2000,
+      "scenario": "DONCHIAN",
+      "status": "available",
+      "phase": "complete",
+      "reference": "integral",
+      "equivalence": {
+        "status": "exact",
+        "proof_fields": [
+          "selection_proofs",
+          "temporal_proofs",
+          "boolean_definitions",
+          "boolean_observations",
+          "structural_sources",
+          "structural_observations",
+          "confirmed_structures",
+          "zone_definitions",
+          "zones",
+          "interaction_candles",
+          "contacts",
+          "frozen_references",
+          "buffers",
+          "observations"
+        ],
+        "value_type": true,
+        "unavailable": true
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 2000,
+      "scenario": "ichimoku_multiple_buffers",
+      "status": "available",
+      "phase": "complete",
+      "reference": "g21",
+      "equivalence": {
+        "status": "exact",
+        "proof_fields": [
+          "selection_proofs",
+          "temporal_proofs",
+          "boolean_definitions",
+          "boolean_observations",
+          "structural_sources",
+          "structural_observations",
+          "confirmed_structures",
+          "zone_definitions",
+          "zones",
+          "interaction_candles",
+          "contacts",
+          "frozen_references",
+          "buffers",
+          "observations"
+        ],
+        "value_type": true,
+        "unavailable": true
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 2000,
+      "scenario": "sequence",
+      "status": "available",
+      "phase": "complete",
+      "reference": "integral",
+      "equivalence": {
+        "status": "exact",
+        "proof_fields": [
+          "selection_proofs",
+          "temporal_proofs",
+          "boolean_definitions",
+          "boolean_observations",
+          "structural_sources",
+          "structural_observations",
+          "confirmed_structures",
+          "zone_definitions",
+          "zones",
+          "interaction_candles",
+          "contacts",
+          "frozen_references",
+          "buffers",
+          "observations"
+        ],
+        "value_type": true,
+        "unavailable": true
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 2000,
+      "scenario": "structure",
+      "status": "available",
+      "phase": "complete",
+      "reference": "integral",
+      "equivalence": {
+        "status": "exact",
+        "proof_fields": [
+          "selection_proofs",
+          "temporal_proofs",
+          "boolean_definitions",
+          "boolean_observations",
+          "structural_sources",
+          "structural_observations",
+          "confirmed_structures",
+          "zone_definitions",
+          "zones",
+          "interaction_candles",
+          "contacts",
+          "frozen_references",
+          "buffers",
+          "observations"
+        ],
+        "value_type": true,
+        "unavailable": true
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 2000,
+      "scenario": "interaction",
+      "status": "available",
+      "phase": "complete",
+      "reference": "integral",
+      "equivalence": {
+        "status": "exact",
+        "proof_fields": [
+          "selection_proofs",
+          "temporal_proofs",
+          "boolean_definitions",
+          "boolean_observations",
+          "structural_sources",
+          "structural_observations",
+          "confirmed_structures",
+          "zone_definitions",
+          "zones",
+          "interaction_candles",
+          "contacts",
+          "frozen_references",
+          "buffers",
+          "observations"
+        ],
+        "value_type": true,
+        "unavailable": true
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 2000,
+      "scenario": "multitimeframe",
+      "status": "available",
+      "phase": "complete",
+      "reference": "integral",
+      "equivalence": {
+        "status": "exact",
+        "proof_fields": [
+          "selection_proofs",
+          "temporal_proofs",
+          "boolean_definitions",
+          "boolean_observations",
+          "structural_sources",
+          "structural_observations",
+          "confirmed_structures",
+          "zone_definitions",
+          "zones",
+          "interaction_candles",
+          "contacts",
+          "frozen_references",
+          "buffers",
+          "observations"
+        ],
+        "value_type": true,
+        "unavailable": true
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 2000,
+      "scenario": "ATR",
+      "status": "available",
+      "phase": "complete",
+      "reference": "integral",
+      "equivalence": {
+        "status": "exact",
+        "proof_fields": [
+          "selection_proofs",
+          "temporal_proofs",
+          "boolean_definitions",
+          "boolean_observations",
+          "structural_sources",
+          "structural_observations",
+          "confirmed_structures",
+          "zone_definitions",
+          "zones",
+          "interaction_candles",
+          "contacts",
+          "frozen_references",
+          "buffers",
+          "observations"
+        ],
+        "value_type": true,
+        "unavailable": true
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 5000,
+      "scenario": "recursive",
+      "status": "available",
+      "phase": "complete",
+      "reference": null,
+      "equivalence": {
+        "status": "verified_replayed_no_full_reference",
+        "basis": "selected algorithms and smaller exact cases; no universal claim"
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 5000,
+      "scenario": "compound",
+      "status": "observed_blocked",
+      "phase": "evaluation",
+      "reference": null,
+      "equivalence": null,
+      "blocked_reason": "stream cumulative canonical byte limit"
+    },
+    {
+      "size": 5000,
+      "scenario": "obv_ema",
+      "status": "observed_blocked",
+      "phase": "evaluation",
+      "reference": null,
+      "equivalence": null,
+      "blocked_reason": "stream cumulative canonical byte limit"
+    },
+    {
+      "size": 5000,
+      "scenario": "ADX_GENERIC",
+      "status": "observed_blocked",
+      "phase": "evaluation",
+      "reference": null,
+      "equivalence": null,
+      "blocked_reason": "composition temporary memory estimate exceeded"
+    },
+    {
+      "size": 5000,
+      "scenario": "multiple_buffers",
+      "status": "observed_blocked",
+      "phase": "evaluation",
+      "reference": null,
+      "equivalence": null,
+      "blocked_reason": "composition temporary memory estimate exceeded"
+    },
+    {
+      "size": 5000,
+      "scenario": "DONCHIAN",
+      "status": "observed_blocked",
+      "phase": "evaluation",
+      "reference": null,
+      "equivalence": null,
+      "blocked_reason": "stream cumulative memory limit"
+    },
+    {
+      "size": 5000,
+      "scenario": "ichimoku_multiple_buffers",
+      "status": "observed_blocked",
+      "phase": "evaluation",
+      "reference": null,
+      "equivalence": null,
+      "blocked_reason": "stream cumulative memory limit"
+    },
+    {
+      "size": 5000,
+      "scenario": "delta_sma",
+      "status": "observed_blocked",
+      "phase": "evaluation",
+      "reference": null,
+      "equivalence": null,
+      "blocked_reason": "stream cumulative record limit"
+    },
+    {
+      "size": 5000,
+      "scenario": "sequence",
+      "status": "available",
+      "phase": "complete",
+      "reference": null,
+      "equivalence": {
+        "status": "verified_replayed_no_full_reference",
+        "basis": "selected algorithms and smaller exact cases; no universal claim"
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 5000,
+      "scenario": "structure",
+      "status": "available",
+      "phase": "complete",
+      "reference": null,
+      "equivalence": {
+        "status": "verified_replayed_no_full_reference",
+        "basis": "selected algorithms and smaller exact cases; no universal claim"
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 5000,
+      "scenario": "interaction",
+      "status": "available",
+      "phase": "complete",
+      "reference": null,
+      "equivalence": {
+        "status": "verified_replayed_no_full_reference",
+        "basis": "selected algorithms and smaller exact cases; no universal claim"
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 5000,
+      "scenario": "multitimeframe",
+      "status": "available",
+      "phase": "complete",
+      "reference": null,
+      "equivalence": {
+        "status": "verified_replayed_no_full_reference",
+        "basis": "selected algorithms and smaller exact cases; no universal claim"
+      },
+      "blocked_reason": null
+    },
+    {
+      "size": 5000,
+      "scenario": "ATR",
+      "status": "observed_blocked",
+      "phase": "evaluation",
+      "reference": null,
+      "equivalence": null,
+      "blocked_reason": "composition temporary memory estimate exceeded"
+    }
+  ],
+  "larger_root_oracles": {
+    "recursive": {
+      "status": "exact_root_frozen_math",
+      "value": "109.9378331527179328937243062179088",
+      "python_type": "Decimal",
+      "scope": "Full frozen mathematical vector evaluated; last output compared to saved verified/replayed G.3 result. Not a complete integral runtime or 14-field comparison."
+    },
+    "sequence": {
+      "status": "exact_root_integral",
+      "verified": true,
+      "replayed": true,
+      "value": "3",
+      "scope": "Status, lexical value and financial type compared to saved G.3 result; no new claim of full 14-field equality at 5000."
+    },
+    "structure": {
+      "status": "exact_root_integral",
+      "verified": true,
+      "replayed": true,
+      "value": "False",
+      "scope": "Status, lexical value and financial type compared to saved G.3 result; no new claim of full 14-field equality at 5000."
+    },
+    "interaction": {
+      "status": "exact_root_integral",
+      "verified": true,
+      "replayed": true,
+      "value": "False",
+      "scope": "Status, lexical value and financial type compared to saved G.3 result; no new claim of full 14-field equality at 5000."
+    },
+    "multitimeframe": {
+      "status": "exact_root_integral",
+      "verified": true,
+      "replayed": true,
+      "value": "115.1983497678826082667357398219034",
+      "scope": "Status, lexical value and financial type compared to saved G.3 result; no new claim of full 14-field equality at 5000."
+    }
+  },
+  "new_integrated_coverage": "All 28 integrated G.3 vs integral tests and previous runtime suites are included in final consolidated validation; see actual test IDs and result there.",
+  "limitations": "Exact full 14-field comparison for newly completed 600/2000 cells. 5000 root-only oracles are explicitly narrower. Historical SMA5000 includes a full frozen math-output oracle, not full integral runtime equivalence. Blocked reference results are never invented."
+}

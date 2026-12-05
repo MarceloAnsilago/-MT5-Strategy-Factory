@@ -470,3 +470,16 @@ logs/
 !/tests/test_incremental_math.py
 !/tests/measure_incremental.py
 !/tests/validate_incremental.py
+
+# SF-O12.6G.4 bounded offline qualification and closure proposal
+!/docs/SF_O12_6G4_AUTHORIZATION.md
+!/docs/SF_O12_6G4_REPORT.md
+!/docs/SF_O12_6G4_CAPACITY.json
+!/docs/SF_O12_6G4_EQUIVALENCE.json
+!/docs/SF_O12_6G4_RUNTIMES.md
+!/docs/SF_O12_6G4_BOTTLENECKS.md
+!/docs/SF_O12_6G4_O12_7_PREPARATION.md
+!/docs/SF_O12_6G4_VALIDATION.json
+!/tests/measure_scale_homologation.py
+!/tests/test_scale_homologation.py
+!/tests/validate_scale_homologation.py

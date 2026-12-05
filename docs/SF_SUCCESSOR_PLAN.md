@@ -1075,3 +1075,29 @@ justificativa técnica; não representa homologação ampla de escala. Consultar
 [inventário](SF_O12_6G3_INVENTORY.json), [custos](SF_O12_6G3_COST.json) e
 [validação](SF_O12_6G3_VALIDATION.json). Aguardar avaliação humana; G.4 e O12.7
 não iniciadas, exigindo autorização própria.
+
+## SF-O12.6G.4 — homologação delimitada e proposta de encerramento (2026-12-05)
+
+G.4 autorizada sobre `19e7314`: consolidação dos cinco runtimes, matriz progressiva,
+repetições instrumentadas e não instrumentadas, equivalência, integridade e regressão.
+Consultar [relatório](SF_O12_6G4_REPORT.md), [capacidade](SF_O12_6G4_CAPACITY.json),
+[inventário](SF_O12_6G4_RUNTIMES.md), [gargalos](SF_O12_6G4_BOTTLENECKS.md) e
+[validação](SF_O12_6G4_VALIDATION.json). Escopo sintético offline e por cenário;
+aprovação e encerramento formal da O12.6 dependem de avaliação humana.
+
+Necessidades futuras de escalabilidade: retenção quente delimitada de dados/calendário
+com backing histórico verificável; custos cumulativos de evidências e registros;
+auditoria de checkpoints; margens de cadeias/fallback; resolução e replay. Para
+10.000/50.000/100.000 M5 densos sobre base M1, o limite inferior dos índices já excede
+a cota atual. Não houve execução desses tamanhos nem homologação universal.
+
+Múltiplos candidatos, compartilhamento de indicadores, reutilização de estados entre
+avaliações, scheduler e paralelismo exigem proposta própria, identidades matemáticas
+completas, invalidação por revisão, quotas agregadas e isolamento operacional.
+Não implementados. Não ampliar cotas ou truncar histórico como atalho de aprovação.
+
+A [preparação O12.7](SF_O12_6G4_O12_7_PREPARATION.md) é exclusivamente documental:
+memória/identidade de eventos multitimeframe, candle de sinal, transições determinísticas,
+persistência/restauração e separação de estado matemático/operacional. A futura etapa
+exige autorização própria, fixtures limitadas auditáveis e orçamento de estado
+operacional explicitado. O12.7 não iniciada. Aguardar avaliação humana da G.4.
