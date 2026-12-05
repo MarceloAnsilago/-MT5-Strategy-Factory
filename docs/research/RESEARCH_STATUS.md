@@ -19,3 +19,23 @@ Os dados sintéticos são não certificados. O manifesto registra
 `backtest_performed=false`. Permanecem desconhecidos a compatibilidade
 das fontes com o compilador nativo, a paridade do indicador na plataforma
 e o comportamento com dados certificados e condições reais de execução.
+
+## Atualização formal — SF-O12.6, 05/12/2026
+
+SF-O12.6 **formalmente encerrada por aprovação humana**, com ressalvas de capacidade,
+sobre `bc1837a`, branch `sf-o12-offline`. Este registro atualiza o estado da etapa;
+as linhas anteriores continuam sendo registros históricos dos respectivos escopos.
+
+| Etapa | Estado atual | Evidência |
+|---|---|---|
+| O12.6A/B/C/D/E/F | Aprovadas offline: temporais, sequências, estruturas, interações, seletores e integração | [Registro formal e validações por etapa](../SF_O12_6_CLOSURE.md) |
+| O12.6G.1/G.2/G.2.1/G.3 | Aprovadas experimentalmente offline: retenção, segmentação, fluxo progressivo e incremental selecionado | [Inventário consolidado](../SF_O12_6G4_RUNTIMES.md) |
+| O12.6G.4 | Homologação experimental offline aprovada | [Relatório](../SF_O12_6G4_REPORT.md), [1.335 testes aprovados](../SF_O12_6G4_VALIDATION.json) |
+| Integridade do fechamento documental | 201 históricos, catálogo 53/30 e runtimes preservados; sem nova suíte ou benchmark | [Verificações documentais](../SF_O12_6_CLOSURE_INTEGRITY.json) |
+| Escala e desempenho | 14 famílias em 600/2.000; seis cenários concluídos e oito bloqueados em 5.000; 10.000/50.000/100.000 não homologados; sem ganho geral de velocidade | [Capacidade](../SF_O12_6G4_CAPACITY.json), [gargalos abertos](../SF_O12_6G4_BOTTLENECKS.md) |
+| Custos e evolução | Checkpoints, auditoria, armazenamento/replay e limites cumulativos preservados; compartilhamento entre candidatos, scheduler e paralelismo permanecem requisitos futuros | [Roadmap atualizado](../SF_SUCCESSOR_PLAN.md) |
+| Equivalência MQL5 nesta etapa | Não homologada | Escopo sintético offline; nenhum avanço nativo autorizado |
+| O12.7 | Não iniciada e não autorizada; divisão A–D apenas proposta | [Retomada de 06/12](../SF_O12_RETOMADA_2026_12_06.md), [preparação G.4](../SF_O12_6G4_O12_7_PREPARATION.md) |
+
+Encerramento de 05/12 exclusivamente documental. Próxima implementação depende de
+nova autorização explícita; a passagem para 06/12 não agenda execução automática.

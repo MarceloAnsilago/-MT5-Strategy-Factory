@@ -483,3 +483,8 @@ logs/
 !/tests/measure_scale_homologation.py
 !/tests/test_scale_homologation.py
 !/tests/validate_scale_homologation.py
+
+# SF-O12.6 formal documentary closure and next-session handoff
+!/docs/SF_O12_6_CLOSURE.md
+!/docs/SF_O12_6_CLOSURE_INTEGRITY.json
+!/docs/SF_O12_RETOMADA_2026_12_06.md

@@ -1101,3 +1101,31 @@ memória/identidade de eventos multitimeframe, candle de sinal, transições det
 persistência/restauração e separação de estado matemático/operacional. A futura etapa
 exige autorização própria, fixtures limitadas auditáveis e orçamento de estado
 operacional explicitado. O12.7 não iniciada. Aguardar avaliação humana da G.4.
+
+## Encerramento formal aprovado — SF-O12.6 (05/12/2026)
+
+Por aprovação expressa do responsável, SF-O12.6 está formalmente encerrada com
+ressalvas de capacidade, sobre `bc1837a`, branch `sf-o12-offline`. Estão aprovadas
+O12.6A (temporais), B (sequências), C (estruturas), D (interações), E (seletores),
+F (integração), G.1 (retenção), G.2 (segmentação), G.2.1 (fluxo progressivo),
+G.3 (incremental selecionado) e G.4 (homologação progressiva delimitada).
+Esta decisão supera as pendências de avaliação humana dos registros anteriores,
+que permanecem históricos e inalterados. Registro: [encerramento](SF_O12_6_CLOSURE.md).
+
+Base aprovada: 1.335 testes distintos, 201 históricos, catálogo 53/30 e runtimes
+preservados. Encerramento exclusivamente documental, sem nova suíte ou benchmark.
+14 famílias representativas concluídas em 600/2.000; seis cenários concluídos e oito
+bloqueados em 5.000. Não há homologação em 10.000/50.000/100.000, ganho geral de
+velocidade demonstrado ou equivalência MQL5 homologada nesta etapa.
+
+Permanecem abertos os limites de escala, processamento incremental restrito aos
+componentes selecionados e custos de checkpoints, auditoria, armazenamento e replay.
+Compartilhamento entre candidatos, scheduler, reutilização entre avaliações e
+processamento paralelo continuam requisitos futuros não implementados.
+
+O12.7 não iniciada nem autorizada. A [retomada de 06/12](SF_O12_RETOMADA_2026_12_06.md)
+propõe A — identidade/consumo único e deduplicação multitimeframe; B — candle de sinal
+e estados operacionais; C — transições determinísticas; D — persistência/restauração
+e integração. Cada subetapa exige autorização própria, contratos delimitados, orçamento
+combinado e separação entre estado matemático e operacional. Sem agendamento automático.
+Encerrar os trabalhos de 05/12 após commit/push e Git limpo.
