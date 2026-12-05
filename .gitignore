@@ -428,3 +428,13 @@ logs/
 !/docs/SF_O12_6G_PROPOSAL.md
 !/docs/SF_O12_RETOMADA_2026_12_05.md
 !/docs/SF_O12_6F_CLOSURE_INTEGRITY.json
+
+# SF-O12.6G.1 experimental demand retention
+!/docs/SF_O12_6G1_AUTHORIZATION.md
+!/docs/SF_O12_6G1_REPORT.md
+!/docs/SF_O12_6G1_ARCHITECTURE.md
+!/docs/SF_O12_6G1_COST.json
+!/docs/SF_O12_6G1_VALIDATION.json
+!/tests/test_retention.py
+!/tests/measure_retention.py
+!/tests/validate_retention.py

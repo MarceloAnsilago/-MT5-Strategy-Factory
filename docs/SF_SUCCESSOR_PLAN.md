@@ -990,3 +990,21 @@ nenhum runtime, fórmula ou orçamento modificado, suíte integral repetida, com
 backtest, subagente ou merge. Retomada preparada para 05/12/2026 em
 [SF_O12_RETOMADA_2026_12_05.md](SF_O12_RETOMADA_2026_12_05.md).
 Encerrar os trabalhos de 04/12 após esta publicação documental e aguardar nova instrução.
+
+
+## SF-O12.6G.1 ? Reten??o experimental por demanda (05/12/2026)
+
+G.1 autorizada integralmente em [SF_O12_6G1_AUTHORIZATION.md](SF_O12_6G1_AUTHORIZATION.md).
+Contrato opt-in `sf-retention-1` implementado isoladamente, com runtime integral v8 como
+or?culo/rollback, kernels, f?rmulas e cotas preservados. Grafo de consumidores, liveness,
+pins hist?ricos e reserva/libera??o de vetores por propriet?rio. Provas completas retidas.
+
+Relat?rio, matriz e medi??es: [SF_O12_6G1_REPORT.md](SF_O12_6G1_REPORT.md),
+[arquitetura](SF_O12_6G1_ARCHITECTURE.md), [custos](SF_O12_6G1_COST.json) e
+[valida??o](SF_O12_6G1_VALIDATION.json). Ichimoku/2.000 admitido experimentalmente com
+scratch congelado; equival?ncia integral observ?vel nos tamanhos admitidos pelo integral,
+replay experimental para a execu??o que o integral bloqueia. Bloqueios de 5.000 e
+canonicaliza??o A/1.211 provas permanecem; cat?logo 53/30 e 201 hist?ricos preservados.
+
+G.1 entregue para avalia??o humana, sem homologa??o de produ??o ou avan?o autom?tico.
+G.2/G.3/G.4 e O12.7 permanecem n?o iniciadas e dependem de autoriza??o pr?pria.

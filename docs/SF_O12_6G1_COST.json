@@ -1,0 +1,2494 @@
+{
+  "contract": "sf-retention-1",
+  "sizes": {
+    "600": {
+      "simple": {
+        "integral": {
+          "status": "available",
+          "value": "697",
+          "seconds": 1.5199175999999852,
+          "python_current_bytes": 1409798,
+          "python_peak_bytes": 1482651,
+          "rss_before": 48443392,
+          "rss_after": 48881664,
+          "modeled_peak_entries": 14429,
+          "vector_cells_end": 1200,
+          "vector_peak_cells": 1200,
+          "retained_buffers": 2,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 18626,
+          "proof_count": 601,
+          "proof_bytes": 201258,
+          "verification_seconds": 0.007284099999992577,
+          "replay_seconds": 0.14303499999999758,
+          "planned_buffers": 2,
+          "released_buffers": 0
+        },
+        "experimental": {
+          "status": "available",
+          "value": "697",
+          "seconds": 1.4160775000000285,
+          "python_current_bytes": 1182122,
+          "python_peak_bytes": 1267563,
+          "rss_before": 49389568,
+          "rss_after": 49004544,
+          "modeled_peak_entries": 14450,
+          "vector_cells_end": 600,
+          "vector_peak_cells": 1200,
+          "retained_buffers": 1,
+          "released_nodes": 1,
+          "released_cells": 600,
+          "scratch_peak_entries": 4228,
+          "work": 18626,
+          "proof_count": 601,
+          "proof_bytes": 201258,
+          "verification_seconds": 0.007298200000036559,
+          "replay_seconds": 0.1443410999999628,
+          "planned_buffers": 2,
+          "released_buffers": 1
+        },
+        "equivalence": "exact"
+      },
+      "recursive": {
+        "integral": {
+          "status": "available",
+          "value": "697.0000000000000000000000000000000",
+          "seconds": 1.4197355000000016,
+          "python_current_bytes": 1190014,
+          "python_peak_bytes": 1262969,
+          "rss_before": 49676288,
+          "rss_after": 49102848,
+          "modeled_peak_entries": 14429,
+          "vector_cells_end": 1200,
+          "vector_peak_cells": 1200,
+          "retained_buffers": 2,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 14426,
+          "proof_count": 601,
+          "proof_bytes": 201258,
+          "verification_seconds": 0.007288200000004963,
+          "replay_seconds": 0.14053989999996475,
+          "planned_buffers": 2,
+          "released_buffers": 0
+        },
+        "experimental": {
+          "status": "available",
+          "value": "697.0000000000000000000000000000000",
+          "seconds": 1.439369699999986,
+          "python_current_bytes": 1181436,
+          "python_peak_bytes": 1266825,
+          "rss_before": 49860608,
+          "rss_after": 49328128,
+          "modeled_peak_entries": 14450,
+          "vector_cells_end": 600,
+          "vector_peak_cells": 1200,
+          "retained_buffers": 1,
+          "released_nodes": 1,
+          "released_cells": 600,
+          "scratch_peak_entries": 4228,
+          "work": 14426,
+          "proof_count": 601,
+          "proof_bytes": 201258,
+          "verification_seconds": 0.007110100000033981,
+          "replay_seconds": 0.13972640000002912,
+          "planned_buffers": 2,
+          "released_buffers": 1
+        },
+        "equivalence": "exact"
+      },
+      "compound": {
+        "integral": {
+          "status": "available",
+          "value": "700",
+          "seconds": 2.1599345999999855,
+          "python_current_bytes": 2495792,
+          "python_peak_bytes": 2522664,
+          "rss_before": 50008064,
+          "rss_after": 52678656,
+          "modeled_peak_entries": 15629,
+          "vector_cells_end": 2400,
+          "vector_peak_cells": 2400,
+          "retained_buffers": 4,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 23978,
+          "proof_count": 1783,
+          "proof_bytes": 864758,
+          "verification_seconds": 0.013206800000034491,
+          "replay_seconds": 0.2280758999999648,
+          "planned_buffers": 4,
+          "released_buffers": 0
+        },
+        "experimental": {
+          "status": "available",
+          "value": "700",
+          "seconds": 2.1136203000000364,
+          "python_current_bytes": 2484862,
+          "python_peak_bytes": 2495814,
+          "rss_before": 54259712,
+          "rss_after": 54718464,
+          "modeled_peak_entries": 14474,
+          "vector_cells_end": 1800,
+          "vector_peak_cells": 1800,
+          "retained_buffers": 3,
+          "released_nodes": 1,
+          "released_cells": 600,
+          "scratch_peak_entries": 4228,
+          "work": 23978,
+          "proof_count": 1783,
+          "proof_bytes": 864758,
+          "verification_seconds": 0.014414700000031644,
+          "replay_seconds": 0.23859279999999217,
+          "planned_buffers": 4,
+          "released_buffers": 1
+        },
+        "equivalence": "exact"
+      },
+      "volume": {
+        "integral": {
+          "status": "available",
+          "value": "901495",
+          "seconds": 3.0964261000000306,
+          "python_current_bytes": 1380078,
+          "python_peak_bytes": 1593059,
+          "rss_before": 54267904,
+          "rss_after": 53854208,
+          "modeled_peak_entries": 18001,
+          "vector_cells_end": 3000,
+          "vector_peak_cells": 3000,
+          "retained_buffers": 5,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 90002,
+          "proof_count": 601,
+          "proof_bytes": 201261,
+          "verification_seconds": 0.013924099999996997,
+          "replay_seconds": 0.37889289999998255,
+          "planned_buffers": 5,
+          "released_buffers": 0
+        },
+        "experimental": {
+          "status": "available",
+          "value": "901495",
+          "seconds": 3.126714100000015,
+          "python_current_bytes": 1204464,
+          "python_peak_bytes": 1593271,
+          "rss_before": 53432320,
+          "rss_after": 54161408,
+          "modeled_peak_entries": 16853,
+          "vector_cells_end": 600,
+          "vector_peak_cells": 1800,
+          "retained_buffers": 1,
+          "released_nodes": 4,
+          "released_cells": 2400,
+          "scratch_peak_entries": 6000,
+          "work": 90002,
+          "proof_count": 601,
+          "proof_bytes": 201261,
+          "verification_seconds": 0.014051700000038636,
+          "replay_seconds": 0.3751297999999679,
+          "planned_buffers": 5,
+          "released_buffers": 4
+        },
+        "equivalence": "exact"
+      },
+      "ichimoku_multiple_buffers": {
+        "integral": {
+          "status": "available",
+          "value": "True",
+          "seconds": 2.784168100000045,
+          "python_current_bytes": 3311845,
+          "python_peak_bytes": 3444323,
+          "rss_before": 54669312,
+          "rss_after": 55373824,
+          "modeled_peak_entries": 32986,
+          "vector_cells_end": 8400,
+          "vector_peak_cells": 8400,
+          "retained_buffers": 14,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 234045,
+          "proof_count": 2405,
+          "proof_bytes": 998936,
+          "verification_seconds": 0.029790900000023157,
+          "replay_seconds": 0.32403290000002016,
+          "planned_buffers": 14,
+          "released_buffers": 0
+        },
+        "experimental": {
+          "status": "available",
+          "value": "True",
+          "seconds": 2.765194099999974,
+          "python_current_bytes": 3070011,
+          "python_peak_bytes": 3392935,
+          "rss_before": 54685696,
+          "rss_after": 55226368,
+          "modeled_peak_entries": 28960,
+          "vector_cells_end": 2400,
+          "vector_peak_cells": 4200,
+          "retained_buffers": 4,
+          "released_nodes": 10,
+          "released_cells": 6000,
+          "scratch_peak_entries": 8386,
+          "work": 234045,
+          "proof_count": 2405,
+          "proof_bytes": 998936,
+          "verification_seconds": 0.03000630000002502,
+          "replay_seconds": 0.3207371999999964,
+          "planned_buffers": 14,
+          "released_buffers": 10
+        },
+        "equivalence": "exact"
+      },
+      "sequence": {
+        "integral": {
+          "status": "available",
+          "value": "0",
+          "seconds": 1.0008996999999908,
+          "python_current_bytes": 550181,
+          "python_peak_bytes": 571087,
+          "rss_before": 54915072,
+          "rss_after": 54767616,
+          "modeled_peak_entries": 8236,
+          "vector_cells_end": 0,
+          "vector_peak_cells": 0,
+          "retained_buffers": 0,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 4979,
+          "proof_count": 26,
+          "proof_bytes": 29055,
+          "verification_seconds": 0.0012131999999951404,
+          "replay_seconds": 0.09664860000003728,
+          "planned_buffers": 0,
+          "released_buffers": 0
+        },
+        "experimental": {
+          "status": "available",
+          "value": "0",
+          "seconds": 0.9848132999999848,
+          "python_current_bytes": 545097,
+          "python_peak_bytes": 566859,
+          "rss_before": 54804480,
+          "rss_after": 54312960,
+          "modeled_peak_entries": 8236,
+          "vector_cells_end": 0,
+          "vector_peak_cells": 0,
+          "retained_buffers": 0,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 4979,
+          "proof_count": 26,
+          "proof_bytes": 29055,
+          "verification_seconds": 0.0012040999999953783,
+          "replay_seconds": 0.09646190000000843,
+          "planned_buffers": 0,
+          "released_buffers": 0
+        },
+        "equivalence": "exact"
+      },
+      "structure": {
+        "integral": {
+          "status": "unavailable",
+          "value": "None",
+          "seconds": 1.5677292000000307,
+          "python_current_bytes": 1145640,
+          "python_peak_bytes": 1155912,
+          "rss_before": 54595584,
+          "rss_after": 54685696,
+          "modeled_peak_entries": 10007,
+          "vector_cells_end": 600,
+          "vector_peak_cells": 600,
+          "retained_buffers": 1,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 9581,
+          "proof_count": 621,
+          "proof_bytes": 213819,
+          "verification_seconds": 0.001952299999970819,
+          "replay_seconds": 0.13475399999998672,
+          "planned_buffers": 1,
+          "released_buffers": 0
+        },
+        "experimental": {
+          "status": "unavailable",
+          "value": "None",
+          "seconds": 1.3679476000000363,
+          "python_current_bytes": 1146786,
+          "python_peak_bytes": 1156994,
+          "rss_before": 55578624,
+          "rss_after": 54743040,
+          "modeled_peak_entries": 10017,
+          "vector_cells_end": 600,
+          "vector_peak_cells": 600,
+          "retained_buffers": 1,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 9581,
+          "proof_count": 621,
+          "proof_bytes": 213819,
+          "verification_seconds": 0.0021635999999602973,
+          "replay_seconds": 0.12960640000000012,
+          "planned_buffers": 1,
+          "released_buffers": 0
+        },
+        "equivalence": "exact"
+      },
+      "interaction": {
+        "integral": {
+          "status": "available",
+          "value": "False",
+          "seconds": 0.9819544000000064,
+          "python_current_bytes": 520178,
+          "python_peak_bytes": 552268,
+          "rss_before": 55480320,
+          "rss_after": 54939648,
+          "modeled_peak_entries": 7707,
+          "vector_cells_end": 0,
+          "vector_peak_cells": 0,
+          "retained_buffers": 0,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 4299,
+          "proof_count": 9,
+          "proof_bytes": 7734,
+          "verification_seconds": 0.0012914000000137094,
+          "replay_seconds": 0.09508829999998625,
+          "planned_buffers": 0,
+          "released_buffers": 0
+        },
+        "experimental": {
+          "status": "available",
+          "value": "False",
+          "seconds": 0.9983810999999605,
+          "python_current_bytes": 518942,
+          "python_peak_bytes": 549424,
+          "rss_before": 54939648,
+          "rss_after": 55144448,
+          "modeled_peak_entries": 7707,
+          "vector_cells_end": 0,
+          "vector_peak_cells": 0,
+          "retained_buffers": 0,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 4299,
+          "proof_count": 9,
+          "proof_bytes": 7734,
+          "verification_seconds": 0.001251299999978528,
+          "replay_seconds": 0.09736939999999095,
+          "planned_buffers": 0,
+          "released_buffers": 0
+        },
+        "equivalence": "exact"
+      },
+      "selection": {
+        "integral": {
+          "status": "available",
+          "value": "5",
+          "seconds": 0.9807758000000035,
+          "python_current_bytes": 522262,
+          "python_peak_bytes": 529359,
+          "rss_before": 55144448,
+          "rss_after": 54706176,
+          "modeled_peak_entries": 7475,
+          "vector_cells_end": 0,
+          "vector_peak_cells": 0,
+          "retained_buffers": 0,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 3988,
+          "proof_count": 5,
+          "proof_bytes": 4669,
+          "verification_seconds": 0.0009668999999803418,
+          "replay_seconds": 0.09156400000000531,
+          "planned_buffers": 0,
+          "released_buffers": 0
+        },
+        "experimental": {
+          "status": "available",
+          "value": "5",
+          "seconds": 0.9795126999999866,
+          "python_current_bytes": 522514,
+          "python_peak_bytes": 529119,
+          "rss_before": 54706176,
+          "rss_after": 54935552,
+          "modeled_peak_entries": 7475,
+          "vector_cells_end": 0,
+          "vector_peak_cells": 0,
+          "retained_buffers": 0,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 3988,
+          "proof_count": 5,
+          "proof_bytes": 4669,
+          "verification_seconds": 0.0008743000000208667,
+          "replay_seconds": 0.09039139999998724,
+          "planned_buffers": 0,
+          "released_buffers": 0
+        },
+        "equivalence": "exact"
+      },
+      "multitimeframe": {
+        "integral": {
+          "status": "available",
+          "value": "670.0000000000000000000000000000000",
+          "seconds": 1.0975190999999995,
+          "python_current_bytes": 596749,
+          "python_peak_bytes": 604500,
+          "rss_before": 54935552,
+          "rss_after": 54702080,
+          "modeled_peak_entries": 6709,
+          "vector_cells_end": 100,
+          "vector_peak_cells": 100,
+          "retained_buffers": 2,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 7039,
+          "proof_count": 54,
+          "proof_bytes": 21040,
+          "verification_seconds": 0.007528800000045521,
+          "replay_seconds": 0.11006029999998646,
+          "planned_buffers": 2,
+          "released_buffers": 0
+        },
+        "experimental": {
+          "status": "available",
+          "value": "670.0000000000000000000000000000000",
+          "seconds": 1.1144557000000077,
+          "python_current_bytes": 572387,
+          "python_peak_bytes": 578315,
+          "rss_before": 54710272,
+          "rss_after": 54587392,
+          "modeled_peak_entries": 6730,
+          "vector_cells_end": 50,
+          "vector_peak_cells": 100,
+          "retained_buffers": 1,
+          "released_nodes": 1,
+          "released_cells": 50,
+          "scratch_peak_entries": 358,
+          "work": 7039,
+          "proof_count": 54,
+          "proof_bytes": 21040,
+          "verification_seconds": 0.007450100000028215,
+          "replay_seconds": 0.10906500000004371,
+          "planned_buffers": 2,
+          "released_buffers": 1
+        },
+        "equivalence": "exact"
+      },
+      "complex": {
+        "integral": {
+          "status": "available",
+          "value": "True",
+          "seconds": 3.0635458000000426,
+          "python_current_bytes": 1322773,
+          "python_peak_bytes": 1349430,
+          "rss_before": 54681600,
+          "rss_after": 54870016,
+          "modeled_peak_entries": 15013,
+          "vector_cells_end": 1800,
+          "vector_peak_cells": 1800,
+          "retained_buffers": 3,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 22242,
+          "proof_count": 609,
+          "proof_bytes": 210438,
+          "verification_seconds": 0.008374800000012783,
+          "replay_seconds": 0.37275260000001254,
+          "planned_buffers": 3,
+          "released_buffers": 0
+        },
+        "experimental": {
+          "status": "available",
+          "value": "True",
+          "seconds": 3.0384831999999733,
+          "python_current_bytes": 1315897,
+          "python_peak_bytes": 1326746,
+          "rss_before": 54185984,
+          "rss_after": 55181312,
+          "modeled_peak_entries": 14443,
+          "vector_cells_end": 1200,
+          "vector_peak_cells": 1200,
+          "retained_buffers": 2,
+          "released_nodes": 1,
+          "released_cells": 600,
+          "scratch_peak_entries": 4212,
+          "work": 22242,
+          "proof_count": 609,
+          "proof_bytes": 210438,
+          "verification_seconds": 0.008735699999988356,
+          "replay_seconds": 0.3900176000000215,
+          "planned_buffers": 3,
+          "released_buffers": 1
+        },
+        "equivalence": "exact"
+      },
+      "multiple_buffers": {
+        "integral": {
+          "status": "available",
+          "value": "4",
+          "seconds": 1.8616964999999936,
+          "python_current_bytes": 1440277,
+          "python_peak_bytes": 1641739,
+          "rss_before": 55967744,
+          "rss_after": 55361536,
+          "modeled_peak_entries": 21517,
+          "vector_cells_end": 4200,
+          "vector_peak_cells": 4200,
+          "retained_buffers": 7,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 121252,
+          "proof_count": 602,
+          "proof_bytes": 201820,
+          "verification_seconds": 0.020569399999999405,
+          "replay_seconds": 0.20961529999999584,
+          "planned_buffers": 7,
+          "released_buffers": 0
+        },
+        "experimental": {
+          "status": "available",
+          "value": "4",
+          "seconds": 1.799143000000015,
+          "python_current_bytes": 1254391,
+          "python_peak_bytes": 1626349,
+          "rss_before": 56373248,
+          "rss_after": 55570432,
+          "modeled_peak_entries": 19780,
+          "vector_cells_end": 1200,
+          "vector_peak_cells": 2400,
+          "retained_buffers": 2,
+          "released_nodes": 4,
+          "released_cells": 3000,
+          "scratch_peak_entries": 8316,
+          "work": 121252,
+          "proof_count": 602,
+          "proof_bytes": 201820,
+          "verification_seconds": 0.020178699999974015,
+          "replay_seconds": 0.18538449999999784,
+          "planned_buffers": 7,
+          "released_buffers": 5
+        },
+        "equivalence": "exact"
+      },
+      "TEMA": {
+        "integral": {
+          "status": "available",
+          "value": "700",
+          "seconds": 2.9799765999999863,
+          "python_current_bytes": 3516009,
+          "python_peak_bytes": 3547469,
+          "rss_before": 56320000,
+          "rss_after": 55881728,
+          "modeled_peak_entries": 19179,
+          "vector_cells_end": 3000,
+          "vector_peak_cells": 3000,
+          "retained_buffers": 5,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 32882,
+          "proof_count": 2365,
+          "proof_bytes": 1192076,
+          "verification_seconds": 0.020234600000037517,
+          "replay_seconds": 0.3239093999999909,
+          "planned_buffers": 5,
+          "released_buffers": 0
+        },
+        "experimental": {
+          "status": "available",
+          "value": "700",
+          "seconds": 2.988692399999991,
+          "python_current_bytes": 3506791,
+          "python_peak_bytes": 3522507,
+          "rss_before": 55263232,
+          "rss_after": 56160256,
+          "modeled_peak_entries": 18646,
+          "vector_cells_end": 2400,
+          "vector_peak_cells": 2400,
+          "retained_buffers": 4,
+          "released_nodes": 1,
+          "released_cells": 600,
+          "scratch_peak_entries": 4228,
+          "work": 32882,
+          "proof_count": 2365,
+          "proof_bytes": 1192076,
+          "verification_seconds": 0.019583300000022064,
+          "replay_seconds": 0.34867070000001377,
+          "planned_buffers": 5,
+          "released_buffers": 1
+        },
+        "equivalence": "exact"
+      },
+      "MACD": {
+        "integral": {
+          "status": "available",
+          "value": "2",
+          "seconds": 1.971730999999977,
+          "python_current_bytes": 2340405,
+          "python_peak_bytes": 2367925,
+          "rss_before": 58576896,
+          "rss_after": 57311232,
+          "modeled_peak_entries": 16229,
+          "vector_cells_end": 3000,
+          "vector_peak_cells": 3000,
+          "retained_buffers": 5,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 23426,
+          "proof_count": 1793,
+          "proof_bytes": 869110,
+          "verification_seconds": 0.026749100000017734,
+          "replay_seconds": 0.24858879999999317,
+          "planned_buffers": 5,
+          "released_buffers": 0
+        },
+        "experimental": {
+          "status": "available",
+          "value": "2",
+          "seconds": 2.0168820000000096,
+          "python_current_bytes": 2321091,
+          "python_peak_bytes": 2332355,
+          "rss_before": 56147968,
+          "rss_after": 56500224,
+          "modeled_peak_entries": 15085,
+          "vector_cells_end": 1800,
+          "vector_peak_cells": 2400,
+          "retained_buffers": 3,
+          "released_nodes": 2,
+          "released_cells": 1200,
+          "scratch_peak_entries": 4228,
+          "work": 23426,
+          "proof_count": 1793,
+          "proof_bytes": 869110,
+          "verification_seconds": 0.025740899999959765,
+          "replay_seconds": 0.24975890000001755,
+          "planned_buffers": 5,
+          "released_buffers": 2
+        },
+        "equivalence": "exact"
+      },
+      "DONCHIAN": {
+        "integral": {
+          "status": "available",
+          "value": "695.5",
+          "seconds": 2.1796386000000325,
+          "python_current_bytes": 2644801,
+          "python_peak_bytes": 2882220,
+          "rss_before": 57028608,
+          "rss_after": 57683968,
+          "modeled_peak_entries": 25104,
+          "vector_cells_end": 3000,
+          "vector_peak_cells": 3000,
+          "retained_buffers": 5,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 84414,
+          "proof_count": 2399,
+          "proof_bytes": 995071,
+          "verification_seconds": 0.008384299999988798,
+          "replay_seconds": 0.22595130000001973,
+          "planned_buffers": 5,
+          "released_buffers": 0
+        },
+        "experimental": {
+          "status": "available",
+          "value": "695.5",
+          "seconds": 2.194638600000019,
+          "python_current_bytes": 2622647,
+          "python_peak_bytes": 2885248,
+          "rss_before": 57921536,
+          "rss_after": 58413056,
+          "modeled_peak_entries": 25160,
+          "vector_cells_end": 1800,
+          "vector_peak_cells": 3000,
+          "retained_buffers": 3,
+          "released_nodes": 2,
+          "released_cells": 1200,
+          "scratch_peak_entries": 8302,
+          "work": 84414,
+          "proof_count": 2399,
+          "proof_bytes": 995071,
+          "verification_seconds": 0.008353499999998348,
+          "replay_seconds": 0.26172299999996085,
+          "planned_buffers": 5,
+          "released_buffers": 2
+        },
+        "equivalence": "exact"
+      },
+      "ADX_GENERIC": {
+        "integral": {
+          "status": "available",
+          "value": "100",
+          "seconds": 1.7626424000000043,
+          "python_current_bytes": 1400751,
+          "python_peak_bytes": 1614615,
+          "rss_before": 58408960,
+          "rss_after": 58118144,
+          "modeled_peak_entries": 21487,
+          "vector_cells_end": 6000,
+          "vector_peak_cells": 6000,
+          "retained_buffers": 10,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 164618,
+          "proof_count": 1,
+          "proof_bytes": 862,
+          "verification_seconds": 0.042751899999984744,
+          "replay_seconds": 0.20066070000001446,
+          "planned_buffers": 10,
+          "released_buffers": 0
+        },
+        "experimental": {
+          "status": "available",
+          "value": "100",
+          "seconds": 1.806211200000007,
+          "python_current_bytes": 737119,
+          "python_peak_bytes": 1356765,
+          "rss_before": 58130432,
+          "rss_after": 59064320,
+          "modeled_peak_entries": 17988,
+          "vector_cells_end": 600,
+          "vector_peak_cells": 3600,
+          "retained_buffers": 1,
+          "released_nodes": 7,
+          "released_cells": 5400,
+          "scratch_peak_entries": 7687,
+          "work": 164618,
+          "proof_count": 1,
+          "proof_bytes": 862,
+          "verification_seconds": 0.043362199999990025,
+          "replay_seconds": 0.20111969999999246,
+          "planned_buffers": 10,
+          "released_buffers": 9
+        },
+        "equivalence": "exact"
+      },
+      "SUPERTREND": {
+        "integral": {
+          "status": "available",
+          "value": "684.5",
+          "seconds": 2.676533999999947,
+          "python_current_bytes": 2540906,
+          "python_peak_bytes": 2932215,
+          "rss_before": 57786368,
+          "rss_after": 58769408,
+          "modeled_peak_entries": 27373,
+          "vector_cells_end": 4200,
+          "vector_peak_cells": 4200,
+          "retained_buffers": 7,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 124938,
+          "proof_count": 1201,
+          "proof_bytes": 401660,
+          "verification_seconds": 0.02070710000003828,
+          "replay_seconds": 0.2671480999999858,
+          "planned_buffers": 7,
+          "released_buffers": 0
+        },
+        "experimental": {
+          "status": "available",
+          "value": "684.5",
+          "seconds": 2.6729938999999945,
+          "python_current_bytes": 2169606,
+          "python_peak_bytes": 2837801,
+          "rss_before": 57954304,
+          "rss_after": 58753024,
+          "modeled_peak_entries": 25653,
+          "vector_cells_end": 600,
+          "vector_peak_cells": 3000,
+          "retained_buffers": 1,
+          "released_nodes": 5,
+          "released_cells": 3600,
+          "scratch_peak_entries": 10566,
+          "work": 124938,
+          "proof_count": 1201,
+          "proof_bytes": 401660,
+          "verification_seconds": 0.03326670000001286,
+          "replay_seconds": 0.2851770999999985,
+          "planned_buffers": 7,
+          "released_buffers": 6
+        },
+        "equivalence": "exact"
+      }
+    },
+    "2000": {
+      "simple": {
+        "integral": {
+          "status": "available",
+          "value": "2097",
+          "seconds": 4.743975299999988,
+          "python_current_bytes": 4552204,
+          "python_peak_bytes": 4775502,
+          "rss_before": 74448896,
+          "rss_after": 75825152,
+          "modeled_peak_entries": 48031,
+          "vector_cells_end": 4000,
+          "vector_peak_cells": 4000,
+          "retained_buffers": 2,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 62086,
+          "proof_count": 2001,
+          "proof_bytes": 669960,
+          "verification_seconds": 0.007485099999996692,
+          "replay_seconds": 0.4401924000000008,
+          "planned_buffers": 2,
+          "released_buffers": 0
+        },
+        "experimental": {
+          "status": "available",
+          "value": "2097",
+          "seconds": 4.7191957,
+          "python_current_bytes": 3746758,
+          "python_peak_bytes": 4021466,
+          "rss_before": 74768384,
+          "rss_after": 76312576,
+          "modeled_peak_entries": 48052,
+          "vector_cells_end": 2000,
+          "vector_peak_cells": 4000,
+          "retained_buffers": 1,
+          "released_nodes": 1,
+          "released_cells": 2000,
+          "scratch_peak_entries": 14028,
+          "work": 62086,
+          "proof_count": 2001,
+          "proof_bytes": 669960,
+          "verification_seconds": 0.007217400000001817,
+          "replay_seconds": 0.43967299999997067,
+          "planned_buffers": 2,
+          "released_buffers": 1
+        },
+        "equivalence": "exact"
+      },
+      "compound": {
+        "integral": {
+          "status": "available",
+          "value": "2100",
+          "seconds": 7.004216500000041,
+          "python_current_bytes": 7821570,
+          "python_peak_bytes": 7893980,
+          "rss_before": 75558912,
+          "rss_after": 78462976,
+          "modeled_peak_entries": 52031,
+          "vector_cells_end": 8000,
+          "vector_peak_cells": 8000,
+          "retained_buffers": 4,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 80038,
+          "proof_count": 5983,
+          "proof_bytes": 2907252,
+          "verification_seconds": 0.013642600000025595,
+          "replay_seconds": 0.7231911000000082,
+          "planned_buffers": 4,
+          "released_buffers": 0
+        },
+        "experimental": {
+          "status": "available",
+          "value": "2100",
+          "seconds": 6.999838100000034,
+          "python_current_bytes": 7770496,
+          "python_peak_bytes": 7793770,
+          "rss_before": 79478784,
+          "rss_after": 81833984,
+          "modeled_peak_entries": 48076,
+          "vector_cells_end": 6000,
+          "vector_peak_cells": 6000,
+          "retained_buffers": 3,
+          "released_nodes": 1,
+          "released_cells": 2000,
+          "scratch_peak_entries": 14028,
+          "work": 80038,
+          "proof_count": 5983,
+          "proof_bytes": 2907252,
+          "verification_seconds": 0.014078500000039185,
+          "replay_seconds": 0.720834200000013,
+          "planned_buffers": 4,
+          "released_buffers": 1
+        },
+        "equivalence": "exact"
+      },
+      "ichimoku_multiple_buffers": {
+        "integral": {
+          "status": "capacity_blocked",
+          "reason": "composition temporary memory estimate exceeded",
+          "partial": {
+            "planned_vector_cells": 28000,
+            "retained_vector_nodes": 4,
+            "source_proofs": 4000,
+            "buffer_proofs": 4000,
+            "memo_entries": 12000,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 101966,
+            "context_components": {
+              "source_times": 10000,
+              "source_hashes": 10000,
+              "bar_cache": 2000,
+              "slot_plans": 2001,
+              "slot_ends": 2001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 6,
+            "capacity": {
+              "entries": 101966,
+              "scratch": 27958
+            },
+            "temporal_proofs": 0,
+            "temporal_canonical_bytes": 0
+          },
+          "seconds": 7.048017000000016,
+          "python_current_bytes": 8687348,
+          "python_peak_bytes": 8945765,
+          "rss_before": 80908288,
+          "rss_after": 81776640
+        },
+        "experimental": {
+          "status": "available",
+          "value": "True",
+          "seconds": 8.821068800000035,
+          "python_current_bytes": 9415498,
+          "python_peak_bytes": 10493167,
+          "rss_before": 80531456,
+          "rss_after": 91230208,
+          "modeled_peak_entries": 96162,
+          "vector_cells_end": 8000,
+          "vector_peak_cells": 14000,
+          "retained_buffers": 4,
+          "released_nodes": 10,
+          "released_cells": 20000,
+          "scratch_peak_entries": 27986,
+          "work": 781505,
+          "proof_count": 8005,
+          "proof_bytes": 3325344,
+          "verification_seconds": 0.029108500000006643,
+          "replay_seconds": 0.8898262999999815,
+          "planned_buffers": 14,
+          "released_buffers": 10
+        },
+        "equivalence": "not_comparable_capacity"
+      },
+      "multiple_buffers": {
+        "integral": {
+          "status": "available",
+          "value": "4",
+          "seconds": 5.693805599999962,
+          "python_current_bytes": 4673974,
+          "python_peak_bytes": 5323298,
+          "rss_before": 86319104,
+          "rss_after": 85835776,
+          "modeled_peak_entries": 71919,
+          "vector_cells_end": 14000,
+          "vector_peak_cells": 14000,
+          "retained_buffers": 7,
+          "released_nodes": 0,
+          "released_cells": 0,
+          "scratch_peak_entries": null,
+          "work": 405512,
+          "proof_count": 2002,
+          "proof_bytes": 670523,
+          "verification_seconds": 0.01981480000006286,
+          "replay_seconds": 0.5209505999999919,
+          "planned_buffers": 7,
+          "released_buffers": 0
+        },
+        "experimental": {
+          "status": "available",
+          "value": "4",
+          "seconds": 5.746119399999998,
+          "python_current_bytes": 4002276,
+          "python_peak_bytes": 5257744,
+          "rss_before": 85016576,
+          "rss_after": 86097920,
+          "modeled_peak_entries": 65982,
+          "vector_cells_end": 4000,
+          "vector_peak_cells": 8000,
+          "retained_buffers": 2,
+          "released_nodes": 4,
+          "released_cells": 10000,
+          "scratch_peak_entries": 27916,
+          "work": 405512,
+          "proof_count": 2002,
+          "proof_bytes": 670523,
+          "verification_seconds": 0.019610700000043835,
+          "replay_seconds": 0.521098600000073,
+          "planned_buffers": 7,
+          "released_buffers": 5
+        },
+        "equivalence": "exact"
+      }
+    },
+    "5000": {
+      "simple": {
+        "integral": {
+          "status": "capacity_blocked",
+          "reason": "composition temporary memory estimate exceeded",
+          "partial": {
+            "planned_vector_cells": 10000,
+            "retained_vector_nodes": 1,
+            "source_proofs": 5000,
+            "buffer_proofs": 0,
+            "memo_entries": 5000,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 120031,
+            "context_components": {
+              "source_times": 25000,
+              "source_hashes": 25000,
+              "bar_cache": 5000,
+              "slot_plans": 5001,
+              "slot_ends": 5001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 1,
+            "capacity": {
+              "entries": 120031,
+              "scratch": 35028
+            },
+            "temporal_proofs": 0,
+            "temporal_canonical_bytes": 0
+          },
+          "seconds": 11.793131399999993,
+          "python_current_bytes": 10537625,
+          "python_peak_bytes": 10537625,
+          "rss_before": 118673408,
+          "rss_after": 119431168
+        },
+        "experimental": {
+          "status": "capacity_blocked",
+          "reason": "composition temporary memory estimate exceeded",
+          "partial": {
+            "planned_vector_cells": 10000,
+            "retained_vector_nodes": 1,
+            "source_proofs": 5000,
+            "buffer_proofs": 0,
+            "memo_entries": 5000,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 120052,
+            "context_components": {
+              "source_times": 25000,
+              "source_hashes": 25000,
+              "bar_cache": 5000,
+              "slot_plans": 5001,
+              "slot_ends": 5001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 1,
+            "capacity": {
+              "entries": 120052,
+              "scratch": 35028
+            },
+            "temporal_proofs": 0,
+            "temporal_canonical_bytes": 0
+          },
+          "seconds": 11.456588799999963,
+          "python_current_bytes": 8651725,
+          "python_peak_bytes": 8651781,
+          "rss_before": 118292480,
+          "rss_after": 120127488
+        },
+        "equivalence": "not_comparable_capacity"
+      },
+      "compound": {
+        "integral": {
+          "status": "capacity_blocked",
+          "reason": "composition temporary memory estimate exceeded",
+          "partial": {
+            "planned_vector_cells": 20000,
+            "retained_vector_nodes": 1,
+            "source_proofs": 5000,
+            "buffer_proofs": 0,
+            "memo_entries": 5000,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 130031,
+            "context_components": {
+              "source_times": 25000,
+              "source_hashes": 25000,
+              "bar_cache": 5000,
+              "slot_plans": 5001,
+              "slot_ends": 5001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 1,
+            "capacity": {
+              "entries": 130031,
+              "scratch": 35028
+            },
+            "temporal_proofs": 0,
+            "temporal_canonical_bytes": 0
+          },
+          "seconds": 11.478607099999977,
+          "python_current_bytes": 8673073,
+          "python_peak_bytes": 8673073,
+          "rss_before": 119017472,
+          "rss_after": 120000512
+        },
+        "experimental": {
+          "status": "capacity_blocked",
+          "reason": "composition temporary memory estimate exceeded",
+          "partial": {
+            "planned_vector_cells": 10000,
+            "retained_vector_nodes": 1,
+            "source_proofs": 5000,
+            "buffer_proofs": 0,
+            "memo_entries": 5000,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 120076,
+            "context_components": {
+              "source_times": 25000,
+              "source_hashes": 25000,
+              "bar_cache": 5000,
+              "slot_plans": 5001,
+              "slot_ends": 5001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 1,
+            "capacity": {
+              "entries": 120076,
+              "scratch": 35028
+            },
+            "temporal_proofs": 0,
+            "temporal_canonical_bytes": 0
+          },
+          "seconds": 11.6042273999999,
+          "python_current_bytes": 8676509,
+          "python_peak_bytes": 8676565,
+          "rss_before": 118767616,
+          "rss_after": 120107008
+        },
+        "equivalence": "not_comparable_capacity"
+      },
+      "ichimoku_multiple_buffers": {
+        "integral": {
+          "status": "capacity_blocked",
+          "reason": "composition temporary memory estimate exceeded",
+          "partial": {
+            "planned_vector_cells": 70000,
+            "retained_vector_nodes": 0,
+            "source_proofs": 0,
+            "buffer_proofs": 0,
+            "memo_entries": 0,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 130002,
+            "context_components": {
+              "source_times": 25000,
+              "source_hashes": 25000,
+              "bar_cache": 0,
+              "slot_plans": 5001,
+              "slot_ends": 5001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 0,
+            "capacity": {
+              "entries": 130002,
+              "scratch": 0
+            },
+            "temporal_proofs": 0,
+            "temporal_canonical_bytes": 0
+          },
+          "seconds": 8.361461100000042,
+          "python_current_bytes": 3614986,
+          "python_peak_bytes": 3614986,
+          "rss_before": 118935552,
+          "rss_after": 121507840
+        },
+        "experimental": {
+          "status": "capacity_blocked",
+          "reason": "composition temporary memory estimate exceeded",
+          "partial": {
+            "planned_vector_cells": 10000,
+            "retained_vector_nodes": 1,
+            "source_proofs": 5000,
+            "buffer_proofs": 4952,
+            "memo_entries": 14903,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 100001,
+            "context_components": {
+              "source_times": 25000,
+              "source_hashes": 25000,
+              "bar_cache": 5000,
+              "slot_plans": 5001,
+              "slot_ends": 5001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 3,
+            "capacity": {
+              "entries": 100001,
+              "scratch": 0
+            },
+            "temporal_proofs": 0,
+            "temporal_canonical_bytes": 0
+          },
+          "seconds": 13.833456100000035,
+          "python_current_bytes": 12632997,
+          "python_peak_bytes": 12633053,
+          "rss_before": 118427648,
+          "rss_after": 121991168
+        },
+        "equivalence": "not_comparable_capacity"
+      },
+      "multiple_buffers": {
+        "integral": {
+          "status": "capacity_blocked",
+          "reason": "composition temporary memory estimate exceeded",
+          "partial": {
+            "planned_vector_cells": 35000,
+            "retained_vector_nodes": 0,
+            "source_proofs": 1666,
+            "buffer_proofs": 0,
+            "memo_entries": 1666,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 100001,
+            "context_components": {
+              "source_times": 25000,
+              "source_hashes": 25000,
+              "bar_cache": 1666,
+              "slot_plans": 5001,
+              "slot_ends": 5001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 1,
+            "capacity": {
+              "entries": 100001,
+              "scratch": 0
+            },
+            "temporal_proofs": 0,
+            "temporal_canonical_bytes": 0
+          },
+          "seconds": 9.851566400000024,
+          "python_current_bytes": 5318267,
+          "python_peak_bytes": 5318267,
+          "rss_before": 119545856,
+          "rss_after": 123162624
+        },
+        "experimental": {
+          "status": "capacity_blocked",
+          "reason": "composition temporary memory estimate exceeded",
+          "partial": {
+            "planned_vector_cells": 10000,
+            "retained_vector_nodes": 1,
+            "source_proofs": 5000,
+            "buffer_proofs": 0,
+            "memo_entries": 5000,
+            "completed_kernel_passes": 0,
+            "modeled_peak_attempted": 120086,
+            "context_components": {
+              "source_times": 25000,
+              "source_hashes": 25000,
+              "bar_cache": 5000,
+              "slot_plans": 5001,
+              "slot_ends": 5001,
+              "period_samples": 0
+            },
+            "ast_fingerprints": 1,
+            "capacity": {
+              "entries": 120086,
+              "scratch": 35028
+            },
+            "temporal_proofs": 0,
+            "temporal_canonical_bytes": 0
+          },
+          "seconds": 12.582453699999974,
+          "python_current_bytes": 8688311,
+          "python_peak_bytes": 8688367,
+          "rss_before": 123162624,
+          "rss_after": 121450496
+        },
+        "equivalence": "not_comparable_capacity"
+      }
+    }
+  },
+  "matrix": {
+    "1": {
+      "title": "low versus moving mean and two previous ranges",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "True",
+      "type": {
+        "kind": "boolean",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 48
+    },
+    "2": {
+      "title": "structural distance versus prior range",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "True",
+      "type": {
+        "kind": "boolean",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 0
+    },
+    "3": {
+      "title": "two percent below previous five lows excluding current",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "False",
+      "type": {
+        "kind": "boolean",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 0
+    },
+    "4": {
+      "title": "75 percent selected range projection",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "3.75",
+      "type": {
+        "kind": "distance",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 0
+    },
+    "5": {
+      "title": "OBV above own EMA and positive slope",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "True",
+      "type": {
+        "kind": "boolean",
+        "instrument": "PETR4",
+        "volume": {
+          "nature": "traded_quantity",
+          "unit": "shares",
+          "provenance": "3792b95d2981237aef0a0d522aed71004428af535675c659c883070f6eb90548"
+        },
+        "origins": [
+          {
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "nature": "traded_quantity",
+            "unit": "shares",
+            "provenance": "3792b95d2981237aef0a0d522aed71004428af535675c659c883070f6eb90548"
+          }
+        ],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 192
+    },
+    "6": {
+      "title": "daily midpoint touch and two means",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "False",
+      "type": {
+        "kind": "boolean",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "D1"
+          ],
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 48
+    },
+    "7": {
+      "title": "three consecutive composite truths",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "True",
+      "type": {
+        "kind": "boolean",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 48
+    },
+    "8": {
+      "title": "reference half percent above identified high",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "127.635",
+      "type": {
+        "kind": "price",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 0
+    },
+    "9": {
+      "title": "historical percentage distance",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "18.400",
+      "type": {
+        "kind": "percent",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 0
+    },
+    "10": {
+      "title": "previous session high breakout",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "False",
+      "type": {
+        "kind": "boolean",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "SESSION"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 0
+    },
+    "11": {
+      "title": "confirmed resistance retest",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "True",
+      "type": {
+        "kind": "boolean",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 0
+    },
+    "12": {
+      "title": "independent frozen support contacts",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "1",
+      "type": {
+        "kind": "integer",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": [
+          "PETR4",
+          "M5",
+          "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+          "count"
+        ],
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 0
+    },
+    "13": {
+      "title": "previously known Bollinger rejection",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "False",
+      "type": {
+        "kind": "boolean",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 192
+    },
+    "14": {
+      "title": "moving mean cross and ADX",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "False",
+      "type": {
+        "kind": "boolean",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 96
+    },
+    "15": {
+      "title": "independent ADX periods at nonconsecutive times",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "True",
+      "type": {
+        "kind": "boolean",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 48
+    },
+    "16": {
+      "title": "time-dependent range threshold",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "True",
+      "type": {
+        "kind": "boolean",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 0
+    },
+    "17": {
+      "title": "first-three opening range breakout",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "True",
+      "type": {
+        "kind": "boolean",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 0
+    },
+    "18": {
+      "title": "same-time relative volume and trend",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "True",
+      "type": {
+        "kind": "boolean",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [
+          {
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "nature": "traded_quantity",
+            "unit": "shares",
+            "provenance": "3792b95d2981237aef0a0d522aed71004428af535675c659c883070f6eb90548"
+          }
+        ],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 48
+    },
+    "19": {
+      "title": "causally aligned H1 Ichimoku in M5",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "True",
+      "type": {
+        "kind": "boolean",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "H1"
+          ],
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 100
+    },
+    "20": {
+      "title": "monthly reference in M5",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "True",
+      "type": {
+        "kind": "boolean",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ],
+          [
+            "PETR4",
+            "MN1"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 0
+    },
+    "21": {
+      "title": "confirmed H1 structure and later M5 interaction",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "True",
+      "type": {
+        "kind": "boolean",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "H1"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 0
+    },
+    "22": {
+      "title": "compound-indicator delta",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "2",
+      "type": {
+        "kind": "distance",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 48
+    },
+    "23": {
+      "title": "rising/falling mathematical expression",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "False",
+      "type": {
+        "kind": "boolean",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 0
+    },
+    "24": {
+      "title": "endpoint slope distinct from OLS",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "0.6",
+      "type": {
+        "kind": "price_per_bar",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": [
+          "PETR4",
+          "M5"
+        ],
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 4
+    },
+    "25": {
+      "title": "bars since opening-range breakout",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "1",
+      "type": {
+        "kind": "integer",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": [
+          "PETR4",
+          "M5",
+          "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7",
+          "offset"
+        ],
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 0
+    },
+    "26": {
+      "title": "count of prior-known rejections",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "0",
+      "type": {
+        "kind": "integer",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": [
+          "PETR4",
+          "M5",
+          "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7",
+          "count"
+        ],
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 0
+    },
+    "27": {
+      "title": "boolean multiple provenances",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "True",
+      "type": {
+        "kind": "boolean",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [
+          {
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "nature": "tick_count",
+            "unit": "ticks",
+            "provenance": "acb17d05bde636aed35a05ad82a29e27a80d4c3a69e0e5b21ce39ddf0bfa0798"
+          },
+          {
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "nature": "traded_quantity",
+            "unit": "shares",
+            "provenance": "3792b95d2981237aef0a0d522aed71004428af535675c659c883070f6eb90548"
+          }
+        ],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 0
+    },
+    "28": {
+      "title": "calendar volume structure and time selection",
+      "status": "exact",
+      "proof_fields": [
+        "selection_proofs",
+        "temporal_proofs",
+        "boolean_definitions",
+        "boolean_observations",
+        "structural_sources",
+        "structural_observations",
+        "confirmed_structures",
+        "zone_definitions",
+        "zones",
+        "interaction_candles",
+        "contacts",
+        "frozen_references",
+        "buffers",
+        "observations"
+      ],
+      "value": "True",
+      "type": {
+        "kind": "boolean",
+        "instrument": "PETR4",
+        "volume": null,
+        "origins": [
+          {
+            "instrument": "PETR4",
+            "timeframe": "M5",
+            "nature": "traded_quantity",
+            "unit": "shares",
+            "provenance": "3792b95d2981237aef0a0d522aed71004428af535675c659c883070f6eb90548"
+          }
+        ],
+        "contexts": [
+          [
+            "PETR4",
+            "M5"
+          ]
+        ],
+        "rate_context": null,
+        "observation_context": null,
+        "structural_value": null,
+        "structural_context": null
+      },
+      "work_equal": true,
+      "released_cells": 0
+    }
+  },
+  "memory_semantics": "Dataset prebuilt outside tracing; evaluation tracemalloc current/peak are Python allocations, RSS before/after are samples, modeled entries are conservative budget units (512 estimated bytes), not measured bytes. Timings include tracemalloc overhead; single controlled sample per arm, no speed significance claim."
+}
