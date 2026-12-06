@@ -1,0 +1,169 @@
+{
+  "version": "sf-operational-persistence-cost-1",
+  "date": "2026-12-06",
+  "scope": "small synthetic integral-runtime acceptance; no scale benchmark",
+  "units": "modeled work/entries/canonical bytes; wall time diagnostic only; not process RSS",
+  "limits": {
+    "work": 2000000,
+    "entries": 100000,
+    "canonical_storage_and_working_peak_bytes": 1048576,
+    "records": 256,
+    "references": 4096,
+    "database_physical_bytes": 4194304,
+    "commits_per_namespace": 128,
+    "sources_per_namespace": 256,
+    "namespaces": 16
+  },
+  "prior_C": {
+    "path": "docs/SF_O12_7C_COST.json",
+    "sha256_lf": "35a3f0226537bcdaa6bc24f07a7dc4893e4583d0ed19a0ea684dfff59d422148",
+    "capture_work": 107808,
+    "sequence_work": 817702,
+    "full_replay_work": 1080589,
+    "measurement_repeated": false
+  },
+  "creation": {
+    "work": 210,
+    "modeled_peak_entries": 2396,
+    "canonical_peak_bytes": 7111,
+    "processed_bytes": 3627,
+    "storage_bytes": 4040,
+    "reference_peak": 2,
+    "phase_work": {
+      "opening": 210
+    }
+  },
+  "publication": [
+    {
+      "index": 1,
+      "phase": "signal",
+      "head": "5b9c4004ee748c8d047a009947cdf2982ff39eb50d988ca9ae793ed8ac50c4a2",
+      "transition": "853f9e38b0d517d704204413749aca78af97506e9b3dc2b06b50c0c25b5eb309",
+      "cost": {
+        "work": 110046,
+        "modeled_peak_entries": 6102,
+        "canonical_peak_bytes": 196689,
+        "processed_bytes": 58141,
+        "storage_bytes": 56398,
+        "reference_peak": 4,
+        "phase_work": {
+          "integrity": 219,
+          "preparation": 108920,
+          "writing": 907
+        }
+      },
+      "seconds": 0.0281818999992538,
+      "physical_db_bytes": 86016
+    },
+    {
+      "index": 2,
+      "phase": "signal",
+      "head": "56b4d97459dc4dbf7a85a439c45a3c49a35d726289e111011b39249b89954fe7",
+      "transition": "190a189636bd0b99b7acd9878dac2b8e4a598e621bfdd8aee440e4c95f08efb8",
+      "cost": {
+        "work": 136624,
+        "modeled_peak_entries": 22548,
+        "canonical_peak_bytes": 482081,
+        "processed_bytes": 167866,
+        "storage_bytes": 125016,
+        "reference_peak": 5,
+        "phase_work": {
+          "integrity": 1021,
+          "preparation": 133779,
+          "writing": 1824
+        }
+      },
+      "seconds": 0.04306950000045617,
+      "physical_db_bytes": 196608
+    },
+    {
+      "index": 3,
+      "phase": "invalid",
+      "head": "0a161ea06e1a553674deaae1a8fdceb48e92feab45d2f7d393adfb2928ab5605",
+      "transition": "43f43a340e72a06d2be2ca6f5555abda38c67c851c171eeb442a8e6b99712d5a",
+      "cost": {
+        "work": 241695,
+        "modeled_peak_entries": 36880,
+        "canonical_peak_bytes": 621107,
+        "processed_bytes": 260751,
+        "storage_bytes": 160892,
+        "reference_peak": 6,
+        "phase_work": {
+          "integrity": 2087,
+          "preparation": 237394,
+          "writing": 2214
+        }
+      },
+      "seconds": 0.047160600000097475,
+      "physical_db_bytes": 290816
+    },
+    {
+      "index": 4,
+      "phase": "waiting",
+      "head": "6535eeffc1e2e3f57a438a5696d52e2f4a3ce2d4de4a19989e48fef474d31ca3",
+      "transition": "e9dd3a948735eb4298a44bd138bba973454521b291e6e88c8aacbe64bb0af71c",
+      "cost": {
+        "work": 350899,
+        "modeled_peak_entries": 41968,
+        "canonical_peak_bytes": 632998,
+        "processed_bytes": 300679,
+        "storage_bytes": 174506,
+        "reference_peak": 7,
+        "phase_work": {
+          "integrity": 2641,
+          "preparation": 345971,
+          "writing": 2287
+        }
+      },
+      "seconds": 0.05448690000048373,
+      "physical_db_bytes": 335872
+    }
+  ],
+  "publication_work_sum": 839264,
+  "opening_policy": "connection/schema open charged in fixed integrity overhead; no isolated wall-clock claim",
+  "open_and_structural_integrity": {
+    "work": 2848,
+    "modeled_peak_entries": 37892,
+    "canonical_peak_bytes": 299184,
+    "processed_bytes": 171873,
+    "storage_bytes": 174506,
+    "reference_peak": 7,
+    "phase_work": {
+      "integrity": 2848
+    }
+  },
+  "restoration_including_full_replay": {
+    "work": 1094207,
+    "modeled_peak_entries": 65770,
+    "canonical_peak_bytes": 623652,
+    "processed_bytes": 722292,
+    "storage_bytes": 174506,
+    "reference_peak": 66,
+    "phase_work": {
+      "integrity": 2848,
+      "semantic_replay": 826523,
+      "semantic_integrity": 264836
+    }
+  },
+  "restoration_seconds": 0.13650509999934002,
+  "retry": {
+    "work": 8970,
+    "modeled_peak_entries": 40432,
+    "canonical_peak_bytes": 300418,
+    "processed_bytes": 175023,
+    "storage_bytes": 174506,
+    "reference_peak": 7,
+    "phase_work": {
+      "integrity": 2848,
+      "preparation": 6122
+    }
+  },
+  "storage_policy": "global logical storage plus retained working canonical peak <= 1 MiB; physical SQLite DB <= 4 MiB; rollback journal additional",
+  "notes": [
+    "work is cumulative over each complete API operation, including restoration of all commits",
+    "processed_bytes is cumulative traversal traffic, distinct from retained canonical peak",
+    "writes verify structural/hash chain and the new decision; old semantic replay occurs only on restore",
+    "no garbage collection, truncation, compaction, checkpoint promotion or quota enlargement",
+    "SQLite fixed cache is conservatively modeled as 2048 entries; Python/RSS and filesystem overhead are not byte-accurately modeled"
+  ]
+}

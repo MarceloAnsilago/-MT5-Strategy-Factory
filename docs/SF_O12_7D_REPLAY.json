@@ -1,0 +1,44 @@
+{
+  "version": "sf-operational-persistence-replay-1",
+  "verified": true,
+  "full_source_backed_semantic_replay": true,
+  "initial_head": "f18c291df22b6e5307208e5d47a1504fa848bdbe32fd585528ff5ed68326c157",
+  "final_head": "6535eeffc1e2e3f57a438a5696d52e2f4a3ce2d4de4a19989e48fef474d31ca3",
+  "state": {
+    "namespace": "9c89c197abf41e115024c981099b9d1779d563b03e140d2811d1cfb8735c8295",
+    "definition": "1a2d9355746d44b5f2179352608031800025930b5090c78bfdf7f7c37a24efb6",
+    "phase": "waiting",
+    "aliases": [],
+    "generation": 4,
+    "decision": "2026-01-05T09:30:00+00:00",
+    "native_watermark": "2026-01-05T09:20:00+00:00",
+    "memory_identity": "39b4b98c8555f92de1a26a0ea6cd93a899bc377b4744d431b83f32d24eed0c8a",
+    "audit_root": "cfca9407b9ca41d447493edcf2b6bb747355bd8903a01d7dda990baf3cac2f4c",
+    "version": "sf-operational-transitions-1"
+  },
+  "transition_identities": [
+    "853f9e38b0d517d704204413749aca78af97506e9b3dc2b06b50c0c25b5eb309",
+    "190a189636bd0b99b7acd9878dac2b8e4a598e621bfdd8aee440e4c95f08efb8",
+    "43f43a340e72a06d2be2ca6f5555abda38c67c851c171eeb442a8e6b99712d5a",
+    "e9dd3a948735eb4298a44bd138bba973454521b291e6e88c8aacbe64bb0af71c"
+  ],
+  "records": 28,
+  "consumptions": 2,
+  "signals": 2,
+  "phases": [
+    "signal",
+    "signal",
+    "invalid",
+    "waiting"
+  ],
+  "snapshot_sha256": "4fed2c15369834784a0f7f99da4f4b6569b4793f513ea853b15e1476e7e86129",
+  "integrity": "d5b1b37463bc48478ebc8a57dcbfc88dd98fc746855f487eebdba4194b615578",
+  "duplicate_retry_status": "already_committed",
+  "no_additional_transition": true,
+  "order": [
+    "record",
+    "replace",
+    "invalidate",
+    "reset"
+  ]
+}

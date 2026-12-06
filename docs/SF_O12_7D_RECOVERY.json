@@ -1,0 +1,73 @@
+{
+  "version": "sf-operational-persistence-recovery-1",
+  "real_local_subprocesses": true,
+  "process_interruptions": [
+    {
+      "point": "after_commit",
+      "exit_code": 86,
+      "recovered_sequence": 1,
+      "phase": "signal",
+      "consumptions": 1,
+      "records": 14
+    },
+    {
+      "point": "before_begin",
+      "exit_code": 86,
+      "recovered_sequence": 0,
+      "phase": "waiting",
+      "consumptions": 0,
+      "records": 0
+    },
+    {
+      "point": "before_commit",
+      "exit_code": 86,
+      "recovered_sequence": 0,
+      "phase": "waiting",
+      "consumptions": 0,
+      "records": 0
+    },
+    {
+      "point": "integrated_after_commit",
+      "exit_code": 86,
+      "recovered_sequence": 4,
+      "phase": "waiting",
+      "consumptions": 2,
+      "records": 28
+    },
+    {
+      "point": "opening",
+      "exit_code": 86,
+      "recovered_sequence": 1,
+      "phase": "signal",
+      "consumptions": 1,
+      "records": 14
+    },
+    {
+      "point": "prepared",
+      "exit_code": 86,
+      "recovered_sequence": 0,
+      "phase": "waiting",
+      "consumptions": 0,
+      "records": 0
+    },
+    {
+      "point": "restoring",
+      "exit_code": 86,
+      "recovered_sequence": 1,
+      "phase": "signal",
+      "consumptions": 1,
+      "records": 14
+    },
+    {
+      "point": "written",
+      "exit_code": 86,
+      "recovered_sequence": 0,
+      "phase": "waiting",
+      "consumptions": 0,
+      "records": 0
+    }
+  ],
+  "concurrent_incompatible_writer_test": "test_X_concurrent_writer",
+  "power_failure_simulated": false,
+  "financial_exactly_once": false
+}
