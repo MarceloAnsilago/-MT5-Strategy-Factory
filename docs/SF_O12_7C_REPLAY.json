@@ -1,0 +1,884 @@
+{
+  "version": "sf-operational-transitions-1",
+  "diagnostic_only": true,
+  "persistent_restoration_contract": false,
+  "fixture": "tests/test_operational_transitions.py:TransitionsAcceptance.sequence",
+  "source_closes": [
+    9,
+    11,
+    9,
+    11,
+    12,
+    13
+  ],
+  "definition": {
+    "name": "lifecycle",
+    "instrument": "PETR4",
+    "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+    "states": [
+      "waiting",
+      "signal",
+      "invalid"
+    ],
+    "initial": "waiting",
+    "rules": [
+      {
+        "name": "record",
+        "source": "waiting",
+        "target": "signal",
+        "trigger": "cross",
+        "action": "capture",
+        "guard": {
+          "value": true
+        },
+        "alias": "signal",
+        "priority": null,
+        "trigger_kind": "event",
+        "persistent_policy": null,
+        "intent": "neutral"
+      },
+      {
+        "name": "replace",
+        "source": "signal",
+        "target": "signal",
+        "trigger": "cross",
+        "action": "replace",
+        "guard": {
+          "value": true
+        },
+        "alias": "signal",
+        "priority": null,
+        "trigger_kind": "event",
+        "persistent_policy": null,
+        "intent": "neutral"
+      },
+      {
+        "name": "invalidate",
+        "source": "signal",
+        "target": "invalid",
+        "trigger": "tick",
+        "action": "invalidate",
+        "guard": {
+          "value": true
+        },
+        "alias": "signal",
+        "priority": null,
+        "trigger_kind": "condition",
+        "persistent_policy": "once_per_decision",
+        "intent": "neutral"
+      },
+      {
+        "name": "reset",
+        "source": "invalid",
+        "target": "waiting",
+        "trigger": "tick",
+        "action": "reset",
+        "guard": {
+          "value": true
+        },
+        "alias": "signal",
+        "priority": null,
+        "trigger_kind": "condition",
+        "persistent_policy": "once_per_decision",
+        "intent": "neutral"
+      }
+    ],
+    "parameters": [],
+    "conflict": "reject",
+    "allow_reset": true,
+    "chain_limit": 1,
+    "version": "sf-operational-transitions-1"
+  },
+  "consumer": {
+    "strategy": "strategy",
+    "strategy_version": "1",
+    "instance": "instance",
+    "instance_version": "1",
+    "rule": "producer",
+    "dataset": "synthetic",
+    "revision": "r1",
+    "provenance": "offline-synthetic",
+    "calendar_version": "sf-calendar-1",
+    "consumption_partition": ""
+  },
+  "decisions": [
+    "2026-01-05T09:10:00Z",
+    "2026-01-05T09:20:00Z",
+    "2026-01-05T09:25:00Z",
+    "2026-01-05T09:30:00+00:00"
+  ],
+  "verified": true,
+  "final_state": {
+    "namespace": "9c89c197abf41e115024c981099b9d1779d563b03e140d2811d1cfb8735c8295",
+    "definition": "1a2d9355746d44b5f2179352608031800025930b5090c78bfdf7f7c37a24efb6",
+    "phase": "waiting",
+    "aliases": [],
+    "generation": 4,
+    "decision": "2026-01-05T09:30:00+00:00",
+    "native_watermark": "2026-01-05T09:20:00+00:00",
+    "memory_identity": "39b4b98c8555f92de1a26a0ea6cd93a899bc377b4744d431b83f32d24eed0c8a",
+    "audit_root": "cfca9407b9ca41d447493edcf2b6bb747355bd8903a01d7dda990baf3cac2f4c",
+    "version": "sf-operational-transitions-1"
+  },
+  "receipts": [
+    {
+      "identity": "853f9e38b0d517d704204413749aca78af97506e9b3dc2b06b50c0c25b5eb309",
+      "previous": "9763fe00a810acdeeddcea0fa57c8b099f7eb14c8218f80254462693761dc418",
+      "current": "96b1bde9602018f35f0ff864d9b64dd9eb5915697af649f2b4203e76da812f7b",
+      "rule": "record",
+      "trigger_kind": "event",
+      "native_event": [
+        "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+        "4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966"
+      ],
+      "decision": "2026-01-05T09:10:00+00:00",
+      "material": "{\"aliases\":[[\"signal\",[\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\",\"4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966\"]]],\"changes\":[],\"conditions\":[[\"record\",true,[]]],\"consumer\":\"a5158df745f093b03db3dcbff38f431fc165f178126164a99e1ad8506a9890f3\",\"decision\":\"2026-01-05T09:10:00+00:00\",\"definition\":\"1a2d9355746d44b5f2179352608031800025930b5090c78bfdf7f7c37a24efb6\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:10:00+00:00\",\"evaluation\":\"38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f\"}],\"future_effects\":[],\"inputs\":[[\"cross\",\"event\",\"accepted\",{\"calendar_version\":\"sf-calendar-1\",\"consumption_partition\":\"\",\"dataset\":\"synthetic\",\"instance\":\"instance\",\"instance_version\":\"1\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"rule\":\"producer\",\"strategy\":\"strategy\",\"strategy_version\":\"1\"},[\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\",\"4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966\"],{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:10:00+00:00\",\"evaluation\":\"38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f\"}]],\"memory\":\"5d7b0ff6eb2690f66f2e8ed99a121f0900349802562d855c41b4811dff49f1b4\",\"native\":[\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\",\"4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966\"],\"next_state\":{\"aliases\":[[\"signal\",[\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\",\"4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966\"]]],\"audit_root\":\"\",\"decision\":\"2026-01-05T09:10:00+00:00\",\"definition\":\"1a2d9355746d44b5f2179352608031800025930b5090c78bfdf7f7c37a24efb6\",\"generation\":1,\"memory_identity\":\"5d7b0ff6eb2690f66f2e8ed99a121f0900349802562d855c41b4811dff49f1b4\",\"namespace\":\"9c89c197abf41e115024c981099b9d1779d563b03e140d2811d1cfb8735c8295\",\"native_watermark\":\"2026-01-05T09:10:00+00:00\",\"phase\":\"signal\",\"version\":\"sf-operational-transitions-1\"},\"observations\":[],\"parameters\":[],\"phase\":\"signal\",\"previous\":\"9763fe00a810acdeeddcea0fa57c8b099f7eb14c8218f80254462693761dc418\",\"previous_audit_root\":\"80e7c8559ea9b7cb5027fe2f7b4d6ed2c5b5a0184bac3caac45d6692411cc766\",\"rule\":{\"action\":\"capture\",\"alias\":\"signal\",\"guard\":{\"value\":true},\"intent\":\"neutral\",\"name\":\"record\",\"persistent_policy\":null,\"priority\":null,\"source\":\"waiting\",\"target\":\"signal\",\"trigger\":\"cross\",\"trigger_kind\":\"event\"},\"trigger\":\"e961cd57b095bb26f2c0d1f14d75b8fc82572c3a955581a9745b406a2473d4c1\",\"version\":\"sf-operational-transitions-1\"}",
+      "evidence": [
+        {
+          "identity": "f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279",
+          "evaluation": "38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b",
+          "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+          "decision": "2026-01-05T09:10:00+00:00",
+          "dataset": "synthetic",
+          "revision": "r1",
+          "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+          "provenance": "offline-synthetic",
+          "source_prefix": "a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f",
+          "contract": "sf-library-8"
+        }
+      ],
+      "changes": [],
+      "future_effects": []
+    },
+    {
+      "identity": "190a189636bd0b99b7acd9878dac2b8e4a598e621bfdd8aee440e4c95f08efb8",
+      "previous": "96b1bde9602018f35f0ff864d9b64dd9eb5915697af649f2b4203e76da812f7b",
+      "current": "6ca4a2dc3f76f521f85ec032f82012e8a31cb87222ca61f68184f472eb00b85c",
+      "rule": "replace",
+      "trigger_kind": "event",
+      "native_event": [
+        "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+        "f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969"
+      ],
+      "decision": "2026-01-05T09:20:00+00:00",
+      "material": "{\"aliases\":[[\"signal\",[\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\",\"f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969\"]]],\"changes\":[{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:10:00+00:00\",\"evaluation\":\"38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f\"}],\"key\":{\"event\":\"4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966\",\"name\":\"ConfirmationCandle\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:10:00+00:00\",\"evaluation\":\"38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f\"}],\"key\":{\"event\":\"4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966\",\"name\":\"DecisionCandle\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:10:00+00:00\",\"evaluation\":\"38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f\"}],\"key\":{\"event\":\"4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966\",\"name\":\"EventIdentity\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:10:00+00:00\",\"evaluation\":\"38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f\"}],\"key\":{\"event\":\"4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966\",\"name\":\"EvidenceReference\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:10:00+00:00\",\"evaluation\":\"38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f\"}],\"key\":{\"event\":\"4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966\",\"name\":\"SignalBody\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:10:00+00:00\",\"evaluation\":\"38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f\"}],\"key\":{\"event\":\"4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966\",\"name\":\"SignalCandle\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:10:00+00:00\",\"evaluation\":\"38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f\"}],\"key\":{\"event\":\"4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966\",\"name\":\"SignalHigh\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:10:00+00:00\",\"evaluation\":\"38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f\"}],\"key\":{\"event\":\"4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966\",\"name\":\"SignalLow\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:10:00+00:00\",\"evaluation\":\"38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f\"}],\"key\":{\"event\":\"4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966\",\"name\":\"SignalLowerWick\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:10:00+00:00\",\"evaluation\":\"38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f\"}],\"key\":{\"event\":\"4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966\",\"name\":\"SignalOpen\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:10:00+00:00\",\"evaluation\":\"38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f\"}],\"key\":{\"event\":\"4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966\",\"name\":\"SignalPrice\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:10:00+00:00\",\"evaluation\":\"38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f\"}],\"key\":{\"event\":\"4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966\",\"name\":\"SignalRange\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:10:00+00:00\",\"evaluation\":\"38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f\"}],\"key\":{\"event\":\"4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966\",\"name\":\"SignalTime\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:10:00+00:00\",\"evaluation\":\"38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f\"}],\"key\":{\"event\":\"4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966\",\"name\":\"SignalUpperWick\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"}],\"conditions\":[[\"replace\",true,[]]],\"consumer\":\"a5158df745f093b03db3dcbff38f431fc165f178126164a99e1ad8506a9890f3\",\"decision\":\"2026-01-05T09:20:00+00:00\",\"definition\":\"1a2d9355746d44b5f2179352608031800025930b5090c78bfdf7f7c37a24efb6\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:20:00+00:00\",\"evaluation\":\"cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866\"}],\"future_effects\":[],\"inputs\":[[\"cross\",\"event\",\"accepted\",{\"calendar_version\":\"sf-calendar-1\",\"consumption_partition\":\"\",\"dataset\":\"synthetic\",\"instance\":\"instance\",\"instance_version\":\"1\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"rule\":\"producer\",\"strategy\":\"strategy\",\"strategy_version\":\"1\"},[\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\",\"f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969\"],{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:20:00+00:00\",\"evaluation\":\"cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866\"}]],\"memory\":\"c5d98d81974c33f13d697d43af6cc0de1124532d76a09053e75e49db5156db36\",\"native\":[\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\",\"f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969\"],\"next_state\":{\"aliases\":[[\"signal\",[\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\",\"f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969\"]]],\"audit_root\":\"\",\"decision\":\"2026-01-05T09:20:00+00:00\",\"definition\":\"1a2d9355746d44b5f2179352608031800025930b5090c78bfdf7f7c37a24efb6\",\"generation\":2,\"memory_identity\":\"c5d98d81974c33f13d697d43af6cc0de1124532d76a09053e75e49db5156db36\",\"namespace\":\"9c89c197abf41e115024c981099b9d1779d563b03e140d2811d1cfb8735c8295\",\"native_watermark\":\"2026-01-05T09:20:00+00:00\",\"phase\":\"signal\",\"version\":\"sf-operational-transitions-1\"},\"observations\":[],\"parameters\":[],\"phase\":\"signal\",\"previous\":\"96b1bde9602018f35f0ff864d9b64dd9eb5915697af649f2b4203e76da812f7b\",\"previous_audit_root\":\"59446c9733efff59a3fecf858a5c06f12dcd163fd83f7f9ae6225c1619178f09\",\"rule\":{\"action\":\"replace\",\"alias\":\"signal\",\"guard\":{\"value\":true},\"intent\":\"neutral\",\"name\":\"replace\",\"persistent_policy\":null,\"priority\":null,\"source\":\"signal\",\"target\":\"signal\",\"trigger\":\"cross\",\"trigger_kind\":\"event\"},\"trigger\":\"d6c93f19549e935afd50a96ea6f75867cbbf97bf9427bdad0377028131d03775\",\"version\":\"sf-operational-transitions-1\"}",
+      "evidence": [
+        {
+          "identity": "0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c",
+          "evaluation": "cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07",
+          "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+          "decision": "2026-01-05T09:20:00+00:00",
+          "dataset": "synthetic",
+          "revision": "r1",
+          "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+          "provenance": "offline-synthetic",
+          "source_prefix": "fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866",
+          "contract": "sf-library-8"
+        }
+      ],
+      "changes": [
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966",
+            "name": "ConfirmationCandle"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279",
+              "evaluation": "38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:10:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966",
+            "name": "DecisionCandle"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279",
+              "evaluation": "38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:10:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966",
+            "name": "EventIdentity"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279",
+              "evaluation": "38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:10:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966",
+            "name": "EvidenceReference"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279",
+              "evaluation": "38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:10:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966",
+            "name": "SignalBody"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279",
+              "evaluation": "38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:10:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966",
+            "name": "SignalCandle"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279",
+              "evaluation": "38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:10:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966",
+            "name": "SignalHigh"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279",
+              "evaluation": "38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:10:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966",
+            "name": "SignalLow"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279",
+              "evaluation": "38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:10:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966",
+            "name": "SignalLowerWick"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279",
+              "evaluation": "38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:10:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966",
+            "name": "SignalOpen"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279",
+              "evaluation": "38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:10:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966",
+            "name": "SignalPrice"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279",
+              "evaluation": "38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:10:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966",
+            "name": "SignalRange"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279",
+              "evaluation": "38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:10:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966",
+            "name": "SignalTime"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279",
+              "evaluation": "38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:10:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966",
+            "name": "SignalUpperWick"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279",
+              "evaluation": "38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:10:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f",
+              "contract": "sf-library-8"
+            }
+          ]
+        }
+      ],
+      "future_effects": []
+    },
+    {
+      "identity": "43f43a340e72a06d2be2ca6f5555abda38c67c851c171eeb442a8e6b99712d5a",
+      "previous": "6ca4a2dc3f76f521f85ec032f82012e8a31cb87222ca61f68184f472eb00b85c",
+      "current": "41c610ca9c784f9ae302e181db937de7f1ade949aeffc4ef8d01ab7e80f28177",
+      "rule": "invalidate",
+      "trigger_kind": "condition",
+      "native_event": null,
+      "decision": "2026-01-05T09:25:00+00:00",
+      "material": "{\"aliases\":[],\"changes\":[{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:20:00+00:00\",\"evaluation\":\"cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866\"}],\"key\":{\"event\":\"f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969\",\"name\":\"ConfirmationCandle\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:20:00+00:00\",\"evaluation\":\"cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866\"}],\"key\":{\"event\":\"f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969\",\"name\":\"DecisionCandle\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:20:00+00:00\",\"evaluation\":\"cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866\"}],\"key\":{\"event\":\"f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969\",\"name\":\"EventIdentity\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:20:00+00:00\",\"evaluation\":\"cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866\"}],\"key\":{\"event\":\"f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969\",\"name\":\"EvidenceReference\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:20:00+00:00\",\"evaluation\":\"cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866\"}],\"key\":{\"event\":\"f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969\",\"name\":\"SignalBody\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:20:00+00:00\",\"evaluation\":\"cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866\"}],\"key\":{\"event\":\"f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969\",\"name\":\"SignalCandle\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:20:00+00:00\",\"evaluation\":\"cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866\"}],\"key\":{\"event\":\"f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969\",\"name\":\"SignalHigh\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:20:00+00:00\",\"evaluation\":\"cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866\"}],\"key\":{\"event\":\"f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969\",\"name\":\"SignalLow\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:20:00+00:00\",\"evaluation\":\"cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866\"}],\"key\":{\"event\":\"f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969\",\"name\":\"SignalLowerWick\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:20:00+00:00\",\"evaluation\":\"cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866\"}],\"key\":{\"event\":\"f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969\",\"name\":\"SignalOpen\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:20:00+00:00\",\"evaluation\":\"cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866\"}],\"key\":{\"event\":\"f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969\",\"name\":\"SignalPrice\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:20:00+00:00\",\"evaluation\":\"cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866\"}],\"key\":{\"event\":\"f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969\",\"name\":\"SignalRange\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:20:00+00:00\",\"evaluation\":\"cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866\"}],\"key\":{\"event\":\"f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969\",\"name\":\"SignalTime\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"},{\"current\":\"invalidated\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:20:00+00:00\",\"evaluation\":\"cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07\",\"expression\":\"f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6\",\"identity\":\"0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866\"}],\"key\":{\"event\":\"f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969\",\"name\":\"SignalUpperWick\",\"namespace\":\"cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598\"},\"previous\":\"available\"}],\"conditions\":[[\"invalidate\",true,[]]],\"consumer\":\"a5158df745f093b03db3dcbff38f431fc165f178126164a99e1ad8506a9890f3\",\"decision\":\"2026-01-05T09:25:00+00:00\",\"definition\":\"1a2d9355746d44b5f2179352608031800025930b5090c78bfdf7f7c37a24efb6\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:25:00+00:00\",\"evaluation\":\"ca8df3a1f145b7410a64b0320d560bd46305c868ff2ce824f8820328368e3916\",\"expression\":\"2f7b23499d48f57fc06798c6d4d6a86a8703f9605d515098cf0d45ba200165c7\",\"identity\":\"d2d2dd1c379f4287164ceed258413b0a11ef2fb977174a91bf7138b3df93355b\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"53ff6e93badbb919d6c10e7ff6094db69c06b63270bdb85f3f21ceb834a5f27e\"}],\"future_effects\":[],\"inputs\":[[\"tick\",\"condition\",\"persistent\",{\"calendar_version\":\"sf-calendar-1\",\"consumption_partition\":\"\",\"dataset\":\"synthetic\",\"instance\":\"instance\",\"instance_version\":\"1\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"rule\":\"producer\",\"strategy\":\"strategy\",\"strategy_version\":\"1\"},null,{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:25:00+00:00\",\"evaluation\":\"ca8df3a1f145b7410a64b0320d560bd46305c868ff2ce824f8820328368e3916\",\"expression\":\"2f7b23499d48f57fc06798c6d4d6a86a8703f9605d515098cf0d45ba200165c7\",\"identity\":\"d2d2dd1c379f4287164ceed258413b0a11ef2fb977174a91bf7138b3df93355b\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"53ff6e93badbb919d6c10e7ff6094db69c06b63270bdb85f3f21ceb834a5f27e\"}]],\"memory\":\"b89117a26dd7cbccb7405ae929896f69872e434bb8b27b74c33bba434937e5db\",\"native\":null,\"next_state\":{\"aliases\":[],\"audit_root\":\"\",\"decision\":\"2026-01-05T09:25:00+00:00\",\"definition\":\"1a2d9355746d44b5f2179352608031800025930b5090c78bfdf7f7c37a24efb6\",\"generation\":3,\"memory_identity\":\"b89117a26dd7cbccb7405ae929896f69872e434bb8b27b74c33bba434937e5db\",\"namespace\":\"9c89c197abf41e115024c981099b9d1779d563b03e140d2811d1cfb8735c8295\",\"native_watermark\":\"2026-01-05T09:20:00+00:00\",\"phase\":\"invalid\",\"version\":\"sf-operational-transitions-1\"},\"observations\":[],\"parameters\":[],\"phase\":\"invalid\",\"previous\":\"6ca4a2dc3f76f521f85ec032f82012e8a31cb87222ca61f68184f472eb00b85c\",\"previous_audit_root\":\"414ea97ce465420460206fdd27b7580a4b0b90c85798722c350604e30a3bc676\",\"rule\":{\"action\":\"invalidate\",\"alias\":\"signal\",\"guard\":{\"value\":true},\"intent\":\"neutral\",\"name\":\"invalidate\",\"persistent_policy\":\"once_per_decision\",\"priority\":null,\"source\":\"signal\",\"target\":\"invalid\",\"trigger\":\"tick\",\"trigger_kind\":\"condition\"},\"trigger\":\"623975af3fc477b69d71a2deba999596ec7976aacaca717844e65ab9ec42bccd\",\"version\":\"sf-operational-transitions-1\"}",
+      "evidence": [
+        {
+          "identity": "d2d2dd1c379f4287164ceed258413b0a11ef2fb977174a91bf7138b3df93355b",
+          "evaluation": "ca8df3a1f145b7410a64b0320d560bd46305c868ff2ce824f8820328368e3916",
+          "expression": "2f7b23499d48f57fc06798c6d4d6a86a8703f9605d515098cf0d45ba200165c7",
+          "decision": "2026-01-05T09:25:00+00:00",
+          "dataset": "synthetic",
+          "revision": "r1",
+          "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+          "provenance": "offline-synthetic",
+          "source_prefix": "53ff6e93badbb919d6c10e7ff6094db69c06b63270bdb85f3f21ceb834a5f27e",
+          "contract": "sf-library-8"
+        }
+      ],
+      "changes": [
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969",
+            "name": "ConfirmationCandle"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c",
+              "evaluation": "cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:20:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969",
+            "name": "DecisionCandle"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c",
+              "evaluation": "cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:20:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969",
+            "name": "EventIdentity"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c",
+              "evaluation": "cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:20:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969",
+            "name": "EvidenceReference"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c",
+              "evaluation": "cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:20:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969",
+            "name": "SignalBody"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c",
+              "evaluation": "cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:20:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969",
+            "name": "SignalCandle"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c",
+              "evaluation": "cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:20:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969",
+            "name": "SignalHigh"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c",
+              "evaluation": "cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:20:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969",
+            "name": "SignalLow"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c",
+              "evaluation": "cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:20:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969",
+            "name": "SignalLowerWick"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c",
+              "evaluation": "cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:20:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969",
+            "name": "SignalOpen"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c",
+              "evaluation": "cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:20:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969",
+            "name": "SignalPrice"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c",
+              "evaluation": "cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:20:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969",
+            "name": "SignalRange"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c",
+              "evaluation": "cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:20:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969",
+            "name": "SignalTime"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c",
+              "evaluation": "cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:20:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866",
+              "contract": "sf-library-8"
+            }
+          ]
+        },
+        {
+          "key": {
+            "namespace": "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+            "event": "f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969",
+            "name": "SignalUpperWick"
+          },
+          "previous": "available",
+          "current": "invalidated",
+          "evidence": [
+            {
+              "identity": "0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c",
+              "evaluation": "cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07",
+              "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+              "decision": "2026-01-05T09:20:00+00:00",
+              "dataset": "synthetic",
+              "revision": "r1",
+              "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+              "provenance": "offline-synthetic",
+              "source_prefix": "fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866",
+              "contract": "sf-library-8"
+            }
+          ]
+        }
+      ],
+      "future_effects": []
+    },
+    {
+      "identity": "e9dd3a948735eb4298a44bd138bba973454521b291e6e88c8aacbe64bb0af71c",
+      "previous": "41c610ca9c784f9ae302e181db937de7f1ade949aeffc4ef8d01ab7e80f28177",
+      "current": "3ca3ff4239ecd68076f8ee89e9ca782d9e208dbbf10c96a842e97dde2c9711a7",
+      "rule": "reset",
+      "trigger_kind": "condition",
+      "native_event": null,
+      "decision": "2026-01-05T09:30:00+00:00",
+      "material": "{\"aliases\":[],\"changes\":[],\"conditions\":[[\"reset\",true,[]]],\"consumer\":\"a5158df745f093b03db3dcbff38f431fc165f178126164a99e1ad8506a9890f3\",\"decision\":\"2026-01-05T09:30:00+00:00\",\"definition\":\"1a2d9355746d44b5f2179352608031800025930b5090c78bfdf7f7c37a24efb6\",\"evidence\":[{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:30:00+00:00\",\"evaluation\":\"bac794add2c27d048db37315bb92c3844f18b338e1dbbf9bbb0103de003caaf9\",\"expression\":\"2f7b23499d48f57fc06798c6d4d6a86a8703f9605d515098cf0d45ba200165c7\",\"identity\":\"0ea3a59848f58cb80531d8c354b514c1a01a58d8a48ac2bc89d41083860ed1aa\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"cdb0d9ef5040b52147c4cae37b1338bd47d6b6dd4ddb6324f878366ff8d2a710\"}],\"future_effects\":[],\"inputs\":[[\"tick\",\"condition\",\"persistent\",{\"calendar_version\":\"sf-calendar-1\",\"consumption_partition\":\"\",\"dataset\":\"synthetic\",\"instance\":\"instance\",\"instance_version\":\"1\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"rule\":\"producer\",\"strategy\":\"strategy\",\"strategy_version\":\"1\"},null,{\"calendar\":\"ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b\",\"contract\":\"sf-library-8\",\"dataset\":\"synthetic\",\"decision\":\"2026-01-05T09:30:00+00:00\",\"evaluation\":\"bac794add2c27d048db37315bb92c3844f18b338e1dbbf9bbb0103de003caaf9\",\"expression\":\"2f7b23499d48f57fc06798c6d4d6a86a8703f9605d515098cf0d45ba200165c7\",\"identity\":\"0ea3a59848f58cb80531d8c354b514c1a01a58d8a48ac2bc89d41083860ed1aa\",\"provenance\":\"offline-synthetic\",\"revision\":\"r1\",\"source_prefix\":\"cdb0d9ef5040b52147c4cae37b1338bd47d6b6dd4ddb6324f878366ff8d2a710\"}]],\"memory\":\"39b4b98c8555f92de1a26a0ea6cd93a899bc377b4744d431b83f32d24eed0c8a\",\"native\":null,\"next_state\":{\"aliases\":[],\"audit_root\":\"\",\"decision\":\"2026-01-05T09:30:00+00:00\",\"definition\":\"1a2d9355746d44b5f2179352608031800025930b5090c78bfdf7f7c37a24efb6\",\"generation\":4,\"memory_identity\":\"39b4b98c8555f92de1a26a0ea6cd93a899bc377b4744d431b83f32d24eed0c8a\",\"namespace\":\"9c89c197abf41e115024c981099b9d1779d563b03e140d2811d1cfb8735c8295\",\"native_watermark\":\"2026-01-05T09:20:00+00:00\",\"phase\":\"waiting\",\"version\":\"sf-operational-transitions-1\"},\"observations\":[],\"parameters\":[],\"phase\":\"waiting\",\"previous\":\"41c610ca9c784f9ae302e181db937de7f1ade949aeffc4ef8d01ab7e80f28177\",\"previous_audit_root\":\"507b53ea9e97867d997d7c4fcd64d8163a2823f577b03f716a1682514252956c\",\"rule\":{\"action\":\"reset\",\"alias\":\"signal\",\"guard\":{\"value\":true},\"intent\":\"neutral\",\"name\":\"reset\",\"persistent_policy\":\"once_per_decision\",\"priority\":null,\"source\":\"invalid\",\"target\":\"waiting\",\"trigger\":\"tick\",\"trigger_kind\":\"condition\"},\"trigger\":\"b59837837e9eb4c153812c9f2c2ff40a7160db9fbe1bf597061f6927ab7f88c5\",\"version\":\"sf-operational-transitions-1\"}",
+      "evidence": [
+        {
+          "identity": "0ea3a59848f58cb80531d8c354b514c1a01a58d8a48ac2bc89d41083860ed1aa",
+          "evaluation": "bac794add2c27d048db37315bb92c3844f18b338e1dbbf9bbb0103de003caaf9",
+          "expression": "2f7b23499d48f57fc06798c6d4d6a86a8703f9605d515098cf0d45ba200165c7",
+          "decision": "2026-01-05T09:30:00+00:00",
+          "dataset": "synthetic",
+          "revision": "r1",
+          "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+          "provenance": "offline-synthetic",
+          "source_prefix": "cdb0d9ef5040b52147c4cae37b1338bd47d6b6dd4ddb6324f878366ff8d2a710",
+          "contract": "sf-library-8"
+        }
+      ],
+      "changes": [],
+      "future_effects": []
+    }
+  ],
+  "identities_equal_to_independent_run": true,
+  "memory_equal_to_independent_run": true,
+  "proof_resolution": "Reconstruct the original Requests with the named fixture; no import/restore API is defined."
+}

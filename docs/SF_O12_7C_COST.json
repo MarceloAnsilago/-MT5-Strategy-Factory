@@ -1,0 +1,201 @@
+{
+  "version": "sf-operational-transitions-cost-1",
+  "date": "2026-12-06",
+  "prior_B": {
+    "path": "docs/SF_O12_7B_COST.json",
+    "sha256_lf": "5170d47e8bd045841cd8c39b6e254ae38e93f4a1a2b255b652c84326ae011583",
+    "work": 102656,
+    "measurement_repeated": false
+  },
+  "single_capture": {
+    "status": "applied",
+    "reason": "state, memory, consumption and audit published together",
+    "cost": {
+      "entries": 1942,
+      "evidence_bytes": 88664,
+      "evidence_references": 33,
+      "work": 107808
+    },
+    "seconds_with_tracing": 0.12706400000024587,
+    "python_peak_bytes": 611592,
+    "phase": "signal",
+    "generation": 1,
+    "native_events": 1,
+    "memory_records": 14,
+    "transitions": 1,
+    "transition_identity": "f1ee5ed8efdecbb4519292ebb830b934728db72cb4a4f7037c9b6833d6ca5442"
+  },
+  "duplicate": {
+    "status": "duplicate",
+    "reason": "no new enabled transition",
+    "cost": {
+      "entries": 2804,
+      "evidence_bytes": 113704,
+      "evidence_references": 34,
+      "work": 125955
+    },
+    "seconds_with_tracing": 0.09097399999973277,
+    "python_peak_bytes": 452530,
+    "phase": "signal",
+    "generation": 1,
+    "native_events": 1,
+    "memory_records": 14,
+    "transitions": 1,
+    "transition_identity": null
+  },
+  "simultaneous_priority": {
+    "status": "applied",
+    "reason": "state, memory, consumption and audit published together",
+    "cost": {
+      "entries": 3567,
+      "evidence_bytes": 139153,
+      "evidence_references": 65,
+      "work": 211243
+    },
+    "seconds_with_tracing": 0.22158790000048612,
+    "python_peak_bytes": 627472,
+    "phase": "signal",
+    "generation": 1,
+    "native_events": 1,
+    "memory_records": 14,
+    "transitions": 1,
+    "transition_identity": "4838dc3b77970249f54529d1c140c087baf6b20ee8eeabd8a6f6caee8d896809"
+  },
+  "combined_work_block": {
+    "status": "blocked",
+    "reason": "combined admission work",
+    "cost": {
+      "entries": 1862,
+      "evidence_bytes": 54654,
+      "evidence_references": 32,
+      "work": 186974
+    },
+    "seconds_with_tracing": 0.10885940000025585,
+    "python_peak_bytes": 206548,
+    "phase": "waiting",
+    "generation": 0,
+    "native_events": 0,
+    "memory_records": 0,
+    "transitions": 0,
+    "transition_identity": null
+  },
+  "sequence": {
+    "per_decision": [
+      {
+        "status": "applied",
+        "reason": "state, memory, consumption and audit published together",
+        "cost": {
+          "entries": 1800,
+          "evidence_bytes": 88028,
+          "evidence_references": 29,
+          "work": 107762
+        },
+        "seconds_with_tracing": 0.1149412000004304,
+        "python_peak_bytes": 541046,
+        "phase": "signal",
+        "generation": 1,
+        "native_events": 1,
+        "memory_records": 14,
+        "transitions": 1,
+        "transition_identity": "853f9e38b0d517d704204413749aca78af97506e9b3dc2b06b50c0c25b5eb309"
+      },
+      {
+        "status": "applied",
+        "reason": "state, memory, consumption and audit published together",
+        "cost": {
+          "entries": 4476,
+          "evidence_bytes": 246228,
+          "evidence_references": 66,
+          "work": 131651
+        },
+        "seconds_with_tracing": 0.1839311000003363,
+        "python_peak_bytes": 975486,
+        "phase": "signal",
+        "generation": 2,
+        "native_events": 2,
+        "memory_records": 28,
+        "transitions": 2,
+        "transition_identity": "190a189636bd0b99b7acd9878dac2b8e4a598e621bfdd8aee440e4c95f08efb8"
+      },
+      {
+        "status": "applied",
+        "reason": "state, memory, consumption and audit published together",
+        "cost": {
+          "entries": 5336,
+          "evidence_bytes": 324468,
+          "evidence_references": 66,
+          "work": 234905
+        },
+        "seconds_with_tracing": 0.16264680000040244,
+        "python_peak_bytes": 1047759,
+        "phase": "invalid",
+        "generation": 3,
+        "native_events": 2,
+        "memory_records": 28,
+        "transitions": 3,
+        "transition_identity": "43f43a340e72a06d2be2ca6f5555abda38c67c851c171eeb442a8e6b99712d5a"
+      },
+      {
+        "status": "applied",
+        "reason": "state, memory, consumption and audit published together",
+        "cost": {
+          "entries": 5144,
+          "evidence_bytes": 318170,
+          "evidence_references": 55,
+          "work": 343384
+        },
+        "seconds_with_tracing": 0.1638050999999905,
+        "python_peak_bytes": 1053434,
+        "phase": "waiting",
+        "generation": 4,
+        "native_events": 2,
+        "memory_records": 28,
+        "transitions": 4,
+        "transition_identity": "e9dd3a948735eb4298a44bd138bba973454521b291e6e88c8aacbe64bb0af71c"
+      }
+    ],
+    "cumulative_decision_work": 817702,
+    "cumulative_processed_bytes": 976894,
+    "state_identity": "3ca3ff4239ecd68076f8ee89e9ca782d9e208dbbf10c96a842e97dde2c9711a7",
+    "transition_identities": [
+      "853f9e38b0d517d704204413749aca78af97506e9b3dc2b06b50c0c25b5eb309",
+      "190a189636bd0b99b7acd9878dac2b8e4a598e621bfdd8aee440e4c95f08efb8",
+      "43f43a340e72a06d2be2ca6f5555abda38c67c851c171eeb442a8e6b99712d5a",
+      "e9dd3a948735eb4298a44bd138bba973454521b291e6e88c8aacbe64bb0af71c"
+    ]
+  },
+  "replay": {
+    "verified": true,
+    "identities_equal": true,
+    "memory_equal": true,
+    "cumulative_work": 1080589,
+    "verification_cost": {
+      "entries": 2815,
+      "evidence_bytes": 217473,
+      "evidence_references": 4,
+      "work": 262887
+    },
+    "integrity_status": "available"
+  },
+  "limits": {
+    "entries": 100000,
+    "work_per_decision": 2000000,
+    "work_per_replay_call": 2000000,
+    "evidence_bytes": 1048576,
+    "references": 4096,
+    "combined_records": 256,
+    "states": 8,
+    "rules": 16,
+    "inputs": 8,
+    "active_aliases": 8,
+    "audits": 128,
+    "audit_bytes": 32768,
+    "transitions_per_decision": 1
+  },
+  "limitations": [
+    "Single small synthetic samples, not throughput or scale qualification.",
+    "Tracemalloc times/peaks separated from modeled work/entries; input evaluation construction outside timing but its model costs are included.",
+    "Cumulative processed bytes include repeated retained metadata and are not unique storage bytes.",
+    "Replay includes fresh proof validation and a budgeted chain-integrity operation; no persistent restore."
+  ]
+}
