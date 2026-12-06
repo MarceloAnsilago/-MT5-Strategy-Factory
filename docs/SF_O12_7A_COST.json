@@ -1,0 +1,188 @@
+{
+  "version": "sf-strategy-events-cost-1",
+  "date": "2026-12-06",
+  "samples": {
+    "cross_first": {
+      "statuses": [
+        "accepted"
+      ],
+      "cost": {
+        "work": 95075,
+        "entries": 380,
+        "evidence_bytes": 18440,
+        "evidence_references": 15
+      },
+      "seconds": 0.050458499999990636,
+      "python_peak_bytes": 152232,
+      "records": 1
+    },
+    "cross_retry_batch": {
+      "statuses": [
+        "accepted",
+        "duplicate"
+      ],
+      "cost": {
+        "work": 190233,
+        "entries": 688,
+        "evidence_bytes": 36880,
+        "evidence_references": 30
+      },
+      "seconds": 0.09815839999998843,
+      "python_peak_bytes": 203768,
+      "records": 1
+    },
+    "work_blocked": {
+      "statuses": [
+        "blocked"
+      ],
+      "cost": {
+        "work": 73112,
+        "entries": 0,
+        "evidence_bytes": 3788,
+        "evidence_references": 0
+      },
+      "seconds": 0.0009091000000580607,
+      "python_peak_bytes": 24814,
+      "records": 0
+    },
+    "memory_blocked": {
+      "statuses": [
+        "blocked"
+      ],
+      "cost": {
+        "work": 94790,
+        "entries": 122,
+        "evidence_bytes": 9175,
+        "evidence_references": 0
+      },
+      "seconds": 0.008507800000074894,
+      "python_peak_bytes": 120347,
+      "records": 0
+    },
+    "evidence_blocked": {
+      "statuses": [
+        "blocked"
+      ],
+      "cost": {
+        "work": 73112,
+        "entries": 0,
+        "evidence_bytes": 3788,
+        "evidence_references": 0
+      },
+      "seconds": 0.0008920000000216532,
+      "python_peak_bytes": 24734,
+      "records": 0
+    }
+  },
+  "H1_M5_diagnostic": [
+    {
+      "status": "accepted",
+      "event": {
+        "version": "sf-strategy-events-1",
+        "identity": "3ae7610499ddb3d68f78114f793fb36b1b6a0d16bcda0afd81d531b6bb9e79b1",
+        "consumer": {
+          "strategy": "strategy",
+          "strategy_version": "1",
+          "instance": "instance",
+          "instance_version": "1",
+          "rule": "producer",
+          "dataset": "synthetic",
+          "revision": "r1",
+          "provenance": "offline-synthetic",
+          "calendar_version": "sf-calendar-1",
+          "consumption_partition": ""
+        },
+        "producer_expression": "b326a1b2210825dc2259fe263e76bab22cff65f06fba381817ee147f849f14ec",
+        "kind": "cross_above",
+        "instrument": "PETR4",
+        "native_timeframe": "H1",
+        "native_identity": "caa1e13f68b073291a249f0566fd00021b8dff827291dadfc714b4e0d6f5b6ec",
+        "query": "911493289e2435688d7f9d74617d5cdf39984a6a5563a4e4f1c4fd5635807794",
+        "consumer_query": "1fc5c1ed1fb31800b100db7bb479e750ec00cf865b9bbf510a210b1c2d0ac2f8",
+        "anchor": "2026-01-06T10:00:00+00:00",
+        "origin": "2026-01-06T10:00:00+00:00",
+        "confirmation": "2026-01-06T10:00:00+00:00",
+        "available_at": "2026-01-06T10:00:00+00:00",
+        "decision": "2026-01-06T10:00:00+00:00",
+        "calendar": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7",
+        "evidence": "ecb44d863aac1caaf94aab04595b6b485f418c8d919b8f683a0bb64566593b3d"
+      },
+      "ordinal": 1,
+      "cost": {
+        "work": 94996,
+        "entries": 1006,
+        "evidence_bytes": 17764,
+        "evidence_references": 13
+      }
+    },
+    {
+      "status": "duplicate",
+      "event": {
+        "version": "sf-strategy-events-1",
+        "identity": "3ae7610499ddb3d68f78114f793fb36b1b6a0d16bcda0afd81d531b6bb9e79b1",
+        "consumer": {
+          "strategy": "strategy",
+          "strategy_version": "1",
+          "instance": "instance",
+          "instance_version": "1",
+          "rule": "producer",
+          "dataset": "synthetic",
+          "revision": "r1",
+          "provenance": "offline-synthetic",
+          "calendar_version": "sf-calendar-1",
+          "consumption_partition": ""
+        },
+        "producer_expression": "b326a1b2210825dc2259fe263e76bab22cff65f06fba381817ee147f849f14ec",
+        "kind": "cross_above",
+        "instrument": "PETR4",
+        "native_timeframe": "H1",
+        "native_identity": "caa1e13f68b073291a249f0566fd00021b8dff827291dadfc714b4e0d6f5b6ec",
+        "query": "911493289e2435688d7f9d74617d5cdf39984a6a5563a4e4f1c4fd5635807794",
+        "consumer_query": "b9c11dba9ee9868a520d98d3fdf94c9f341bdeaa4501a4b44501d60435f3e7d4",
+        "anchor": "2026-01-06T10:00:00+00:00",
+        "origin": "2026-01-06T10:00:00+00:00",
+        "confirmation": "2026-01-06T10:00:00+00:00",
+        "available_at": "2026-01-06T10:00:00+00:00",
+        "decision": "2026-01-06T10:05:00+00:00",
+        "calendar": "fe6acaa052db060982badf834c249526df132389f2363b7e24bc7e710208e0d7",
+        "evidence": "ecd8df1c0639592a3af02893eae6dde41bd069d464714fa6c598c551770bb6ca"
+      },
+      "ordinal": 1,
+      "cost": {
+        "work": 95748,
+        "entries": 1034,
+        "evidence_bytes": 17764,
+        "evidence_references": 13
+      }
+    }
+  ],
+  "compatibility": {
+    "g1": {
+      "value_equal": true,
+      "admission": "rejected"
+    },
+    "g2": {
+      "value_equal": true,
+      "verified": true,
+      "native_proofs_equal": true,
+      "admission": "rejected"
+    },
+    "g21": {
+      "value_equal": true,
+      "verified": true,
+      "native_proofs_equal": true,
+      "admission": "rejected"
+    },
+    "g3": {
+      "value_equal": true,
+      "verified": true,
+      "native_proofs_equal": true,
+      "admission": "rejected"
+    }
+  },
+  "limitations": [
+    "Single small synthetic sample per case; timings with tracemalloc are not throughput benchmarks.",
+    "Evaluation supplied by caller is outside timed region, but its work/memory/proof costs are included in modeled budget.",
+    "Experimental runtime equivalence sampled only for one small crossing; admission remains integral-only."
+  ]
+}

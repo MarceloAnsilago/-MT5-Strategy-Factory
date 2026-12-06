@@ -1,0 +1,34 @@
+{
+  "version": "sf-strategy-events-baseline-diagnostic-1",
+  "base": "e026a1e",
+  "base_commit": "e026a1e1455232de6a33ddf930fca6523d484c71",
+  "date": "2026-12-06",
+  "isolated_baseline_worktree_clean": true,
+  "baseline_targeted_tests": 2,
+  "baseline_failures": [
+    "test_factory_integration.EvidenceDiagnostics.test_no_native_runtime_changes",
+    "test_selections.SelectionAcceptance.test_CF_frozen_contracts"
+  ],
+  "current_failures": [
+    "test_factory_integration.EvidenceDiagnostics.test_no_native_runtime_changes",
+    "test_selections.SelectionAcceptance.test_CF_frozen_contracts"
+  ],
+  "reason": "Historical Git-diff guards omit docs/research/RESEARCH_STATUS.md, modified by the approved documentary closure e026a1e. Both fail in the unchanged clean base.",
+  "old_tests_modified": false,
+  "current_base_files_unchanged": 600,
+  "logs": {
+    "artifacts\\SF_O12_7A_BASELINE_GUARDS.log": "75e89aa0e5a17d0e83fc2cc0b34e0fc00e0c4b2ee4746f039f1253d3ba1b9255",
+    "artifacts\\SF_O12_7A_FINAL_TESTS.log": "c6be0d567b12f3c8227a70d024a99ca9cc90451f8460fb8c3fc3f82f43826e44"
+  },
+  "diff_fe26305": [
+    ".gitignore",
+    "docs/SF_SUCCESSOR_PLAN.md",
+    "docs/research/RESEARCH_STATUS.md"
+  ],
+  "diff_3f662dc": [
+    ".gitignore",
+    "docs/SF_SUCCESSOR_PLAN.md",
+    "docs/research/RESEARCH_STATUS.md",
+    "tests/test_selections.py"
+  ]
+}
