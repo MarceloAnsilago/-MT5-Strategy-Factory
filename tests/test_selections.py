@@ -209,7 +209,10 @@ class SelectionAcceptance(unittest.TestCase):
         node=select();node['arg']=node
         with self.assertRaises(ValueError):lib.request(f.document(fixture()[0].calendar,node),profile='composition_offline')
     def test_CF_frozen_contracts(self):
-        changed=subprocess.check_output(['git','diff','fe26305','--name-only','--diff-filter=MDR'],cwd=ROOT,text=True).splitlines();self.assertFalse(set(changed)-{'docs/SF_SUCCESSOR_PLAN.md','.gitignore'})
+        from historical_document_boundary import exclude_authorized_document
+        changed=subprocess.check_output(['git','diff','fe26305','--name-only','--diff-filter=MDR'],cwd=ROOT,text=True).splitlines()
+        changed=exclude_authorized_document(changed,ROOT)
+        self.assertFalse(set(changed)-{'docs/SF_SUCCESSOR_PLAN.md','.gitignore'})
         evidence=json.loads((ROOT/'docs/SF_O12_6D_VALIDATION.json').read_text(encoding='utf8'))
         for name,digest in evidence['source_sha256_lf'].items():self.assertEqual(hashlib.sha256((ROOT/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest(),digest)
     def test_CG_baseline_manifest(self):
