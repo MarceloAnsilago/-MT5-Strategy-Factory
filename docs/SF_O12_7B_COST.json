@@ -1,0 +1,130 @@
+{
+  "version": "sf-operational-memory-cost-1",
+  "date": "2026-12-06",
+  "samples": {
+    "capture": {
+      "statuses": [
+        "accepted"
+      ],
+      "cost": {
+        "work": 102656,
+        "entries": 1625,
+        "evidence_bytes": 48407,
+        "evidence_references": 32
+      },
+      "seconds_with_tracing": 0.09823409999989963,
+      "python_peak_bytes": 215287,
+      "events": 1,
+      "records": 14
+    },
+    "duplicate": {
+      "statuses": [
+        "duplicate"
+      ],
+      "cost": {
+        "work": 101232,
+        "entries": 1456,
+        "evidence_bytes": 48407,
+        "evidence_references": 33
+      },
+      "events": 1,
+      "records": 14
+    },
+    "frozen_range_math": {
+      "status": "available",
+      "value": "1.875",
+      "cost": {
+        "work": 380,
+        "entries": 1224,
+        "evidence_bytes": 29529,
+        "evidence_references": 18
+      }
+    },
+    "evidence_resolution": {
+      "status": "available",
+      "cost": {
+        "work": 106994,
+        "entries": 1492,
+        "evidence_bytes": 48521,
+        "evidence_references": 32
+      }
+    },
+    "record_block": {
+      "statuses": [
+        "blocked"
+      ],
+      "cost": {
+        "work": 101674,
+        "entries": 921,
+        "evidence_bytes": 27278,
+        "evidence_references": 22
+      },
+      "seconds_with_tracing": 0.07275690000005852,
+      "python_peak_bytes": 220253,
+      "events": 0,
+      "records": 0
+    },
+    "memory_block": {
+      "statuses": [
+        "blocked"
+      ],
+      "cost": {
+        "work": 6056,
+        "entries": 108,
+        "evidence_bytes": 1234,
+        "evidence_references": 0
+      },
+      "seconds_with_tracing": 0.0009312000001955312,
+      "python_peak_bytes": 39676,
+      "events": 0,
+      "records": 0
+    },
+    "work_block": {
+      "statuses": [
+        "blocked"
+      ],
+      "cost": {
+        "work": 256,
+        "entries": 0,
+        "evidence_bytes": 0,
+        "evidence_references": 0
+      },
+      "seconds_with_tracing": 3.909999986717594e-05,
+      "python_peak_bytes": 2344,
+      "events": 0,
+      "records": 0
+    },
+    "evidence_block": {
+      "statuses": [
+        "blocked"
+      ],
+      "cost": {
+        "work": 6056,
+        "entries": 108,
+        "evidence_bytes": 1234,
+        "evidence_references": 0
+      },
+      "seconds_with_tracing": 0.0009104000000661472,
+      "python_peak_bytes": 39636,
+      "events": 0,
+      "records": 0
+    }
+  },
+  "limits": {
+    "combined_records": 256,
+    "record_bytes": 8192,
+    "signal_metadata_bytes": 32768,
+    "entries": 100000,
+    "work_per_operation": 2000000,
+    "evidence_bytes": 1048576,
+    "evidence_references": 4096,
+    "observations_per_capture": 8,
+    "query_nodes": 32,
+    "query_depth": 8
+  },
+  "limitations": [
+    "Single small synthetic samples; no performance/scale claim.",
+    "Input evaluation/dataset construction outside timed region; supplied calculation is included in modeled combined cost.",
+    "Blocked cost is an attempted reservation, not accepted work/capacity."
+  ]
+}

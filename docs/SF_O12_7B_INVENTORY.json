@@ -1,0 +1,198 @@
+{
+  "version": "sf-operational-memory-1",
+  "math_version": "sf-memory-math-1",
+  "numeric_types": [
+    "price",
+    "distance",
+    "points",
+    "ticks",
+    "percent",
+    "scalar",
+    "integer",
+    "boolean"
+  ],
+  "reference_types": [
+    "instant",
+    "event_id",
+    "candle_ref",
+    "evidence_ref"
+  ],
+  "records": {
+    "ConfirmationCandle": {
+      "kind": "candle_ref",
+      "status": "available",
+      "instrument": "PETR4"
+    },
+    "DecisionCandle": {
+      "kind": "candle_ref",
+      "status": "available",
+      "instrument": "PETR4"
+    },
+    "EventIdentity": {
+      "kind": "event_id",
+      "status": "available",
+      "instrument": "PETR4"
+    },
+    "EvidenceReference": {
+      "kind": "evidence_ref",
+      "status": "available",
+      "instrument": "PETR4"
+    },
+    "SignalBody": {
+      "kind": "distance",
+      "status": "available",
+      "instrument": "PETR4"
+    },
+    "SignalCandle": {
+      "kind": "candle_ref",
+      "status": "available",
+      "instrument": "PETR4"
+    },
+    "SignalHigh": {
+      "kind": "price",
+      "status": "available",
+      "instrument": "PETR4"
+    },
+    "SignalLow": {
+      "kind": "price",
+      "status": "available",
+      "instrument": "PETR4"
+    },
+    "SignalLowerWick": {
+      "kind": "distance",
+      "status": "available",
+      "instrument": "PETR4"
+    },
+    "SignalOpen": {
+      "kind": "price",
+      "status": "available",
+      "instrument": "PETR4"
+    },
+    "SignalPrice": {
+      "kind": "price",
+      "status": "available",
+      "instrument": "PETR4"
+    },
+    "SignalRange": {
+      "kind": "distance",
+      "status": "available",
+      "instrument": "PETR4"
+    },
+    "SignalTime": {
+      "kind": "instant",
+      "status": "available",
+      "instrument": "PETR4"
+    },
+    "SignalUpperWick": {
+      "kind": "distance",
+      "status": "available",
+      "instrument": "PETR4"
+    }
+  },
+  "generic_observations": {
+    "maximum": 8,
+    "source": "verified integral v8 Request; no arbitrary payload"
+  },
+  "reserved_variables": {
+    "EntryPrice": {
+      "status": "unavailable",
+      "type": null,
+      "source": "future execution/financial contract"
+    },
+    "EntryTime": {
+      "status": "unavailable",
+      "type": null,
+      "source": "future execution/financial contract"
+    },
+    "InitialStop": {
+      "status": "unavailable",
+      "type": null,
+      "source": "future execution/financial contract"
+    },
+    "InitialRisk": {
+      "status": "unavailable",
+      "type": null,
+      "source": "future execution/financial contract"
+    },
+    "PositionProfit": {
+      "status": "unavailable",
+      "type": null,
+      "source": "future execution/financial contract"
+    },
+    "BarsInPosition": {
+      "status": "unavailable",
+      "type": null,
+      "source": "future execution/financial contract"
+    },
+    "LastExitReason": {
+      "status": "unavailable",
+      "type": null,
+      "source": "future execution/financial contract"
+    },
+    "LastExitTime": {
+      "status": "unavailable",
+      "type": null,
+      "source": "future execution/financial contract"
+    }
+  },
+  "lifecycle": [
+    "uninitialized",
+    "available",
+    "unavailable",
+    "expired",
+    "invalidated"
+  ],
+  "represented_states": [
+    "waiting_signal",
+    "signal_recorded",
+    "awaiting_decision",
+    "blocked"
+  ],
+  "derived_book_states": [
+    "waiting_signal",
+    "signal_recorded"
+  ],
+  "reserved_execution_states": [
+    "awaiting_execution",
+    "active",
+    "closed"
+  ],
+  "candle_fields": [
+    "identity",
+    "instrument",
+    "timeframe",
+    "opened",
+    "closed",
+    "open",
+    "high",
+    "low",
+    "close",
+    "range",
+    "body",
+    "upper_wick",
+    "lower_wick",
+    "direction",
+    "event",
+    "rule",
+    "namespace",
+    "origin",
+    "confirmation",
+    "available_at",
+    "evidence"
+  ],
+  "evidence_fields": [
+    "identity",
+    "evaluation",
+    "expression",
+    "decision",
+    "dataset",
+    "revision",
+    "calendar",
+    "provenance",
+    "source_prefix",
+    "contract"
+  ],
+  "namespace": "A namespace + native event identity + bounded name; exact Consumer ownership checked",
+  "persistence": false,
+  "market_authentication": false
+}
