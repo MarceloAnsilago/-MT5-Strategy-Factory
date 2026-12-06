@@ -1,0 +1,28 @@
+# Rastreador de desenvolvimento — atualização formal SF-O12.7
+
+Estado corrente em 06/12/2026, America/Sao_Paulo. Este rastreador sucede, para as
+etapas abaixo, o [registro histórico de pesquisa](RESEARCH_STATUS.md), cujo conteúdo
+e hash exatos permanecem protegidos pela regularização da O12.7A.
+Não reclassifica resultados antigos de pesquisa, homologa produção ou autoriza execução.
+
+| Etapa | Estado corrente | Base/evidência |
+| --- | --- | --- |
+| O12.6 | Formalmente encerrada, com ressalvas de escala preservadas | [Encerramento O12.6](../SF_O12_6_CLOSURE.md) |
+| O12.7A | Aprovada experimentalmente offline | 095b8fe; [contrato](../SF_O12_7A_CONTRACT.md) |
+| Regularização histórica A | Aprovada; fronteira exata preservada | e20ca21; [validação 1.374](../SF_O12_7A_TEST_REGULARIZATION_VALIDATION.json) |
+| O12.7B | Aprovada experimentalmente offline | 43b1b34; [validação 1.414](../SF_O12_7B_VALIDATION.json) |
+| O12.7C | Aprovada experimentalmente offline | 8780b98; [validação 1.462](../SF_O12_7C_VALIDATION.json) |
+| O12.7D | Aprovada experimentalmente offline | 2842c7c; [validação 1.502](../SF_O12_7D_VALIDATION.json) |
+| O12.7 | **Formalmente encerrada por avaliação humana**, com todas as ressalvas | [Registro formal](../SF_O12_7_CLOSURE.md), [integridade documental](../SF_O12_7_CLOSURE_INTEGRITY.json) |
+| O12.8 | **Não iniciada e não autorizada**; divisão A–H somente proposta | [Proposta e dependências](../SF_O12_8_SUBSTAGES_PROPOSAL.md) |
+| O12.9 | Futura; integração de risco apenas requisito documental | [Interface futura de risco](../SF_O12_8_SUBSTAGES_PROPOSAL.md#risco-o129-e-homologação-nativa) |
+| Próxima ação | Avaliação humana da entrega e eventual autorização delimitada | [Retomada](../SF_O12_RETOMADA_AFTER_O12_7.md) |
+
+Base técnica: 1.502 testes aprovados anteriormente, zero falhas/erros/skips; 201
+históricos e catálogo 53/30 preservados. Neste fechamento há somente verificações
+documentais/de integridade, sem nova execução completa ou benchmark.
+Ressalvas integrais no [encerramento](../SF_O12_7_CLOSURE.md#ressalvas-obrigatórias-preservadas):
+persistência experimental local/opt-in em SQLite, referência integral, PETR4,
+multiativo não homologado, sem adaptador operacional geral, uma transição/decisão,
+um produtor/predicado, sem autenticação de origem ou execução financeira;
+durabilidade/replay/âncora externa/custos/escala permanecem limitados.

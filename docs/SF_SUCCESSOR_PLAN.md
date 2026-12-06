@@ -1129,3 +1129,41 @@ e estados operacionais; C — transições determinísticas; D — persistência
 e integração. Cada subetapa exige autorização própria, contratos delimitados, orçamento
 combinado e separação entre estado matemático e operacional. Sem agendamento automático.
 Encerrar os trabalhos de 05/12 após commit/push e Git limpo.
+
+## Encerramento formal aprovado — SF-O12.7 (06/12/2026)
+
+Por avaliação humana expressa, SF-O12.7 está **formalmente encerrada no escopo
+experimental offline**, sobre a base técnica `2842c7c`, branch `sf-o12-offline`.
+Aprovadas O12.7A, regularização histórica da A, B, C e D. A decisão supera as
+pendências de aprovação das entregas anteriores, preservadas como registros
+históricos. [Registro formal, commits e evolução dos testes](SF_O12_7_CLOSURE.md).
+
+Base aprovada: 1.502 testes distintos, zero falhas/erros/skips; 201 históricos e
+catálogo 53/30 preservados. Este fechamento executa somente verificações documentais
+e testes de integridade diretamente afetados, sem nova suíte completa ou benchmarks.
+[Registro de integridade](SF_O12_7_CLOSURE_INTEGRITY.json).
+
+Ressalvas vigentes: persistência experimental local/opt-in em SQLite; runtime
+matemático integral como referência; PETR4 único ativo de admissão real; multiativo
+não homologado; sem adaptador operacional geral experimental; uma transição por
+decisão e um produtor por predicado matemático; sem autenticação da origem de
+mercado, execução financeira ou garantia financeira exatamente uma vez.
+Durabilidade demonstrada para interrupção de processo, não corte de energia,
+dependente de flush SQLite/OS/disco e âncora externa confiável contra rollback
+coordenado. Restore depende de replay semântico integral; custos de integridade,
+memória, armazenamento e replay crescem cumulativamente; não há checkpoint
+operacional semântico incremental. Limitações de escala O12.6 preservadas.
+Não se homologa produção.
+
+O [rastreador corrente](research/DEVELOPMENT_TRACKER.md) registra a atualização;
+RESEARCH_STATUS.md permanece histórico, no hash exato regularizado em A.
+Não se cria permissão genérica para futuras alterações documentais.
+
+**O12.8 não iniciada e não autorizada.** A [proposta de subdivisão A–H](SF_O12_8_SUBSTAGES_PROPOSAL.md)
+abrange contratos de intenção/unidades, ciclo de ordem, simulação de mercado,
+Stop/Limit e eventual Stop Limit, validade/alterações, identidade durável,
+reconciliação netting/hedging e integração offline com interfaces futuras O12.9.
+São propostas documentais, sem ordens/posições, simulador ou adaptador implementados.
+Cada subetapa depende de autorização específica; homologação nativa tem gate próprio.
+[Retomada para a próxima autorização](SF_O12_RETOMADA_AFTER_O12_7.md).
+Encerrar esta entrega após commit/push e Git limpo, aguardando avaliação humana.
