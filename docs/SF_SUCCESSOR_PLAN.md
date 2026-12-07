@@ -1214,3 +1214,15 @@ limites de preço, liquidez, identidade/contexto e replay com ciclo B preservado
 bloqueia por capacidade, sem efeitos parciais. [Diagnóstico/proposta não executada](SF_O12_8D_CAPACITY.md).
 Cotas, históricos, catálogo 53/30 e runtimes preservados. Nenhuma correção do gargalo,
 E–H ou O12.9 iniciada; sem execução real, posições/risco/persistência de ordens.
+
+
+## Entrega SF-O12.8D.1 - 07/12/2026
+
+Correcao localizada autorizada sobre `5f1b334`: nova ponte opt-in incremental,
+sem alterar A/B/C/D historicas. Recuperados dois IOC Market, dois Limit IOC e
+Market/Buy Stop abaixo das cotas, com B como autoridade das transicoes,
+equivalencia individual, integridade, atomicidade e replay. Fontes compartilhaveis
+sao verificadas e cobradas com referencias/indices/candidatos/scratch.
+[Relatorio e ressalvas](SF_O12_8D1_REPORT.md), [contrato](SF_O12_8D1_CONTRACT.md),
+[validacao](SF_O12_8D1_VALIDATION.json). D permanece sem aprovacao humana integral;
+margens de bytes estreitas, sem extrapolacao de escala. E-H/O12.9 nao iniciadas.

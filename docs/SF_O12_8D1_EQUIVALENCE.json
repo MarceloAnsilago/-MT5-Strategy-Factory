@@ -1,0 +1,373 @@
+{
+  "cases": [
+    {
+      "name": "stop_individual",
+      "exact_semantics": true,
+      "operations": [
+        {
+          "checks": {
+            "status": true,
+            "states": true,
+            "events": true,
+            "prices": true,
+            "quantities_pools": true,
+            "activations": true
+          },
+          "legacy_result": "1a208116b356fb27e5c5c703493f9b4691699df5a111f3af13cbd35a89f5bdc0",
+          "incremental_result": "1a208116b356fb27e5c5c703493f9b4691699df5a111f3af13cbd35a89f5bdc0",
+          "event_identity_pairs": [
+            [
+              "d63f65060d3a4104cf3bb142583a2f9974afc29b91136fa43476f17a05624500",
+              "d63f65060d3a4104cf3bb142583a2f9974afc29b91136fa43476f17a05624500"
+            ],
+            [
+              "d828d60504f357ed4a5134db59989596485304c809ee7a90a6796c5d9faf5a78",
+              "d828d60504f357ed4a5134db59989596485304c809ee7a90a6796c5d9faf5a78"
+            ],
+            [
+              "6ab7ffb3eeba03c228da5ff6ee5f5d88b9d94813b31731ed35ff9ceadd8e180e",
+              "6ab7ffb3eeba03c228da5ff6ee5f5d88b9d94813b31731ed35ff9ceadd8e180e"
+            ],
+            [
+              "358fe3cd580c0728855e96e5d5ef26eb3a584b85c8e69e555b9127ca9fe86c35",
+              "358fe3cd580c0728855e96e5d5ef26eb3a584b85c8e69e555b9127ca9fe86c35"
+            ],
+            [
+              "b883d52d648dd65c4bf8d98189c46f8eae17074a320cb69846ea80e1b1d6e552",
+              "b883d52d648dd65c4bf8d98189c46f8eae17074a320cb69846ea80e1b1d6e552"
+            ]
+          ],
+          "state_identity_pairs": [
+            [
+              "107b2aea085080ca9d60dcc778396ffa6d142bad1bc3b6ce2012bbd35b42848a",
+              "107b2aea085080ca9d60dcc778396ffa6d142bad1bc3b6ce2012bbd35b42848a"
+            ]
+          ],
+          "activation_identity_pairs": [],
+          "fill_identity_pairs": [],
+          "legacy_policy": {
+            "execution": {
+              "latency_ms": 0,
+              "max_age_ms": 0,
+              "selection": "first_eligible_at_delivery",
+              "same_timestamp": "sequence_or_block",
+              "competition": "unique_priority",
+              "slippage": "synthetic_zero",
+              "slippage_ticks": 0,
+              "price_normalization": "reject",
+              "costs": "unavailable",
+              "version": "sf-market-simulation-1"
+            },
+            "admission": "reject_marketable",
+            "stop_limit_relation": "pullback",
+            "activation_fill": "next_observation",
+            "validity": "gtc_only",
+            "version": "sf-pending-orders-1"
+          }
+        },
+        {
+          "checks": {
+            "status": true,
+            "states": true,
+            "events": true,
+            "prices": true,
+            "quantities_pools": true,
+            "activations": true
+          },
+          "legacy_result": "62702f812988da76493cc475043eca612fcd5b71d489f0e0600e2d987f4730cd",
+          "incremental_result": "2ddcc9aeb24bae22dbc512070edfdbd373db13698593c60442db58247408d97c",
+          "event_identity_pairs": [
+            [
+              "323898460e06ceab0d18a188d9bca2e5adae9a2e001887b674d152c65194ed8d",
+              "5e862e06a3e91f1cec9181ce9084c798a3aa5aa765f8fd686965bffcfaa44260"
+            ]
+          ],
+          "state_identity_pairs": [
+            [
+              "b2c23afba4e63527bccb196cb16437b58131a984bd3343175c66dce125b28721",
+              "b2c23afba4e63527bccb196cb16437b58131a984bd3343175c66dce125b28721"
+            ]
+          ],
+          "activation_identity_pairs": [
+            [
+              "4681f6b5e33630269154c832dcdbc24945d11ccfaa823a5bbb8bf67449885b98",
+              "a05c7815a53d71f5125188e1e17dbf516e15fd7c14e37274655c2610ae951f1a"
+            ]
+          ],
+          "fill_identity_pairs": [],
+          "legacy_policy": null
+        },
+        {
+          "checks": {
+            "status": true,
+            "states": true,
+            "events": true,
+            "prices": true,
+            "quantities_pools": true,
+            "activations": true
+          },
+          "legacy_result": "d34dac7c124ca668222b9e8de45c824ddffb6264b6db7423ee3804ab4e73f719",
+          "incremental_result": "024ee8eabb14c37932122ac7f6e65506e6bc8c79f12ea964cf9f0cb819596922",
+          "event_identity_pairs": [
+            [
+              "5acaba4336569e14ba1d3ecf44e8145ad541ee398fca83b7fe40c030c1023a1c",
+              "18d5310d5030bb51b56eb4e7bd8ca1e9fce593c58c3b3d79588429cdbe7cd8ca"
+            ]
+          ],
+          "state_identity_pairs": [
+            [
+              "7b17a26c9fcc9242484a48719a3fdf7b4e6936e2438a9b3425d96808fbfebee5",
+              "66b8bdcb9f41e9045ee0292d298060928db539ce4aa9531c5acd7e801ec147b6"
+            ]
+          ],
+          "activation_identity_pairs": [],
+          "fill_identity_pairs": [
+            [
+              "synthetic:f0599976d9253385cb4eaf270b4b7c03095e95d80d187ad9c0f46906b3475883",
+              "synthetic:73a4056151567437d3d42ba205a8d58567041a59fa11660e2b2a87e8c01ded13"
+            ]
+          ],
+          "legacy_policy": null
+        }
+      ]
+    },
+    {
+      "name": "stop_limit_individual",
+      "exact_semantics": true,
+      "operations": [
+        {
+          "checks": {
+            "status": true,
+            "states": true,
+            "events": true,
+            "prices": true,
+            "quantities_pools": true,
+            "activations": true
+          },
+          "legacy_result": "3b59ce1a374fe5c76334c7acdfcf0772eb7157ef118d08f2e9e0a6cab36e8205",
+          "incremental_result": "3b59ce1a374fe5c76334c7acdfcf0772eb7157ef118d08f2e9e0a6cab36e8205",
+          "event_identity_pairs": [
+            [
+              "c9847feb9d861a686d5967816b7d70a6e12245dde2d1dd17bb008ce58cf32192",
+              "c9847feb9d861a686d5967816b7d70a6e12245dde2d1dd17bb008ce58cf32192"
+            ],
+            [
+              "b3bd9a7d73f2c5adfefc9e94b7ca23f37569c3ee065d9185ebcb9bae26f5408d",
+              "b3bd9a7d73f2c5adfefc9e94b7ca23f37569c3ee065d9185ebcb9bae26f5408d"
+            ],
+            [
+              "8e7935cc3b8079e5fbc23f2b75d6846d6e80132e260571746425414f47cc9af4",
+              "8e7935cc3b8079e5fbc23f2b75d6846d6e80132e260571746425414f47cc9af4"
+            ],
+            [
+              "2e691ad36881aa6f2f2c242e16a56d047d3e11aa806ae307a322b54d19ca3323",
+              "2e691ad36881aa6f2f2c242e16a56d047d3e11aa806ae307a322b54d19ca3323"
+            ],
+            [
+              "277e8f752389d855a9eda0dd2d7b3364f9142220d6c78d1f89beb1f7bf90a36b",
+              "277e8f752389d855a9eda0dd2d7b3364f9142220d6c78d1f89beb1f7bf90a36b"
+            ]
+          ],
+          "state_identity_pairs": [
+            [
+              "2e7666eac9f441d455da5e55ff0d821041261b0253feaa4ee421c63d551cf87a",
+              "2e7666eac9f441d455da5e55ff0d821041261b0253feaa4ee421c63d551cf87a"
+            ]
+          ],
+          "activation_identity_pairs": [],
+          "fill_identity_pairs": [],
+          "legacy_policy": {
+            "execution": {
+              "latency_ms": 0,
+              "max_age_ms": 0,
+              "selection": "first_eligible_at_delivery",
+              "same_timestamp": "sequence_or_block",
+              "competition": "unique_priority",
+              "slippage": "synthetic_zero",
+              "slippage_ticks": 0,
+              "price_normalization": "reject",
+              "costs": "unavailable",
+              "version": "sf-market-simulation-1"
+            },
+            "admission": "reject_marketable",
+            "stop_limit_relation": "pullback",
+            "activation_fill": "next_observation",
+            "validity": "gtc_only",
+            "version": "sf-pending-orders-1"
+          }
+        },
+        {
+          "checks": {
+            "status": true,
+            "states": true,
+            "events": true,
+            "prices": true,
+            "quantities_pools": true,
+            "activations": true
+          },
+          "legacy_result": "c9c855ef37aadb4134ef52a01ee5f9a525e6f1199d75c82bbc468e4ec4052594",
+          "incremental_result": "0bef5bc637d6f60aab66f9a78031013f6f29253a810afc3fa4710c5db6ab9a06",
+          "event_identity_pairs": [
+            [
+              "44513d03fad12ff70e08a9e9ae099ea1b2d49ae8b7af35cfff54b6d5cb7c2d42",
+              "1e45a210710d94b535ba8dd6fd6e247d18cfe5c7d1e2e6f9f96c76bc0b76d0b2"
+            ]
+          ],
+          "state_identity_pairs": [
+            [
+              "551c08aa150e669ed68f0fc7787241512919429b85b18d9c33c060852f8a564a",
+              "551c08aa150e669ed68f0fc7787241512919429b85b18d9c33c060852f8a564a"
+            ]
+          ],
+          "activation_identity_pairs": [
+            [
+              "dac7cd52ed952cff105c8137fda78a4712e803bb97f37535442aee235ff67b6e",
+              "febb1d4e4ebc8cce76cad532f07a3150df16ddc898e987ab57452a38c8a7a9db"
+            ]
+          ],
+          "fill_identity_pairs": [],
+          "legacy_policy": null
+        },
+        {
+          "checks": {
+            "status": true,
+            "states": true,
+            "events": true,
+            "prices": true,
+            "quantities_pools": true,
+            "activations": true
+          },
+          "legacy_result": "af7178d7a46bbfdeb3ed390c0a0fc4497221f0eeefd7fc986af4f2dea09cfd26",
+          "incremental_result": "e266e6a0cfc4bfc50af6f538dac0e35631abaf8f9ffca4cde6a7e71bdc9cd00f",
+          "event_identity_pairs": [
+            [
+              "ba3886d5800cdf8df4138957ff2e799087cf7550c4d951727744f636f9cc20e7",
+              "030533f785d83afc3240d7f8f115fedea5709f525765100d23f81dcb3484c0c1"
+            ]
+          ],
+          "state_identity_pairs": [
+            [
+              "4fb9dade9fa2a3a6913ad5aa6a67e5b75436032c64d0e1c5d9e3c0bac7372369",
+              "d6bd0f1c93c770102e008cc6990e5f9b6b819f695bcb38166403ade197f769d5"
+            ]
+          ],
+          "activation_identity_pairs": [],
+          "fill_identity_pairs": [
+            [
+              "synthetic:c19a41b8d8df59db4fbfefec0b21797b7fd49ea62ca7237bdf3fd31e824e8f61",
+              "synthetic:165bb516a30ef6a82e4647e76ea35686795a0bb007349a6a6391943d5b41a1cd"
+            ]
+          ],
+          "legacy_policy": null
+        }
+      ]
+    },
+    {
+      "name": "limit_individual",
+      "exact_semantics": true,
+      "operations": [
+        {
+          "checks": {
+            "status": true,
+            "states": true,
+            "events": true,
+            "prices": true,
+            "quantities_pools": true,
+            "activations": true
+          },
+          "legacy_result": "a39cd25771b0802825b5a260dd37655510915da6e47ad205d3d5e4570a71e6fb",
+          "incremental_result": "a39cd25771b0802825b5a260dd37655510915da6e47ad205d3d5e4570a71e6fb",
+          "event_identity_pairs": [
+            [
+              "b6a8bd3cc1e3ff593cf6102b6fb3e910848d3f756a44ac9ab7536ff8f8cf3b62",
+              "b6a8bd3cc1e3ff593cf6102b6fb3e910848d3f756a44ac9ab7536ff8f8cf3b62"
+            ],
+            [
+              "d39a37e91e32dcafcce25315fc026d3f60518e14c123cccc066123eee419373f",
+              "d39a37e91e32dcafcce25315fc026d3f60518e14c123cccc066123eee419373f"
+            ],
+            [
+              "6a726b4d264079c5e22abeefcbd40cd4ba4a3e80acdf7623def00d7f8d5489f8",
+              "6a726b4d264079c5e22abeefcbd40cd4ba4a3e80acdf7623def00d7f8d5489f8"
+            ],
+            [
+              "0f173cde59a2ec5c07636763582d22bd2971fac49047f3a4f95bf4bb32005862",
+              "0f173cde59a2ec5c07636763582d22bd2971fac49047f3a4f95bf4bb32005862"
+            ],
+            [
+              "0160bd4ebcb69af17bb60f7981cf097e358470a77dc907df520a70cb3458a281",
+              "0160bd4ebcb69af17bb60f7981cf097e358470a77dc907df520a70cb3458a281"
+            ]
+          ],
+          "state_identity_pairs": [
+            [
+              "60757f757c31d184f6fced335d369b253a6fbc0794a83555a249ab828c432b84",
+              "60757f757c31d184f6fced335d369b253a6fbc0794a83555a249ab828c432b84"
+            ]
+          ],
+          "activation_identity_pairs": [],
+          "fill_identity_pairs": [],
+          "legacy_policy": {
+            "execution": {
+              "latency_ms": 0,
+              "max_age_ms": 0,
+              "selection": "first_eligible_at_delivery",
+              "same_timestamp": "sequence_or_block",
+              "competition": "unique_priority",
+              "slippage": "synthetic_zero",
+              "slippage_ticks": 0,
+              "price_normalization": "reject",
+              "costs": "unavailable",
+              "version": "sf-market-simulation-1"
+            },
+            "admission": "reject_marketable",
+            "stop_limit_relation": "pullback",
+            "activation_fill": "next_observation",
+            "validity": "gtc_only",
+            "version": "sf-pending-orders-1"
+          }
+        },
+        {
+          "checks": {
+            "status": true,
+            "states": true,
+            "events": true,
+            "prices": true,
+            "quantities_pools": true,
+            "activations": true
+          },
+          "legacy_result": "759ad78864cb2b1aa10683009bfffb28d6e088c2b1b37d8924447922977fbe15",
+          "incremental_result": "417d34ff54d7053c7d41e7917b0a00e757e70fdda02041f320203814157cd0d4",
+          "event_identity_pairs": [
+            [
+              "63d388fbc3a250257658e29e4af93a9feccfda39f63c9dc65d94bd5164ebef40",
+              "ceeed0aaa69739b8d148c54190ce75d6031e96d4b5f6e4f64cceb5dfdbb5e64f"
+            ],
+            [
+              "1d4fb42d70da8a6088c6569f7103e26a1136a34c359ee0e49606a645f0548e1a",
+              "55315e2d0898687fdc0610a77b9ee5c1d4a1f2544cc5c617958e5568c065acf6"
+            ],
+            [
+              "8488812ea8db681fba8cda3eba98fa19c4e6ea119c42ce23dbcac77224264087",
+              "e2972d3bde6203fddf66147f034a4f8b1655c29a605cb9c65112826e879a6b2c"
+            ]
+          ],
+          "state_identity_pairs": [
+            [
+              "4fb2e91a62dec1f9550570ee868b13d8c8f97cd26f2d1aacbb088f5506b50724",
+              "216a88a9fb176f3771a6dd26b4a6e6b727c6d0f7fd5643d74a1e8a6b45719dd7"
+            ]
+          ],
+          "activation_identity_pairs": [],
+          "fill_identity_pairs": [
+            [
+              "synthetic:2451345cd47b2ae6b1b0f3dba4bbba83632460da5ecd25d5652cd31c802feb44",
+              "synthetic:9837472670f4e38de271e776b9cb9a0826de53f9f1ece22094f4ec6fa8029706"
+            ]
+          ],
+          "legacy_policy": null
+        }
+      ]
+    }
+  ]
+}

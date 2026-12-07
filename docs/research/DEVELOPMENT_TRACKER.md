@@ -70,3 +70,15 @@ limites de preço, liquidez e replay, sem alterar A/B/C ou contratos históricos
 [retomada](../SF_O12_RETOMADA_AFTER_O12_8D.md). Concorrência IOC/Market–Stop bloqueada
 por capacidade; [proposta localizada](../SF_O12_8D_CAPACITY.md) exige autorização.
 Não iniciar E–H/O12.9 ou refatoração. Sem execução nativa/real, posições ou risco.
+
+
+## Entrega SF-O12.8D.1 - 07/12/2026
+
+Correcao localizada autorizada sobre `5f1b334`: nova ponte opt-in incremental,
+sem alterar A/B/C/D historicas. Recuperados dois IOC Market, dois Limit IOC e
+Market/Buy Stop abaixo das cotas, com B como autoridade das transicoes,
+equivalencia individual, integridade, atomicidade e replay. Fontes compartilhaveis
+sao verificadas e cobradas com referencias/indices/candidatos/scratch.
+[Relatorio e ressalvas](../SF_O12_8D1_REPORT.md), [contrato](../SF_O12_8D1_CONTRACT.md),
+[validacao](../SF_O12_8D1_VALIDATION.json). D permanece sem aprovacao humana integral;
+margens de bytes estreitas, sem extrapolacao de escala. E-H/O12.9 nao iniciadas.

@@ -1,0 +1,127 @@
+[
+  {
+    "path": "docs/SF_O12_6G1_ARCHITECTURE.md",
+    "sha256": "82abcbb440f412c1a0f5b3702f4914bb55e3753bab06f39046af89acfb372cfc",
+    "bytes": 7661
+  },
+  {
+    "path": "docs/SF_O12_6G21_ARCHITECTURE.md",
+    "sha256": "7ac5f03a883dda251638b4e8b6806bd391ebb3580fd600517c96c6fc05e4cfce",
+    "bytes": 10679
+  },
+  {
+    "path": "docs/SF_O12_6G2_ARCHITECTURE.md",
+    "sha256": "cb74ed977d06b317f4b97e4ddd499e552eea23d026df9cb5af6279393f26bad2",
+    "bytes": 9396
+  },
+  {
+    "path": "docs/SF_O12_6G3_ARCHITECTURE.md",
+    "sha256": "293d03955ca078bc5df6992a3bbdce4774462b90e3ebfcb66d52c5a197446bd2",
+    "bytes": 7040
+  },
+  {
+    "path": "docs/SF_O12_7A_CONTRACT.md",
+    "sha256": "f4b694506e2a383dd2969c7a147bbf538a07e6f3c221b8ffc99b7e9c277ebb25",
+    "bytes": 10782
+  },
+  {
+    "path": "docs/SF_O12_7B_CONTRACT.md",
+    "sha256": "a0da4adc3bd717810ad7139291fc7f9cd5bf6c5372e0e7cb0f239e5dad171465",
+    "bytes": 11120
+  },
+  {
+    "path": "docs/SF_O12_7C_CONTRACT.md",
+    "sha256": "a815b1a8fd94d1b4cba98e0ae0511fd706f908c7484a4ed7e1f7a63066b8c7ae",
+    "bytes": 12090
+  },
+  {
+    "path": "docs/SF_O12_7D_CONTRACT.md",
+    "sha256": "4df2944cff1d7b3fd65ce779821c8328685a2d586037ff957d718188765b206f",
+    "bytes": 10200
+  },
+  {
+    "path": "docs/SF_O12_8A_CONTRACT.md",
+    "sha256": "fceeb9aaacd23566541c2ed31e0e7b8de8b8b237621cadfdb34e0ee11765e241",
+    "bytes": 11603
+  },
+  {
+    "path": "docs/SF_O12_8A_REPORT.md",
+    "sha256": "9f74d01704bc6258a69509345010f3b2644e0e42b083dfd65b82aba101c449fb",
+    "bytes": 4660
+  },
+  {
+    "path": "docs/SF_O12_8B_CONTRACT.md",
+    "sha256": "5f340d91d90f1cbe07a6af89cf5c876e738a2026adb91e82d871967af8f9ad3a",
+    "bytes": 15729
+  },
+  {
+    "path": "docs/SF_O12_8B_REPORT.md",
+    "sha256": "e96cfdc5c275a0f8e2a0352fcf3246b963072b98a9d28a2a6045a0f049b05c51",
+    "bytes": 4981
+  },
+  {
+    "path": "docs/SF_O12_8C_CONTRACT.md",
+    "sha256": "3211c896947c0c51e7a08621aa01eda2449bb1d5aafd3411aea0ab93edf52f63",
+    "bytes": 16706
+  },
+  {
+    "path": "docs/SF_O12_8C_REPORT.md",
+    "sha256": "2cb094c5a33c2b8d767fced26ca52beb90397d106e2d3da3e96329c0a8ec8da2",
+    "bytes": 6473
+  },
+  {
+    "path": "docs/SF_O12_8D_ACCEPTANCE.md",
+    "sha256": "00723f388ccb715773399fe8403cd9ff997765c72484c2560258658d0ff4db8f",
+    "bytes": 5615
+  },
+  {
+    "path": "docs/SF_O12_8D_AUTHORIZATION.md",
+    "sha256": "32a527351e34ebad08a2951f0c2ff8c168211ce317e4919b5cb510a0a0045f6e",
+    "bytes": 14000
+  },
+  {
+    "path": "docs/SF_O12_8D_CAPACITY.md",
+    "sha256": "3182e1b860a27673ac491e02cf8f8248e3db2d848c568f7b9ab24ad324b0c43b",
+    "bytes": 2756
+  },
+  {
+    "path": "docs/SF_O12_8D_CONTRACT.md",
+    "sha256": "852c69147497fc3867874c599e4d344b21057313df508f858d595062589b7e92",
+    "bytes": 10704
+  },
+  {
+    "path": "docs/SF_O12_8D_COST.json",
+    "sha256": "97993b62ba3cf178c598ba606a91c04cb15ed59804049b0e3469a15ed897b2a7",
+    "bytes": 15255
+  },
+  {
+    "path": "docs/SF_O12_8D_PREPARATION_FOR_E.md",
+    "sha256": "34f4ce99e07cd87be621ac1fa224ecfc0b296a8b70ab72b000e9c5b553b2f9b2",
+    "bytes": 1804
+  },
+  {
+    "path": "docs/SF_O12_8D_REPLAY.json",
+    "sha256": "1578a1452776fdba068d108b98771a2b1663d97a9c5cd25facc76a08ef33e7bd",
+    "bytes": 145454
+  },
+  {
+    "path": "docs/SF_O12_8D_REPORT.md",
+    "sha256": "7b1782d98c158db2b4b4aa1ea9c4f0a9b52af2d84f1175921b515e363b606b50",
+    "bytes": 6142
+  },
+  {
+    "path": "docs/SF_O12_8D_RETRY_AUTHORIZATION.md",
+    "sha256": "dd21f6b180e3cf97ea28874155526c16685a2323e93269cea1d0bb93a5c9a5a0",
+    "bytes": 583
+  },
+  {
+    "path": "docs/SF_O12_8D_VALIDATION.json",
+    "sha256": "5bafbfd630d883494df14b68f8e1a4255f324a97701aa70286a834f543490b34",
+    "bytes": 142232
+  },
+  {
+    "path": "docs/SF_SUCCESSOR_PLAN.md",
+    "sha256": "71b40cc2cf7e7d944ee16f15237ef28b430bc54612a683b962e42ec7743458e7",
+    "bytes": 95871
+  }
+]
