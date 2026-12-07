@@ -37,3 +37,14 @@ offline, **aguardando avaliação humana**. B–H e O12.9 não iniciadas.
 Intenções não são ordens enviadas, aceitas, executadas ou posições financeiras.
 Preservados contratos/runtimes, 1.502 IDs anteriores, 201 históricos, catálogo 53/30
 e cotas. Sem persistência definitiva de intenções ou continuação automática.
+
+## Atualização SF-O12.8B — 07/12/2026
+
+A [aprovada tecnicamente offline](../SF_O12_8A_APPROVAL.md) sobre `37d4cc8`.
+B implementada sob [autorização própria](../SF_O12_8B_AUTHORIZATION.md),
+experimentalmente e **aguardando avaliação humana**. Esta atualização sucede as
+pendências da A acima sem alterar seus registros históricos. C–H e O12.9 não iniciadas.
+[Relatório B](../SF_O12_8B_REPORT.md), [validação](../SF_O12_8B_VALIDATION.json),
+[retomada](../SF_O12_RETOMADA_AFTER_O12_8B.md). Eventos exclusivamente sintéticos,
+sem simulador, envio, execução real, posições ou persistência de ordens. Preservados
+1.556 IDs anteriores, 201 históricos, catálogo 53/30, runtimes, contratos e cotas.

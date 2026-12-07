@@ -1,0 +1,205 @@
+{
+  "version": "sf-order-lifecycle-cost-1",
+  "small_fixtures_only": true,
+  "scale_benchmark": false,
+  "creation": {
+    "entries": 5493,
+    "evidence_bytes": 224209,
+    "evidence_references": 74,
+    "work": 146612
+  },
+  "events": [
+    {
+      "event": "event-entry-0-1",
+      "kind": "propose_send",
+      "status": "applied",
+      "cost": {
+        "entries": 6381,
+        "evidence_bytes": 233925,
+        "evidence_references": 73,
+        "work": 16287
+      }
+    },
+    {
+      "event": "event-entry-0-2",
+      "kind": "request_started",
+      "status": "applied",
+      "cost": {
+        "entries": 6647,
+        "evidence_bytes": 239314,
+        "evidence_references": 75,
+        "work": 16625
+      }
+    },
+    {
+      "event": "event-entry-0-3",
+      "kind": "ack",
+      "status": "applied",
+      "cost": {
+        "entries": 6913,
+        "evidence_bytes": 244454,
+        "evidence_references": 77,
+        "work": 16946
+      }
+    },
+    {
+      "event": "event-entry-0-4",
+      "kind": "accepted",
+      "status": "applied",
+      "cost": {
+        "entries": 7179,
+        "evidence_bytes": 249730,
+        "evidence_references": 79,
+        "work": 17276
+      }
+    },
+    {
+      "event": "event-entry-0-5",
+      "kind": "fill",
+      "status": "applied",
+      "cost": {
+        "entries": 7517,
+        "evidence_bytes": 255703,
+        "evidence_references": 82,
+        "work": 17665
+      }
+    },
+    {
+      "event": "event-entry-0-6",
+      "kind": "fill",
+      "status": "applied",
+      "cost": {
+        "entries": 7931,
+        "evidence_bytes": 262307,
+        "evidence_references": 86,
+        "work": 18109
+      }
+    },
+    {
+      "event": "event-entry-0-7",
+      "kind": "propose_cancel",
+      "status": "applied",
+      "cost": {
+        "entries": 8271,
+        "evidence_bytes": 268408,
+        "evidence_references": 89,
+        "work": 18505
+      }
+    },
+    {
+      "event": "event-entry-0-8",
+      "kind": "cancel_confirmed",
+      "status": "applied",
+      "cost": {
+        "entries": 8537,
+        "evidence_bytes": 273845,
+        "evidence_references": 91,
+        "work": 18845
+      }
+    },
+    {
+      "event": "event-entry-0-9",
+      "kind": "fill",
+      "status": "quarantined",
+      "cost": {
+        "entries": 8805,
+        "evidence_bytes": 279271,
+        "evidence_references": 93,
+        "work": 19185
+      }
+    },
+    {
+      "event": "event-entry-1-1",
+      "kind": "propose_send",
+      "status": "applied",
+      "cost": {
+        "entries": 9071,
+        "evidence_bytes": 284795,
+        "evidence_references": 95,
+        "work": 19531
+      }
+    },
+    {
+      "event": "event-entry-1-2",
+      "kind": "request_started",
+      "status": "applied",
+      "cost": {
+        "entries": 9337,
+        "evidence_bytes": 290186,
+        "evidence_references": 97,
+        "work": 19869
+      }
+    },
+    {
+      "event": "event-entry-1-3",
+      "kind": "ack",
+      "status": "applied",
+      "cost": {
+        "entries": 9603,
+        "evidence_bytes": 295326,
+        "evidence_references": 99,
+        "work": 20190
+      }
+    },
+    {
+      "event": "event-entry-1-4",
+      "kind": "accepted",
+      "status": "applied",
+      "cost": {
+        "entries": 9869,
+        "evidence_bytes": 300602,
+        "evidence_references": 101,
+        "work": 20520
+      }
+    },
+    {
+      "event": "event-entry-1-5",
+      "kind": "no_response",
+      "status": "applied",
+      "cost": {
+        "entries": 10137,
+        "evidence_bytes": 306033,
+        "evidence_references": 103,
+        "work": 20860
+      }
+    },
+    {
+      "event": "event-entry-1-6",
+      "kind": "fill",
+      "status": "quarantined",
+      "cost": {
+        "entries": 10403,
+        "evidence_bytes": 311508,
+        "evidence_references": 105,
+        "work": 21201
+      }
+    }
+  ],
+  "duplicate": {
+    "entries": 5268,
+    "evidence_bytes": 157479,
+    "evidence_references": 53,
+    "work": 10708
+  },
+  "individual_max_work": 21201,
+  "cumulative_event_work": 281614,
+  "cumulative_including_source_reconstruction": 428226,
+  "replay_cumulative_work": 428226,
+  "tracemalloc_peak_bytes": 2782090,
+  "rss_equivalence": false,
+  "prior_measurements_repeated": false,
+  "retained": {
+    "intentions": 2,
+    "states": 2,
+    "audits": 15,
+    "fills": 2,
+    "declared_events": 15
+  },
+  "ceilings": {
+    "work": 2000000,
+    "entries": 100000,
+    "evidence_bytes": 1048576,
+    "references": 4096,
+    "combined_records": 256
+  }
+}

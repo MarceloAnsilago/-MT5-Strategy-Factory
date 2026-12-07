@@ -1178,3 +1178,14 @@ normalização explícita, identidade/idempotência volátil e integração caus
 e [retomada corrente](SF_O12_RETOMADA_AFTER_O12_8A.md). Não declara aprovação humana.
 O12.8B–H e O12.9 não iniciadas. Sem envio, execução, posição ou risco; todas as
 ressalvas e cotas anteriores preservadas. Registros acima permanecem históricos.
+
+## Aprovação A e entrega técnica SF-O12.8B — 07/12/2026
+
+[O12.8A aprovada tecnicamente offline](SF_O12_8A_APPROVAL.md), base `37d4cc8`.
+Autorizada somente a B pela [autorização integral](SF_O12_8B_AUTHORIZATION.md).
+B entregue para avaliação humana: ciclo de ordens opt-in, eventos sintéticos
+verificáveis, fills declarados/quantidades/PMP, idempotência, quarentena e replay.
+[Relatório e limitações](SF_O12_8B_REPORT.md), [validação](SF_O12_8B_VALIDATION.json),
+[retomada corrente](SF_O12_RETOMADA_AFTER_O12_8B.md). Sem aprovação automática da B.
+C–H e O12.9 não iniciadas; não há simulador, transporte, execução real, posição,
+risco ou persistência de ordens. Contratos, runtimes, históricos e cotas preservados.
