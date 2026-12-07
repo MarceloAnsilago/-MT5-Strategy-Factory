@@ -94,3 +94,14 @@ sem altera??o do estado anterior. Implementa??o interrompida conforme item 16
 da autoriza??o, para avalia??o humana. [Relat?rio](../SF_O12_8E_REPORT.md).
 N?o h? runtime funcional E entregue; F?H/O12.9 n?o iniciadas. Cotas e runtimes
 aprovados preservados.
+
+
+## SF-O12.8E.1 ? arquitetura probat?ria (07/12/2026)
+
+Vers?o opt-in sf-operational-evidence-1: selagem progressiva, segmentos l?gicos
+e refer?ncias verific?veis, com fontes/heads/evid?ncias integralmente cobrados.
+O diagn?stico conjunto de duas Stop Limit ativadas e canceladas foi recuperado
+em 611.954 bytes, margem de 41,64%, sob as cotas anteriores. N?o h? altera??o
+de transi??es B ou runtimes hist?ricos. [Relat?rio e limites](../SF_O12_8E1_REPORT.md),
+[contrato](../SF_O12_8E1_CONTRACT.md). Entrega para avalia??o humana,
+sem aprova??o autom?tica ou retomada funcional E. F?H/O12.9 n?o iniciadas.

@@ -1,0 +1,637 @@
+{
+  "version": "sf-operational-evidence-1",
+  "before": {
+    "result": {
+      "version": "sf-order-validity-capacity-probe-1",
+      "scenario": "two_activated_stop_limit_explicit_cancellation",
+      "status": "blocked",
+      "reason": "combined evidence bytes",
+      "stage": "joint_publication",
+      "cost": {
+        "entries": 82839,
+        "evidence_bytes": 1052835,
+        "evidence_references": 478,
+        "work": 171158
+      },
+      "creation": {
+        "entries": 11136,
+        "evidence_bytes": 500530,
+        "evidence_references": 204,
+        "work": 166688
+      },
+      "admission": {
+        "entries": 60904,
+        "evidence_bytes": 545084,
+        "evidence_references": 247,
+        "work": 133607
+      },
+      "activation": {
+        "entries": 32392,
+        "evidence_bytes": 873877,
+        "evidence_references": 366,
+        "work": 80993
+      },
+      "prior_head_preserved": true,
+      "prior_states": [
+        {
+          "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+          "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+          "execution": "activated",
+          "submission": "accepted",
+          "cancellation": "none",
+          "reconciliation": "clear",
+          "requested": "10",
+          "authorized": "10",
+          "accepted": null,
+          "executed": "0",
+          "cancelled": "0",
+          "expired": "0",
+          "remaining": "10",
+          "average_price": null,
+          "fills": [],
+          "request": "local:df191597df47f45bf5cbc9246d4c8c7223f078fc7762115486c8d3ee23974790",
+          "attempt": "local:002a08553b669b775b39287a5c6c653c3f3dc521f88f7af92e2e0c76de0f4d72",
+          "cancel_request": null,
+          "cancel_attempt": null,
+          "venue_order": "synthetic:9035a6bb0894b5e9d6f712a35305997877c16f6f7bd342322ee34c2f10d006a4",
+          "venue_source": "pending:75ac148abfe9d8974c1588d326a12b67aa8b5a7432cade519816b965332726bc",
+          "last_sequence": 6,
+          "last_occurrence": "2026-01-05T09:20:01+00:00",
+          "last_availability": "2026-01-05T09:20:01+00:00",
+          "last_delivery": "2026-01-05T09:20:01+00:00",
+          "reason": null,
+          "version": "sf-order-lifecycle-1"
+        },
+        {
+          "intent": "c0fc57fa5493c75453377d5724f493bf0e7e58c1d88df84c50e09214e8d3685f",
+          "local_order": "b144655c22963529c6bbba82f61c29b2f8510b6fff3778dadd396d13e92449bb",
+          "execution": "activated",
+          "submission": "accepted",
+          "cancellation": "none",
+          "reconciliation": "clear",
+          "requested": "10",
+          "authorized": "10",
+          "accepted": null,
+          "executed": "0",
+          "cancelled": "0",
+          "expired": "0",
+          "remaining": "10",
+          "average_price": null,
+          "fills": [],
+          "request": "local:36a2e38104ceef3ae84d0595d8ce0cf43af1db10439de879707b414854638f52",
+          "attempt": "local:c751969ac7f1508f2650267789f4e3fba786f008bdf9579909e860522c6794f0",
+          "cancel_request": null,
+          "cancel_attempt": null,
+          "venue_order": "synthetic:933c77428f5249622ed32cf45b7a21567f404a3be013cceceb41b583c570c997",
+          "venue_source": "pending:75ac148abfe9d8974c1588d326a12b67aa8b5a7432cade519816b965332726bc",
+          "last_sequence": 6,
+          "last_occurrence": "2026-01-05T09:20:01+00:00",
+          "last_availability": "2026-01-05T09:20:01+00:00",
+          "last_delivery": "2026-01-05T09:20:01+00:00",
+          "reason": null,
+          "version": "sf-order-lifecycle-1"
+        }
+      ],
+      "candidate_states": [
+        {
+          "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+          "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+          "execution": "cancelled",
+          "submission": "accepted",
+          "cancellation": "confirmed",
+          "reconciliation": "clear",
+          "requested": "10",
+          "authorized": "10",
+          "accepted": null,
+          "executed": "0",
+          "cancelled": "10",
+          "expired": "0",
+          "remaining": "0",
+          "average_price": null,
+          "fills": [],
+          "request": "local:df191597df47f45bf5cbc9246d4c8c7223f078fc7762115486c8d3ee23974790",
+          "attempt": "local:002a08553b669b775b39287a5c6c653c3f3dc521f88f7af92e2e0c76de0f4d72",
+          "cancel_request": "local:435b695ff4d3f84d89d96e7ee46c294ae4ce7ee0f4b5e6fa1d5fc738488d6586",
+          "cancel_attempt": "local:68964c91154e1c034fd39839e15bc1ea58f08e7d1f5b4feecaa9ffdd8e4e8fbf",
+          "venue_order": "synthetic:9035a6bb0894b5e9d6f712a35305997877c16f6f7bd342322ee34c2f10d006a4",
+          "venue_source": "pending:75ac148abfe9d8974c1588d326a12b67aa8b5a7432cade519816b965332726bc",
+          "last_sequence": 9,
+          "last_occurrence": "2026-01-05T09:20:01+00:00",
+          "last_availability": "2026-01-05T09:20:01+00:00",
+          "last_delivery": "2026-01-05T09:20:01+00:00",
+          "reason": null,
+          "version": "sf-order-lifecycle-1"
+        },
+        {
+          "intent": "c0fc57fa5493c75453377d5724f493bf0e7e58c1d88df84c50e09214e8d3685f",
+          "local_order": "b144655c22963529c6bbba82f61c29b2f8510b6fff3778dadd396d13e92449bb",
+          "execution": "cancelled",
+          "submission": "accepted",
+          "cancellation": "confirmed",
+          "reconciliation": "clear",
+          "requested": "10",
+          "authorized": "10",
+          "accepted": null,
+          "executed": "0",
+          "cancelled": "10",
+          "expired": "0",
+          "remaining": "0",
+          "average_price": null,
+          "fills": [],
+          "request": "local:36a2e38104ceef3ae84d0595d8ce0cf43af1db10439de879707b414854638f52",
+          "attempt": "local:c751969ac7f1508f2650267789f4e3fba786f008bdf9579909e860522c6794f0",
+          "cancel_request": "local:df47af93a562e9d8a72ad5dfdc814124e3ced19524ee4cad2d6611eb55dcdb1f",
+          "cancel_attempt": "local:80f351ffedaa1939a8e973df034557d5896ac032ab5d607f96de4b932f374777",
+          "venue_order": "synthetic:933c77428f5249622ed32cf45b7a21567f404a3be013cceceb41b583c570c997",
+          "venue_source": "pending:75ac148abfe9d8974c1588d326a12b67aa8b5a7432cade519816b965332726bc",
+          "last_sequence": 9,
+          "last_occurrence": "2026-01-05T09:20:01+00:00",
+          "last_availability": "2026-01-05T09:20:01+00:00",
+          "last_delivery": "2026-01-05T09:20:01+00:00",
+          "reason": null,
+          "version": "sf-order-lifecycle-1"
+        }
+      ],
+      "retained_states": [
+        {
+          "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+          "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+          "execution": "activated",
+          "submission": "accepted",
+          "cancellation": "none",
+          "reconciliation": "clear",
+          "requested": "10",
+          "authorized": "10",
+          "accepted": null,
+          "executed": "0",
+          "cancelled": "0",
+          "expired": "0",
+          "remaining": "10",
+          "average_price": null,
+          "fills": [],
+          "request": "local:df191597df47f45bf5cbc9246d4c8c7223f078fc7762115486c8d3ee23974790",
+          "attempt": "local:002a08553b669b775b39287a5c6c653c3f3dc521f88f7af92e2e0c76de0f4d72",
+          "cancel_request": null,
+          "cancel_attempt": null,
+          "venue_order": "synthetic:9035a6bb0894b5e9d6f712a35305997877c16f6f7bd342322ee34c2f10d006a4",
+          "venue_source": "pending:75ac148abfe9d8974c1588d326a12b67aa8b5a7432cade519816b965332726bc",
+          "last_sequence": 6,
+          "last_occurrence": "2026-01-05T09:20:01+00:00",
+          "last_availability": "2026-01-05T09:20:01+00:00",
+          "last_delivery": "2026-01-05T09:20:01+00:00",
+          "reason": null,
+          "version": "sf-order-lifecycle-1"
+        },
+        {
+          "intent": "c0fc57fa5493c75453377d5724f493bf0e7e58c1d88df84c50e09214e8d3685f",
+          "local_order": "b144655c22963529c6bbba82f61c29b2f8510b6fff3778dadd396d13e92449bb",
+          "execution": "activated",
+          "submission": "accepted",
+          "cancellation": "none",
+          "reconciliation": "clear",
+          "requested": "10",
+          "authorized": "10",
+          "accepted": null,
+          "executed": "0",
+          "cancelled": "0",
+          "expired": "0",
+          "remaining": "10",
+          "average_price": null,
+          "fills": [],
+          "request": "local:36a2e38104ceef3ae84d0595d8ce0cf43af1db10439de879707b414854638f52",
+          "attempt": "local:c751969ac7f1508f2650267789f4e3fba786f008bdf9579909e860522c6794f0",
+          "cancel_request": null,
+          "cancel_attempt": null,
+          "venue_order": "synthetic:933c77428f5249622ed32cf45b7a21567f404a3be013cceceb41b583c570c997",
+          "venue_source": "pending:75ac148abfe9d8974c1588d326a12b67aa8b5a7432cade519816b965332726bc",
+          "last_sequence": 6,
+          "last_occurrence": "2026-01-05T09:20:01+00:00",
+          "last_availability": "2026-01-05T09:20:01+00:00",
+          "last_delivery": "2026-01-05T09:20:01+00:00",
+          "reason": null,
+          "version": "sf-order-lifecycle-1"
+        }
+      ],
+      "limits": {
+        "entries": 100000,
+        "evidence_bytes": 1048576,
+        "work": 2000000
+      },
+      "omitted_E_overhead": [
+        "validity policies",
+        "revisions",
+        "command audit",
+        "replacement links"
+      ],
+      "public_E_runtime": false
+    },
+    "overlapping_logical_components_not_additive": {
+      "original_source": 26497,
+      "verified_A": 43705,
+      "retained_head_logical": 79135,
+      "cumulative_fixtures": 13827,
+      "incremental_envelopes": 14697,
+      "audits": 18817,
+      "states": 1987,
+      "source_references": 1,
+      "fixture_index_references": 12
+    },
+    "charge_sites": {
+      "market_simulation_v1.py:_resident": {
+        "calls": 2,
+        "logical_serialization_bytes": 90082,
+        "charged_bytes_across_budgets": 90082
+      },
+      "market_simulation_v1.py:_integrity": {
+        "calls": 9,
+        "logical_serialization_bytes": 373610,
+        "charged_bytes_across_budgets": 373610
+      },
+      "pending_orders_incremental_v1.py:_resident": {
+        "calls": 52,
+        "logical_serialization_bytes": 2580273,
+        "charged_bytes_across_budgets": 2580273
+      },
+      "pending_orders_v1.py:_check_tape": {
+        "calls": 2,
+        "logical_serialization_bytes": 2624,
+        "charged_bytes_across_budgets": 2624
+      },
+      "pending_orders_v1.py:_run": {
+        "calls": 2,
+        "logical_serialization_bytes": 3347,
+        "charged_bytes_across_budgets": 3347
+      },
+      "pending_orders_v1.py:_context": {
+        "calls": 3,
+        "logical_serialization_bytes": 45681,
+        "charged_bytes_across_budgets": 45681
+      },
+      "pending_orders_incremental_v1.py:_extend": {
+        "calls": 3,
+        "logical_serialization_bytes": 47359,
+        "charged_bytes_across_budgets": 47359
+      },
+      "pending_orders_incremental_v1.py:_integrity": {
+        "calls": 44,
+        "logical_serialization_bytes": 2089434,
+        "charged_bytes_across_budgets": 2089434
+      },
+      "order_lifecycle_v1.py:_admit": {
+        "calls": 18,
+        "logical_serialization_bytes": 20808,
+        "charged_bytes_across_budgets": 20808
+      },
+      "order_lifecycle_v1.py:apply": {
+        "calls": 18,
+        "logical_serialization_bytes": 3636,
+        "charged_bytes_across_budgets": 3636
+      },
+      "pending_orders_incremental_v1.py:_verify_extensions": {
+        "calls": 7,
+        "logical_serialization_bytes": 87229,
+        "charged_bytes_across_budgets": 87229
+      },
+      "probe_order_validity_capacity.py:probe": {
+        "calls": 1,
+        "logical_serialization_bytes": 232,
+        "charged_bytes_across_budgets": 232
+      }
+    },
+    "streaming": {
+      "calls": 0,
+      "logical_traffic": 0,
+      "maximum_token_scratch": 0
+    },
+    "python_tracemalloc_peak_bytes": 2897808,
+    "peak_includes_fixture_and_instrumentation": true,
+    "retained_python_graph_bytes": 193614,
+    "retained_python_graph_excludes_code_and_native_buffers": true,
+    "physical_payload_archive_bytes": 0,
+    "representation": "original object graph plus segment descriptors; no duplicate payload store"
+  },
+  "after": {
+    "result": {
+      "version": "sf-order-validity-capacity-probe-1",
+      "scenario": "two_activated_stop_limit_explicit_cancellation",
+      "status": "completed_lower_bound",
+      "reason": "",
+      "stage": "joint_publication",
+      "cost": {
+        "entries": 84870,
+        "evidence_bytes": 611954,
+        "evidence_references": 492,
+        "work": 200046
+      },
+      "creation": {
+        "entries": 11730,
+        "evidence_bytes": 372126,
+        "evidence_references": 208,
+        "work": 174898
+      },
+      "admission": {
+        "entries": 61772,
+        "evidence_bytes": 299254,
+        "evidence_references": 253,
+        "work": 145151
+      },
+      "activation": {
+        "entries": 33607,
+        "evidence_bytes": 438210,
+        "evidence_references": 376,
+        "work": 96402
+      },
+      "prior_head_preserved": false,
+      "prior_states": [
+        {
+          "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+          "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+          "execution": "activated",
+          "submission": "accepted",
+          "cancellation": "none",
+          "reconciliation": "clear",
+          "requested": "10",
+          "authorized": "10",
+          "accepted": null,
+          "executed": "0",
+          "cancelled": "0",
+          "expired": "0",
+          "remaining": "10",
+          "average_price": null,
+          "fills": [],
+          "request": "local:df191597df47f45bf5cbc9246d4c8c7223f078fc7762115486c8d3ee23974790",
+          "attempt": "local:002a08553b669b775b39287a5c6c653c3f3dc521f88f7af92e2e0c76de0f4d72",
+          "cancel_request": null,
+          "cancel_attempt": null,
+          "venue_order": "synthetic:9035a6bb0894b5e9d6f712a35305997877c16f6f7bd342322ee34c2f10d006a4",
+          "venue_source": "pending:75ac148abfe9d8974c1588d326a12b67aa8b5a7432cade519816b965332726bc",
+          "last_sequence": 6,
+          "last_occurrence": "2026-01-05T09:20:01+00:00",
+          "last_availability": "2026-01-05T09:20:01+00:00",
+          "last_delivery": "2026-01-05T09:20:01+00:00",
+          "reason": null,
+          "version": "sf-order-lifecycle-1"
+        },
+        {
+          "intent": "c0fc57fa5493c75453377d5724f493bf0e7e58c1d88df84c50e09214e8d3685f",
+          "local_order": "b144655c22963529c6bbba82f61c29b2f8510b6fff3778dadd396d13e92449bb",
+          "execution": "activated",
+          "submission": "accepted",
+          "cancellation": "none",
+          "reconciliation": "clear",
+          "requested": "10",
+          "authorized": "10",
+          "accepted": null,
+          "executed": "0",
+          "cancelled": "0",
+          "expired": "0",
+          "remaining": "10",
+          "average_price": null,
+          "fills": [],
+          "request": "local:36a2e38104ceef3ae84d0595d8ce0cf43af1db10439de879707b414854638f52",
+          "attempt": "local:c751969ac7f1508f2650267789f4e3fba786f008bdf9579909e860522c6794f0",
+          "cancel_request": null,
+          "cancel_attempt": null,
+          "venue_order": "synthetic:933c77428f5249622ed32cf45b7a21567f404a3be013cceceb41b583c570c997",
+          "venue_source": "pending:75ac148abfe9d8974c1588d326a12b67aa8b5a7432cade519816b965332726bc",
+          "last_sequence": 6,
+          "last_occurrence": "2026-01-05T09:20:01+00:00",
+          "last_availability": "2026-01-05T09:20:01+00:00",
+          "last_delivery": "2026-01-05T09:20:01+00:00",
+          "reason": null,
+          "version": "sf-order-lifecycle-1"
+        }
+      ],
+      "candidate_states": [
+        {
+          "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+          "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+          "execution": "cancelled",
+          "submission": "accepted",
+          "cancellation": "confirmed",
+          "reconciliation": "clear",
+          "requested": "10",
+          "authorized": "10",
+          "accepted": null,
+          "executed": "0",
+          "cancelled": "10",
+          "expired": "0",
+          "remaining": "0",
+          "average_price": null,
+          "fills": [],
+          "request": "local:df191597df47f45bf5cbc9246d4c8c7223f078fc7762115486c8d3ee23974790",
+          "attempt": "local:002a08553b669b775b39287a5c6c653c3f3dc521f88f7af92e2e0c76de0f4d72",
+          "cancel_request": "local:435b695ff4d3f84d89d96e7ee46c294ae4ce7ee0f4b5e6fa1d5fc738488d6586",
+          "cancel_attempt": "local:68964c91154e1c034fd39839e15bc1ea58f08e7d1f5b4feecaa9ffdd8e4e8fbf",
+          "venue_order": "synthetic:9035a6bb0894b5e9d6f712a35305997877c16f6f7bd342322ee34c2f10d006a4",
+          "venue_source": "pending:75ac148abfe9d8974c1588d326a12b67aa8b5a7432cade519816b965332726bc",
+          "last_sequence": 9,
+          "last_occurrence": "2026-01-05T09:20:01+00:00",
+          "last_availability": "2026-01-05T09:20:01+00:00",
+          "last_delivery": "2026-01-05T09:20:01+00:00",
+          "reason": null,
+          "version": "sf-order-lifecycle-1"
+        },
+        {
+          "intent": "c0fc57fa5493c75453377d5724f493bf0e7e58c1d88df84c50e09214e8d3685f",
+          "local_order": "b144655c22963529c6bbba82f61c29b2f8510b6fff3778dadd396d13e92449bb",
+          "execution": "cancelled",
+          "submission": "accepted",
+          "cancellation": "confirmed",
+          "reconciliation": "clear",
+          "requested": "10",
+          "authorized": "10",
+          "accepted": null,
+          "executed": "0",
+          "cancelled": "10",
+          "expired": "0",
+          "remaining": "0",
+          "average_price": null,
+          "fills": [],
+          "request": "local:36a2e38104ceef3ae84d0595d8ce0cf43af1db10439de879707b414854638f52",
+          "attempt": "local:c751969ac7f1508f2650267789f4e3fba786f008bdf9579909e860522c6794f0",
+          "cancel_request": "local:df47af93a562e9d8a72ad5dfdc814124e3ced19524ee4cad2d6611eb55dcdb1f",
+          "cancel_attempt": "local:80f351ffedaa1939a8e973df034557d5896ac032ab5d607f96de4b932f374777",
+          "venue_order": "synthetic:933c77428f5249622ed32cf45b7a21567f404a3be013cceceb41b583c570c997",
+          "venue_source": "pending:75ac148abfe9d8974c1588d326a12b67aa8b5a7432cade519816b965332726bc",
+          "last_sequence": 9,
+          "last_occurrence": "2026-01-05T09:20:01+00:00",
+          "last_availability": "2026-01-05T09:20:01+00:00",
+          "last_delivery": "2026-01-05T09:20:01+00:00",
+          "reason": null,
+          "version": "sf-order-lifecycle-1"
+        }
+      ],
+      "retained_states": [
+        {
+          "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+          "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+          "execution": "cancelled",
+          "submission": "accepted",
+          "cancellation": "confirmed",
+          "reconciliation": "clear",
+          "requested": "10",
+          "authorized": "10",
+          "accepted": null,
+          "executed": "0",
+          "cancelled": "10",
+          "expired": "0",
+          "remaining": "0",
+          "average_price": null,
+          "fills": [],
+          "request": "local:df191597df47f45bf5cbc9246d4c8c7223f078fc7762115486c8d3ee23974790",
+          "attempt": "local:002a08553b669b775b39287a5c6c653c3f3dc521f88f7af92e2e0c76de0f4d72",
+          "cancel_request": "local:435b695ff4d3f84d89d96e7ee46c294ae4ce7ee0f4b5e6fa1d5fc738488d6586",
+          "cancel_attempt": "local:68964c91154e1c034fd39839e15bc1ea58f08e7d1f5b4feecaa9ffdd8e4e8fbf",
+          "venue_order": "synthetic:9035a6bb0894b5e9d6f712a35305997877c16f6f7bd342322ee34c2f10d006a4",
+          "venue_source": "pending:75ac148abfe9d8974c1588d326a12b67aa8b5a7432cade519816b965332726bc",
+          "last_sequence": 9,
+          "last_occurrence": "2026-01-05T09:20:01+00:00",
+          "last_availability": "2026-01-05T09:20:01+00:00",
+          "last_delivery": "2026-01-05T09:20:01+00:00",
+          "reason": null,
+          "version": "sf-order-lifecycle-1"
+        },
+        {
+          "intent": "c0fc57fa5493c75453377d5724f493bf0e7e58c1d88df84c50e09214e8d3685f",
+          "local_order": "b144655c22963529c6bbba82f61c29b2f8510b6fff3778dadd396d13e92449bb",
+          "execution": "cancelled",
+          "submission": "accepted",
+          "cancellation": "confirmed",
+          "reconciliation": "clear",
+          "requested": "10",
+          "authorized": "10",
+          "accepted": null,
+          "executed": "0",
+          "cancelled": "10",
+          "expired": "0",
+          "remaining": "0",
+          "average_price": null,
+          "fills": [],
+          "request": "local:36a2e38104ceef3ae84d0595d8ce0cf43af1db10439de879707b414854638f52",
+          "attempt": "local:c751969ac7f1508f2650267789f4e3fba786f008bdf9579909e860522c6794f0",
+          "cancel_request": "local:df47af93a562e9d8a72ad5dfdc814124e3ced19524ee4cad2d6611eb55dcdb1f",
+          "cancel_attempt": "local:80f351ffedaa1939a8e973df034557d5896ac032ab5d607f96de4b932f374777",
+          "venue_order": "synthetic:933c77428f5249622ed32cf45b7a21567f404a3be013cceceb41b583c570c997",
+          "venue_source": "pending:75ac148abfe9d8974c1588d326a12b67aa8b5a7432cade519816b965332726bc",
+          "last_sequence": 9,
+          "last_occurrence": "2026-01-05T09:20:01+00:00",
+          "last_availability": "2026-01-05T09:20:01+00:00",
+          "last_delivery": "2026-01-05T09:20:01+00:00",
+          "reason": null,
+          "version": "sf-order-lifecycle-1"
+        }
+      ],
+      "limits": {
+        "entries": 100000,
+        "evidence_bytes": 1048576,
+        "work": 2000000
+      },
+      "omitted_E_overhead": [
+        "validity policies",
+        "revisions",
+        "command audit",
+        "replacement links"
+      ],
+      "public_E_runtime": false
+    },
+    "overlapping_logical_components_not_additive": {
+      "original_source": 26497,
+      "verified_A": 43705,
+      "retained_head_logical": 114528,
+      "cumulative_fixtures": 21057,
+      "incremental_envelopes": 22509,
+      "audits": 28657,
+      "states": 2269,
+      "source_references": 1,
+      "fixture_index_references": 18
+    },
+    "charge_sites": {
+      "market_simulation_v1.py:_resident": {
+        "calls": 2,
+        "logical_serialization_bytes": 90082,
+        "charged_bytes_across_budgets": 90082
+      },
+      "market_simulation_v1.py:_integrity": {
+        "calls": 4,
+        "logical_serialization_bytes": 93106,
+        "charged_bytes_across_budgets": 93106
+      },
+      "pending_orders_incremental_v1.py:_resident": {
+        "calls": 56,
+        "logical_serialization_bytes": 2723707,
+        "charged_bytes_across_budgets": 2723707
+      },
+      "operational_evidence_v1.py:_integrity": {
+        "calls": 8,
+        "logical_serialization_bytes": 5740,
+        "charged_bytes_across_budgets": 5740
+      },
+      "pending_orders_v1.py:_check_tape": {
+        "calls": 2,
+        "logical_serialization_bytes": 2624,
+        "charged_bytes_across_budgets": 2624
+      },
+      "pending_orders_v1.py:_run": {
+        "calls": 2,
+        "logical_serialization_bytes": 3347,
+        "charged_bytes_across_budgets": 3347
+      },
+      "pending_orders_v1.py:_context": {
+        "calls": 3,
+        "logical_serialization_bytes": 45681,
+        "charged_bytes_across_budgets": 45681
+      },
+      "pending_orders_incremental_v1.py:_extend": {
+        "calls": 3,
+        "logical_serialization_bytes": 47359,
+        "charged_bytes_across_budgets": 47359
+      },
+      "pending_orders_incremental_v1.py:_integrity": {
+        "calls": 1,
+        "logical_serialization_bytes": 25020,
+        "charged_bytes_across_budgets": 25020
+      },
+      "order_lifecycle_v1.py:_admit": {
+        "calls": 18,
+        "logical_serialization_bytes": 20808,
+        "charged_bytes_across_budgets": 20808
+      },
+      "order_lifecycle_v1.py:apply": {
+        "calls": 18,
+        "logical_serialization_bytes": 3636,
+        "charged_bytes_across_budgets": 3636
+      },
+      "pending_orders_incremental_v1.py:_verify_extensions": {
+        "calls": 9,
+        "logical_serialization_bytes": 122813,
+        "charged_bytes_across_budgets": 122813
+      },
+      "operational_evidence_v1.py:_segments": {
+        "calls": 9,
+        "logical_serialization_bytes": 1972,
+        "charged_bytes_across_budgets": 1972
+      },
+      "probe_order_validity_capacity.py:probe": {
+        "calls": 1,
+        "logical_serialization_bytes": 232,
+        "charged_bytes_across_budgets": 232
+      }
+    },
+    "streaming": {
+      "calls": 87,
+      "logical_traffic": 3694127,
+      "maximum_token_scratch": 7172
+    },
+    "python_tracemalloc_peak_bytes": 2366899,
+    "peak_includes_fixture_and_instrumentation": true,
+    "retained_python_graph_bytes": 206047,
+    "retained_python_graph_excludes_code_and_native_buffers": true,
+    "physical_payload_archive_bytes": 0,
+    "representation": "original object graph plus segment descriptors; no duplicate payload store"
+  },
+  "byte_margin": 436622,
+  "margin_fraction": 0.4163951873779297,
+  "target_25_percent_met": true,
+  "unchanged_budget_coefficients": true
+}

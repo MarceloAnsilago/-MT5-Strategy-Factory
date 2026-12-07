@@ -1,0 +1,667 @@
+{
+  "rows": [
+    {
+      "operation": 1,
+      "status": "admitted",
+      "reason": "synthetic acceptance only; no trigger evaluated",
+      "cost": {
+        "entries": 22680,
+        "evidence_bytes": 190771,
+        "evidence_references": 167,
+        "work": 65450
+      },
+      "cumulative_work": 218671,
+      "unique_sources": 1,
+      "segments": 1,
+      "references": 167,
+      "logical_retained_head_bytes": 31914,
+      "python_tracemalloc_peak_bytes": 1213727,
+      "replay": {
+        "verified": true,
+        "work": 226381,
+        "reason": null
+      }
+    },
+    {
+      "operation": 2,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 10130,
+        "evidence_bytes": 168019,
+        "evidence_references": 147,
+        "work": 41588
+      },
+      "cumulative_work": 260259,
+      "unique_sources": 1,
+      "segments": 2,
+      "references": 147,
+      "logical_retained_head_bytes": 34964,
+      "python_tracemalloc_peak_bytes": 1215133,
+      "replay": {
+        "verified": true,
+        "work": 268833,
+        "reason": null
+      }
+    },
+    {
+      "operation": 3,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 10747,
+        "evidence_bytes": 178934,
+        "evidence_references": 156,
+        "work": 44944
+      },
+      "cumulative_work": 305203,
+      "unique_sources": 1,
+      "segments": 3,
+      "references": 156,
+      "logical_retained_head_bytes": 37277,
+      "python_tracemalloc_peak_bytes": 1207059,
+      "replay": {
+        "verified": null,
+        "reason": "only requested checkpoints replayed"
+      }
+    },
+    {
+      "operation": 4,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 11362,
+        "evidence_bytes": 188375,
+        "evidence_references": 165,
+        "work": 48160
+      },
+      "cumulative_work": 353363,
+      "unique_sources": 1,
+      "segments": 4,
+      "references": 165,
+      "logical_retained_head_bytes": 39590,
+      "python_tracemalloc_peak_bytes": 1293045,
+      "replay": {
+        "verified": true,
+        "work": 363572,
+        "reason": null
+      }
+    },
+    {
+      "operation": 5,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 11976,
+        "evidence_bytes": 197816,
+        "evidence_references": 174,
+        "work": 51378
+      },
+      "cumulative_work": 404741,
+      "unique_sources": 1,
+      "segments": 5,
+      "references": 174,
+      "logical_retained_head_bytes": 41903,
+      "python_tracemalloc_peak_bytes": 1204195,
+      "replay": {
+        "verified": null,
+        "reason": "only requested checkpoints replayed"
+      }
+    },
+    {
+      "operation": 6,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 12591,
+        "evidence_bytes": 207257,
+        "evidence_references": 183,
+        "work": 54595
+      },
+      "cumulative_work": 459336,
+      "unique_sources": 1,
+      "segments": 6,
+      "references": 183,
+      "logical_retained_head_bytes": 44216,
+      "python_tracemalloc_peak_bytes": 1282893,
+      "replay": {
+        "verified": null,
+        "reason": "only requested checkpoints replayed"
+      }
+    },
+    {
+      "operation": 7,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 13205,
+        "evidence_bytes": 216698,
+        "evidence_references": 192,
+        "work": 57814
+      },
+      "cumulative_work": 517150,
+      "unique_sources": 1,
+      "segments": 7,
+      "references": 192,
+      "logical_retained_head_bytes": 46529,
+      "python_tracemalloc_peak_bytes": 1340074,
+      "replay": {
+        "verified": null,
+        "reason": "only requested checkpoints replayed"
+      }
+    },
+    {
+      "operation": 8,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 13818,
+        "evidence_bytes": 226139,
+        "evidence_references": 201,
+        "work": 61032
+      },
+      "cumulative_work": 578182,
+      "unique_sources": 1,
+      "segments": 8,
+      "references": 201,
+      "logical_retained_head_bytes": 48842,
+      "python_tracemalloc_peak_bytes": 1397209,
+      "replay": {
+        "verified": true,
+        "work": 591661,
+        "reason": null
+      }
+    },
+    {
+      "operation": 9,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 14434,
+        "evidence_bytes": 235580,
+        "evidence_references": 210,
+        "work": 64249
+      },
+      "cumulative_work": 642431,
+      "unique_sources": 1,
+      "segments": 9,
+      "references": 210,
+      "logical_retained_head_bytes": 51155,
+      "python_tracemalloc_peak_bytes": 1202651,
+      "replay": {
+        "verified": null,
+        "reason": "only requested checkpoints replayed"
+      }
+    },
+    {
+      "operation": 10,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 15047,
+        "evidence_bytes": 245021,
+        "evidence_references": 219,
+        "work": 67467
+      },
+      "cumulative_work": 709898,
+      "unique_sources": 1,
+      "segments": 10,
+      "references": 219,
+      "logical_retained_head_bytes": 53468,
+      "python_tracemalloc_peak_bytes": 1280919,
+      "replay": {
+        "verified": null,
+        "reason": "only requested checkpoints replayed"
+      }
+    },
+    {
+      "operation": 11,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 15663,
+        "evidence_bytes": 254484,
+        "evidence_references": 228,
+        "work": 70684
+      },
+      "cumulative_work": 780582,
+      "unique_sources": 1,
+      "segments": 11,
+      "references": 228,
+      "logical_retained_head_bytes": 55791,
+      "python_tracemalloc_peak_bytes": 1323791,
+      "replay": {
+        "verified": null,
+        "reason": "only requested checkpoints replayed"
+      }
+    },
+    {
+      "operation": 12,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 16276,
+        "evidence_bytes": 263963,
+        "evidence_references": 237,
+        "work": 73905
+      },
+      "cumulative_work": 854487,
+      "unique_sources": 1,
+      "segments": 12,
+      "references": 237,
+      "logical_retained_head_bytes": 58110,
+      "python_tracemalloc_peak_bytes": 1368087,
+      "replay": {
+        "verified": null,
+        "reason": "only requested checkpoints replayed"
+      }
+    },
+    {
+      "operation": 13,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 16894,
+        "evidence_bytes": 273434,
+        "evidence_references": 246,
+        "work": 77124
+      },
+      "cumulative_work": 931611,
+      "unique_sources": 1,
+      "segments": 13,
+      "references": 246,
+      "logical_retained_head_bytes": 60429,
+      "python_tracemalloc_peak_bytes": 1410019,
+      "replay": {
+        "verified": null,
+        "reason": "only requested checkpoints replayed"
+      }
+    },
+    {
+      "operation": 14,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 17508,
+        "evidence_bytes": 282905,
+        "evidence_references": 255,
+        "work": 80345
+      },
+      "cumulative_work": 1011956,
+      "unique_sources": 1,
+      "segments": 14,
+      "references": 255,
+      "logical_retained_head_bytes": 62748,
+      "python_tracemalloc_peak_bytes": 1454457,
+      "replay": {
+        "verified": null,
+        "reason": "only requested checkpoints replayed"
+      }
+    },
+    {
+      "operation": 15,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 18123,
+        "evidence_bytes": 292376,
+        "evidence_references": 264,
+        "work": 83565
+      },
+      "cumulative_work": 1095521,
+      "unique_sources": 1,
+      "segments": 15,
+      "references": 264,
+      "logical_retained_head_bytes": 65067,
+      "python_tracemalloc_peak_bytes": 1498559,
+      "replay": {
+        "verified": null,
+        "reason": "only requested checkpoints replayed"
+      }
+    },
+    {
+      "operation": 16,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 18737,
+        "evidence_bytes": 301847,
+        "evidence_references": 273,
+        "work": 86785
+      },
+      "cumulative_work": 1182306,
+      "unique_sources": 1,
+      "segments": 16,
+      "references": 273,
+      "logical_retained_head_bytes": 67386,
+      "python_tracemalloc_peak_bytes": 1543821,
+      "replay": {
+        "verified": true,
+        "work": 1202328,
+        "reason": null
+      }
+    },
+    {
+      "operation": 17,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 19352,
+        "evidence_bytes": 311318,
+        "evidence_references": 282,
+        "work": 90006
+      },
+      "cumulative_work": 1272312,
+      "unique_sources": 1,
+      "segments": 17,
+      "references": 282,
+      "logical_retained_head_bytes": 69705,
+      "python_tracemalloc_peak_bytes": 1206038,
+      "replay": {
+        "verified": null,
+        "reason": "only requested checkpoints replayed"
+      }
+    },
+    {
+      "operation": 18,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 19966,
+        "evidence_bytes": 320789,
+        "evidence_references": 291,
+        "work": 93226
+      },
+      "cumulative_work": 1365538,
+      "unique_sources": 1,
+      "segments": 18,
+      "references": 291,
+      "logical_retained_head_bytes": 72024,
+      "python_tracemalloc_peak_bytes": 1311393,
+      "replay": {
+        "verified": null,
+        "reason": "only requested checkpoints replayed"
+      }
+    },
+    {
+      "operation": 19,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 20580,
+        "evidence_bytes": 330260,
+        "evidence_references": 300,
+        "work": 96446
+      },
+      "cumulative_work": 1461984,
+      "unique_sources": 1,
+      "segments": 19,
+      "references": 300,
+      "logical_retained_head_bytes": 74343,
+      "python_tracemalloc_peak_bytes": 1380469,
+      "replay": {
+        "verified": null,
+        "reason": "only requested checkpoints replayed"
+      }
+    },
+    {
+      "operation": 20,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 21195,
+        "evidence_bytes": 339731,
+        "evidence_references": 309,
+        "work": 99667
+      },
+      "cumulative_work": 1561651,
+      "unique_sources": 1,
+      "segments": 20,
+      "references": 309,
+      "logical_retained_head_bytes": 76662,
+      "python_tracemalloc_peak_bytes": 1483738,
+      "replay": {
+        "verified": null,
+        "reason": "only requested checkpoints replayed"
+      }
+    },
+    {
+      "operation": 21,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 21808,
+        "evidence_bytes": 349202,
+        "evidence_references": 318,
+        "work": 102886
+      },
+      "cumulative_work": 1664537,
+      "unique_sources": 1,
+      "segments": 21,
+      "references": 318,
+      "logical_retained_head_bytes": 78981,
+      "python_tracemalloc_peak_bytes": 1591436,
+      "replay": {
+        "verified": null,
+        "reason": "only requested checkpoints replayed"
+      }
+    },
+    {
+      "operation": 22,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 22424,
+        "evidence_bytes": 358673,
+        "evidence_references": 327,
+        "work": 106107
+      },
+      "cumulative_work": 1770644,
+      "unique_sources": 1,
+      "segments": 22,
+      "references": 327,
+      "logical_retained_head_bytes": 81300,
+      "python_tracemalloc_peak_bytes": 1662708,
+      "replay": {
+        "verified": null,
+        "reason": "only requested checkpoints replayed"
+      }
+    },
+    {
+      "operation": 23,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 23037,
+        "evidence_bytes": 368144,
+        "evidence_references": 336,
+        "work": 109327
+      },
+      "cumulative_work": 1879971,
+      "unique_sources": 1,
+      "segments": 23,
+      "references": 336,
+      "logical_retained_head_bytes": 83619,
+      "python_tracemalloc_peak_bytes": 1772128,
+      "replay": {
+        "verified": null,
+        "reason": "only requested checkpoints replayed"
+      }
+    },
+    {
+      "operation": 24,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 23653,
+        "evidence_bytes": 377615,
+        "evidence_references": 345,
+        "work": 112547
+      },
+      "cumulative_work": 1992518,
+      "unique_sources": 1,
+      "segments": 24,
+      "references": 345,
+      "logical_retained_head_bytes": 85938,
+      "python_tracemalloc_peak_bytes": 1834378,
+      "replay": {
+        "verified": null,
+        "reason": "only requested checkpoints replayed"
+      }
+    },
+    {
+      "operation": 25,
+      "status": "blocked",
+      "reason": "combined admission work",
+      "cost": {
+        "entries": 426,
+        "evidence_bytes": 152097,
+        "evidence_references": 19,
+        "work": 10019
+      },
+      "cumulative_work": 2002537,
+      "unique_sources": 1,
+      "segments": 24,
+      "references": 19,
+      "logical_retained_head_bytes": 85938,
+      "python_tracemalloc_peak_bytes": 1834378
+    }
+  ],
+  "checkpoints": {
+    "1": {
+      "operation": 1,
+      "status": "admitted",
+      "reason": "synthetic acceptance only; no trigger evaluated",
+      "cost": {
+        "entries": 22680,
+        "evidence_bytes": 190771,
+        "evidence_references": 167,
+        "work": 65450
+      },
+      "cumulative_work": 218671,
+      "unique_sources": 1,
+      "segments": 1,
+      "references": 167,
+      "logical_retained_head_bytes": 31914,
+      "python_tracemalloc_peak_bytes": 1213727,
+      "replay": {
+        "verified": true,
+        "work": 226381,
+        "reason": null
+      }
+    },
+    "2": {
+      "operation": 2,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 10130,
+        "evidence_bytes": 168019,
+        "evidence_references": 147,
+        "work": 41588
+      },
+      "cumulative_work": 260259,
+      "unique_sources": 1,
+      "segments": 2,
+      "references": 147,
+      "logical_retained_head_bytes": 34964,
+      "python_tracemalloc_peak_bytes": 1215133,
+      "replay": {
+        "verified": true,
+        "work": 268833,
+        "reason": null
+      }
+    },
+    "4": {
+      "operation": 4,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 11362,
+        "evidence_bytes": 188375,
+        "evidence_references": 165,
+        "work": 48160
+      },
+      "cumulative_work": 353363,
+      "unique_sources": 1,
+      "segments": 4,
+      "references": 165,
+      "logical_retained_head_bytes": 39590,
+      "python_tracemalloc_peak_bytes": 1293045,
+      "replay": {
+        "verified": true,
+        "work": 363572,
+        "reason": null
+      }
+    },
+    "8": {
+      "operation": 8,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 13818,
+        "evidence_bytes": 226139,
+        "evidence_references": 201,
+        "work": 61032
+      },
+      "cumulative_work": 578182,
+      "unique_sources": 1,
+      "segments": 8,
+      "references": 201,
+      "logical_retained_head_bytes": 48842,
+      "python_tracemalloc_peak_bytes": 1397209,
+      "replay": {
+        "verified": true,
+        "work": 591661,
+        "reason": null
+      }
+    },
+    "16": {
+      "operation": 16,
+      "status": "waiting",
+      "reason": "waiting_condition",
+      "cost": {
+        "entries": 18737,
+        "evidence_bytes": 301847,
+        "evidence_references": 273,
+        "work": 86785
+      },
+      "cumulative_work": 1182306,
+      "unique_sources": 1,
+      "segments": 16,
+      "references": 273,
+      "logical_retained_head_bytes": 67386,
+      "python_tracemalloc_peak_bytes": 1543821,
+      "replay": {
+        "verified": true,
+        "work": 1202328,
+        "reason": null
+      }
+    },
+    "32": {
+      "status": "not_run_after_first_block"
+    }
+  },
+  "first_effective_block": {
+    "operation": 25,
+    "status": "blocked",
+    "reason": "combined admission work",
+    "cost": {
+      "entries": 426,
+      "evidence_bytes": 152097,
+      "evidence_references": 19,
+      "work": 10019
+    },
+    "cumulative_work": 2002537,
+    "unique_sources": 1,
+    "segments": 24,
+    "references": 19,
+    "logical_retained_head_bytes": 85938,
+    "python_tracemalloc_peak_bytes": 1834378
+  },
+  "per_operation_budgets_share_cumulative_work": true,
+  "cumulative_replay_limit": 2000000,
+  "python_profile_excludes_separate_replays": true,
+  "stops_at_first_operation_or_replay_block": true,
+  "python_profile_reused_for_identical_operations": true
+}
