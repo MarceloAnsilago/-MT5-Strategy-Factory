@@ -1249,3 +1249,16 @@ em 611.954 bytes, margem de 41,64%, sob as cotas anteriores. N?o h? altera??o
 de transi??es B ou runtimes hist?ricos. [Relat?rio e limites](SF_O12_8E1_REPORT.md),
 [contrato](SF_O12_8E1_CONTRACT.md). Entrega para avalia??o humana,
 sem aprova??o autom?tica ou retomada funcional E. F?H/O12.9 n?o iniciadas.
+
+
+## SF-O12.8E.2 ? retomada parcial interrompida (07/12/2026)
+
+[E.1 aprovada tecnicamente offline, com ressalvas](SF_O12_8E1_APPROVAL.md).
+E.2 retomou comandos causais de cancelamento sobre E.1/D.1/B. Cancelamento
+simples conclui; rejei??o seguida de nova solicita??o de duas Stop Limit
+ativadas bloqueia a confirma??o: reserva 160+103=263 registros, teto 256.
+Head anterior preservado; E continua incompleta, sem validade/altera??es/revis?es/
+substitui??o completas. [Relat?rio](SF_O12_8E2_REPORT.md).
+Desenvolvimento interrompido para avalia??o humana conforme autoriza??o.
+Manter necessidade futura de checkpoints operacionais e verifica??o incremental;
+n?o implementados. Cotas e runtimes hist?ricos preservados; F?H/O12.9 n?o iniciadas.
