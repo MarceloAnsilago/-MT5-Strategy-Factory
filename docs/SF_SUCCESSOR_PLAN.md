@@ -1189,3 +1189,14 @@ verificáveis, fills declarados/quantidades/PMP, idempotência, quarentena e rep
 [retomada corrente](SF_O12_RETOMADA_AFTER_O12_8B.md). Sem aprovação automática da B.
 C–H e O12.9 não iniciadas; não há simulador, transporte, execução real, posição,
 risco ou persistência de ordens. Contratos, runtimes, históricos e cotas preservados.
+
+## Aprovação B e entrega técnica SF-O12.8C — 07/12/2026
+
+[B aprovada tecnicamente experimentalmente offline](SF_O12_8B_APPROVAL.md), base
+`16a2743`; somente C autorizada na [autorização integral](SF_O12_8C_AUTHORIZATION.md).
+C entregue para avaliação humana: modelo opt-in Market/FOK/IOC, Bid/Ask sintéticos,
+slippage explícito, liquidez compartilhada, projeção B, atomicidade e replay.
+[Relatório/limitações](SF_O12_8C_REPORT.md), [validação](SF_O12_8C_VALIDATION.json),
+[retomada corrente](SF_O12_RETOMADA_AFTER_O12_8C.md). RETURN/OHLC adiados; lote pequeno
+com duas IOC pode bloquear por memória, sem ampliar cotas. D–H e O12.9 não iniciadas.
+Sem execução real, gatilhos pendentes, posições, risco ou persistência de ordens.

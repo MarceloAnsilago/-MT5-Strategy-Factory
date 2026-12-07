@@ -48,3 +48,13 @@ pendências da A acima sem alterar seus registros históricos. C–H e O12.9 nã
 [retomada](../SF_O12_RETOMADA_AFTER_O12_8B.md). Eventos exclusivamente sintéticos,
 sem simulador, envio, execução real, posições ou persistência de ordens. Preservados
 1.556 IDs anteriores, 201 históricos, catálogo 53/30, runtimes, contratos e cotas.
+
+## Atualização SF-O12.8C — 07/12/2026
+
+A/B aprovadas tecnicamente no escopo experimental offline; [registro B](../SF_O12_8B_APPROVAL.md)
+sucede a pendência acima sem reescrever os históricos. C implementada sob
+[autorização própria](../SF_O12_8C_AUTHORIZATION.md), **aguardando avaliação humana**.
+[Relatório C](../SF_O12_8C_REPORT.md), [validação](../SF_O12_8C_VALIDATION.json),
+[retomada](../SF_O12_RETOMADA_AFTER_O12_8C.md). Modelo Market/FOK/IOC sintético,
+sem execução real ou pendentes, posições, risco e persistência. Mantidos os 1.626
+IDs anteriores, 201 históricos, catálogo 53/30 e runtimes/cotas. D–H e O12.9 não iniciadas.

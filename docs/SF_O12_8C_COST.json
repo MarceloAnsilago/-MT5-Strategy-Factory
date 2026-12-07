@@ -1,0 +1,79 @@
+{
+  "version": "sf-market-simulation-cost-1",
+  "small_fixtures_only": true,
+  "scale_benchmark": false,
+  "creation": {
+    "entries": 4310,
+    "evidence_bytes": 183834,
+    "evidence_references": 85,
+    "work": 143770
+  },
+  "operations": [
+    {
+      "case": "first_FOK",
+      "cost": {
+        "entries": 40658,
+        "evidence_bytes": 553294,
+        "evidence_references": 233,
+        "work": 245080
+      }
+    },
+    {
+      "case": "second_FOK_same_pool",
+      "cost": {
+        "entries": 40600,
+        "evidence_bytes": 820762,
+        "evidence_references": 371,
+        "work": 244864
+      }
+    },
+    {
+      "case": "idempotent",
+      "cost": {
+        "entries": 8828,
+        "evidence_bytes": 358148,
+        "evidence_references": 187,
+        "work": 24178
+      }
+    },
+    {
+      "case": "IOC_partial_slippage",
+      "cost": {
+        "entries": 53813,
+        "evidence_bytes": 561276,
+        "evidence_references": 232,
+        "work": 262969
+      }
+    }
+  ],
+  "cumulative_work": 657892,
+  "replay_work": 657892,
+  "ioc_creation": {
+    "entries": 4032,
+    "evidence_bytes": 173829,
+    "evidence_references": 79,
+    "work": 129712
+  },
+  "ioc_replay_work": 392681,
+  "blocked_two_IOC": {
+    "status": "blocked",
+    "reason": "combined modeled memory",
+    "attempted_cost": {
+      "entries": 106132,
+      "evidence_bytes": 553549,
+      "evidence_references": 142,
+      "work": 391596
+    },
+    "published": false
+  },
+  "tracemalloc_peak_bytes": 4909336,
+  "rss_equivalence": false,
+  "historical_benchmarks_repeated": false,
+  "ceilings": {
+    "work": 2000000,
+    "entries": 100000,
+    "evidence_bytes": 1048576,
+    "references": 4096,
+    "records": 256
+  }
+}
