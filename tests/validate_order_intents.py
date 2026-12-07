@@ -1,0 +1,81 @@
+"""One final consolidated execution; immutable historical runtime and ID audit."""
+from pathlib import Path
+import hashlib, io, json, subprocess, sys, tarfile, time, unittest
+ROOT=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(ROOT),str(ROOT/'tests')]
+from test_indicator_library import history_integrity
+from strategy_factory import indicator_library_v8 as lib
+BASE='6104ef790de4bd5228994892c8a0cb401a913882'
+APPEND_ONLY=('docs/SF_SUCCESSOR_PLAN.md','docs/research/DEVELOPMENT_TRACKER.md')
+
+
+def sha(raw):return hashlib.sha256(raw.replace(b'\r\n',b'\n')).hexdigest()
+
+
+def integrity():
+    frozen={};appends={}
+    archive=subprocess.check_output(['git','archive',BASE],cwd=ROOT)
+    with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
+        for member in tar:
+            if not member.isfile():continue
+            old=tar.extractfile(member).read().replace(b'\r\n',b'\n')
+            current=(ROOT/member.name).read_bytes().replace(b'\r\n',b'\n')
+            if member.name in APPEND_ONLY:
+                assert current.startswith(old) and current!=old,member.name
+                appends[member.name]=dict(prefix_sha256_lf=sha(old),suffix_sha256_lf=sha(current[len(old):]))
+            else:
+                assert old==current,member.name
+                frozen[member.name]=sha(current)
+    source=Path('C:/Users/User/.codex/attachments/eea4c345-a64f-43b9-a5ea-763ccdc92275/Pasted text.txt')
+    assert source.read_bytes()==(ROOT/'docs/SF_O12_8A_AUTHORIZATION.md').read_bytes()
+    paths=list((ROOT/'docs').glob('SF_O12_8A*'))+[ROOT/'docs/SF_O12_RETOMADA_AFTER_O12_8A.md',
+        ROOT/'strategy_factory/order_intents_v1.py',ROOT/'tests/test_order_intents.py',
+        ROOT/'tests/measure_order_intents.py',Path(__file__)]
+    hashes={}
+    for path in paths:
+        if path.name=='SF_O12_8A_VALIDATION.json':continue
+        raw=path.read_bytes();body=raw.decode('utf8',errors='strict')
+        assert '\ufffd' not in body and not raw.startswith(b'\xef\xbb\xbf'),path
+        hashes[path.relative_to(ROOT).as_posix()]=sha(raw)
+    return dict(frozen_base_files=len(frozen),frozen_base_sha256=sha(json.dumps(frozen,sort_keys=True).encode()),
+                append_only_documents=appends,source_sha256_lf=hashes,utf8_strict=True,authorization_byte_exact=True)
+
+
+def main():
+    baseline=json.loads((ROOT/'docs/SF_O12_7D_VALIDATION.json').read_text(encoding='utf8'))
+    assert baseline['passed'] and baseline['distinct_tests']==1502
+    before=integrity();historical=history_integrity();assert historical==201
+    suite=unittest.TestSuite();counts={};ids=[]
+    def visit(s):
+        if isinstance(s,unittest.TestSuite):
+            for child in s:visit(child)
+        else:ids.append(s.id())
+    for pattern in list(baseline['suites'])+['test_order_intents.py']:
+        found=unittest.TestLoader().discover(str(ROOT/'tests'),pattern=pattern)
+        counts[pattern]=found.countTestCases();visit(found);suite.addTests(found)
+    assert len(ids)==len(set(ids)) and set(baseline['test_ids']).issubset(ids)
+    log_path=ROOT/'artifacts/SF_O12_8A_FINAL_TESTS.log';start=time.perf_counter()
+    with log_path.open('w',encoding='utf8') as log:
+        result=unittest.TextTestRunner(stream=log,verbosity=1).run(suite)
+    elapsed=time.perf_counter()-start
+    assert integrity()==before and history_integrity()==historical
+    assert lib.registry()['counts']==dict(public=53,private=30)
+    failed={t.id() for t,_ in result.failures+result.errors};skipped={t.id() for t,_ in result.skipped}
+    report=dict(version='sf-order-intents-validation-1',date='2026-12-07',timezone='America/Sao_Paulo',base=BASE,
+        passed=result.wasSuccessful() and not skipped,distinct_tests=len(ids),previous_tests=1502,
+        new_tests=counts['test_order_intents.py'],test_ids=sorted(ids),suites=counts,previous_ids_preserved=True,
+        failures=[t.id() for t,_ in result.failures],errors=[t.id() for t,_ in result.errors],
+        skipped=[t.id() for t,_ in result.skipped],elapsed_seconds=elapsed,historical_before_after=[historical,historical],
+        registry_counts=lib.registry()['counts'],integrity=before,final_log_sha256=sha(log_path.read_bytes()),
+        new_test_results={i:i not in failed|skipped for i in ids if i.startswith('test_order_intents.')},
+        human_evaluation_pending=True,consolidated_runs=1,
+        restrictions=dict(subagents=0,orders_sent=0,fills_simulated=0,backtests=0,native_compilations=0,
+                          quotas_enlarged=False,historical_runtime_changes=False,o12_8b_started=False))
+    out=ROOT/'docs/SF_O12_8A_VALIDATION.json'
+    out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+    out.read_bytes().decode('utf8',errors='strict')
+    print(json.dumps({k:report[k] for k in ('passed','distinct_tests','previous_tests','new_tests','failures','errors','skipped','elapsed_seconds')}))
+    return 0 if report['passed'] else 1
+
+
+if __name__=='__main__':raise SystemExit(main())

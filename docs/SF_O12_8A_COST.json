@@ -1,0 +1,65 @@
+{
+  "version": "sf-order-intents-cost-1",
+  "small_fixtures_only": true,
+  "scale_benchmark": false,
+  "rows": [
+    {
+      "case": "market",
+      "status": "created",
+      "cost": {
+        "entries": 2208,
+        "evidence_bytes": 92479,
+        "evidence_references": 36,
+        "work": 124092
+      }
+    },
+    {
+      "case": "idempotent",
+      "status": "idempotent",
+      "cost": {
+        "entries": 2876,
+        "evidence_bytes": 117347,
+        "evidence_references": 37,
+        "work": 140783
+      }
+    },
+    {
+      "case": "sequence-1",
+      "status": "created",
+      "cost": {
+        "entries": 4394,
+        "evidence_bytes": 155124,
+        "evidence_references": 70,
+        "work": 142130
+      }
+    },
+    {
+      "case": "sequence-2",
+      "status": "created",
+      "cost": {
+        "entries": 6874,
+        "evidence_bytes": 314837,
+        "evidence_references": 109,
+        "work": 174279
+      }
+    }
+  ],
+  "sequence_cumulative_work": 316409,
+  "replay_cumulative_work": 316409,
+  "tracemalloc_peak_bytes": 1707967,
+  "rss_equivalence": false,
+  "prior_measurements_repeated": false,
+  "retained": {
+    "intents": 3,
+    "events": 2,
+    "records": 28,
+    "transitions": 2
+  },
+  "ceilings": {
+    "work": 2000000,
+    "entries": 100000,
+    "evidence_bytes": 1048576,
+    "references": 4096,
+    "combined_records": 256
+  }
+}

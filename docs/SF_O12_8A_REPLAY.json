@@ -1,0 +1,406 @@
+{
+  "version": "sf-order-intents-replay-1",
+  "verified": true,
+  "diagnostic_only": true,
+  "persistent_restoration": false,
+  "full_causal_reconstruction": true,
+  "state_identity": "6ca4a2dc3f76f521f85ec032f82012e8a31cb87222ca61f68184f472eb00b85c",
+  "transition_identities": [
+    "853f9e38b0d517d704204413749aca78af97506e9b3dc2b06b50c0c25b5eb309",
+    "190a189636bd0b99b7acd9878dac2b8e4a598e621bfdd8aee440e4c95f08efb8"
+  ],
+  "intents": [
+    {
+      "identity": "9c8de7800dea2882eff58fdc136383178945d1f1fee3cb44af688d5a15b93ca9",
+      "request_key": "independent-a",
+      "consumer": {
+        "strategy": "strategy",
+        "strategy_version": "1",
+        "instance": "instance",
+        "instance_version": "1",
+        "rule": "producer",
+        "dataset": "synthetic",
+        "revision": "r1",
+        "provenance": "offline-synthetic",
+        "calendar_version": "sf-calendar-1",
+        "consumption_partition": ""
+      },
+      "instrument": "PETR4",
+      "transition": "853f9e38b0d517d704204413749aca78af97506e9b3dc2b06b50c0c25b5eb309",
+      "producer_rule": "record",
+      "native_event": [
+        "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+        "4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966"
+      ],
+      "order_type": "stop",
+      "side": "buy",
+      "quantity": {
+        "original": "10",
+        "normalized": "10",
+        "policy": "reject",
+        "difference": "0",
+        "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+        "unit": "shares"
+      },
+      "prices": [
+        [
+          "activation",
+          {
+            "original": "13",
+            "normalized": "13",
+            "policy": "reject",
+            "difference": "0",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "unit": "price"
+          }
+        ]
+      ],
+      "validity": {
+        "kind": "gtc",
+        "until": null,
+        "session": null,
+        "calendar": null,
+        "candles": null,
+        "timeframe": null
+      },
+      "issued_at": "2026-01-05T09:10:00+00:00",
+      "parameters": [],
+      "metadata": {
+        "instrument": "PETR4",
+        "market": "fixture-market",
+        "provider": "fixture-provider",
+        "revision": "fixture-1",
+        "currency": "BRL",
+        "point_size": "0.01",
+        "tick_size": "0.05",
+        "digits": 2,
+        "contract_size": "1",
+        "quantity_unit": "shares",
+        "minimum": "1",
+        "maximum": "1000",
+        "step": "1",
+        "origin": "synthetic",
+        "source": "local-fixture",
+        "available_at": "2026-01-01T00:00:00+00:00",
+        "source_reference": "fixture-only-no-broker-spec",
+        "version": "sf-instrument-metadata-1"
+      },
+      "provenance": "offline-synthetic",
+      "evidence": [
+        {
+          "identity": "f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279",
+          "evaluation": "38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b",
+          "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+          "decision": "2026-01-05T09:10:00+00:00",
+          "dataset": "synthetic",
+          "revision": "r1",
+          "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+          "provenance": "offline-synthetic",
+          "source_prefix": "a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f",
+          "contract": "sf-library-8"
+        }
+      ],
+      "declaration": {
+        "key": "independent-a",
+        "order_type": "stop",
+        "side": "buy",
+        "quantity": "10",
+        "unit": "shares",
+        "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+        "metadata_revision": "fixture-1",
+        "quantity_policy": "reject",
+        "price_policy": "reject",
+        "validity": {
+          "kind": "gtc",
+          "until": null,
+          "session": null,
+          "calendar": null,
+          "candles": null,
+          "timeframe": null
+        },
+        "prices": [
+          [
+            "activation",
+            {
+              "alias": "signal",
+              "name": "SignalHigh"
+            }
+          ]
+        ],
+        "version": "sf-order-intents-1"
+      },
+      "pending_validations": [
+        "bid_ask",
+        "minimum_stop_distance",
+        "margin",
+        "current_market_rules",
+        "venue_order_type_support",
+        "venue_validity_support"
+      ],
+      "effective_execution_price": null,
+      "version": "sf-order-intents-1"
+    },
+    {
+      "identity": "62504543ccee721cfc194cb8151e10fb6af91d2e4e842a0f68cf3ca357206f83",
+      "request_key": "independent-b",
+      "consumer": {
+        "strategy": "strategy",
+        "strategy_version": "1",
+        "instance": "instance",
+        "instance_version": "1",
+        "rule": "producer",
+        "dataset": "synthetic",
+        "revision": "r1",
+        "provenance": "offline-synthetic",
+        "calendar_version": "sf-calendar-1",
+        "consumption_partition": ""
+      },
+      "instrument": "PETR4",
+      "transition": "853f9e38b0d517d704204413749aca78af97506e9b3dc2b06b50c0c25b5eb309",
+      "producer_rule": "record",
+      "native_event": [
+        "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+        "4fc30a55055716f894f38b04eaf1f47ca77b45cb5ba77e5eb013496209ca0966"
+      ],
+      "order_type": "stop",
+      "side": "buy",
+      "quantity": {
+        "original": "10",
+        "normalized": "10",
+        "policy": "reject",
+        "difference": "0",
+        "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+        "unit": "shares"
+      },
+      "prices": [
+        [
+          "activation",
+          {
+            "original": "13",
+            "normalized": "13",
+            "policy": "reject",
+            "difference": "0",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "unit": "price"
+          }
+        ]
+      ],
+      "validity": {
+        "kind": "gtc",
+        "until": null,
+        "session": null,
+        "calendar": null,
+        "candles": null,
+        "timeframe": null
+      },
+      "issued_at": "2026-01-05T09:10:00+00:00",
+      "parameters": [],
+      "metadata": {
+        "instrument": "PETR4",
+        "market": "fixture-market",
+        "provider": "fixture-provider",
+        "revision": "fixture-1",
+        "currency": "BRL",
+        "point_size": "0.01",
+        "tick_size": "0.05",
+        "digits": 2,
+        "contract_size": "1",
+        "quantity_unit": "shares",
+        "minimum": "1",
+        "maximum": "1000",
+        "step": "1",
+        "origin": "synthetic",
+        "source": "local-fixture",
+        "available_at": "2026-01-01T00:00:00+00:00",
+        "source_reference": "fixture-only-no-broker-spec",
+        "version": "sf-instrument-metadata-1"
+      },
+      "provenance": "offline-synthetic",
+      "evidence": [
+        {
+          "identity": "f83d0d90d13856c36b0f3788b3a855d2276e05fb308f7919a520660aaef40279",
+          "evaluation": "38b6b2f840f0ee42a824fc4a884e44f0e0d3630a284df9446c3327709662cd7b",
+          "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+          "decision": "2026-01-05T09:10:00+00:00",
+          "dataset": "synthetic",
+          "revision": "r1",
+          "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+          "provenance": "offline-synthetic",
+          "source_prefix": "a5a0a95f1dca2f85a0cddd41a4f3c03760049af79e2a60707e8922334a55d17f",
+          "contract": "sf-library-8"
+        }
+      ],
+      "declaration": {
+        "key": "independent-b",
+        "order_type": "stop",
+        "side": "buy",
+        "quantity": "10",
+        "unit": "shares",
+        "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+        "metadata_revision": "fixture-1",
+        "quantity_policy": "reject",
+        "price_policy": "reject",
+        "validity": {
+          "kind": "gtc",
+          "until": null,
+          "session": null,
+          "calendar": null,
+          "candles": null,
+          "timeframe": null
+        },
+        "prices": [
+          [
+            "activation",
+            {
+              "alias": "signal",
+              "name": "SignalHigh"
+            }
+          ]
+        ],
+        "version": "sf-order-intents-1"
+      },
+      "pending_validations": [
+        "bid_ask",
+        "minimum_stop_distance",
+        "margin",
+        "current_market_rules",
+        "venue_order_type_support",
+        "venue_validity_support"
+      ],
+      "effective_execution_price": null,
+      "version": "sf-order-intents-1"
+    },
+    {
+      "identity": "e9d553713d0341343d92746028a20623995a0d980174ade46fd5d8d93253bccd",
+      "request_key": "replacement-context",
+      "consumer": {
+        "strategy": "strategy",
+        "strategy_version": "1",
+        "instance": "instance",
+        "instance_version": "1",
+        "rule": "producer",
+        "dataset": "synthetic",
+        "revision": "r1",
+        "provenance": "offline-synthetic",
+        "calendar_version": "sf-calendar-1",
+        "consumption_partition": ""
+      },
+      "instrument": "PETR4",
+      "transition": "190a189636bd0b99b7acd9878dac2b8e4a598e621bfdd8aee440e4c95f08efb8",
+      "producer_rule": "replace",
+      "native_event": [
+        "cec67596e4b51cf89d676c3ff6643380e3cdb32ed4567220bd3af8fbeec08598",
+        "f39e4dd1ad83438646fc7550e9c32405618f42301f649c0508221387041a1969"
+      ],
+      "order_type": "limit",
+      "side": "sell",
+      "quantity": {
+        "original": "10",
+        "normalized": "10",
+        "policy": "reject",
+        "difference": "0",
+        "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+        "unit": "shares"
+      },
+      "prices": [
+        [
+          "limit",
+          {
+            "original": "10.5",
+            "normalized": "10.5",
+            "policy": "reject",
+            "difference": "0.0",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "unit": "price"
+          }
+        ]
+      ],
+      "validity": {
+        "kind": "gtc",
+        "until": null,
+        "session": null,
+        "calendar": null,
+        "candles": null,
+        "timeframe": null
+      },
+      "issued_at": "2026-01-05T09:20:00+00:00",
+      "parameters": [],
+      "metadata": {
+        "instrument": "PETR4",
+        "market": "fixture-market",
+        "provider": "fixture-provider",
+        "revision": "fixture-1",
+        "currency": "BRL",
+        "point_size": "0.01",
+        "tick_size": "0.05",
+        "digits": 2,
+        "contract_size": "1",
+        "quantity_unit": "shares",
+        "minimum": "1",
+        "maximum": "1000",
+        "step": "1",
+        "origin": "synthetic",
+        "source": "local-fixture",
+        "available_at": "2026-01-01T00:00:00+00:00",
+        "source_reference": "fixture-only-no-broker-spec",
+        "version": "sf-instrument-metadata-1"
+      },
+      "provenance": "offline-synthetic",
+      "evidence": [
+        {
+          "identity": "0cb5edc250d86911724e060dcd331d43d016a2a98b1d9dd1b3e86b4737d5634c",
+          "evaluation": "cd0e67708f8a92d53c477ec23eb3e0e59f780a8871c8b63e9bd50a736c6cbd07",
+          "expression": "f1061799ca8e37b7ac03e2a1ca9aaf5e49d91a3d33120a2350f37a17cdb867d6",
+          "decision": "2026-01-05T09:20:00+00:00",
+          "dataset": "synthetic",
+          "revision": "r1",
+          "calendar": "ce7c39b81de92c732c0bb6652a943be8105c09413cf012d64b4b9f56146b5f8b",
+          "provenance": "offline-synthetic",
+          "source_prefix": "fe429f71f1d42e5a37980c7c1d04c754592377fea46b5b33f390377c373af866",
+          "contract": "sf-library-8"
+        }
+      ],
+      "declaration": {
+        "key": "replacement-context",
+        "order_type": "limit",
+        "side": "sell",
+        "quantity": "10",
+        "unit": "shares",
+        "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+        "metadata_revision": "fixture-1",
+        "quantity_policy": "reject",
+        "price_policy": "reject",
+        "validity": {
+          "kind": "gtc",
+          "until": null,
+          "session": null,
+          "calendar": null,
+          "candles": null,
+          "timeframe": null
+        },
+        "prices": [
+          [
+            "limit",
+            {
+              "alias": "signal",
+              "name": "SignalLow"
+            }
+          ]
+        ],
+        "version": "sf-order-intents-1"
+      },
+      "pending_validations": [
+        "bid_ask",
+        "minimum_stop_distance",
+        "margin",
+        "current_market_rules",
+        "venue_order_type_support",
+        "venue_validity_support"
+      ],
+      "effective_execution_price": null,
+      "version": "sf-order-intents-1"
+    }
+  ],
+  "financial_effects": [],
+  "replay_work": 316409
+}

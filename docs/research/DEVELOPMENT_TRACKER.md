@@ -26,3 +26,14 @@ persistência experimental local/opt-in em SQLite, referência integral, PETR4,
 multiativo não homologado, sem adaptador operacional geral, uma transição/decisão,
 um produtor/predicado, sem autenticação de origem ou execução financeira;
 durabilidade/replay/âncora externa/custos/escala permanecem limitados.
+
+## Atualização SF-O12.8A — 07/12/2026
+
+Esta atualização supera apenas o estado corrente da O12.8 na tabela histórica acima.
+Subdivisão A–H aprovada; somente A autorizada e implementada experimentalmente
+offline, **aguardando avaliação humana**. B–H e O12.9 não iniciadas.
+[Autorização](../SF_O12_8A_AUTHORIZATION.md), [relatório](../SF_O12_8A_REPORT.md),
+[validação](../SF_O12_8A_VALIDATION.json), [retomada](../SF_O12_RETOMADA_AFTER_O12_8A.md).
+Intenções não são ordens enviadas, aceitas, executadas ou posições financeiras.
+Preservados contratos/runtimes, 1.502 IDs anteriores, 201 históricos, catálogo 53/30
+e cotas. Sem persistência definitiva de intenções ou continuação automática.

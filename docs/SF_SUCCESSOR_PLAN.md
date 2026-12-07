@@ -1167,3 +1167,14 @@ São propostas documentais, sem ordens/posições, simulador ou adaptador implem
 Cada subetapa depende de autorização específica; homologação nativa tem gate próprio.
 [Retomada para a próxima autorização](SF_O12_RETOMADA_AFTER_O12_7.md).
 Encerrar esta entrega após commit/push e Git limpo, aguardando avaliação humana.
+
+## Entrega técnica SF-O12.8A — 07/12/2026
+
+Autorizada a subdivisão A–H e exclusivamente a implementação A, conforme
+[autorização integral](SF_O12_8A_AUTHORIZATION.md). A entregue experimentalmente
+offline para avaliação humana: intenções imutáveis opt-in, unidades/metadados,
+normalização explícita, identidade/idempotência volátil e integração causal A/B/C.
+[Relatório e limitações](SF_O12_8A_REPORT.md), [validação](SF_O12_8A_VALIDATION.json)
+e [retomada corrente](SF_O12_RETOMADA_AFTER_O12_8A.md). Não declara aprovação humana.
+O12.8B–H e O12.9 não iniciadas. Sem envio, execução, posição ou risco; todas as
+ressalvas e cotas anteriores preservadas. Registros acima permanecem históricos.
