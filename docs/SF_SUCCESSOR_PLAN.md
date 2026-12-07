@@ -1226,3 +1226,15 @@ sao verificadas e cobradas com referencias/indices/candidatos/scratch.
 [Relatorio e ressalvas](SF_O12_8D1_REPORT.md), [contrato](SF_O12_8D1_CONTRACT.md),
 [validacao](SF_O12_8D1_VALIDATION.json). D permanece sem aprovacao humana integral;
 margens de bytes estreitas, sem extrapolacao de escala. E-H/O12.9 nao iniciadas.
+
+
+## SF-O12.8E ? gate de capacidade (07/12/2026)
+
+D/D.1 aprovadas tecnicamente no escopo experimental offline, com ressalvas de
+capacidade, equival?ncia e escopo; [registro](SF_O12_8D_APPROVAL.md).
+E autorizada e iniciada apenas em diagn?stico: cancelamento conjunto de duas
+Stop Limit ativadas bloqueou a publica??o em 1.052.835 bytes, teto 1.048.576,
+sem altera??o do estado anterior. Implementa??o interrompida conforme item 16
+da autoriza??o, para avalia??o humana. [Relat?rio](SF_O12_8E_REPORT.md).
+N?o h? runtime funcional E entregue; F?H/O12.9 n?o iniciadas. Cotas e runtimes
+aprovados preservados.
