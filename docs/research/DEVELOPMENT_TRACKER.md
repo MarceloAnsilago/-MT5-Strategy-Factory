@@ -58,3 +58,15 @@ sucede a pendência acima sem reescrever os históricos. C implementada sob
 [retomada](../SF_O12_RETOMADA_AFTER_O12_8C.md). Modelo Market/FOK/IOC sintético,
 sem execução real ou pendentes, posições, risco e persistência. Mantidos os 1.626
 IDs anteriores, 201 históricos, catálogo 53/30 e runtimes/cotas. D–H e O12.9 não iniciadas.
+
+## Atualização SF-O12.8D — 07/12/2026
+
+[C aprovada tecnicamente experimentalmente offline](../SF_O12_8C_APPROVAL.md),
+base `6d483e6`; relatório C preserva 1.696 consolidados antes e 316 direcionados
+após ajuste de identidade. [D autorizada](../SF_O12_8D_AUTHORIZATION.md) e entregue
+parcialmente para avaliação humana: seis pendentes sintéticas, monitor causal,
+limites de preço, liquidez e replay, sem alterar A/B/C ou contratos históricos.
+[Relatório](../SF_O12_8D_REPORT.md), [validação](../SF_O12_8D_VALIDATION.json),
+[retomada](../SF_O12_RETOMADA_AFTER_O12_8D.md). Concorrência IOC/Market–Stop bloqueada
+por capacidade; [proposta localizada](../SF_O12_8D_CAPACITY.md) exige autorização.
+Não iniciar E–H/O12.9 ou refatoração. Sem execução nativa/real, posições ou risco.

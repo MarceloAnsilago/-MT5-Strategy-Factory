@@ -1200,3 +1200,17 @@ slippage explícito, liquidez compartilhada, projeção B, atomicidade e replay.
 [retomada corrente](SF_O12_RETOMADA_AFTER_O12_8C.md). RETURN/OHLC adiados; lote pequeno
 com duas IOC pode bloquear por memória, sem ampliar cotas. D–H e O12.9 não iniciadas.
 Sem execução real, gatilhos pendentes, posições, risco ou persistência de ordens.
+
+## Aprovação C e entrega parcial SF-O12.8D — 07/12/2026
+
+[C aprovada experimentalmente offline](SF_O12_8C_APPROVAL.md), base `6d483e6`,
+com distinção de 1.696 consolidados antes/316 direcionados após ajuste de identidade.
+D autorizada exclusivamente no [documento integral](SF_O12_8D_AUTHORIZATION.md).
+Modelo opt-in de Stop/Limit/Stop Limit, ativação distinta de fill, Bid/Ask,
+limites de preço, liquidez, identidade/contexto e replay com ciclo B preservado.
+[Relatório](SF_O12_8D_REPORT.md), [contrato](SF_O12_8D_CONTRACT.md),
+[validação](SF_O12_8D_VALIDATION.json), [retomada](SF_O12_RETOMADA_AFTER_O12_8D.md).
+**D parcial, aguardando avaliação humana:** concorrência de duas IOC e Market/Stop
+bloqueia por capacidade, sem efeitos parciais. [Diagnóstico/proposta não executada](SF_O12_8D_CAPACITY.md).
+Cotas, históricos, catálogo 53/30 e runtimes preservados. Nenhuma correção do gargalo,
+E–H ou O12.9 iniciada; sem execução real, posições/risco/persistência de ordens.

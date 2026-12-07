@@ -1,0 +1,3166 @@
+{
+  "version": "sf-pending-replay-1",
+  "verified": true,
+  "cases": [
+    {
+      "operations": [
+        [
+          {
+            "key": "admission",
+            "at": "2026-01-05T09:20:00+00:00",
+            "sequence": 3,
+            "sequence_domain": "test-sequence",
+            "tickets": [
+              {
+                "intent": "2affccda73fe9ad3ab3f75d33f71d5544757386ddae507bcf54e827eacbcc220",
+                "fill_policy": "FOK",
+                "priority": 0
+              }
+            ],
+            "policy": {
+              "execution": {
+                "latency_ms": 0,
+                "max_age_ms": 0,
+                "selection": "first_eligible_at_delivery",
+                "same_timestamp": "sequence_or_block",
+                "competition": "unique_priority",
+                "slippage": "synthetic_zero",
+                "slippage_ticks": 0,
+                "price_normalization": "reject",
+                "costs": "unavailable",
+                "version": "sf-market-simulation-1"
+              },
+              "admission": "reject_marketable",
+              "stop_limit_relation": "pullback",
+              "activation_fill": "next_observation",
+              "validity": "gtc_only",
+              "version": "sf-pending-orders-1"
+            }
+          },
+          {
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "coverage_from": "2026-01-05T09:20:00+00:00",
+            "coverage_until": "2026-01-05T09:20:00+00:00",
+            "rows": [
+              {
+                "observation_id": "quote-0",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:00+00:00",
+                "available_at": "2026-01-05T09:20:00+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "10",
+                "ask": "10.10",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "20",
+                "bid_liquidity": "bid-pool",
+                "ask_liquidity": "ask-pool",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-0",
+                "evidence": "aa6908530dd74b9bdf46f0213740c4e98894e301c48aa3be3b4cadaa8702be21",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              }
+            ],
+            "version": "sf-market-observations-1"
+          }
+        ],
+        [
+          {
+            "key": "evaluate-1000",
+            "as_of": "2026-01-05T09:20:01+00:00",
+            "observation_id": "quote-1000"
+          },
+          {
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "coverage_from": "2026-01-05T09:20:00+00:00",
+            "coverage_until": "2026-01-05T09:20:01+00:00",
+            "rows": [
+              {
+                "observation_id": "quote-0",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:00+00:00",
+                "available_at": "2026-01-05T09:20:00+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "10",
+                "ask": "10.10",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "20",
+                "bid_liquidity": "bid-pool",
+                "ask_liquidity": "ask-pool",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-0",
+                "evidence": "aa6908530dd74b9bdf46f0213740c4e98894e301c48aa3be3b4cadaa8702be21",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              },
+              {
+                "observation_id": "quote-1000",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:01+00:00",
+                "available_at": "2026-01-05T09:20:01+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "12.95",
+                "ask": "13",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "20",
+                "bid_liquidity": "bid-1000",
+                "ask_liquidity": "ask-1000",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-1000",
+                "evidence": "46dacb768ede03d53f144bf5167371f77b9dcb417383524fa53f0b4a10ff731b",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              }
+            ],
+            "version": "sf-market-observations-1"
+          }
+        ],
+        [
+          {
+            "key": "evaluate-2000",
+            "as_of": "2026-01-05T09:20:02+00:00",
+            "observation_id": "quote-2000"
+          },
+          {
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "coverage_from": "2026-01-05T09:20:00+00:00",
+            "coverage_until": "2026-01-05T09:20:02+00:00",
+            "rows": [
+              {
+                "observation_id": "quote-0",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:00+00:00",
+                "available_at": "2026-01-05T09:20:00+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "10",
+                "ask": "10.10",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "20",
+                "bid_liquidity": "bid-pool",
+                "ask_liquidity": "ask-pool",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-0",
+                "evidence": "aa6908530dd74b9bdf46f0213740c4e98894e301c48aa3be3b4cadaa8702be21",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              },
+              {
+                "observation_id": "quote-1000",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:01+00:00",
+                "available_at": "2026-01-05T09:20:01+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "12.95",
+                "ask": "13",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "20",
+                "bid_liquidity": "bid-1000",
+                "ask_liquidity": "ask-1000",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-1000",
+                "evidence": "46dacb768ede03d53f144bf5167371f77b9dcb417383524fa53f0b4a10ff731b",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              },
+              {
+                "observation_id": "quote-2000",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:02+00:00",
+                "available_at": "2026-01-05T09:20:02+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "13.95",
+                "ask": "14",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "20",
+                "bid_liquidity": "bid-2000",
+                "ask_liquidity": "ask-2000",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-2000",
+                "evidence": "57b7b5ac899d846b5e1c21cf8aadc30c0c6ab5ea8d21ae5042290b1bc74c69f4",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              }
+            ],
+            "version": "sf-market-observations-1"
+          }
+        ],
+        [
+          {
+            "key": "evaluate-2000",
+            "as_of": "2026-01-05T09:20:02+00:00",
+            "observation_id": "quote-2000"
+          },
+          {
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "coverage_from": "2026-01-05T09:20:00+00:00",
+            "coverage_until": "2026-01-05T09:20:02+00:00",
+            "rows": [
+              {
+                "observation_id": "quote-0",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:00+00:00",
+                "available_at": "2026-01-05T09:20:00+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "10",
+                "ask": "10.10",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "20",
+                "bid_liquidity": "bid-pool",
+                "ask_liquidity": "ask-pool",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-0",
+                "evidence": "aa6908530dd74b9bdf46f0213740c4e98894e301c48aa3be3b4cadaa8702be21",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              },
+              {
+                "observation_id": "quote-1000",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:01+00:00",
+                "available_at": "2026-01-05T09:20:01+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "12.95",
+                "ask": "13",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "20",
+                "bid_liquidity": "bid-1000",
+                "ask_liquidity": "ask-1000",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-1000",
+                "evidence": "46dacb768ede03d53f144bf5167371f77b9dcb417383524fa53f0b4a10ff731b",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              },
+              {
+                "observation_id": "quote-2000",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:02+00:00",
+                "available_at": "2026-01-05T09:20:02+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "13.95",
+                "ask": "14",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "20",
+                "bid_liquidity": "bid-2000",
+                "ask_liquidity": "ask-2000",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-2000",
+                "evidence": "57b7b5ac899d846b5e1c21cf8aadc30c0c6ab5ea8d21ae5042290b1bc74c69f4",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              }
+            ],
+            "version": "sf-market-observations-1"
+          }
+        ]
+      ],
+      "results": [
+        {
+          "status": "admitted",
+          "reason": "synthetic acceptance only; no trigger evaluated",
+          "identity": "e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+          "causal_context": "d5e22d4d7dd23db011035f930ba87b4db0ea4f9bccde35e94b2ab835f1161cad",
+          "observation": {
+            "observation_id": "quote-0",
+            "instrument": "PETR4",
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "observed_at": "2026-01-05T09:20:00+00:00",
+            "available_at": "2026-01-05T09:20:00+00:00",
+            "sequence": 2,
+            "sequence_domain": "test-sequence",
+            "bid": "10",
+            "ask": "10.10",
+            "last": "10.05",
+            "bid_quantity": "20",
+            "ask_quantity": "20",
+            "bid_liquidity": "bid-pool",
+            "ask_liquidity": "ask-pool",
+            "unit": "shares",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "market_open": true,
+            "continuous": true,
+            "origin": "synthetic",
+            "provenance": "explicit-test-quote",
+            "source_reference": "fixture-row-0",
+            "evidence": "aa6908530dd74b9bdf46f0213740c4e98894e301c48aa3be3b4cadaa8702be21",
+            "kind": "quote",
+            "version": "sf-market-observations-1"
+          },
+          "activations": [],
+          "events": [
+            {
+              "event_id": "864210a7cfb5628d7888fb48679a3d789cffb86be3adaf07fd31d1ff6d038790",
+              "intent": "2affccda73fe9ad3ab3f75d33f71d5544757386ddae507bcf54e827eacbcc220",
+              "local_order": "012aff07d2e6c78863021b157fb756728210031531850b201a8faba0afeb68f7",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "propose_send",
+              "occurred_at": "2026-01-05T09:20:00+00:00",
+              "available_at": "2026-01-05T09:20:00+00:00",
+              "sequence": 1,
+              "request": "local:e591ca3ddb8f953fbbe4a4e6c0e63b9a8c582856e496574141300a4ad80c2ea8",
+              "attempt": "local:2c0c31b5feea79b757c538ed518da310e51013e65156283fbcadce788a3aa040",
+              "venue_order": null,
+              "fill_id": null,
+              "quantity": null,
+              "unit": null,
+              "price": null,
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+              "provenance": "sf-pending-orders-1:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+              "origin": "synthetic_fixture",
+              "evidence": "4045ef2450592960dd5801137fbea948209e8bc8c7b8b54c5bdf61dc87a6dabc",
+              "version": "sf-order-lifecycle-1"
+            },
+            {
+              "event_id": "c72219a8a48bcbebdb290743b19b4c99731a2e1722929ce979b7ccd0a8a40896",
+              "intent": "2affccda73fe9ad3ab3f75d33f71d5544757386ddae507bcf54e827eacbcc220",
+              "local_order": "012aff07d2e6c78863021b157fb756728210031531850b201a8faba0afeb68f7",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "request_started",
+              "occurred_at": "2026-01-05T09:20:00+00:00",
+              "available_at": "2026-01-05T09:20:00+00:00",
+              "sequence": 2,
+              "request": "local:e591ca3ddb8f953fbbe4a4e6c0e63b9a8c582856e496574141300a4ad80c2ea8",
+              "attempt": "local:2c0c31b5feea79b757c538ed518da310e51013e65156283fbcadce788a3aa040",
+              "venue_order": null,
+              "fill_id": null,
+              "quantity": null,
+              "unit": null,
+              "price": null,
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+              "provenance": "sf-pending-orders-1:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+              "origin": "synthetic_fixture",
+              "evidence": "980dcc40b3898024e6d7029b67acf524f6dcf908bc7b03101cb6715c8edcbadb",
+              "version": "sf-order-lifecycle-1"
+            },
+            {
+              "event_id": "2e0f1052c7214d78f79cbc83399147a155224be38879fbbc254aeeae577c8269",
+              "intent": "2affccda73fe9ad3ab3f75d33f71d5544757386ddae507bcf54e827eacbcc220",
+              "local_order": "012aff07d2e6c78863021b157fb756728210031531850b201a8faba0afeb68f7",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "ack",
+              "occurred_at": "2026-01-05T09:20:00+00:00",
+              "available_at": "2026-01-05T09:20:00+00:00",
+              "sequence": 3,
+              "request": "local:e591ca3ddb8f953fbbe4a4e6c0e63b9a8c582856e496574141300a4ad80c2ea8",
+              "attempt": "local:2c0c31b5feea79b757c538ed518da310e51013e65156283fbcadce788a3aa040",
+              "venue_order": null,
+              "fill_id": null,
+              "quantity": null,
+              "unit": null,
+              "price": null,
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+              "provenance": "sf-pending-orders-1:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+              "origin": "synthetic_fixture",
+              "evidence": "84ccfda3cad97a3ed2ddcbd362ded9dcf94e64e3fcfae05087cea676deb45ed4",
+              "version": "sf-order-lifecycle-1"
+            },
+            {
+              "event_id": "8ee9427bbcee89000086348c94165a48cf70ccd785a4a3c084c0e8f9de264a92",
+              "intent": "2affccda73fe9ad3ab3f75d33f71d5544757386ddae507bcf54e827eacbcc220",
+              "local_order": "012aff07d2e6c78863021b157fb756728210031531850b201a8faba0afeb68f7",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "accepted",
+              "occurred_at": "2026-01-05T09:20:00+00:00",
+              "available_at": "2026-01-05T09:20:00+00:00",
+              "sequence": 4,
+              "request": "local:e591ca3ddb8f953fbbe4a4e6c0e63b9a8c582856e496574141300a4ad80c2ea8",
+              "attempt": "local:2c0c31b5feea79b757c538ed518da310e51013e65156283fbcadce788a3aa040",
+              "venue_order": "synthetic:247434751776bbc770e3f4b9632cabc17a8e1e927281f5a01d8b2d991446eb8c",
+              "fill_id": null,
+              "quantity": null,
+              "unit": null,
+              "price": null,
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+              "provenance": "sf-pending-orders-1:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+              "origin": "synthetic_fixture",
+              "evidence": "2a4e1e39628c90f4599e6e8012f7e8f708cb263e384510b93d8a8071b1412cf8",
+              "version": "sf-order-lifecycle-1"
+            },
+            {
+              "event_id": "91302a839be3950503ec6bb0d2968136fdf15357e832d11c773887301a3a2aab",
+              "intent": "2affccda73fe9ad3ab3f75d33f71d5544757386ddae507bcf54e827eacbcc220",
+              "local_order": "012aff07d2e6c78863021b157fb756728210031531850b201a8faba0afeb68f7",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "pending",
+              "occurred_at": "2026-01-05T09:20:00+00:00",
+              "available_at": "2026-01-05T09:20:00+00:00",
+              "sequence": 5,
+              "request": "local:e591ca3ddb8f953fbbe4a4e6c0e63b9a8c582856e496574141300a4ad80c2ea8",
+              "attempt": "local:2c0c31b5feea79b757c538ed518da310e51013e65156283fbcadce788a3aa040",
+              "venue_order": "synthetic:247434751776bbc770e3f4b9632cabc17a8e1e927281f5a01d8b2d991446eb8c",
+              "fill_id": null,
+              "quantity": null,
+              "unit": null,
+              "price": null,
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+              "provenance": "sf-pending-orders-1:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+              "origin": "synthetic_fixture",
+              "evidence": "08eff9e360dc1341d9823b6e332d1c57308d831370723fddb95a1df3082b721f",
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "states": [
+            {
+              "intent": "2affccda73fe9ad3ab3f75d33f71d5544757386ddae507bcf54e827eacbcc220",
+              "local_order": "012aff07d2e6c78863021b157fb756728210031531850b201a8faba0afeb68f7",
+              "execution": "pending",
+              "submission": "accepted",
+              "cancellation": "none",
+              "reconciliation": "clear",
+              "requested": "10",
+              "authorized": "10",
+              "accepted": null,
+              "executed": "0",
+              "cancelled": "0",
+              "expired": "0",
+              "remaining": "10",
+              "average_price": null,
+              "fills": [],
+              "request": "local:e591ca3ddb8f953fbbe4a4e6c0e63b9a8c582856e496574141300a4ad80c2ea8",
+              "attempt": "local:2c0c31b5feea79b757c538ed518da310e51013e65156283fbcadce788a3aa040",
+              "cancel_request": null,
+              "cancel_attempt": null,
+              "venue_order": "synthetic:247434751776bbc770e3f4b9632cabc17a8e1e927281f5a01d8b2d991446eb8c",
+              "venue_source": "pending:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+              "last_sequence": 5,
+              "last_occurrence": "2026-01-05T09:20:00+00:00",
+              "last_availability": "2026-01-05T09:20:00+00:00",
+              "last_delivery": "2026-01-05T09:20:00+00:00",
+              "reason": null,
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "prices": [],
+          "consumptions": [],
+          "bridge_roots": [
+            [
+              null,
+              "06d171a21e06e14525faf0381a8e5383d5d624f75114f1c141a354419307d580",
+              "656a89755b394b29caecb36f9c381e07c82ee9e3cb8f9d229e276fdd1644f9d8"
+            ]
+          ],
+          "cost": [
+            [
+              "entries",
+              39285
+            ],
+            [
+              "evidence_bytes",
+              518251
+            ],
+            [
+              "evidence_references",
+              232
+            ],
+            [
+              "work",
+              227057
+            ]
+          ],
+          "origin": "pending_model_simulation",
+          "producer": "sf-pending-orders-1"
+        },
+        {
+          "status": "activated",
+          "reason": "activated",
+          "identity": "f8b0a69a7324c8192b5657d8503e268f0aeb3a167421b55df99802b8444ce126",
+          "causal_context": "c3dac50165fd684a3ba30371d09e31c32fe2330b33e26aa7711de56e02dc436d",
+          "observation": {
+            "observation_id": "quote-1000",
+            "instrument": "PETR4",
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "observed_at": "2026-01-05T09:20:01+00:00",
+            "available_at": "2026-01-05T09:20:01+00:00",
+            "sequence": 2,
+            "sequence_domain": "test-sequence",
+            "bid": "12.95",
+            "ask": "13",
+            "last": "10.05",
+            "bid_quantity": "20",
+            "ask_quantity": "20",
+            "bid_liquidity": "bid-1000",
+            "ask_liquidity": "ask-1000",
+            "unit": "shares",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "market_open": true,
+            "continuous": true,
+            "origin": "synthetic",
+            "provenance": "explicit-test-quote",
+            "source_reference": "fixture-row-1000",
+            "evidence": "46dacb768ede03d53f144bf5167371f77b9dcb417383524fa53f0b4a10ff731b",
+            "kind": "quote",
+            "version": "sf-market-observations-1"
+          },
+          "activations": [
+            {
+              "identity": "0afd8a33ea81f936675c20acc7f0b9a6391408183f78a33dde37cc2504a698e9",
+              "intent": "2affccda73fe9ad3ab3f75d33f71d5544757386ddae507bcf54e827eacbcc220",
+              "observation": "5373063e5d6188816212f60373857671bb72e762a7447a9cf445b5c8fd058a5c",
+              "occurred_at": "2026-01-05T09:20:01+00:00",
+              "available_at": "2026-01-05T09:20:01+00:00",
+              "limit_phase": null,
+              "stop": {
+                "original": "13",
+                "normalized": "13",
+                "policy": "reject",
+                "difference": "0",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "unit": "price"
+              },
+              "limit": null
+            }
+          ],
+          "events": [
+            {
+              "event_id": "485f2f820f12d7b8821421d24fc9d9c2e44c60b4e3edffef52830ecab68c105e",
+              "intent": "2affccda73fe9ad3ab3f75d33f71d5544757386ddae507bcf54e827eacbcc220",
+              "local_order": "012aff07d2e6c78863021b157fb756728210031531850b201a8faba0afeb68f7",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "activated",
+              "occurred_at": "2026-01-05T09:20:01+00:00",
+              "available_at": "2026-01-05T09:20:01+00:00",
+              "sequence": 6,
+              "request": "local:e591ca3ddb8f953fbbe4a4e6c0e63b9a8c582856e496574141300a4ad80c2ea8",
+              "attempt": "local:2c0c31b5feea79b757c538ed518da310e51013e65156283fbcadce788a3aa040",
+              "venue_order": "synthetic:247434751776bbc770e3f4b9632cabc17a8e1e927281f5a01d8b2d991446eb8c",
+              "fill_id": null,
+              "quantity": null,
+              "unit": null,
+              "price": null,
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+              "provenance": "sf-pending-orders-1:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+              "origin": "synthetic_fixture",
+              "evidence": "9d636d3e2335b617e54d557b7ff6edb387fbc01f65ab6686e0147ccbc48b18ab",
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "states": [
+            {
+              "intent": "2affccda73fe9ad3ab3f75d33f71d5544757386ddae507bcf54e827eacbcc220",
+              "local_order": "012aff07d2e6c78863021b157fb756728210031531850b201a8faba0afeb68f7",
+              "execution": "activated",
+              "submission": "accepted",
+              "cancellation": "none",
+              "reconciliation": "clear",
+              "requested": "10",
+              "authorized": "10",
+              "accepted": null,
+              "executed": "0",
+              "cancelled": "0",
+              "expired": "0",
+              "remaining": "10",
+              "average_price": null,
+              "fills": [],
+              "request": "local:e591ca3ddb8f953fbbe4a4e6c0e63b9a8c582856e496574141300a4ad80c2ea8",
+              "attempt": "local:2c0c31b5feea79b757c538ed518da310e51013e65156283fbcadce788a3aa040",
+              "cancel_request": null,
+              "cancel_attempt": null,
+              "venue_order": "synthetic:247434751776bbc770e3f4b9632cabc17a8e1e927281f5a01d8b2d991446eb8c",
+              "venue_source": "pending:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+              "last_sequence": 6,
+              "last_occurrence": "2026-01-05T09:20:01+00:00",
+              "last_availability": "2026-01-05T09:20:01+00:00",
+              "last_delivery": "2026-01-05T09:20:01+00:00",
+              "reason": null,
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "prices": [],
+          "consumptions": [],
+          "bridge_roots": [
+            [
+              "06d171a21e06e14525faf0381a8e5383d5d624f75114f1c141a354419307d580",
+              "2b1f837731516dd78fa3f8b81fee05acc39f5a5a54816d0f100eafd6b05de8fa",
+              "5e406f5b32c0dc3455f875a7311660f7cd3b4cd1e1d93fead4eb48dde48c5295"
+            ]
+          ],
+          "cost": [
+            [
+              "entries",
+              50163
+            ],
+            [
+              "evidence_bytes",
+              683333
+            ],
+            [
+              "evidence_references",
+              308
+            ],
+            [
+              "work",
+              255559
+            ]
+          ],
+          "origin": "pending_model_simulation",
+          "producer": "sf-pending-orders-1"
+        },
+        {
+          "status": "evaluated",
+          "reason": "causal execution attempt",
+          "identity": "ae59f062e00feddd320c10fccb195b9a696796ea48808d07cc655b9d84e7493b",
+          "causal_context": "d4ec5c64f7fdf617d515b5f3d6d913a49592124a43ffaeae401b162bf43d07ae",
+          "observation": {
+            "observation_id": "quote-2000",
+            "instrument": "PETR4",
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "observed_at": "2026-01-05T09:20:02+00:00",
+            "available_at": "2026-01-05T09:20:02+00:00",
+            "sequence": 2,
+            "sequence_domain": "test-sequence",
+            "bid": "13.95",
+            "ask": "14",
+            "last": "10.05",
+            "bid_quantity": "20",
+            "ask_quantity": "20",
+            "bid_liquidity": "bid-2000",
+            "ask_liquidity": "ask-2000",
+            "unit": "shares",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "market_open": true,
+            "continuous": true,
+            "origin": "synthetic",
+            "provenance": "explicit-test-quote",
+            "source_reference": "fixture-row-2000",
+            "evidence": "57b7b5ac899d846b5e1c21cf8aadc30c0c6ab5ea8d21ae5042290b1bc74c69f4",
+            "kind": "quote",
+            "version": "sf-market-observations-1"
+          },
+          "activations": [],
+          "events": [
+            {
+              "event_id": "ef562b51f642d9d061631ead512ff43ed6f361c8566993dc3a7a018ce4678202",
+              "intent": "2affccda73fe9ad3ab3f75d33f71d5544757386ddae507bcf54e827eacbcc220",
+              "local_order": "012aff07d2e6c78863021b157fb756728210031531850b201a8faba0afeb68f7",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "fill",
+              "occurred_at": "2026-01-05T09:20:02+00:00",
+              "available_at": "2026-01-05T09:20:02+00:00",
+              "sequence": 7,
+              "request": "local:e591ca3ddb8f953fbbe4a4e6c0e63b9a8c582856e496574141300a4ad80c2ea8",
+              "attempt": "local:2c0c31b5feea79b757c538ed518da310e51013e65156283fbcadce788a3aa040",
+              "venue_order": "synthetic:247434751776bbc770e3f4b9632cabc17a8e1e927281f5a01d8b2d991446eb8c",
+              "fill_id": "synthetic:2fab62718224f5acad68bd6f32f46379fddeee0b92ec21cb55137f7a7779e6f4",
+              "quantity": "10",
+              "unit": "shares",
+              "price": "14.00",
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+              "provenance": "sf-pending-orders-1:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+              "origin": "synthetic_fixture",
+              "evidence": "c336d0a1f08c2f7bd184c759c62545b21428e50f98a27395e44bdfdb29619747",
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "states": [
+            {
+              "intent": "2affccda73fe9ad3ab3f75d33f71d5544757386ddae507bcf54e827eacbcc220",
+              "local_order": "012aff07d2e6c78863021b157fb756728210031531850b201a8faba0afeb68f7",
+              "execution": "filled",
+              "submission": "accepted",
+              "cancellation": "none",
+              "reconciliation": "clear",
+              "requested": "10",
+              "authorized": "10",
+              "accepted": null,
+              "executed": "10",
+              "cancelled": "0",
+              "expired": "0",
+              "remaining": "0",
+              "average_price": "14.00",
+              "fills": [
+                {
+                  "identity": "synthetic:2fab62718224f5acad68bd6f32f46379fddeee0b92ec21cb55137f7a7779e6f4",
+                  "event_id": "ef562b51f642d9d061631ead512ff43ed6f361c8566993dc3a7a018ce4678202",
+                  "quantity": "10",
+                  "unit": "shares",
+                  "price": "14.00",
+                  "occurred_at": "2026-01-05T09:20:02+00:00",
+                  "venue_order": "synthetic:247434751776bbc770e3f4b9632cabc17a8e1e927281f5a01d8b2d991446eb8c",
+                  "source": "pending:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+                  "evidence": "c336d0a1f08c2f7bd184c759c62545b21428e50f98a27395e44bdfdb29619747"
+                }
+              ],
+              "request": "local:e591ca3ddb8f953fbbe4a4e6c0e63b9a8c582856e496574141300a4ad80c2ea8",
+              "attempt": "local:2c0c31b5feea79b757c538ed518da310e51013e65156283fbcadce788a3aa040",
+              "cancel_request": null,
+              "cancel_attempt": null,
+              "venue_order": "synthetic:247434751776bbc770e3f4b9632cabc17a8e1e927281f5a01d8b2d991446eb8c",
+              "venue_source": "pending:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+              "last_sequence": 7,
+              "last_occurrence": "2026-01-05T09:20:02+00:00",
+              "last_availability": "2026-01-05T09:20:02+00:00",
+              "last_delivery": "2026-01-05T09:20:02+00:00",
+              "reason": null,
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "prices": [
+            [
+              "2affccda73fe9ad3ab3f75d33f71d5544757386ddae507bcf54e827eacbcc220",
+              {
+                "reference": null,
+                "bid": "13.95",
+                "ask": "14",
+                "spread": "0.05",
+                "spread_points": "5",
+                "spread_ticks": "1",
+                "base": "14",
+                "slippage": "0.00",
+                "simulated": "14.00",
+                "observation": "b69a0e43e1d760383e69dc6dcec17138953b48edc999ee7312cc6cd98e3098c1",
+                "financial_costs": null
+              }
+            ]
+          ],
+          "consumptions": [
+            {
+              "identity": "18d0ac89cbf205ba850606d63d44edb77c249358bbd55b505a15b63acf8f4490",
+              "pool": "e9379dd6b9714dd059ff1a9b004bf778a529ff61f253525e068947e2f3ceb5b9",
+              "intent": "2affccda73fe9ad3ab3f75d33f71d5544757386ddae507bcf54e827eacbcc220",
+              "observation": "b69a0e43e1d760383e69dc6dcec17138953b48edc999ee7312cc6cd98e3098c1",
+              "quantity": "10",
+              "unit": "shares"
+            }
+          ],
+          "bridge_roots": [
+            [
+              "2b1f837731516dd78fa3f8b81fee05acc39f5a5a54816d0f100eafd6b05de8fa",
+              "5f43d36fb1e6bf13fccef14d842f35fc7efe4cf3c3f92ecba9a219b6d6ccafad",
+              "277ad0a180986c62ee32b60d6833ade210d26c3212e9671ab8d2c6bae1562064"
+            ]
+          ],
+          "cost": [
+            [
+              "entries",
+              58928
+            ],
+            [
+              "evidence_bytes",
+              736499
+            ],
+            [
+              "evidence_references",
+              326
+            ],
+            [
+              "work",
+              277992
+            ]
+          ],
+          "origin": "pending_model_simulation",
+          "producer": "sf-pending-orders-1"
+        },
+        {
+          "status": "idempotent",
+          "reason": "causal execution attempt",
+          "identity": "ae59f062e00feddd320c10fccb195b9a696796ea48808d07cc655b9d84e7493b",
+          "causal_context": "d4ec5c64f7fdf617d515b5f3d6d913a49592124a43ffaeae401b162bf43d07ae",
+          "observation": {
+            "observation_id": "quote-2000",
+            "instrument": "PETR4",
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "observed_at": "2026-01-05T09:20:02+00:00",
+            "available_at": "2026-01-05T09:20:02+00:00",
+            "sequence": 2,
+            "sequence_domain": "test-sequence",
+            "bid": "13.95",
+            "ask": "14",
+            "last": "10.05",
+            "bid_quantity": "20",
+            "ask_quantity": "20",
+            "bid_liquidity": "bid-2000",
+            "ask_liquidity": "ask-2000",
+            "unit": "shares",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "market_open": true,
+            "continuous": true,
+            "origin": "synthetic",
+            "provenance": "explicit-test-quote",
+            "source_reference": "fixture-row-2000",
+            "evidence": "57b7b5ac899d846b5e1c21cf8aadc30c0c6ab5ea8d21ae5042290b1bc74c69f4",
+            "kind": "quote",
+            "version": "sf-market-observations-1"
+          },
+          "activations": [],
+          "events": [
+            {
+              "event_id": "ef562b51f642d9d061631ead512ff43ed6f361c8566993dc3a7a018ce4678202",
+              "intent": "2affccda73fe9ad3ab3f75d33f71d5544757386ddae507bcf54e827eacbcc220",
+              "local_order": "012aff07d2e6c78863021b157fb756728210031531850b201a8faba0afeb68f7",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "fill",
+              "occurred_at": "2026-01-05T09:20:02+00:00",
+              "available_at": "2026-01-05T09:20:02+00:00",
+              "sequence": 7,
+              "request": "local:e591ca3ddb8f953fbbe4a4e6c0e63b9a8c582856e496574141300a4ad80c2ea8",
+              "attempt": "local:2c0c31b5feea79b757c538ed518da310e51013e65156283fbcadce788a3aa040",
+              "venue_order": "synthetic:247434751776bbc770e3f4b9632cabc17a8e1e927281f5a01d8b2d991446eb8c",
+              "fill_id": "synthetic:2fab62718224f5acad68bd6f32f46379fddeee0b92ec21cb55137f7a7779e6f4",
+              "quantity": "10",
+              "unit": "shares",
+              "price": "14.00",
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+              "provenance": "sf-pending-orders-1:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+              "origin": "synthetic_fixture",
+              "evidence": "c336d0a1f08c2f7bd184c759c62545b21428e50f98a27395e44bdfdb29619747",
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "states": [
+            {
+              "intent": "2affccda73fe9ad3ab3f75d33f71d5544757386ddae507bcf54e827eacbcc220",
+              "local_order": "012aff07d2e6c78863021b157fb756728210031531850b201a8faba0afeb68f7",
+              "execution": "filled",
+              "submission": "accepted",
+              "cancellation": "none",
+              "reconciliation": "clear",
+              "requested": "10",
+              "authorized": "10",
+              "accepted": null,
+              "executed": "10",
+              "cancelled": "0",
+              "expired": "0",
+              "remaining": "0",
+              "average_price": "14.00",
+              "fills": [
+                {
+                  "identity": "synthetic:2fab62718224f5acad68bd6f32f46379fddeee0b92ec21cb55137f7a7779e6f4",
+                  "event_id": "ef562b51f642d9d061631ead512ff43ed6f361c8566993dc3a7a018ce4678202",
+                  "quantity": "10",
+                  "unit": "shares",
+                  "price": "14.00",
+                  "occurred_at": "2026-01-05T09:20:02+00:00",
+                  "venue_order": "synthetic:247434751776bbc770e3f4b9632cabc17a8e1e927281f5a01d8b2d991446eb8c",
+                  "source": "pending:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+                  "evidence": "c336d0a1f08c2f7bd184c759c62545b21428e50f98a27395e44bdfdb29619747"
+                }
+              ],
+              "request": "local:e591ca3ddb8f953fbbe4a4e6c0e63b9a8c582856e496574141300a4ad80c2ea8",
+              "attempt": "local:2c0c31b5feea79b757c538ed518da310e51013e65156283fbcadce788a3aa040",
+              "cancel_request": null,
+              "cancel_attempt": null,
+              "venue_order": "synthetic:247434751776bbc770e3f4b9632cabc17a8e1e927281f5a01d8b2d991446eb8c",
+              "venue_source": "pending:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+              "last_sequence": 7,
+              "last_occurrence": "2026-01-05T09:20:02+00:00",
+              "last_availability": "2026-01-05T09:20:02+00:00",
+              "last_delivery": "2026-01-05T09:20:02+00:00",
+              "reason": null,
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "prices": [
+            [
+              "2affccda73fe9ad3ab3f75d33f71d5544757386ddae507bcf54e827eacbcc220",
+              {
+                "reference": null,
+                "bid": "13.95",
+                "ask": "14",
+                "spread": "0.05",
+                "spread_points": "5",
+                "spread_ticks": "1",
+                "base": "14",
+                "slippage": "0.00",
+                "simulated": "14.00",
+                "observation": "b69a0e43e1d760383e69dc6dcec17138953b48edc999ee7312cc6cd98e3098c1",
+                "financial_costs": null
+              }
+            ]
+          ],
+          "consumptions": [
+            {
+              "identity": "18d0ac89cbf205ba850606d63d44edb77c249358bbd55b505a15b63acf8f4490",
+              "pool": "e9379dd6b9714dd059ff1a9b004bf778a529ff61f253525e068947e2f3ceb5b9",
+              "intent": "2affccda73fe9ad3ab3f75d33f71d5544757386ddae507bcf54e827eacbcc220",
+              "observation": "b69a0e43e1d760383e69dc6dcec17138953b48edc999ee7312cc6cd98e3098c1",
+              "quantity": "10",
+              "unit": "shares"
+            }
+          ],
+          "bridge_roots": [
+            [
+              "2b1f837731516dd78fa3f8b81fee05acc39f5a5a54816d0f100eafd6b05de8fa",
+              "5f43d36fb1e6bf13fccef14d842f35fc7efe4cf3c3f92ecba9a219b6d6ccafad",
+              "277ad0a180986c62ee32b60d6833ade210d26c3212e9671ab8d2c6bae1562064"
+            ]
+          ],
+          "cost": [
+            [
+              "entries",
+              6501
+            ],
+            [
+              "evidence_bytes",
+              247832
+            ],
+            [
+              "evidence_references",
+              129
+            ],
+            [
+              "work",
+              19330
+            ]
+          ],
+          "origin": "pending_model_simulation",
+          "producer": "sf-pending-orders-1"
+        }
+      ],
+      "states": [
+        {
+          "intent": "2affccda73fe9ad3ab3f75d33f71d5544757386ddae507bcf54e827eacbcc220",
+          "local_order": "012aff07d2e6c78863021b157fb756728210031531850b201a8faba0afeb68f7",
+          "execution": "filled",
+          "submission": "accepted",
+          "cancellation": "none",
+          "reconciliation": "clear",
+          "requested": "10",
+          "authorized": "10",
+          "accepted": null,
+          "executed": "10",
+          "cancelled": "0",
+          "expired": "0",
+          "remaining": "0",
+          "average_price": "14.00",
+          "fills": [
+            {
+              "identity": "synthetic:2fab62718224f5acad68bd6f32f46379fddeee0b92ec21cb55137f7a7779e6f4",
+              "event_id": "ef562b51f642d9d061631ead512ff43ed6f361c8566993dc3a7a018ce4678202",
+              "quantity": "10",
+              "unit": "shares",
+              "price": "14.00",
+              "occurred_at": "2026-01-05T09:20:02+00:00",
+              "venue_order": "synthetic:247434751776bbc770e3f4b9632cabc17a8e1e927281f5a01d8b2d991446eb8c",
+              "source": "pending:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+              "evidence": "c336d0a1f08c2f7bd184c759c62545b21428e50f98a27395e44bdfdb29619747"
+            }
+          ],
+          "request": "local:e591ca3ddb8f953fbbe4a4e6c0e63b9a8c582856e496574141300a4ad80c2ea8",
+          "attempt": "local:2c0c31b5feea79b757c538ed518da310e51013e65156283fbcadce788a3aa040",
+          "cancel_request": null,
+          "cancel_attempt": null,
+          "venue_order": "synthetic:247434751776bbc770e3f4b9632cabc17a8e1e927281f5a01d8b2d991446eb8c",
+          "venue_source": "pending:e1d501d9934591b8579f248020a31a040e74e717b95c72529d3a65df84bc9c1b",
+          "last_sequence": 7,
+          "last_occurrence": "2026-01-05T09:20:02+00:00",
+          "last_availability": "2026-01-05T09:20:02+00:00",
+          "last_delivery": "2026-01-05T09:20:02+00:00",
+          "reason": null,
+          "version": "sf-order-lifecycle-1"
+        }
+      ],
+      "pools": [
+        {
+          "identity": "e9379dd6b9714dd059ff1a9b004bf778a529ff61f253525e068947e2f3ceb5b9",
+          "content": "1009b564b43f1a72be538f05dc93b6f0b81a6a4360a97499ccecf9c4b643c598",
+          "capacity": "20",
+          "consumed": "10"
+        }
+      ],
+      "verified": true,
+      "work": 917549
+    },
+    {
+      "operations": [
+        [
+          {
+            "key": "admission",
+            "at": "2026-01-05T09:20:00+00:00",
+            "sequence": 3,
+            "sequence_domain": "test-sequence",
+            "tickets": [
+              {
+                "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+                "fill_policy": "FOK",
+                "priority": 0
+              }
+            ],
+            "policy": {
+              "execution": {
+                "latency_ms": 0,
+                "max_age_ms": 0,
+                "selection": "first_eligible_at_delivery",
+                "same_timestamp": "sequence_or_block",
+                "competition": "unique_priority",
+                "slippage": "synthetic_zero",
+                "slippage_ticks": 0,
+                "price_normalization": "reject",
+                "costs": "unavailable",
+                "version": "sf-market-simulation-1"
+              },
+              "admission": "reject_marketable",
+              "stop_limit_relation": "pullback",
+              "activation_fill": "next_observation",
+              "validity": "gtc_only",
+              "version": "sf-pending-orders-1"
+            }
+          },
+          {
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "coverage_from": "2026-01-05T09:20:00+00:00",
+            "coverage_until": "2026-01-05T09:20:00+00:00",
+            "rows": [
+              {
+                "observation_id": "quote-0",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:00+00:00",
+                "available_at": "2026-01-05T09:20:00+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "10",
+                "ask": "10.10",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "20",
+                "bid_liquidity": "bid-pool",
+                "ask_liquidity": "ask-pool",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-0",
+                "evidence": "aa6908530dd74b9bdf46f0213740c4e98894e301c48aa3be3b4cadaa8702be21",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              }
+            ],
+            "version": "sf-market-observations-1"
+          }
+        ],
+        [
+          {
+            "key": "evaluate-1000",
+            "as_of": "2026-01-05T09:20:01+00:00",
+            "observation_id": "quote-1000"
+          },
+          {
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "coverage_from": "2026-01-05T09:20:00+00:00",
+            "coverage_until": "2026-01-05T09:20:01+00:00",
+            "rows": [
+              {
+                "observation_id": "quote-0",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:00+00:00",
+                "available_at": "2026-01-05T09:20:00+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "10",
+                "ask": "10.10",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "20",
+                "bid_liquidity": "bid-pool",
+                "ask_liquidity": "ask-pool",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-0",
+                "evidence": "aa6908530dd74b9bdf46f0213740c4e98894e301c48aa3be3b4cadaa8702be21",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              },
+              {
+                "observation_id": "quote-1000",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:01+00:00",
+                "available_at": "2026-01-05T09:20:01+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "12.95",
+                "ask": "13",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "20",
+                "bid_liquidity": "bid-1000",
+                "ask_liquidity": "ask-1000",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-1000",
+                "evidence": "46dacb768ede03d53f144bf5167371f77b9dcb417383524fa53f0b4a10ff731b",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              }
+            ],
+            "version": "sf-market-observations-1"
+          }
+        ],
+        [
+          {
+            "key": "evaluate-2000",
+            "as_of": "2026-01-05T09:20:02+00:00",
+            "observation_id": "quote-2000"
+          },
+          {
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "coverage_from": "2026-01-05T09:20:00+00:00",
+            "coverage_until": "2026-01-05T09:20:02+00:00",
+            "rows": [
+              {
+                "observation_id": "quote-0",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:00+00:00",
+                "available_at": "2026-01-05T09:20:00+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "10",
+                "ask": "10.10",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "20",
+                "bid_liquidity": "bid-pool",
+                "ask_liquidity": "ask-pool",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-0",
+                "evidence": "aa6908530dd74b9bdf46f0213740c4e98894e301c48aa3be3b4cadaa8702be21",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              },
+              {
+                "observation_id": "quote-1000",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:01+00:00",
+                "available_at": "2026-01-05T09:20:01+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "12.95",
+                "ask": "13",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "20",
+                "bid_liquidity": "bid-1000",
+                "ask_liquidity": "ask-1000",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-1000",
+                "evidence": "46dacb768ede03d53f144bf5167371f77b9dcb417383524fa53f0b4a10ff731b",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              },
+              {
+                "observation_id": "quote-2000",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:02+00:00",
+                "available_at": "2026-01-05T09:20:02+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "10.95",
+                "ask": "11",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "20",
+                "bid_liquidity": "bid-2000",
+                "ask_liquidity": "ask-2000",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-2000",
+                "evidence": "2e93e61d0086b8be5b245e35785b2cee0b02bf33b93690c054cc0389b7d6da04",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              }
+            ],
+            "version": "sf-market-observations-1"
+          }
+        ],
+        [
+          {
+            "key": "evaluate-2000",
+            "as_of": "2026-01-05T09:20:02+00:00",
+            "observation_id": "quote-2000"
+          },
+          {
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "coverage_from": "2026-01-05T09:20:00+00:00",
+            "coverage_until": "2026-01-05T09:20:02+00:00",
+            "rows": [
+              {
+                "observation_id": "quote-0",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:00+00:00",
+                "available_at": "2026-01-05T09:20:00+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "10",
+                "ask": "10.10",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "20",
+                "bid_liquidity": "bid-pool",
+                "ask_liquidity": "ask-pool",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-0",
+                "evidence": "aa6908530dd74b9bdf46f0213740c4e98894e301c48aa3be3b4cadaa8702be21",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              },
+              {
+                "observation_id": "quote-1000",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:01+00:00",
+                "available_at": "2026-01-05T09:20:01+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "12.95",
+                "ask": "13",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "20",
+                "bid_liquidity": "bid-1000",
+                "ask_liquidity": "ask-1000",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-1000",
+                "evidence": "46dacb768ede03d53f144bf5167371f77b9dcb417383524fa53f0b4a10ff731b",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              },
+              {
+                "observation_id": "quote-2000",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:02+00:00",
+                "available_at": "2026-01-05T09:20:02+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "10.95",
+                "ask": "11",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "20",
+                "bid_liquidity": "bid-2000",
+                "ask_liquidity": "ask-2000",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-2000",
+                "evidence": "2e93e61d0086b8be5b245e35785b2cee0b02bf33b93690c054cc0389b7d6da04",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              }
+            ],
+            "version": "sf-market-observations-1"
+          }
+        ]
+      ],
+      "results": [
+        {
+          "status": "admitted",
+          "reason": "synthetic acceptance only; no trigger evaluated",
+          "identity": "473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+          "causal_context": "d5e22d4d7dd23db011035f930ba87b4db0ea4f9bccde35e94b2ab835f1161cad",
+          "observation": {
+            "observation_id": "quote-0",
+            "instrument": "PETR4",
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "observed_at": "2026-01-05T09:20:00+00:00",
+            "available_at": "2026-01-05T09:20:00+00:00",
+            "sequence": 2,
+            "sequence_domain": "test-sequence",
+            "bid": "10",
+            "ask": "10.10",
+            "last": "10.05",
+            "bid_quantity": "20",
+            "ask_quantity": "20",
+            "bid_liquidity": "bid-pool",
+            "ask_liquidity": "ask-pool",
+            "unit": "shares",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "market_open": true,
+            "continuous": true,
+            "origin": "synthetic",
+            "provenance": "explicit-test-quote",
+            "source_reference": "fixture-row-0",
+            "evidence": "aa6908530dd74b9bdf46f0213740c4e98894e301c48aa3be3b4cadaa8702be21",
+            "kind": "quote",
+            "version": "sf-market-observations-1"
+          },
+          "activations": [],
+          "events": [
+            {
+              "event_id": "5793140068b1ee0a72f6844991699fff459fb68c487ba438543bb8ca5cf18342",
+              "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+              "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "propose_send",
+              "occurred_at": "2026-01-05T09:20:00+00:00",
+              "available_at": "2026-01-05T09:20:00+00:00",
+              "sequence": 1,
+              "request": "local:ec79ea74ff0221406016ccfcac7718655910f44fce3cb900feb74636955f6014",
+              "attempt": "local:4ab60721cc733d070ec4d4f439d93609ec545daedc11b577aece9b734bbf51e1",
+              "venue_order": null,
+              "fill_id": null,
+              "quantity": null,
+              "unit": null,
+              "price": null,
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+              "provenance": "sf-pending-orders-1:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+              "origin": "synthetic_fixture",
+              "evidence": "f9dfc1b9543c821784aeef83ad2f7bb491993e8965e2347ab29f5cbe1536afaf",
+              "version": "sf-order-lifecycle-1"
+            },
+            {
+              "event_id": "c69eb64ee6b7ad31c6b6c9244c189b0184cc84cbe31877171c5407b57030d82c",
+              "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+              "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "request_started",
+              "occurred_at": "2026-01-05T09:20:00+00:00",
+              "available_at": "2026-01-05T09:20:00+00:00",
+              "sequence": 2,
+              "request": "local:ec79ea74ff0221406016ccfcac7718655910f44fce3cb900feb74636955f6014",
+              "attempt": "local:4ab60721cc733d070ec4d4f439d93609ec545daedc11b577aece9b734bbf51e1",
+              "venue_order": null,
+              "fill_id": null,
+              "quantity": null,
+              "unit": null,
+              "price": null,
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+              "provenance": "sf-pending-orders-1:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+              "origin": "synthetic_fixture",
+              "evidence": "5f90381ddf7aad0077851a6291db2905484a0433c613e3cf0cd413cf17ce4ea2",
+              "version": "sf-order-lifecycle-1"
+            },
+            {
+              "event_id": "2e5cd3b9fc628498a8712f154d0cd2334f546d8530429441863372b416cbb5b0",
+              "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+              "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "ack",
+              "occurred_at": "2026-01-05T09:20:00+00:00",
+              "available_at": "2026-01-05T09:20:00+00:00",
+              "sequence": 3,
+              "request": "local:ec79ea74ff0221406016ccfcac7718655910f44fce3cb900feb74636955f6014",
+              "attempt": "local:4ab60721cc733d070ec4d4f439d93609ec545daedc11b577aece9b734bbf51e1",
+              "venue_order": null,
+              "fill_id": null,
+              "quantity": null,
+              "unit": null,
+              "price": null,
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+              "provenance": "sf-pending-orders-1:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+              "origin": "synthetic_fixture",
+              "evidence": "05fc82a7f1030bca51b57f92e86aa2abb0d5b131c5df3f052b777d654957a4e5",
+              "version": "sf-order-lifecycle-1"
+            },
+            {
+              "event_id": "6ef1b36af6cedb3135ef4f3b3328d78ab0f7892fadeb19fc5ffc60a147f10860",
+              "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+              "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "accepted",
+              "occurred_at": "2026-01-05T09:20:00+00:00",
+              "available_at": "2026-01-05T09:20:00+00:00",
+              "sequence": 4,
+              "request": "local:ec79ea74ff0221406016ccfcac7718655910f44fce3cb900feb74636955f6014",
+              "attempt": "local:4ab60721cc733d070ec4d4f439d93609ec545daedc11b577aece9b734bbf51e1",
+              "venue_order": "synthetic:fd20a9d57b2c2e2257842c4e9c8848ddca1c1c12746e39d66e7222bb7c6274ae",
+              "fill_id": null,
+              "quantity": null,
+              "unit": null,
+              "price": null,
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+              "provenance": "sf-pending-orders-1:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+              "origin": "synthetic_fixture",
+              "evidence": "5d2e21693ee5b252a12ca1ebb3341ecd0577b07f73e48660f6218b69695a138a",
+              "version": "sf-order-lifecycle-1"
+            },
+            {
+              "event_id": "f64568d7366f758a5a10896abc7a120bdceb76919b16790d65ba51b53219ce27",
+              "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+              "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "pending",
+              "occurred_at": "2026-01-05T09:20:00+00:00",
+              "available_at": "2026-01-05T09:20:00+00:00",
+              "sequence": 5,
+              "request": "local:ec79ea74ff0221406016ccfcac7718655910f44fce3cb900feb74636955f6014",
+              "attempt": "local:4ab60721cc733d070ec4d4f439d93609ec545daedc11b577aece9b734bbf51e1",
+              "venue_order": "synthetic:fd20a9d57b2c2e2257842c4e9c8848ddca1c1c12746e39d66e7222bb7c6274ae",
+              "fill_id": null,
+              "quantity": null,
+              "unit": null,
+              "price": null,
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+              "provenance": "sf-pending-orders-1:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+              "origin": "synthetic_fixture",
+              "evidence": "7f1ea9337659b2ee7311e8edb2f0eb6f0e724290d4c0f6dbd8312a1802740368",
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "states": [
+            {
+              "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+              "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+              "execution": "pending",
+              "submission": "accepted",
+              "cancellation": "none",
+              "reconciliation": "clear",
+              "requested": "10",
+              "authorized": "10",
+              "accepted": null,
+              "executed": "0",
+              "cancelled": "0",
+              "expired": "0",
+              "remaining": "10",
+              "average_price": null,
+              "fills": [],
+              "request": "local:ec79ea74ff0221406016ccfcac7718655910f44fce3cb900feb74636955f6014",
+              "attempt": "local:4ab60721cc733d070ec4d4f439d93609ec545daedc11b577aece9b734bbf51e1",
+              "cancel_request": null,
+              "cancel_attempt": null,
+              "venue_order": "synthetic:fd20a9d57b2c2e2257842c4e9c8848ddca1c1c12746e39d66e7222bb7c6274ae",
+              "venue_source": "pending:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+              "last_sequence": 5,
+              "last_occurrence": "2026-01-05T09:20:00+00:00",
+              "last_availability": "2026-01-05T09:20:00+00:00",
+              "last_delivery": "2026-01-05T09:20:00+00:00",
+              "reason": null,
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "prices": [],
+          "consumptions": [],
+          "bridge_roots": [
+            [
+              null,
+              "5be2cfbf26a98c1a8f8b5689e92cf72ba8060cdb25b3d6838bc90dc0c14f951f",
+              "e12e0b49c963827e8f75a935ce8d478b4cdfeab7b59b297a86bed369b321ba5d"
+            ]
+          ],
+          "cost": [
+            [
+              "entries",
+              40397
+            ],
+            [
+              "evidence_bytes",
+              549702
+            ],
+            [
+              "evidence_references",
+              250
+            ],
+            [
+              "work",
+              229736
+            ]
+          ],
+          "origin": "pending_model_simulation",
+          "producer": "sf-pending-orders-1"
+        },
+        {
+          "status": "activated",
+          "reason": "activated",
+          "identity": "b58a0f42e408bac6130e6d30d8353a31cad7456cdc68ed98d78aa59b9e5cd9b6",
+          "causal_context": "8ce91d77604aa9699a53a9746d2333db434db8eae66aa41d4e6359a91e61cea3",
+          "observation": {
+            "observation_id": "quote-1000",
+            "instrument": "PETR4",
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "observed_at": "2026-01-05T09:20:01+00:00",
+            "available_at": "2026-01-05T09:20:01+00:00",
+            "sequence": 2,
+            "sequence_domain": "test-sequence",
+            "bid": "12.95",
+            "ask": "13",
+            "last": "10.05",
+            "bid_quantity": "20",
+            "ask_quantity": "20",
+            "bid_liquidity": "bid-1000",
+            "ask_liquidity": "ask-1000",
+            "unit": "shares",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "market_open": true,
+            "continuous": true,
+            "origin": "synthetic",
+            "provenance": "explicit-test-quote",
+            "source_reference": "fixture-row-1000",
+            "evidence": "46dacb768ede03d53f144bf5167371f77b9dcb417383524fa53f0b4a10ff731b",
+            "kind": "quote",
+            "version": "sf-market-observations-1"
+          },
+          "activations": [
+            {
+              "identity": "26379002926938eb4b86e796f93ca3d9019d2d21afc0399b51a7f5df69c16b36",
+              "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+              "observation": "5373063e5d6188816212f60373857671bb72e762a7447a9cf445b5c8fd058a5c",
+              "occurred_at": "2026-01-05T09:20:01+00:00",
+              "available_at": "2026-01-05T09:20:01+00:00",
+              "limit_phase": "a2d7fa1be59d7f72c294c5b7d536b80436027730606ab67a8aead80a7869f9fe",
+              "stop": {
+                "original": "13",
+                "normalized": "13",
+                "policy": "reject",
+                "difference": "0",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "unit": "price"
+              },
+              "limit": {
+                "original": "11",
+                "normalized": "11",
+                "policy": "reject",
+                "difference": "0",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "unit": "price"
+              }
+            }
+          ],
+          "events": [
+            {
+              "event_id": "f68bbdeffafd4887ef43232b9623cc2f7716490f32d2b2d066c1134418c341f2",
+              "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+              "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "activated",
+              "occurred_at": "2026-01-05T09:20:01+00:00",
+              "available_at": "2026-01-05T09:20:01+00:00",
+              "sequence": 6,
+              "request": "local:ec79ea74ff0221406016ccfcac7718655910f44fce3cb900feb74636955f6014",
+              "attempt": "local:4ab60721cc733d070ec4d4f439d93609ec545daedc11b577aece9b734bbf51e1",
+              "venue_order": "synthetic:fd20a9d57b2c2e2257842c4e9c8848ddca1c1c12746e39d66e7222bb7c6274ae",
+              "fill_id": null,
+              "quantity": null,
+              "unit": null,
+              "price": null,
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+              "provenance": "sf-pending-orders-1:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+              "origin": "synthetic_fixture",
+              "evidence": "4115fbadd9565948f9986627bf46c62242a844eebadfd88cfcbddd72935acf82",
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "states": [
+            {
+              "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+              "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+              "execution": "activated",
+              "submission": "accepted",
+              "cancellation": "none",
+              "reconciliation": "clear",
+              "requested": "10",
+              "authorized": "10",
+              "accepted": null,
+              "executed": "0",
+              "cancelled": "0",
+              "expired": "0",
+              "remaining": "10",
+              "average_price": null,
+              "fills": [],
+              "request": "local:ec79ea74ff0221406016ccfcac7718655910f44fce3cb900feb74636955f6014",
+              "attempt": "local:4ab60721cc733d070ec4d4f439d93609ec545daedc11b577aece9b734bbf51e1",
+              "cancel_request": null,
+              "cancel_attempt": null,
+              "venue_order": "synthetic:fd20a9d57b2c2e2257842c4e9c8848ddca1c1c12746e39d66e7222bb7c6274ae",
+              "venue_source": "pending:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+              "last_sequence": 6,
+              "last_occurrence": "2026-01-05T09:20:01+00:00",
+              "last_availability": "2026-01-05T09:20:01+00:00",
+              "last_delivery": "2026-01-05T09:20:01+00:00",
+              "reason": null,
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "prices": [],
+          "consumptions": [],
+          "bridge_roots": [
+            [
+              "5be2cfbf26a98c1a8f8b5689e92cf72ba8060cdb25b3d6838bc90dc0c14f951f",
+              "771cc0002926761755be5469f91959fbe6e1ae764e37f6acf77ed4cd70ad7981",
+              "d26a52ca5121deaa24d8a762a37c87e772321237b3b85b280d35a99bb1783aa0"
+            ]
+          ],
+          "cost": [
+            [
+              "entries",
+              51279
+            ],
+            [
+              "evidence_bytes",
+              711754
+            ],
+            [
+              "evidence_references",
+              326
+            ],
+            [
+              "work",
+              258382
+            ]
+          ],
+          "origin": "pending_model_simulation",
+          "producer": "sf-pending-orders-1"
+        },
+        {
+          "status": "evaluated",
+          "reason": "causal execution attempt",
+          "identity": "5e68044abdd4d0cfe92f1803618fbdfa4166abc928e09532d03a7f5a0335acdc",
+          "causal_context": "dd83e66476d90bde57233bfdb7ab726c180a53aeba5fe4e44dbb0a3970dd18a7",
+          "observation": {
+            "observation_id": "quote-2000",
+            "instrument": "PETR4",
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "observed_at": "2026-01-05T09:20:02+00:00",
+            "available_at": "2026-01-05T09:20:02+00:00",
+            "sequence": 2,
+            "sequence_domain": "test-sequence",
+            "bid": "10.95",
+            "ask": "11",
+            "last": "10.05",
+            "bid_quantity": "20",
+            "ask_quantity": "20",
+            "bid_liquidity": "bid-2000",
+            "ask_liquidity": "ask-2000",
+            "unit": "shares",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "market_open": true,
+            "continuous": true,
+            "origin": "synthetic",
+            "provenance": "explicit-test-quote",
+            "source_reference": "fixture-row-2000",
+            "evidence": "2e93e61d0086b8be5b245e35785b2cee0b02bf33b93690c054cc0389b7d6da04",
+            "kind": "quote",
+            "version": "sf-market-observations-1"
+          },
+          "activations": [],
+          "events": [
+            {
+              "event_id": "692f31aac9636a61b8e2b25018781b678829a43a761f1e7e24eeacc505243ed9",
+              "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+              "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "fill",
+              "occurred_at": "2026-01-05T09:20:02+00:00",
+              "available_at": "2026-01-05T09:20:02+00:00",
+              "sequence": 7,
+              "request": "local:ec79ea74ff0221406016ccfcac7718655910f44fce3cb900feb74636955f6014",
+              "attempt": "local:4ab60721cc733d070ec4d4f439d93609ec545daedc11b577aece9b734bbf51e1",
+              "venue_order": "synthetic:fd20a9d57b2c2e2257842c4e9c8848ddca1c1c12746e39d66e7222bb7c6274ae",
+              "fill_id": "synthetic:5fa42a35d33fde669221f77ba269ffe673954e9904d28f5113f9713d4eb24bea",
+              "quantity": "10",
+              "unit": "shares",
+              "price": "11.00",
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+              "provenance": "sf-pending-orders-1:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+              "origin": "synthetic_fixture",
+              "evidence": "984c95280fd26f7f5d4fe4db83bcd1d14684383ad5ada8c6a4f6006a88f0ed8f",
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "states": [
+            {
+              "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+              "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+              "execution": "filled",
+              "submission": "accepted",
+              "cancellation": "none",
+              "reconciliation": "clear",
+              "requested": "10",
+              "authorized": "10",
+              "accepted": null,
+              "executed": "10",
+              "cancelled": "0",
+              "expired": "0",
+              "remaining": "0",
+              "average_price": "11.00",
+              "fills": [
+                {
+                  "identity": "synthetic:5fa42a35d33fde669221f77ba269ffe673954e9904d28f5113f9713d4eb24bea",
+                  "event_id": "692f31aac9636a61b8e2b25018781b678829a43a761f1e7e24eeacc505243ed9",
+                  "quantity": "10",
+                  "unit": "shares",
+                  "price": "11.00",
+                  "occurred_at": "2026-01-05T09:20:02+00:00",
+                  "venue_order": "synthetic:fd20a9d57b2c2e2257842c4e9c8848ddca1c1c12746e39d66e7222bb7c6274ae",
+                  "source": "pending:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+                  "evidence": "984c95280fd26f7f5d4fe4db83bcd1d14684383ad5ada8c6a4f6006a88f0ed8f"
+                }
+              ],
+              "request": "local:ec79ea74ff0221406016ccfcac7718655910f44fce3cb900feb74636955f6014",
+              "attempt": "local:4ab60721cc733d070ec4d4f439d93609ec545daedc11b577aece9b734bbf51e1",
+              "cancel_request": null,
+              "cancel_attempt": null,
+              "venue_order": "synthetic:fd20a9d57b2c2e2257842c4e9c8848ddca1c1c12746e39d66e7222bb7c6274ae",
+              "venue_source": "pending:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+              "last_sequence": 7,
+              "last_occurrence": "2026-01-05T09:20:02+00:00",
+              "last_availability": "2026-01-05T09:20:02+00:00",
+              "last_delivery": "2026-01-05T09:20:02+00:00",
+              "reason": null,
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "prices": [
+            [
+              "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+              {
+                "reference": null,
+                "bid": "10.95",
+                "ask": "11",
+                "spread": "0.05",
+                "spread_points": "5",
+                "spread_ticks": "1",
+                "base": "11",
+                "slippage": "0.00",
+                "simulated": "11.00",
+                "observation": "2fa254cbc8d9199bb47d800cb7a6abed67846153e0339a04aa024b7a3d769226",
+                "financial_costs": null
+              }
+            ]
+          ],
+          "consumptions": [
+            {
+              "identity": "5c9a41e1ca7a68cabc5ba7632142190ad4a02d0f16ff9824df7c3825d6f4fe66",
+              "pool": "e9379dd6b9714dd059ff1a9b004bf778a529ff61f253525e068947e2f3ceb5b9",
+              "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+              "observation": "2fa254cbc8d9199bb47d800cb7a6abed67846153e0339a04aa024b7a3d769226",
+              "quantity": "10",
+              "unit": "shares"
+            }
+          ],
+          "bridge_roots": [
+            [
+              "771cc0002926761755be5469f91959fbe6e1ae764e37f6acf77ed4cd70ad7981",
+              "ea7fcccdb28f374aa7d63fc8ebf9de2a6de8b2bb84d054e0187d0acb5506b57b",
+              "81858785a6e5147f73b24ffcc93c40cdeeb12b4d6d4256892d9c042e59f8a67b"
+            ]
+          ],
+          "cost": [
+            [
+              "entries",
+              60056
+            ],
+            [
+              "evidence_bytes",
+              757341
+            ],
+            [
+              "evidence_references",
+              344
+            ],
+            [
+              "work",
+              280961
+            ]
+          ],
+          "origin": "pending_model_simulation",
+          "producer": "sf-pending-orders-1"
+        },
+        {
+          "status": "idempotent",
+          "reason": "causal execution attempt",
+          "identity": "5e68044abdd4d0cfe92f1803618fbdfa4166abc928e09532d03a7f5a0335acdc",
+          "causal_context": "dd83e66476d90bde57233bfdb7ab726c180a53aeba5fe4e44dbb0a3970dd18a7",
+          "observation": {
+            "observation_id": "quote-2000",
+            "instrument": "PETR4",
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "observed_at": "2026-01-05T09:20:02+00:00",
+            "available_at": "2026-01-05T09:20:02+00:00",
+            "sequence": 2,
+            "sequence_domain": "test-sequence",
+            "bid": "10.95",
+            "ask": "11",
+            "last": "10.05",
+            "bid_quantity": "20",
+            "ask_quantity": "20",
+            "bid_liquidity": "bid-2000",
+            "ask_liquidity": "ask-2000",
+            "unit": "shares",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "market_open": true,
+            "continuous": true,
+            "origin": "synthetic",
+            "provenance": "explicit-test-quote",
+            "source_reference": "fixture-row-2000",
+            "evidence": "2e93e61d0086b8be5b245e35785b2cee0b02bf33b93690c054cc0389b7d6da04",
+            "kind": "quote",
+            "version": "sf-market-observations-1"
+          },
+          "activations": [],
+          "events": [
+            {
+              "event_id": "692f31aac9636a61b8e2b25018781b678829a43a761f1e7e24eeacc505243ed9",
+              "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+              "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "fill",
+              "occurred_at": "2026-01-05T09:20:02+00:00",
+              "available_at": "2026-01-05T09:20:02+00:00",
+              "sequence": 7,
+              "request": "local:ec79ea74ff0221406016ccfcac7718655910f44fce3cb900feb74636955f6014",
+              "attempt": "local:4ab60721cc733d070ec4d4f439d93609ec545daedc11b577aece9b734bbf51e1",
+              "venue_order": "synthetic:fd20a9d57b2c2e2257842c4e9c8848ddca1c1c12746e39d66e7222bb7c6274ae",
+              "fill_id": "synthetic:5fa42a35d33fde669221f77ba269ffe673954e9904d28f5113f9713d4eb24bea",
+              "quantity": "10",
+              "unit": "shares",
+              "price": "11.00",
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+              "provenance": "sf-pending-orders-1:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+              "origin": "synthetic_fixture",
+              "evidence": "984c95280fd26f7f5d4fe4db83bcd1d14684383ad5ada8c6a4f6006a88f0ed8f",
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "states": [
+            {
+              "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+              "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+              "execution": "filled",
+              "submission": "accepted",
+              "cancellation": "none",
+              "reconciliation": "clear",
+              "requested": "10",
+              "authorized": "10",
+              "accepted": null,
+              "executed": "10",
+              "cancelled": "0",
+              "expired": "0",
+              "remaining": "0",
+              "average_price": "11.00",
+              "fills": [
+                {
+                  "identity": "synthetic:5fa42a35d33fde669221f77ba269ffe673954e9904d28f5113f9713d4eb24bea",
+                  "event_id": "692f31aac9636a61b8e2b25018781b678829a43a761f1e7e24eeacc505243ed9",
+                  "quantity": "10",
+                  "unit": "shares",
+                  "price": "11.00",
+                  "occurred_at": "2026-01-05T09:20:02+00:00",
+                  "venue_order": "synthetic:fd20a9d57b2c2e2257842c4e9c8848ddca1c1c12746e39d66e7222bb7c6274ae",
+                  "source": "pending:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+                  "evidence": "984c95280fd26f7f5d4fe4db83bcd1d14684383ad5ada8c6a4f6006a88f0ed8f"
+                }
+              ],
+              "request": "local:ec79ea74ff0221406016ccfcac7718655910f44fce3cb900feb74636955f6014",
+              "attempt": "local:4ab60721cc733d070ec4d4f439d93609ec545daedc11b577aece9b734bbf51e1",
+              "cancel_request": null,
+              "cancel_attempt": null,
+              "venue_order": "synthetic:fd20a9d57b2c2e2257842c4e9c8848ddca1c1c12746e39d66e7222bb7c6274ae",
+              "venue_source": "pending:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+              "last_sequence": 7,
+              "last_occurrence": "2026-01-05T09:20:02+00:00",
+              "last_availability": "2026-01-05T09:20:02+00:00",
+              "last_delivery": "2026-01-05T09:20:02+00:00",
+              "reason": null,
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "prices": [
+            [
+              "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+              {
+                "reference": null,
+                "bid": "10.95",
+                "ask": "11",
+                "spread": "0.05",
+                "spread_points": "5",
+                "spread_ticks": "1",
+                "base": "11",
+                "slippage": "0.00",
+                "simulated": "11.00",
+                "observation": "2fa254cbc8d9199bb47d800cb7a6abed67846153e0339a04aa024b7a3d769226",
+                "financial_costs": null
+              }
+            ]
+          ],
+          "consumptions": [
+            {
+              "identity": "5c9a41e1ca7a68cabc5ba7632142190ad4a02d0f16ff9824df7c3825d6f4fe66",
+              "pool": "e9379dd6b9714dd059ff1a9b004bf778a529ff61f253525e068947e2f3ceb5b9",
+              "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+              "observation": "2fa254cbc8d9199bb47d800cb7a6abed67846153e0339a04aa024b7a3d769226",
+              "quantity": "10",
+              "unit": "shares"
+            }
+          ],
+          "bridge_roots": [
+            [
+              "771cc0002926761755be5469f91959fbe6e1ae764e37f6acf77ed4cd70ad7981",
+              "ea7fcccdb28f374aa7d63fc8ebf9de2a6de8b2bb84d054e0187d0acb5506b57b",
+              "81858785a6e5147f73b24ffcc93c40cdeeb12b4d6d4256892d9c042e59f8a67b"
+            ]
+          ],
+          "cost": [
+            [
+              "entries",
+              6505
+            ],
+            [
+              "evidence_bytes",
+              249704
+            ],
+            [
+              "evidence_references",
+              129
+            ],
+            [
+              "work",
+              19448
+            ]
+          ],
+          "origin": "pending_model_simulation",
+          "producer": "sf-pending-orders-1"
+        }
+      ],
+      "states": [
+        {
+          "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+          "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+          "execution": "filled",
+          "submission": "accepted",
+          "cancellation": "none",
+          "reconciliation": "clear",
+          "requested": "10",
+          "authorized": "10",
+          "accepted": null,
+          "executed": "10",
+          "cancelled": "0",
+          "expired": "0",
+          "remaining": "0",
+          "average_price": "11.00",
+          "fills": [
+            {
+              "identity": "synthetic:5fa42a35d33fde669221f77ba269ffe673954e9904d28f5113f9713d4eb24bea",
+              "event_id": "692f31aac9636a61b8e2b25018781b678829a43a761f1e7e24eeacc505243ed9",
+              "quantity": "10",
+              "unit": "shares",
+              "price": "11.00",
+              "occurred_at": "2026-01-05T09:20:02+00:00",
+              "venue_order": "synthetic:fd20a9d57b2c2e2257842c4e9c8848ddca1c1c12746e39d66e7222bb7c6274ae",
+              "source": "pending:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+              "evidence": "984c95280fd26f7f5d4fe4db83bcd1d14684383ad5ada8c6a4f6006a88f0ed8f"
+            }
+          ],
+          "request": "local:ec79ea74ff0221406016ccfcac7718655910f44fce3cb900feb74636955f6014",
+          "attempt": "local:4ab60721cc733d070ec4d4f439d93609ec545daedc11b577aece9b734bbf51e1",
+          "cancel_request": null,
+          "cancel_attempt": null,
+          "venue_order": "synthetic:fd20a9d57b2c2e2257842c4e9c8848ddca1c1c12746e39d66e7222bb7c6274ae",
+          "venue_source": "pending:473e7f44b965619413ad65e0be60fe55d534360bed7f142ca9b36705154b72ea",
+          "last_sequence": 7,
+          "last_occurrence": "2026-01-05T09:20:02+00:00",
+          "last_availability": "2026-01-05T09:20:02+00:00",
+          "last_delivery": "2026-01-05T09:20:02+00:00",
+          "reason": null,
+          "version": "sf-order-lifecycle-1"
+        }
+      ],
+      "pools": [
+        {
+          "identity": "e9379dd6b9714dd059ff1a9b004bf778a529ff61f253525e068947e2f3ceb5b9",
+          "content": "65da2a9ae76086a1a662cd8bd55831d4f653a7e9bc0d97037d92e7503a6a7f68",
+          "capacity": "20",
+          "consumed": "10"
+        }
+      ],
+      "verified": true,
+      "work": 928445
+    },
+    {
+      "operations": [
+        [
+          {
+            "key": "admission",
+            "at": "2026-01-05T09:20:00+00:00",
+            "sequence": 3,
+            "sequence_domain": "test-sequence",
+            "tickets": [
+              {
+                "intent": "0741e86a09144e946db9e4e2c74579731c1305998e625455c071b2974a2c29d7",
+                "fill_policy": "IOC",
+                "priority": 0
+              }
+            ],
+            "policy": {
+              "execution": {
+                "latency_ms": 0,
+                "max_age_ms": 0,
+                "selection": "first_eligible_at_delivery",
+                "same_timestamp": "sequence_or_block",
+                "competition": "unique_priority",
+                "slippage": "synthetic_zero",
+                "slippage_ticks": 0,
+                "price_normalization": "reject",
+                "costs": "unavailable",
+                "version": "sf-market-simulation-1"
+              },
+              "admission": "reject_marketable",
+              "stop_limit_relation": "pullback",
+              "activation_fill": "next_observation",
+              "validity": "gtc_only",
+              "version": "sf-pending-orders-1"
+            }
+          },
+          {
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "coverage_from": "2026-01-05T09:20:00+00:00",
+            "coverage_until": "2026-01-05T09:20:00+00:00",
+            "rows": [
+              {
+                "observation_id": "quote-0",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:00+00:00",
+                "available_at": "2026-01-05T09:20:00+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "10",
+                "ask": "10.10",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "20",
+                "bid_liquidity": "bid-pool",
+                "ask_liquidity": "ask-pool",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-0",
+                "evidence": "aa6908530dd74b9bdf46f0213740c4e98894e301c48aa3be3b4cadaa8702be21",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              }
+            ],
+            "version": "sf-market-observations-1"
+          }
+        ],
+        [
+          {
+            "key": "evaluate-1000",
+            "as_of": "2026-01-05T09:20:01+00:00",
+            "observation_id": "quote-1000"
+          },
+          {
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "coverage_from": "2026-01-05T09:20:00+00:00",
+            "coverage_until": "2026-01-05T09:20:01+00:00",
+            "rows": [
+              {
+                "observation_id": "quote-0",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:00+00:00",
+                "available_at": "2026-01-05T09:20:00+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "10",
+                "ask": "10.10",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "20",
+                "bid_liquidity": "bid-pool",
+                "ask_liquidity": "ask-pool",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-0",
+                "evidence": "aa6908530dd74b9bdf46f0213740c4e98894e301c48aa3be3b4cadaa8702be21",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              },
+              {
+                "observation_id": "quote-1000",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:01+00:00",
+                "available_at": "2026-01-05T09:20:01+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "8.95",
+                "ask": "9",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "4",
+                "bid_liquidity": "bid-1000",
+                "ask_liquidity": "ask-1000",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-1000",
+                "evidence": "7633e4c87b1460a987ce1d48ee40490253a78e4c9c3639e98cf51250cab99894",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              }
+            ],
+            "version": "sf-market-observations-1"
+          }
+        ],
+        [
+          {
+            "key": "evaluate-1000",
+            "as_of": "2026-01-05T09:20:01+00:00",
+            "observation_id": "quote-1000"
+          },
+          {
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "coverage_from": "2026-01-05T09:20:00+00:00",
+            "coverage_until": "2026-01-05T09:20:01+00:00",
+            "rows": [
+              {
+                "observation_id": "quote-0",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:00+00:00",
+                "available_at": "2026-01-05T09:20:00+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "10",
+                "ask": "10.10",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "20",
+                "bid_liquidity": "bid-pool",
+                "ask_liquidity": "ask-pool",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-0",
+                "evidence": "aa6908530dd74b9bdf46f0213740c4e98894e301c48aa3be3b4cadaa8702be21",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              },
+              {
+                "observation_id": "quote-1000",
+                "instrument": "PETR4",
+                "provider": "fixture-provider",
+                "dataset": "synthetic",
+                "revision": "r1",
+                "observed_at": "2026-01-05T09:20:01+00:00",
+                "available_at": "2026-01-05T09:20:01+00:00",
+                "sequence": 2,
+                "sequence_domain": "test-sequence",
+                "bid": "8.95",
+                "ask": "9",
+                "last": "10.05",
+                "bid_quantity": "20",
+                "ask_quantity": "4",
+                "bid_liquidity": "bid-1000",
+                "ask_liquidity": "ask-1000",
+                "unit": "shares",
+                "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+                "market_open": true,
+                "continuous": true,
+                "origin": "synthetic",
+                "provenance": "explicit-test-quote",
+                "source_reference": "fixture-row-1000",
+                "evidence": "7633e4c87b1460a987ce1d48ee40490253a78e4c9c3639e98cf51250cab99894",
+                "kind": "quote",
+                "version": "sf-market-observations-1"
+              }
+            ],
+            "version": "sf-market-observations-1"
+          }
+        ]
+      ],
+      "results": [
+        {
+          "status": "admitted",
+          "reason": "synthetic acceptance only; no trigger evaluated",
+          "identity": "c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+          "causal_context": "d5e22d4d7dd23db011035f930ba87b4db0ea4f9bccde35e94b2ab835f1161cad",
+          "observation": {
+            "observation_id": "quote-0",
+            "instrument": "PETR4",
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "observed_at": "2026-01-05T09:20:00+00:00",
+            "available_at": "2026-01-05T09:20:00+00:00",
+            "sequence": 2,
+            "sequence_domain": "test-sequence",
+            "bid": "10",
+            "ask": "10.10",
+            "last": "10.05",
+            "bid_quantity": "20",
+            "ask_quantity": "20",
+            "bid_liquidity": "bid-pool",
+            "ask_liquidity": "ask-pool",
+            "unit": "shares",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "market_open": true,
+            "continuous": true,
+            "origin": "synthetic",
+            "provenance": "explicit-test-quote",
+            "source_reference": "fixture-row-0",
+            "evidence": "aa6908530dd74b9bdf46f0213740c4e98894e301c48aa3be3b4cadaa8702be21",
+            "kind": "quote",
+            "version": "sf-market-observations-1"
+          },
+          "activations": [],
+          "events": [
+            {
+              "event_id": "09bd26790e812748f629c8a5999808ace39eb62390c9abbd5284a5109ec8626e",
+              "intent": "0741e86a09144e946db9e4e2c74579731c1305998e625455c071b2974a2c29d7",
+              "local_order": "178e24070688edfd4259dc5bd93aaff0ad15d150823c0a42f0fb5fe008f71f7b",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "propose_send",
+              "occurred_at": "2026-01-05T09:20:00+00:00",
+              "available_at": "2026-01-05T09:20:00+00:00",
+              "sequence": 1,
+              "request": "local:c0edbea4dbebd1bd46c3b3106c89c535d5f657fef538b0550537e8933e913813",
+              "attempt": "local:d8b1c03ee55e24eb734f8fd1707e35db0d72e5642827dfa74d9065c8703e58b9",
+              "venue_order": null,
+              "fill_id": null,
+              "quantity": null,
+              "unit": null,
+              "price": null,
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "provenance": "sf-pending-orders-1:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "origin": "synthetic_fixture",
+              "evidence": "44a5061c4001780c2f12a6f69dda0537b25050e50c10671c433886649197657c",
+              "version": "sf-order-lifecycle-1"
+            },
+            {
+              "event_id": "87b5a01525fe20c4ffc485f7f99c8ce8ed77fe24a2d857da78bc17c160c17b89",
+              "intent": "0741e86a09144e946db9e4e2c74579731c1305998e625455c071b2974a2c29d7",
+              "local_order": "178e24070688edfd4259dc5bd93aaff0ad15d150823c0a42f0fb5fe008f71f7b",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "request_started",
+              "occurred_at": "2026-01-05T09:20:00+00:00",
+              "available_at": "2026-01-05T09:20:00+00:00",
+              "sequence": 2,
+              "request": "local:c0edbea4dbebd1bd46c3b3106c89c535d5f657fef538b0550537e8933e913813",
+              "attempt": "local:d8b1c03ee55e24eb734f8fd1707e35db0d72e5642827dfa74d9065c8703e58b9",
+              "venue_order": null,
+              "fill_id": null,
+              "quantity": null,
+              "unit": null,
+              "price": null,
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "provenance": "sf-pending-orders-1:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "origin": "synthetic_fixture",
+              "evidence": "88cc37c61acc68245c2753aa7adb8036cfa15a948917edb3da04461b75725c27",
+              "version": "sf-order-lifecycle-1"
+            },
+            {
+              "event_id": "3fcf07381e644203b1e8a89a27729eb11fe46aa246a318a2ed563eadb2970ee3",
+              "intent": "0741e86a09144e946db9e4e2c74579731c1305998e625455c071b2974a2c29d7",
+              "local_order": "178e24070688edfd4259dc5bd93aaff0ad15d150823c0a42f0fb5fe008f71f7b",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "ack",
+              "occurred_at": "2026-01-05T09:20:00+00:00",
+              "available_at": "2026-01-05T09:20:00+00:00",
+              "sequence": 3,
+              "request": "local:c0edbea4dbebd1bd46c3b3106c89c535d5f657fef538b0550537e8933e913813",
+              "attempt": "local:d8b1c03ee55e24eb734f8fd1707e35db0d72e5642827dfa74d9065c8703e58b9",
+              "venue_order": null,
+              "fill_id": null,
+              "quantity": null,
+              "unit": null,
+              "price": null,
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "provenance": "sf-pending-orders-1:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "origin": "synthetic_fixture",
+              "evidence": "1f7d07633ea0e20bf3773a06423710fda2665579304ce4b5faab081b389a9887",
+              "version": "sf-order-lifecycle-1"
+            },
+            {
+              "event_id": "405dbfda947590821936882ed2f32b92d2f620a505f31a962280e9dccf4195f4",
+              "intent": "0741e86a09144e946db9e4e2c74579731c1305998e625455c071b2974a2c29d7",
+              "local_order": "178e24070688edfd4259dc5bd93aaff0ad15d150823c0a42f0fb5fe008f71f7b",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "accepted",
+              "occurred_at": "2026-01-05T09:20:00+00:00",
+              "available_at": "2026-01-05T09:20:00+00:00",
+              "sequence": 4,
+              "request": "local:c0edbea4dbebd1bd46c3b3106c89c535d5f657fef538b0550537e8933e913813",
+              "attempt": "local:d8b1c03ee55e24eb734f8fd1707e35db0d72e5642827dfa74d9065c8703e58b9",
+              "venue_order": "synthetic:6c36b486742046fd9c4fad6e2076c041b6141e7491b91a62cefcc29ee7dc0eb8",
+              "fill_id": null,
+              "quantity": null,
+              "unit": null,
+              "price": null,
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "provenance": "sf-pending-orders-1:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "origin": "synthetic_fixture",
+              "evidence": "ac8e16d979684ea0a242dc30f7b7758bc6af196e0a25f9b2115e70ff1b439b7c",
+              "version": "sf-order-lifecycle-1"
+            },
+            {
+              "event_id": "a6ff5e53361849366576007419c9780b35f1dc78a98bf4d2c7cb0918daa5af79",
+              "intent": "0741e86a09144e946db9e4e2c74579731c1305998e625455c071b2974a2c29d7",
+              "local_order": "178e24070688edfd4259dc5bd93aaff0ad15d150823c0a42f0fb5fe008f71f7b",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "pending",
+              "occurred_at": "2026-01-05T09:20:00+00:00",
+              "available_at": "2026-01-05T09:20:00+00:00",
+              "sequence": 5,
+              "request": "local:c0edbea4dbebd1bd46c3b3106c89c535d5f657fef538b0550537e8933e913813",
+              "attempt": "local:d8b1c03ee55e24eb734f8fd1707e35db0d72e5642827dfa74d9065c8703e58b9",
+              "venue_order": "synthetic:6c36b486742046fd9c4fad6e2076c041b6141e7491b91a62cefcc29ee7dc0eb8",
+              "fill_id": null,
+              "quantity": null,
+              "unit": null,
+              "price": null,
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "provenance": "sf-pending-orders-1:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "origin": "synthetic_fixture",
+              "evidence": "a1fbac3d72d7e5d701cb5c58443f01efa2a131885fa7554a36e0dfaf56923096",
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "states": [
+            {
+              "intent": "0741e86a09144e946db9e4e2c74579731c1305998e625455c071b2974a2c29d7",
+              "local_order": "178e24070688edfd4259dc5bd93aaff0ad15d150823c0a42f0fb5fe008f71f7b",
+              "execution": "pending",
+              "submission": "accepted",
+              "cancellation": "none",
+              "reconciliation": "clear",
+              "requested": "10",
+              "authorized": "10",
+              "accepted": null,
+              "executed": "0",
+              "cancelled": "0",
+              "expired": "0",
+              "remaining": "10",
+              "average_price": null,
+              "fills": [],
+              "request": "local:c0edbea4dbebd1bd46c3b3106c89c535d5f657fef538b0550537e8933e913813",
+              "attempt": "local:d8b1c03ee55e24eb734f8fd1707e35db0d72e5642827dfa74d9065c8703e58b9",
+              "cancel_request": null,
+              "cancel_attempt": null,
+              "venue_order": "synthetic:6c36b486742046fd9c4fad6e2076c041b6141e7491b91a62cefcc29ee7dc0eb8",
+              "venue_source": "pending:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "last_sequence": 5,
+              "last_occurrence": "2026-01-05T09:20:00+00:00",
+              "last_availability": "2026-01-05T09:20:00+00:00",
+              "last_delivery": "2026-01-05T09:20:00+00:00",
+              "reason": null,
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "prices": [],
+          "consumptions": [],
+          "bridge_roots": [
+            [
+              null,
+              "a939f5c2167e88d720327145c0e34a26eadf18badf8869d4842d41c84fc13a04",
+              "cec23f6902c624676a8c3757dd62b431ef3a118a834bea8b39e1bc66b46be382"
+            ]
+          ],
+          "cost": [
+            [
+              "entries",
+              39285
+            ],
+            [
+              "evidence_bytes",
+              518139
+            ],
+            [
+              "evidence_references",
+              232
+            ],
+            [
+              "work",
+              226943
+            ]
+          ],
+          "origin": "pending_model_simulation",
+          "producer": "sf-pending-orders-1"
+        },
+        {
+          "status": "evaluated",
+          "reason": "causal execution attempt",
+          "identity": "a8355f873dcb2077e5fd2f1adbd33ec5e921ccb40d778bbac62db5aede6670d0",
+          "causal_context": "d0fedc0cbca1238e24a01d50fea465136912460e628b3140ddd06d215895562f",
+          "observation": {
+            "observation_id": "quote-1000",
+            "instrument": "PETR4",
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "observed_at": "2026-01-05T09:20:01+00:00",
+            "available_at": "2026-01-05T09:20:01+00:00",
+            "sequence": 2,
+            "sequence_domain": "test-sequence",
+            "bid": "8.95",
+            "ask": "9",
+            "last": "10.05",
+            "bid_quantity": "20",
+            "ask_quantity": "4",
+            "bid_liquidity": "bid-1000",
+            "ask_liquidity": "ask-1000",
+            "unit": "shares",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "market_open": true,
+            "continuous": true,
+            "origin": "synthetic",
+            "provenance": "explicit-test-quote",
+            "source_reference": "fixture-row-1000",
+            "evidence": "7633e4c87b1460a987ce1d48ee40490253a78e4c9c3639e98cf51250cab99894",
+            "kind": "quote",
+            "version": "sf-market-observations-1"
+          },
+          "activations": [],
+          "events": [
+            {
+              "event_id": "778d6fdf000c4d99436a8890cfd84d5dc98947a997b8367f2fa1f011127668be",
+              "intent": "0741e86a09144e946db9e4e2c74579731c1305998e625455c071b2974a2c29d7",
+              "local_order": "178e24070688edfd4259dc5bd93aaff0ad15d150823c0a42f0fb5fe008f71f7b",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "fill",
+              "occurred_at": "2026-01-05T09:20:01+00:00",
+              "available_at": "2026-01-05T09:20:01+00:00",
+              "sequence": 6,
+              "request": "local:c0edbea4dbebd1bd46c3b3106c89c535d5f657fef538b0550537e8933e913813",
+              "attempt": "local:d8b1c03ee55e24eb734f8fd1707e35db0d72e5642827dfa74d9065c8703e58b9",
+              "venue_order": "synthetic:6c36b486742046fd9c4fad6e2076c041b6141e7491b91a62cefcc29ee7dc0eb8",
+              "fill_id": "synthetic:8f36bdcff219ed5d1d71c324a07a49a64ef3dc99f078a81b80d4ef1dd63ccf16",
+              "quantity": "4",
+              "unit": "shares",
+              "price": "9.00",
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "provenance": "sf-pending-orders-1:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "origin": "synthetic_fixture",
+              "evidence": "7fa619601a9911fbad20522c86892df651b6bbace376b640abc1f581f942a758",
+              "version": "sf-order-lifecycle-1"
+            },
+            {
+              "event_id": "f449c83e4a421f161f5ec2bd6c2100e8f9b25ab8af5b37688ec4b3ade368f256",
+              "intent": "0741e86a09144e946db9e4e2c74579731c1305998e625455c071b2974a2c29d7",
+              "local_order": "178e24070688edfd4259dc5bd93aaff0ad15d150823c0a42f0fb5fe008f71f7b",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "propose_cancel",
+              "occurred_at": "2026-01-05T09:20:01+00:00",
+              "available_at": "2026-01-05T09:20:01+00:00",
+              "sequence": 7,
+              "request": "local:8773d420562143a92218d19cf3b15c83f32784b67131c1cfbc870e5f0310fb77",
+              "attempt": "local:049cecb842d1ee7c48997bb0ccc51ade720d19408c2f31b9804111e860753fd6",
+              "venue_order": "synthetic:6c36b486742046fd9c4fad6e2076c041b6141e7491b91a62cefcc29ee7dc0eb8",
+              "fill_id": null,
+              "quantity": null,
+              "unit": null,
+              "price": null,
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "provenance": "sf-pending-orders-1:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "origin": "synthetic_fixture",
+              "evidence": "77fd7f7e81464467782cabfdcb01601dea53a60d67e8092b1ee1570fb3ecff6e",
+              "version": "sf-order-lifecycle-1"
+            },
+            {
+              "event_id": "4dcee6e5a2bb4ff39597bcb59d58f1a5226165b2fa20322fdbf6c719dac1bbce",
+              "intent": "0741e86a09144e946db9e4e2c74579731c1305998e625455c071b2974a2c29d7",
+              "local_order": "178e24070688edfd4259dc5bd93aaff0ad15d150823c0a42f0fb5fe008f71f7b",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "cancel_confirmed",
+              "occurred_at": "2026-01-05T09:20:01+00:00",
+              "available_at": "2026-01-05T09:20:01+00:00",
+              "sequence": 8,
+              "request": "local:8773d420562143a92218d19cf3b15c83f32784b67131c1cfbc870e5f0310fb77",
+              "attempt": "local:049cecb842d1ee7c48997bb0ccc51ade720d19408c2f31b9804111e860753fd6",
+              "venue_order": "synthetic:6c36b486742046fd9c4fad6e2076c041b6141e7491b91a62cefcc29ee7dc0eb8",
+              "fill_id": null,
+              "quantity": "6",
+              "unit": "shares",
+              "price": null,
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "provenance": "sf-pending-orders-1:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "origin": "synthetic_fixture",
+              "evidence": "8a96b76b81ca84a54f4e878ce9f93a22abd79ea18bb64801c9651e33bd440765",
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "states": [
+            {
+              "intent": "0741e86a09144e946db9e4e2c74579731c1305998e625455c071b2974a2c29d7",
+              "local_order": "178e24070688edfd4259dc5bd93aaff0ad15d150823c0a42f0fb5fe008f71f7b",
+              "execution": "cancelled",
+              "submission": "accepted",
+              "cancellation": "confirmed",
+              "reconciliation": "clear",
+              "requested": "10",
+              "authorized": "10",
+              "accepted": null,
+              "executed": "4",
+              "cancelled": "6",
+              "expired": "0",
+              "remaining": "0",
+              "average_price": "9.00",
+              "fills": [
+                {
+                  "identity": "synthetic:8f36bdcff219ed5d1d71c324a07a49a64ef3dc99f078a81b80d4ef1dd63ccf16",
+                  "event_id": "778d6fdf000c4d99436a8890cfd84d5dc98947a997b8367f2fa1f011127668be",
+                  "quantity": "4",
+                  "unit": "shares",
+                  "price": "9.00",
+                  "occurred_at": "2026-01-05T09:20:01+00:00",
+                  "venue_order": "synthetic:6c36b486742046fd9c4fad6e2076c041b6141e7491b91a62cefcc29ee7dc0eb8",
+                  "source": "pending:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+                  "evidence": "7fa619601a9911fbad20522c86892df651b6bbace376b640abc1f581f942a758"
+                }
+              ],
+              "request": "local:c0edbea4dbebd1bd46c3b3106c89c535d5f657fef538b0550537e8933e913813",
+              "attempt": "local:d8b1c03ee55e24eb734f8fd1707e35db0d72e5642827dfa74d9065c8703e58b9",
+              "cancel_request": "local:8773d420562143a92218d19cf3b15c83f32784b67131c1cfbc870e5f0310fb77",
+              "cancel_attempt": "local:049cecb842d1ee7c48997bb0ccc51ade720d19408c2f31b9804111e860753fd6",
+              "venue_order": "synthetic:6c36b486742046fd9c4fad6e2076c041b6141e7491b91a62cefcc29ee7dc0eb8",
+              "venue_source": "pending:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "last_sequence": 8,
+              "last_occurrence": "2026-01-05T09:20:01+00:00",
+              "last_availability": "2026-01-05T09:20:01+00:00",
+              "last_delivery": "2026-01-05T09:20:01+00:00",
+              "reason": null,
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "prices": [
+            [
+              "0741e86a09144e946db9e4e2c74579731c1305998e625455c071b2974a2c29d7",
+              {
+                "reference": null,
+                "bid": "8.95",
+                "ask": "9",
+                "spread": "0.05",
+                "spread_points": "5",
+                "spread_ticks": "1",
+                "base": "9",
+                "slippage": "0.00",
+                "simulated": "9.00",
+                "observation": "2d44647a1cec8fc6b6e93327ea556009b9171ef97b9c66dd0dcb7b25564ae056",
+                "financial_costs": null
+              }
+            ]
+          ],
+          "consumptions": [
+            {
+              "identity": "ef0b92b9bdc014e1ff1b814aa1cf412715f006347e2221a4f63cb30516c2f640",
+              "pool": "306816619d78a455009295bcb1e8277d5bb09133697141bce8bdbce198166355",
+              "intent": "0741e86a09144e946db9e4e2c74579731c1305998e625455c071b2974a2c29d7",
+              "observation": "2d44647a1cec8fc6b6e93327ea556009b9171ef97b9c66dd0dcb7b25564ae056",
+              "quantity": "4",
+              "unit": "shares"
+            }
+          ],
+          "bridge_roots": [
+            [
+              "a939f5c2167e88d720327145c0e34a26eadf18badf8869d4842d41c84fc13a04",
+              "a28f3aed0ae1a0ba8c9f5e49e4b05cd7c1082973c7fde325cc6047a50ecea718",
+              "3a78479a8e04a7c894a8aed1647d8784227abba226995c448a6e2e86d9bfd6e7"
+            ]
+          ],
+          "cost": [
+            [
+              "entries",
+              66815
+            ],
+            [
+              "evidence_bytes",
+              727169
+            ],
+            [
+              "evidence_references",
+              320
+            ],
+            [
+              "work",
+              295547
+            ]
+          ],
+          "origin": "pending_model_simulation",
+          "producer": "sf-pending-orders-1"
+        },
+        {
+          "status": "idempotent",
+          "reason": "causal execution attempt",
+          "identity": "a8355f873dcb2077e5fd2f1adbd33ec5e921ccb40d778bbac62db5aede6670d0",
+          "causal_context": "d0fedc0cbca1238e24a01d50fea465136912460e628b3140ddd06d215895562f",
+          "observation": {
+            "observation_id": "quote-1000",
+            "instrument": "PETR4",
+            "provider": "fixture-provider",
+            "dataset": "synthetic",
+            "revision": "r1",
+            "observed_at": "2026-01-05T09:20:01+00:00",
+            "available_at": "2026-01-05T09:20:01+00:00",
+            "sequence": 2,
+            "sequence_domain": "test-sequence",
+            "bid": "8.95",
+            "ask": "9",
+            "last": "10.05",
+            "bid_quantity": "20",
+            "ask_quantity": "4",
+            "bid_liquidity": "bid-1000",
+            "ask_liquidity": "ask-1000",
+            "unit": "shares",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "market_open": true,
+            "continuous": true,
+            "origin": "synthetic",
+            "provenance": "explicit-test-quote",
+            "source_reference": "fixture-row-1000",
+            "evidence": "7633e4c87b1460a987ce1d48ee40490253a78e4c9c3639e98cf51250cab99894",
+            "kind": "quote",
+            "version": "sf-market-observations-1"
+          },
+          "activations": [],
+          "events": [
+            {
+              "event_id": "778d6fdf000c4d99436a8890cfd84d5dc98947a997b8367f2fa1f011127668be",
+              "intent": "0741e86a09144e946db9e4e2c74579731c1305998e625455c071b2974a2c29d7",
+              "local_order": "178e24070688edfd4259dc5bd93aaff0ad15d150823c0a42f0fb5fe008f71f7b",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "fill",
+              "occurred_at": "2026-01-05T09:20:01+00:00",
+              "available_at": "2026-01-05T09:20:01+00:00",
+              "sequence": 6,
+              "request": "local:c0edbea4dbebd1bd46c3b3106c89c535d5f657fef538b0550537e8933e913813",
+              "attempt": "local:d8b1c03ee55e24eb734f8fd1707e35db0d72e5642827dfa74d9065c8703e58b9",
+              "venue_order": "synthetic:6c36b486742046fd9c4fad6e2076c041b6141e7491b91a62cefcc29ee7dc0eb8",
+              "fill_id": "synthetic:8f36bdcff219ed5d1d71c324a07a49a64ef3dc99f078a81b80d4ef1dd63ccf16",
+              "quantity": "4",
+              "unit": "shares",
+              "price": "9.00",
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "provenance": "sf-pending-orders-1:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "origin": "synthetic_fixture",
+              "evidence": "7fa619601a9911fbad20522c86892df651b6bbace376b640abc1f581f942a758",
+              "version": "sf-order-lifecycle-1"
+            },
+            {
+              "event_id": "f449c83e4a421f161f5ec2bd6c2100e8f9b25ab8af5b37688ec4b3ade368f256",
+              "intent": "0741e86a09144e946db9e4e2c74579731c1305998e625455c071b2974a2c29d7",
+              "local_order": "178e24070688edfd4259dc5bd93aaff0ad15d150823c0a42f0fb5fe008f71f7b",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "propose_cancel",
+              "occurred_at": "2026-01-05T09:20:01+00:00",
+              "available_at": "2026-01-05T09:20:01+00:00",
+              "sequence": 7,
+              "request": "local:8773d420562143a92218d19cf3b15c83f32784b67131c1cfbc870e5f0310fb77",
+              "attempt": "local:049cecb842d1ee7c48997bb0ccc51ade720d19408c2f31b9804111e860753fd6",
+              "venue_order": "synthetic:6c36b486742046fd9c4fad6e2076c041b6141e7491b91a62cefcc29ee7dc0eb8",
+              "fill_id": null,
+              "quantity": null,
+              "unit": null,
+              "price": null,
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "provenance": "sf-pending-orders-1:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "origin": "synthetic_fixture",
+              "evidence": "77fd7f7e81464467782cabfdcb01601dea53a60d67e8092b1ee1570fb3ecff6e",
+              "version": "sf-order-lifecycle-1"
+            },
+            {
+              "event_id": "4dcee6e5a2bb4ff39597bcb59d58f1a5226165b2fa20322fdbf6c719dac1bbce",
+              "intent": "0741e86a09144e946db9e4e2c74579731c1305998e625455c071b2974a2c29d7",
+              "local_order": "178e24070688edfd4259dc5bd93aaff0ad15d150823c0a42f0fb5fe008f71f7b",
+              "strategy": "strategy",
+              "instance": "instance",
+              "instrument": "PETR4",
+              "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+              "kind": "cancel_confirmed",
+              "occurred_at": "2026-01-05T09:20:01+00:00",
+              "available_at": "2026-01-05T09:20:01+00:00",
+              "sequence": 8,
+              "request": "local:8773d420562143a92218d19cf3b15c83f32784b67131c1cfbc870e5f0310fb77",
+              "attempt": "local:049cecb842d1ee7c48997bb0ccc51ade720d19408c2f31b9804111e860753fd6",
+              "venue_order": "synthetic:6c36b486742046fd9c4fad6e2076c041b6141e7491b91a62cefcc29ee7dc0eb8",
+              "fill_id": null,
+              "quantity": "6",
+              "unit": "shares",
+              "price": null,
+              "reason": null,
+              "correction_of": null,
+              "source": "pending:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "provenance": "sf-pending-orders-1:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "origin": "synthetic_fixture",
+              "evidence": "8a96b76b81ca84a54f4e878ce9f93a22abd79ea18bb64801c9651e33bd440765",
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "states": [
+            {
+              "intent": "0741e86a09144e946db9e4e2c74579731c1305998e625455c071b2974a2c29d7",
+              "local_order": "178e24070688edfd4259dc5bd93aaff0ad15d150823c0a42f0fb5fe008f71f7b",
+              "execution": "cancelled",
+              "submission": "accepted",
+              "cancellation": "confirmed",
+              "reconciliation": "clear",
+              "requested": "10",
+              "authorized": "10",
+              "accepted": null,
+              "executed": "4",
+              "cancelled": "6",
+              "expired": "0",
+              "remaining": "0",
+              "average_price": "9.00",
+              "fills": [
+                {
+                  "identity": "synthetic:8f36bdcff219ed5d1d71c324a07a49a64ef3dc99f078a81b80d4ef1dd63ccf16",
+                  "event_id": "778d6fdf000c4d99436a8890cfd84d5dc98947a997b8367f2fa1f011127668be",
+                  "quantity": "4",
+                  "unit": "shares",
+                  "price": "9.00",
+                  "occurred_at": "2026-01-05T09:20:01+00:00",
+                  "venue_order": "synthetic:6c36b486742046fd9c4fad6e2076c041b6141e7491b91a62cefcc29ee7dc0eb8",
+                  "source": "pending:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+                  "evidence": "7fa619601a9911fbad20522c86892df651b6bbace376b640abc1f581f942a758"
+                }
+              ],
+              "request": "local:c0edbea4dbebd1bd46c3b3106c89c535d5f657fef538b0550537e8933e913813",
+              "attempt": "local:d8b1c03ee55e24eb734f8fd1707e35db0d72e5642827dfa74d9065c8703e58b9",
+              "cancel_request": "local:8773d420562143a92218d19cf3b15c83f32784b67131c1cfbc870e5f0310fb77",
+              "cancel_attempt": "local:049cecb842d1ee7c48997bb0ccc51ade720d19408c2f31b9804111e860753fd6",
+              "venue_order": "synthetic:6c36b486742046fd9c4fad6e2076c041b6141e7491b91a62cefcc29ee7dc0eb8",
+              "venue_source": "pending:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "last_sequence": 8,
+              "last_occurrence": "2026-01-05T09:20:01+00:00",
+              "last_availability": "2026-01-05T09:20:01+00:00",
+              "last_delivery": "2026-01-05T09:20:01+00:00",
+              "reason": null,
+              "version": "sf-order-lifecycle-1"
+            }
+          ],
+          "prices": [
+            [
+              "0741e86a09144e946db9e4e2c74579731c1305998e625455c071b2974a2c29d7",
+              {
+                "reference": null,
+                "bid": "8.95",
+                "ask": "9",
+                "spread": "0.05",
+                "spread_points": "5",
+                "spread_ticks": "1",
+                "base": "9",
+                "slippage": "0.00",
+                "simulated": "9.00",
+                "observation": "2d44647a1cec8fc6b6e93327ea556009b9171ef97b9c66dd0dcb7b25564ae056",
+                "financial_costs": null
+              }
+            ]
+          ],
+          "consumptions": [
+            {
+              "identity": "ef0b92b9bdc014e1ff1b814aa1cf412715f006347e2221a4f63cb30516c2f640",
+              "pool": "306816619d78a455009295bcb1e8277d5bb09133697141bce8bdbce198166355",
+              "intent": "0741e86a09144e946db9e4e2c74579731c1305998e625455c071b2974a2c29d7",
+              "observation": "2d44647a1cec8fc6b6e93327ea556009b9171ef97b9c66dd0dcb7b25564ae056",
+              "quantity": "4",
+              "unit": "shares"
+            }
+          ],
+          "bridge_roots": [
+            [
+              "a939f5c2167e88d720327145c0e34a26eadf18badf8869d4842d41c84fc13a04",
+              "a28f3aed0ae1a0ba8c9f5e49e4b05cd7c1082973c7fde325cc6047a50ecea718",
+              "3a78479a8e04a7c894a8aed1647d8784227abba226995c448a6e2e86d9bfd6e7"
+            ]
+          ],
+          "cost": [
+            [
+              "entries",
+              6502
+            ],
+            [
+              "evidence_bytes",
+              248431
+            ],
+            [
+              "evidence_references",
+              129
+            ],
+            [
+              "work",
+              18343
+            ]
+          ],
+          "origin": "pending_model_simulation",
+          "producer": "sf-pending-orders-1"
+        }
+      ],
+      "states": [
+        {
+          "intent": "0741e86a09144e946db9e4e2c74579731c1305998e625455c071b2974a2c29d7",
+          "local_order": "178e24070688edfd4259dc5bd93aaff0ad15d150823c0a42f0fb5fe008f71f7b",
+          "execution": "cancelled",
+          "submission": "accepted",
+          "cancellation": "confirmed",
+          "reconciliation": "clear",
+          "requested": "10",
+          "authorized": "10",
+          "accepted": null,
+          "executed": "4",
+          "cancelled": "6",
+          "expired": "0",
+          "remaining": "0",
+          "average_price": "9.00",
+          "fills": [
+            {
+              "identity": "synthetic:8f36bdcff219ed5d1d71c324a07a49a64ef3dc99f078a81b80d4ef1dd63ccf16",
+              "event_id": "778d6fdf000c4d99436a8890cfd84d5dc98947a997b8367f2fa1f011127668be",
+              "quantity": "4",
+              "unit": "shares",
+              "price": "9.00",
+              "occurred_at": "2026-01-05T09:20:01+00:00",
+              "venue_order": "synthetic:6c36b486742046fd9c4fad6e2076c041b6141e7491b91a62cefcc29ee7dc0eb8",
+              "source": "pending:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+              "evidence": "7fa619601a9911fbad20522c86892df651b6bbace376b640abc1f581f942a758"
+            }
+          ],
+          "request": "local:c0edbea4dbebd1bd46c3b3106c89c535d5f657fef538b0550537e8933e913813",
+          "attempt": "local:d8b1c03ee55e24eb734f8fd1707e35db0d72e5642827dfa74d9065c8703e58b9",
+          "cancel_request": "local:8773d420562143a92218d19cf3b15c83f32784b67131c1cfbc870e5f0310fb77",
+          "cancel_attempt": "local:049cecb842d1ee7c48997bb0ccc51ade720d19408c2f31b9804111e860753fd6",
+          "venue_order": "synthetic:6c36b486742046fd9c4fad6e2076c041b6141e7491b91a62cefcc29ee7dc0eb8",
+          "venue_source": "pending:c9c9440e2a068d59068ef25dc93d0cacdc6cef3f61d7d63a516e8328008c9e50",
+          "last_sequence": 8,
+          "last_occurrence": "2026-01-05T09:20:01+00:00",
+          "last_availability": "2026-01-05T09:20:01+00:00",
+          "last_delivery": "2026-01-05T09:20:01+00:00",
+          "reason": null,
+          "version": "sf-order-lifecycle-1"
+        }
+      ],
+      "pools": [
+        {
+          "identity": "306816619d78a455009295bcb1e8277d5bb09133697141bce8bdbce198166355",
+          "content": "c78cfbfba79d95adbe73461bb1aac441e478dae13f973e75b01f93ea54f2c25c",
+          "capacity": "4",
+          "consumed": "4"
+        }
+      ],
+      "verified": true,
+      "work": 678352
+    }
+  ],
+  "real_execution": false,
+  "persistent_restoration": false,
+  "ohlc_model": false,
+  "financial_costs": null
+}
