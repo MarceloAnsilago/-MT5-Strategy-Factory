@@ -1,0 +1,120 @@
+{
+  "version": "sf-capacity-lab-1",
+  "profile": {
+    "name": "balanced-test-only",
+    "records": 1024,
+    "work": 4000000,
+    "entries": 200000,
+    "bytes": 4194304,
+    "experiment_work": 64000000
+  },
+  "rows": [
+    {
+      "command": "Admission",
+      "cost": {
+        "entries": 61772,
+        "evidence_bytes": 299254,
+        "evidence_references": 253,
+        "work": 145151
+      },
+      "progressive_token_plus_chunk_peak": 7172,
+      "sequential_B_budget_peak": 82531,
+      "owner_progressive_serialization_traffic": 390100,
+      "source_residence_reserved": true
+    },
+    {
+      "command": "Evaluation",
+      "cost": {
+        "entries": 33607,
+        "evidence_bytes": 438210,
+        "evidence_references": 376,
+        "work": 96402
+      },
+      "progressive_token_plus_chunk_peak": 7172,
+      "sequential_B_budget_peak": 99468,
+      "owner_progressive_serialization_traffic": 608429,
+      "source_residence_reserved": true
+    },
+    {
+      "command": "propose_cancel",
+      "cost": {
+        "entries": 39069,
+        "evidence_bytes": 543222,
+        "evidence_references": 434,
+        "work": 112888
+      },
+      "progressive_token_plus_chunk_peak": 7172,
+      "sequential_B_budget_peak": 117230,
+      "owner_progressive_serialization_traffic": 690017,
+      "source_residence_reserved": true
+    },
+    {
+      "command": "cancel_started",
+      "cost": {
+        "entries": 44326,
+        "evidence_bytes": 644117,
+        "evidence_references": 489,
+        "work": 128850
+      },
+      "progressive_token_plus_chunk_peak": 7172,
+      "sequential_B_budget_peak": 134716,
+      "owner_progressive_serialization_traffic": 766951,
+      "source_residence_reserved": true
+    },
+    {
+      "command": "cancel_rejected",
+      "cost": {
+        "entries": 49583,
+        "evidence_bytes": 749352,
+        "evidence_references": 544,
+        "work": 144984
+      },
+      "progressive_token_plus_chunk_peak": 7172,
+      "sequential_B_budget_peak": 152151,
+      "owner_progressive_serialization_traffic": 843025,
+      "source_residence_reserved": true
+    },
+    {
+      "command": "propose_cancel",
+      "cost": {
+        "entries": 54851,
+        "evidence_bytes": 859520,
+        "evidence_references": 599,
+        "work": 161441
+      },
+      "progressive_token_plus_chunk_peak": 7172,
+      "sequential_B_budget_peak": 169533,
+      "owner_progressive_serialization_traffic": 919327,
+      "source_residence_reserved": true
+    },
+    {
+      "command": "cancel_started",
+      "cost": {
+        "entries": 60131,
+        "evidence_bytes": 974384,
+        "evidence_references": 654,
+        "work": 178170
+      },
+      "progressive_token_plus_chunk_peak": 7172,
+      "sequential_B_budget_peak": 186892,
+      "owner_progressive_serialization_traffic": 995433,
+      "source_residence_reserved": true
+    },
+    {
+      "command": "cancel_confirmed",
+      "cost": {
+        "entries": 65419,
+        "evidence_bytes": 1094232,
+        "evidence_references": 709,
+        "work": 195228
+      },
+      "progressive_token_plus_chunk_peak": 7172,
+      "sequential_B_budget_peak": 204315,
+      "owner_progressive_serialization_traffic": 1071689,
+      "source_residence_reserved": true
+    }
+  ],
+  "quantities_not_additive": true,
+  "B_peak_includes_retained_candidate_and_scratch": true,
+  "traffic_is_cumulative_not_resident_bytes": true
+}

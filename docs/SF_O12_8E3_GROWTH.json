@@ -1,0 +1,5291 @@
+{
+  "version": "sf-capacity-lab-1",
+  "curves": [
+    {
+      "profile": {
+        "name": "current-test-reference",
+        "records": 256,
+        "work": 2000000,
+        "entries": 100000,
+        "bytes": 1048576,
+        "experiment_work": 2000000
+      },
+      "rows": [
+        {
+          "operation": 1,
+          "status": "admitted",
+          "reason": "synthetic acceptance only; no trigger evaluated",
+          "cost": {
+            "entries": 22680,
+            "evidence_bytes": 190771,
+            "evidence_references": 167,
+            "work": 65450
+          },
+          "cumulative_work": 218671,
+          "seconds": 1.509911699999975,
+          "elapsed_sequence_seconds": 1.608795299999656,
+          "records": 56,
+          "segments": 1,
+          "unique_sources": 1,
+          "references": 167,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22302064640,
+            "memory_load_percent": 34,
+            "working_set": 45588480,
+            "peak_working_set": 47890432,
+            "private_bytes": 36106240,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            121299,
+            1201149
+          ],
+          "retained_python_graph_bytes": 155623,
+          "logical_head_bytes": 31914
+        },
+        {
+          "operation": 2,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 10130,
+            "evidence_bytes": 168019,
+            "evidence_references": 147,
+            "work": 41588
+          },
+          "cumulative_work": 260259,
+          "seconds": 1.2687891000005038,
+          "elapsed_sequence_seconds": 2.8809194000004936,
+          "records": 58,
+          "segments": 2,
+          "unique_sources": 1,
+          "references": 147,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22270976000,
+            "memory_load_percent": 34,
+            "working_set": 44953600,
+            "peak_working_set": 47890432,
+            "private_bytes": 35540992,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            116192,
+            1203195
+          ],
+          "retained_python_graph_bytes": 158528,
+          "logical_head_bytes": 34964
+        },
+        {
+          "operation": 3,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 10747,
+            "evidence_bytes": 178934,
+            "evidence_references": 156,
+            "work": 44944
+          },
+          "cumulative_work": 305203,
+          "seconds": 0.10002100000019709,
+          "elapsed_sequence_seconds": 2.984189300000253,
+          "records": 60,
+          "segments": 3,
+          "unique_sources": 1,
+          "references": 156,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22282575872,
+            "memory_load_percent": 34,
+            "working_set": 45649920,
+            "peak_working_set": 47890432,
+            "private_bytes": 36450304,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 37277
+        },
+        {
+          "operation": 4,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 11362,
+            "evidence_bytes": 188375,
+            "evidence_references": 165,
+            "work": 48160
+          },
+          "cumulative_work": 353363,
+          "seconds": 1.27195329999995,
+          "elapsed_sequence_seconds": 4.258072800000264,
+          "records": 62,
+          "segments": 4,
+          "unique_sources": 1,
+          "references": 165,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22283075584,
+            "memory_load_percent": 34,
+            "working_set": 45678592,
+            "peak_working_set": 47890432,
+            "private_bytes": 36450304,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            82400,
+            1199241
+          ],
+          "retained_python_graph_bytes": 163902,
+          "logical_head_bytes": 39590
+        },
+        {
+          "operation": 5,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 11976,
+            "evidence_bytes": 197816,
+            "evidence_references": 174,
+            "work": 51378
+          },
+          "cumulative_work": 404741,
+          "seconds": 0.10609989999920799,
+          "elapsed_sequence_seconds": 4.367780999999923,
+          "records": 64,
+          "segments": 5,
+          "unique_sources": 1,
+          "references": 174,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22289477632,
+            "memory_load_percent": 34,
+            "working_set": 45088768,
+            "peak_working_set": 47890432,
+            "private_bytes": 35905536,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 41903
+        },
+        {
+          "operation": 6,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 12591,
+            "evidence_bytes": 207257,
+            "evidence_references": 183,
+            "work": 54595
+          },
+          "cumulative_work": 459336,
+          "seconds": 0.10853900000074646,
+          "elapsed_sequence_seconds": 4.478355600000214,
+          "records": 66,
+          "segments": 6,
+          "unique_sources": 1,
+          "references": 183,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22291218432,
+            "memory_load_percent": 34,
+            "working_set": 44453888,
+            "peak_working_set": 47890432,
+            "private_bytes": 34988032,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 44216
+        },
+        {
+          "operation": 7,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 13205,
+            "evidence_bytes": 216698,
+            "evidence_references": 192,
+            "work": 57814
+          },
+          "cumulative_work": 517150,
+          "seconds": 0.11108640000020387,
+          "elapsed_sequence_seconds": 4.591606099999808,
+          "records": 68,
+          "segments": 7,
+          "unique_sources": 1,
+          "references": 192,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22291865600,
+            "memory_load_percent": 34,
+            "working_set": 44490752,
+            "peak_working_set": 47890432,
+            "private_bytes": 34988032,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 46529
+        },
+        {
+          "operation": 8,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 13818,
+            "evidence_bytes": 226139,
+            "evidence_references": 201,
+            "work": 61032
+          },
+          "cumulative_work": 578182,
+          "seconds": 1.4883929000006901,
+          "elapsed_sequence_seconds": 6.08246599999984,
+          "records": 70,
+          "segments": 8,
+          "unique_sources": 1,
+          "references": 201,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22291410944,
+            "memory_load_percent": 34,
+            "working_set": 45387776,
+            "peak_working_set": 47890432,
+            "private_bytes": 36093952,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            149114,
+            1200925
+          ],
+          "retained_python_graph_bytes": 174458,
+          "logical_head_bytes": 48842
+        },
+        {
+          "operation": 9,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 14434,
+            "evidence_bytes": 235580,
+            "evidence_references": 210,
+            "work": 64249
+          },
+          "cumulative_work": 642431,
+          "seconds": 0.11682939999991504,
+          "elapsed_sequence_seconds": 6.203429500000311,
+          "records": 72,
+          "segments": 9,
+          "unique_sources": 1,
+          "references": 210,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22289162240,
+            "memory_load_percent": 34,
+            "working_set": 46141440,
+            "peak_working_set": 47890432,
+            "private_bytes": 36814848,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 51155
+        },
+        {
+          "operation": 10,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 15047,
+            "evidence_bytes": 245021,
+            "evidence_references": 219,
+            "work": 67467
+          },
+          "cumulative_work": 709898,
+          "seconds": 0.11879349999981059,
+          "elapsed_sequence_seconds": 6.324738799999977,
+          "records": 74,
+          "segments": 10,
+          "unique_sources": 1,
+          "references": 219,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22289960960,
+            "memory_load_percent": 34,
+            "working_set": 46153728,
+            "peak_working_set": 47890432,
+            "private_bytes": 36818944,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 53468
+        },
+        {
+          "operation": 11,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 15663,
+            "evidence_bytes": 254484,
+            "evidence_references": 228,
+            "work": 70684
+          },
+          "cumulative_work": 780582,
+          "seconds": 0.12193630000001576,
+          "elapsed_sequence_seconds": 6.449356099999932,
+          "records": 76,
+          "segments": 11,
+          "unique_sources": 1,
+          "references": 228,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22291652608,
+            "memory_load_percent": 34,
+            "working_set": 45084672,
+            "peak_working_set": 47890432,
+            "private_bytes": 35647488,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 55791
+        },
+        {
+          "operation": 12,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 16276,
+            "evidence_bytes": 263963,
+            "evidence_references": 237,
+            "work": 73905
+          },
+          "cumulative_work": 854487,
+          "seconds": 0.12508290000005218,
+          "elapsed_sequence_seconds": 6.577246099999684,
+          "records": 78,
+          "segments": 12,
+          "unique_sources": 1,
+          "references": 237,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22291193856,
+            "memory_load_percent": 34,
+            "working_set": 45862912,
+            "peak_working_set": 47890432,
+            "private_bytes": 36622336,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 58110
+        },
+        {
+          "operation": 13,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 16894,
+            "evidence_bytes": 273434,
+            "evidence_references": 246,
+            "work": 77124
+          },
+          "cumulative_work": 931611,
+          "seconds": 0.12999519999993936,
+          "elapsed_sequence_seconds": 6.710149999999885,
+          "records": 80,
+          "segments": 13,
+          "unique_sources": 1,
+          "references": 246,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22291193856,
+            "memory_load_percent": 34,
+            "working_set": 45895680,
+            "peak_working_set": 47890432,
+            "private_bytes": 36622336,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 60429
+        },
+        {
+          "operation": 14,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 17508,
+            "evidence_bytes": 282905,
+            "evidence_references": 255,
+            "work": 80345
+          },
+          "cumulative_work": 1011956,
+          "seconds": 0.13285820000055537,
+          "elapsed_sequence_seconds": 6.846176799999739,
+          "records": 82,
+          "segments": 14,
+          "unique_sources": 1,
+          "references": 255,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22287347712,
+            "memory_load_percent": 34,
+            "working_set": 45318144,
+            "peak_working_set": 47890432,
+            "private_bytes": 36118528,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 62748
+        },
+        {
+          "operation": 15,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 18123,
+            "evidence_bytes": 292376,
+            "evidence_references": 264,
+            "work": 83565
+          },
+          "cumulative_work": 1095521,
+          "seconds": 0.13401909999993222,
+          "elapsed_sequence_seconds": 6.983404700000392,
+          "records": 84,
+          "segments": 15,
+          "unique_sources": 1,
+          "references": 264,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22289952768,
+            "memory_load_percent": 34,
+            "working_set": 45535232,
+            "peak_working_set": 47890432,
+            "private_bytes": 36179968,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 65067
+        },
+        {
+          "operation": 16,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 18737,
+            "evidence_bytes": 301847,
+            "evidence_references": 273,
+            "work": 86785
+          },
+          "cumulative_work": 1182306,
+          "seconds": 1.706174099999771,
+          "elapsed_sequence_seconds": 8.693140200000016,
+          "records": 86,
+          "segments": 16,
+          "unique_sources": 1,
+          "references": 273,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22297620480,
+            "memory_load_percent": 34,
+            "working_set": 45555712,
+            "peak_working_set": 47890432,
+            "private_bytes": 36179968,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            166537,
+            1210620
+          ],
+          "retained_python_graph_bytes": 194832,
+          "logical_head_bytes": 67386
+        },
+        {
+          "operation": 17,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 19352,
+            "evidence_bytes": 311318,
+            "evidence_references": 282,
+            "work": 90006
+          },
+          "cumulative_work": 1272312,
+          "seconds": 0.13904599999932543,
+          "elapsed_sequence_seconds": 8.837616300000263,
+          "records": 88,
+          "segments": 17,
+          "unique_sources": 1,
+          "references": 282,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22299553792,
+            "memory_load_percent": 34,
+            "working_set": 45936640,
+            "peak_working_set": 47890432,
+            "private_bytes": 36818944,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 69705
+        },
+        {
+          "operation": 18,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 19966,
+            "evidence_bytes": 320789,
+            "evidence_references": 291,
+            "work": 93226
+          },
+          "cumulative_work": 1365538,
+          "seconds": 0.1422065000006114,
+          "elapsed_sequence_seconds": 8.983371799999986,
+          "records": 90,
+          "segments": 18,
+          "unique_sources": 1,
+          "references": 291,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22300733440,
+            "memory_load_percent": 34,
+            "working_set": 45682688,
+            "peak_working_set": 47890432,
+            "private_bytes": 36618240,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 72024
+        },
+        {
+          "operation": 19,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 20580,
+            "evidence_bytes": 330260,
+            "evidence_references": 300,
+            "work": 96446
+          },
+          "cumulative_work": 1461984,
+          "seconds": 0.14467409999997471,
+          "elapsed_sequence_seconds": 9.131945500000256,
+          "records": 92,
+          "segments": 19,
+          "unique_sources": 1,
+          "references": 300,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22301483008,
+            "memory_load_percent": 34,
+            "working_set": 45682688,
+            "peak_working_set": 47890432,
+            "private_bytes": 36618240,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 74343
+        },
+        {
+          "operation": 20,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 21195,
+            "evidence_bytes": 339731,
+            "evidence_references": 309,
+            "work": 99667
+          },
+          "cumulative_work": 1561651,
+          "seconds": 0.14978470000005473,
+          "elapsed_sequence_seconds": 9.285746100000324,
+          "records": 94,
+          "segments": 20,
+          "unique_sources": 1,
+          "references": 309,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22303019008,
+            "memory_load_percent": 34,
+            "working_set": 44093440,
+            "peak_working_set": 47890432,
+            "private_bytes": 34484224,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 76662
+        },
+        {
+          "operation": 21,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 21808,
+            "evidence_bytes": 349202,
+            "evidence_references": 318,
+            "work": 102886
+          },
+          "cumulative_work": 1664537,
+          "seconds": 0.15137119999963033,
+          "elapsed_sequence_seconds": 9.441097599999921,
+          "records": 96,
+          "segments": 21,
+          "unique_sources": 1,
+          "references": 318,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22303674368,
+            "memory_load_percent": 34,
+            "working_set": 45363200,
+            "peak_working_set": 47890432,
+            "private_bytes": 36143104,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 78981
+        },
+        {
+          "operation": 22,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 22424,
+            "evidence_bytes": 358673,
+            "evidence_references": 327,
+            "work": 106107
+          },
+          "cumulative_work": 1770644,
+          "seconds": 0.1543007000000216,
+          "elapsed_sequence_seconds": 9.599421300000358,
+          "records": 98,
+          "segments": 22,
+          "unique_sources": 1,
+          "references": 327,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22304641024,
+            "memory_load_percent": 34,
+            "working_set": 45408256,
+            "peak_working_set": 47890432,
+            "private_bytes": 36143104,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 81300
+        },
+        {
+          "operation": 23,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 23037,
+            "evidence_bytes": 368144,
+            "evidence_references": 336,
+            "work": 109327
+          },
+          "cumulative_work": 1879971,
+          "seconds": 0.15695700000014767,
+          "elapsed_sequence_seconds": 9.761068099999648,
+          "records": 100,
+          "segments": 23,
+          "unique_sources": 1,
+          "references": 336,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22311186432,
+            "memory_load_percent": 34,
+            "working_set": 44093440,
+            "peak_working_set": 47890432,
+            "private_bytes": 34484224,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 83619
+        },
+        {
+          "operation": 24,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 23653,
+            "evidence_bytes": 377615,
+            "evidence_references": 345,
+            "work": 112547
+          },
+          "cumulative_work": 1992518,
+          "seconds": 0.16192940000019007,
+          "elapsed_sequence_seconds": 9.927462999999989,
+          "records": 102,
+          "segments": 24,
+          "unique_sources": 1,
+          "references": 345,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22305415168,
+            "memory_load_percent": 34,
+            "working_set": 44109824,
+            "peak_working_set": 47890432,
+            "private_bytes": 34484224,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 85938
+        },
+        {
+          "operation": 25,
+          "status": "blocked",
+          "reason": "combined admission work",
+          "cost": {
+            "entries": 426,
+            "evidence_bytes": 152097,
+            "evidence_references": 19,
+            "work": 10019
+          },
+          "cumulative_work": 2002537,
+          "seconds": 0.013173300000744348,
+          "elapsed_sequence_seconds": 9.945042700000158,
+          "records": 102,
+          "segments": 24,
+          "unique_sources": 1,
+          "references": 19,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22305349632,
+            "memory_load_percent": 34,
+            "working_set": 45506560,
+            "peak_working_set": 47890432,
+            "private_bytes": 36118528,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 85938
+        }
+      ],
+      "checkpoints": {
+        "1": {
+          "operation": 1,
+          "status": "admitted",
+          "reason": "synthetic acceptance only; no trigger evaluated",
+          "cost": {
+            "entries": 22680,
+            "evidence_bytes": 190771,
+            "evidence_references": 167,
+            "work": 65450
+          },
+          "cumulative_work": 218671,
+          "seconds": 1.509911699999975,
+          "elapsed_sequence_seconds": 1.608795299999656,
+          "records": 56,
+          "segments": 1,
+          "unique_sources": 1,
+          "references": 167,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22302064640,
+            "memory_load_percent": 34,
+            "working_set": 45588480,
+            "peak_working_set": 47890432,
+            "private_bytes": 36106240,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            121299,
+            1201149
+          ],
+          "retained_python_graph_bytes": 155623,
+          "logical_head_bytes": 31914
+        },
+        "2": {
+          "operation": 2,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 10130,
+            "evidence_bytes": 168019,
+            "evidence_references": 147,
+            "work": 41588
+          },
+          "cumulative_work": 260259,
+          "seconds": 1.2687891000005038,
+          "elapsed_sequence_seconds": 2.8809194000004936,
+          "records": 58,
+          "segments": 2,
+          "unique_sources": 1,
+          "references": 147,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22270976000,
+            "memory_load_percent": 34,
+            "working_set": 44953600,
+            "peak_working_set": 47890432,
+            "private_bytes": 35540992,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            116192,
+            1203195
+          ],
+          "retained_python_graph_bytes": 158528,
+          "logical_head_bytes": 34964
+        },
+        "4": {
+          "operation": 4,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 11362,
+            "evidence_bytes": 188375,
+            "evidence_references": 165,
+            "work": 48160
+          },
+          "cumulative_work": 353363,
+          "seconds": 1.27195329999995,
+          "elapsed_sequence_seconds": 4.258072800000264,
+          "records": 62,
+          "segments": 4,
+          "unique_sources": 1,
+          "references": 165,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22283075584,
+            "memory_load_percent": 34,
+            "working_set": 45678592,
+            "peak_working_set": 47890432,
+            "private_bytes": 36450304,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            82400,
+            1199241
+          ],
+          "retained_python_graph_bytes": 163902,
+          "logical_head_bytes": 39590
+        },
+        "8": {
+          "operation": 8,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 13818,
+            "evidence_bytes": 226139,
+            "evidence_references": 201,
+            "work": 61032
+          },
+          "cumulative_work": 578182,
+          "seconds": 1.4883929000006901,
+          "elapsed_sequence_seconds": 6.08246599999984,
+          "records": 70,
+          "segments": 8,
+          "unique_sources": 1,
+          "references": 201,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22291410944,
+            "memory_load_percent": 34,
+            "working_set": 45387776,
+            "peak_working_set": 47890432,
+            "private_bytes": 36093952,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            149114,
+            1200925
+          ],
+          "retained_python_graph_bytes": 174458,
+          "logical_head_bytes": 48842
+        },
+        "16": {
+          "operation": 16,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 18737,
+            "evidence_bytes": 301847,
+            "evidence_references": 273,
+            "work": 86785
+          },
+          "cumulative_work": 1182306,
+          "seconds": 1.706174099999771,
+          "elapsed_sequence_seconds": 8.693140200000016,
+          "records": 86,
+          "segments": 16,
+          "unique_sources": 1,
+          "references": 273,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22297620480,
+            "memory_load_percent": 34,
+            "working_set": 45555712,
+            "peak_working_set": 47890432,
+            "private_bytes": 36179968,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            166537,
+            1210620
+          ],
+          "retained_python_graph_bytes": 194832,
+          "logical_head_bytes": 67386
+        },
+        "32": {
+          "status": "not_run_after_stop"
+        },
+        "64": {
+          "status": "not_run_after_stop"
+        },
+        "128": {
+          "status": "not_run_after_stop"
+        }
+      },
+      "first_stop": {
+        "operation": 25,
+        "phase": "runtime",
+        "reason": "combined admission work",
+        "head_preserved": true
+      },
+      "admitted": 24,
+      "replay": {
+        "verified": true,
+        "work": 1992518,
+        "seconds": 3.14852830000018,
+        "reason": null
+      },
+      "peak_python_is_per_checkpoint_operation": true,
+      "sequence_safety_seconds": 120
+    },
+    {
+      "profile": {
+        "name": "balanced-test-only",
+        "records": 1024,
+        "work": 4000000,
+        "entries": 200000,
+        "bytes": 4194304,
+        "experiment_work": 64000000
+      },
+      "rows": [
+        {
+          "operation": 1,
+          "status": "admitted",
+          "reason": "synthetic acceptance only; no trigger evaluated",
+          "cost": {
+            "entries": 22680,
+            "evidence_bytes": 190771,
+            "evidence_references": 167,
+            "work": 65450
+          },
+          "cumulative_work": 218671,
+          "seconds": 1.484213799999452,
+          "elapsed_sequence_seconds": 1.5824691999996503,
+          "records": 56,
+          "segments": 1,
+          "unique_sources": 1,
+          "references": 167,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22310928384,
+            "memory_load_percent": 34,
+            "working_set": 45789184,
+            "peak_working_set": 47890432,
+            "private_bytes": 36233216,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            137785,
+            1200149
+          ],
+          "retained_python_graph_bytes": 155471,
+          "logical_head_bytes": 31914
+        },
+        {
+          "operation": 2,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 10130,
+            "evidence_bytes": 168019,
+            "evidence_references": 147,
+            "work": 41588
+          },
+          "cumulative_work": 260259,
+          "seconds": 1.2450010000002294,
+          "elapsed_sequence_seconds": 2.830678999999691,
+          "records": 58,
+          "segments": 2,
+          "unique_sources": 1,
+          "references": 147,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22305419264,
+            "memory_load_percent": 34,
+            "working_set": 45834240,
+            "peak_working_set": 47890432,
+            "private_bytes": 36331520,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            123202,
+            1203997
+          ],
+          "retained_python_graph_bytes": 158208,
+          "logical_head_bytes": 34964
+        },
+        {
+          "operation": 3,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 10747,
+            "evidence_bytes": 178934,
+            "evidence_references": 156,
+            "work": 44944
+          },
+          "cumulative_work": 305203,
+          "seconds": 0.09950730000036856,
+          "elapsed_sequence_seconds": 2.933442499999728,
+          "records": 60,
+          "segments": 3,
+          "unique_sources": 1,
+          "references": 156,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22306844672,
+            "memory_load_percent": 34,
+            "working_set": 45305856,
+            "peak_working_set": 47890432,
+            "private_bytes": 35897344,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 37277
+        },
+        {
+          "operation": 4,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 11362,
+            "evidence_bytes": 188375,
+            "evidence_references": 165,
+            "work": 48160
+          },
+          "cumulative_work": 353363,
+          "seconds": 1.3353274999999485,
+          "elapsed_sequence_seconds": 4.270779299999958,
+          "records": 62,
+          "segments": 4,
+          "unique_sources": 1,
+          "references": 165,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22306385920,
+            "memory_load_percent": 34,
+            "working_set": 46092288,
+            "peak_working_set": 47890432,
+            "private_bytes": 36814848,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            86614,
+            1203651
+          ],
+          "retained_python_graph_bytes": 163294,
+          "logical_head_bytes": 39590
+        },
+        {
+          "operation": 5,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 11976,
+            "evidence_bytes": 197816,
+            "evidence_references": 174,
+            "work": 51378
+          },
+          "cumulative_work": 404741,
+          "seconds": 0.10430929999984073,
+          "elapsed_sequence_seconds": 4.3786169999993945,
+          "records": 64,
+          "segments": 5,
+          "unique_sources": 1,
+          "references": 174,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22310158336,
+            "memory_load_percent": 34,
+            "working_set": 45060096,
+            "peak_working_set": 47890432,
+            "private_bytes": 36429824,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 41903
+        },
+        {
+          "operation": 6,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 12591,
+            "evidence_bytes": 207257,
+            "evidence_references": 183,
+            "work": 54595
+          },
+          "cumulative_work": 459336,
+          "seconds": 0.10750109999935376,
+          "elapsed_sequence_seconds": 4.488097200000084,
+          "records": 66,
+          "segments": 6,
+          "unique_sources": 1,
+          "references": 183,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22309699584,
+            "memory_load_percent": 34,
+            "working_set": 45891584,
+            "peak_working_set": 47890432,
+            "private_bytes": 37343232,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 44216
+        },
+        {
+          "operation": 7,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 13205,
+            "evidence_bytes": 216698,
+            "evidence_references": 192,
+            "work": 57814
+          },
+          "cumulative_work": 517150,
+          "seconds": 0.11049350000030245,
+          "elapsed_sequence_seconds": 4.600729099999626,
+          "records": 68,
+          "segments": 7,
+          "unique_sources": 1,
+          "references": 192,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22309085184,
+            "memory_load_percent": 34,
+            "working_set": 44957696,
+            "peak_working_set": 47890432,
+            "private_bytes": 35225600,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 46529
+        },
+        {
+          "operation": 8,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 13818,
+            "evidence_bytes": 226139,
+            "evidence_references": 201,
+            "work": 61032
+          },
+          "cumulative_work": 578182,
+          "seconds": 1.4060324000001856,
+          "elapsed_sequence_seconds": 6.009190299999318,
+          "records": 70,
+          "segments": 8,
+          "unique_sources": 1,
+          "references": 201,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22308663296,
+            "memory_load_percent": 34,
+            "working_set": 45821952,
+            "peak_working_set": 47890432,
+            "private_bytes": 36216832,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            90300,
+            1203405
+          ],
+          "retained_python_graph_bytes": 173466,
+          "logical_head_bytes": 48842
+        },
+        {
+          "operation": 9,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 14434,
+            "evidence_bytes": 235580,
+            "evidence_references": 210,
+            "work": 64249
+          },
+          "cumulative_work": 642431,
+          "seconds": 0.11805060000006051,
+          "elapsed_sequence_seconds": 6.1313955999994505,
+          "records": 72,
+          "segments": 9,
+          "unique_sources": 1,
+          "references": 210,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22309638144,
+            "memory_load_percent": 34,
+            "working_set": 45629440,
+            "peak_working_set": 47890432,
+            "private_bytes": 36814848,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 51155
+        },
+        {
+          "operation": 10,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 15047,
+            "evidence_bytes": 245021,
+            "evidence_references": 219,
+            "work": 67467
+          },
+          "cumulative_work": 709898,
+          "seconds": 0.121305200000279,
+          "elapsed_sequence_seconds": 6.255259799999294,
+          "records": 74,
+          "segments": 10,
+          "unique_sources": 1,
+          "references": 219,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22309351424,
+            "memory_load_percent": 34,
+            "working_set": 46428160,
+            "peak_working_set": 47890432,
+            "private_bytes": 37871616,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 53468
+        },
+        {
+          "operation": 11,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 15663,
+            "evidence_bytes": 254484,
+            "evidence_references": 228,
+            "work": 70684
+          },
+          "cumulative_work": 780582,
+          "seconds": 0.12242719999994733,
+          "elapsed_sequence_seconds": 6.380375199999435,
+          "records": 76,
+          "segments": 11,
+          "unique_sources": 1,
+          "references": 228,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22309142528,
+            "memory_load_percent": 34,
+            "working_set": 46436352,
+            "peak_working_set": 47890432,
+            "private_bytes": 37871616,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 55791
+        },
+        {
+          "operation": 12,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 16276,
+            "evidence_bytes": 263963,
+            "evidence_references": 237,
+            "work": 73905
+          },
+          "cumulative_work": 854487,
+          "seconds": 0.12608200000067882,
+          "elapsed_sequence_seconds": 6.509255099999791,
+          "records": 78,
+          "segments": 12,
+          "unique_sources": 1,
+          "references": 237,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22309203968,
+            "memory_load_percent": 34,
+            "working_set": 46456832,
+            "peak_working_set": 47890432,
+            "private_bytes": 37871616,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 58110
+        },
+        {
+          "operation": 13,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 16894,
+            "evidence_bytes": 273434,
+            "evidence_references": 246,
+            "work": 77124
+          },
+          "cumulative_work": 931611,
+          "seconds": 0.1282415999994555,
+          "elapsed_sequence_seconds": 6.640404299999318,
+          "records": 80,
+          "segments": 13,
+          "unique_sources": 1,
+          "references": 246,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22308696064,
+            "memory_load_percent": 34,
+            "working_set": 45428736,
+            "peak_working_set": 47890432,
+            "private_bytes": 37036032,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 60429
+        },
+        {
+          "operation": 14,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 17508,
+            "evidence_bytes": 282905,
+            "evidence_references": 255,
+            "work": 80345
+          },
+          "cumulative_work": 1011956,
+          "seconds": 0.13076790000013716,
+          "elapsed_sequence_seconds": 6.774206099999901,
+          "records": 82,
+          "segments": 14,
+          "unique_sources": 1,
+          "references": 255,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22308335616,
+            "memory_load_percent": 34,
+            "working_set": 45748224,
+            "peak_working_set": 47890432,
+            "private_bytes": 37171200,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 62748
+        },
+        {
+          "operation": 15,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 18123,
+            "evidence_bytes": 292376,
+            "evidence_references": 264,
+            "work": 83565
+          },
+          "cumulative_work": 1095521,
+          "seconds": 0.13382550000005722,
+          "elapsed_sequence_seconds": 6.911196399999426,
+          "records": 84,
+          "segments": 15,
+          "unique_sources": 1,
+          "references": 264,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22308335616,
+            "memory_load_percent": 34,
+            "working_set": 45772800,
+            "peak_working_set": 47890432,
+            "private_bytes": 37171200,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 65067
+        },
+        {
+          "operation": 16,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 18737,
+            "evidence_bytes": 301847,
+            "evidence_references": 273,
+            "work": 86785
+          },
+          "cumulative_work": 1182306,
+          "seconds": 1.6862817999999606,
+          "elapsed_sequence_seconds": 8.60100169999987,
+          "records": 86,
+          "segments": 16,
+          "unique_sources": 1,
+          "references": 273,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22308073472,
+            "memory_load_percent": 34,
+            "working_set": 46206976,
+            "peak_working_set": 47890432,
+            "private_bytes": 37646336,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            103725,
+            1198250
+          ],
+          "retained_python_graph_bytes": 193840,
+          "logical_head_bytes": 67386
+        },
+        {
+          "operation": 17,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 19352,
+            "evidence_bytes": 311318,
+            "evidence_references": 282,
+            "work": 90006
+          },
+          "cumulative_work": 1272312,
+          "seconds": 0.1449320000001535,
+          "elapsed_sequence_seconds": 8.751377099999445,
+          "records": 88,
+          "segments": 17,
+          "unique_sources": 1,
+          "references": 282,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22309261312,
+            "memory_load_percent": 34,
+            "working_set": 45789184,
+            "peak_working_set": 47890432,
+            "private_bytes": 37433344,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 69705
+        },
+        {
+          "operation": 18,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 19966,
+            "evidence_bytes": 320789,
+            "evidence_references": 291,
+            "work": 93226
+          },
+          "cumulative_work": 1365538,
+          "seconds": 0.14274679999925866,
+          "elapsed_sequence_seconds": 8.89778810000007,
+          "records": 90,
+          "segments": 18,
+          "unique_sources": 1,
+          "references": 291,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22312980480,
+            "memory_load_percent": 34,
+            "working_set": 44613632,
+            "peak_working_set": 47890432,
+            "private_bytes": 35803136,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 72024
+        },
+        {
+          "operation": 19,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 20580,
+            "evidence_bytes": 330260,
+            "evidence_references": 300,
+            "work": 96446
+          },
+          "cumulative_work": 1461984,
+          "seconds": 0.14580719999958092,
+          "elapsed_sequence_seconds": 9.047257799999898,
+          "records": 92,
+          "segments": 19,
+          "unique_sources": 1,
+          "references": 300,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22312148992,
+            "memory_load_percent": 34,
+            "working_set": 46297088,
+            "peak_working_set": 47890432,
+            "private_bytes": 37703680,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 74343
+        },
+        {
+          "operation": 20,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 21195,
+            "evidence_bytes": 339731,
+            "evidence_references": 309,
+            "work": 99667
+          },
+          "cumulative_work": 1561651,
+          "seconds": 0.14849500000036642,
+          "elapsed_sequence_seconds": 9.199696599999697,
+          "records": 94,
+          "segments": 20,
+          "unique_sources": 1,
+          "references": 309,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22314930176,
+            "memory_load_percent": 34,
+            "working_set": 44711936,
+            "peak_working_set": 47890432,
+            "private_bytes": 35647488,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 76662
+        },
+        {
+          "operation": 21,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 21808,
+            "evidence_bytes": 349202,
+            "evidence_references": 318,
+            "work": 102886
+          },
+          "cumulative_work": 1664537,
+          "seconds": 0.15231829999993352,
+          "elapsed_sequence_seconds": 9.355969999999616,
+          "records": 96,
+          "segments": 21,
+          "unique_sources": 1,
+          "references": 318,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22315761664,
+            "memory_load_percent": 34,
+            "working_set": 45592576,
+            "peak_working_set": 47890432,
+            "private_bytes": 37036032,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 78981
+        },
+        {
+          "operation": 22,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 22424,
+            "evidence_bytes": 358673,
+            "evidence_references": 327,
+            "work": 106107
+          },
+          "cumulative_work": 1770644,
+          "seconds": 0.15278350000062346,
+          "elapsed_sequence_seconds": 9.513022199999796,
+          "records": 98,
+          "segments": 22,
+          "unique_sources": 1,
+          "references": 327,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22316744704,
+            "memory_load_percent": 34,
+            "working_set": 45563904,
+            "peak_working_set": 47890432,
+            "private_bytes": 36835328,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 81300
+        },
+        {
+          "operation": 23,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 23037,
+            "evidence_bytes": 368144,
+            "evidence_references": 336,
+            "work": 109327
+          },
+          "cumulative_work": 1879971,
+          "seconds": 0.15606000000025233,
+          "elapsed_sequence_seconds": 9.673456999999871,
+          "records": 100,
+          "segments": 23,
+          "unique_sources": 1,
+          "references": 336,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22310547456,
+            "memory_load_percent": 34,
+            "working_set": 44638208,
+            "peak_working_set": 47890432,
+            "private_bytes": 35778560,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 83619
+        },
+        {
+          "operation": 24,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 23653,
+            "evidence_bytes": 377615,
+            "evidence_references": 345,
+            "work": 112547
+          },
+          "cumulative_work": 1992518,
+          "seconds": 0.1593944999995074,
+          "elapsed_sequence_seconds": 9.8373646,
+          "records": 102,
+          "segments": 24,
+          "unique_sources": 1,
+          "references": 345,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22312308736,
+            "memory_load_percent": 34,
+            "working_set": 44658688,
+            "peak_working_set": 47890432,
+            "private_bytes": 36552704,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 85938
+        },
+        {
+          "operation": 25,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 24266,
+            "evidence_bytes": 387086,
+            "evidence_references": 354,
+            "work": 115768
+          },
+          "cumulative_work": 2108286,
+          "seconds": 0.16213150000021415,
+          "elapsed_sequence_seconds": 10.00414659999933,
+          "records": 104,
+          "segments": 25,
+          "unique_sources": 1,
+          "references": 354,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22314307584,
+            "memory_load_percent": 34,
+            "working_set": 44388352,
+            "peak_working_set": 47890432,
+            "private_bytes": 36352000,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 88257
+        },
+        {
+          "operation": 26,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 24882,
+            "evidence_bytes": 396557,
+            "evidence_references": 363,
+            "work": 118986
+          },
+          "cumulative_work": 2227272,
+          "seconds": 0.16602189999957773,
+          "elapsed_sequence_seconds": 10.1749992999994,
+          "records": 106,
+          "segments": 26,
+          "unique_sources": 1,
+          "references": 363,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22315335680,
+            "memory_load_percent": 34,
+            "working_set": 45727744,
+            "peak_working_set": 47890432,
+            "private_bytes": 36892672,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 90576
+        },
+        {
+          "operation": 27,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 25495,
+            "evidence_bytes": 406028,
+            "evidence_references": 372,
+            "work": 122204
+          },
+          "cumulative_work": 2349476,
+          "seconds": 0.16873130000021774,
+          "elapsed_sequence_seconds": 10.348467899999378,
+          "records": 108,
+          "segments": 27,
+          "unique_sources": 1,
+          "references": 372,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22317744128,
+            "memory_load_percent": 34,
+            "working_set": 44630016,
+            "peak_working_set": 47890432,
+            "private_bytes": 35774464,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 92895
+        },
+        {
+          "operation": 28,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 26111,
+            "evidence_bytes": 415499,
+            "evidence_references": 381,
+            "work": 125424
+          },
+          "cumulative_work": 2474900,
+          "seconds": 0.171110299999782,
+          "elapsed_sequence_seconds": 10.524326299999302,
+          "records": 110,
+          "segments": 28,
+          "unique_sources": 1,
+          "references": 381,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22317998080,
+            "memory_load_percent": 34,
+            "working_set": 46157824,
+            "peak_working_set": 47890432,
+            "private_bytes": 37163008,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 95214
+        },
+        {
+          "operation": 29,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 26724,
+            "evidence_bytes": 424970,
+            "evidence_references": 390,
+            "work": 128643
+          },
+          "cumulative_work": 2603543,
+          "seconds": 0.17341839999971853,
+          "elapsed_sequence_seconds": 10.702840999999353,
+          "records": 112,
+          "segments": 29,
+          "unique_sources": 1,
+          "references": 390,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22311395328,
+            "memory_load_percent": 34,
+            "working_set": 44863488,
+            "peak_working_set": 47890432,
+            "private_bytes": 35893248,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 97533
+        },
+        {
+          "operation": 30,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 27342,
+            "evidence_bytes": 434441,
+            "evidence_references": 399,
+            "work": 131864
+          },
+          "cumulative_work": 2735407,
+          "seconds": 0.17696950000026845,
+          "elapsed_sequence_seconds": 10.884828899999775,
+          "records": 114,
+          "segments": 30,
+          "unique_sources": 1,
+          "references": 399,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22311251968,
+            "memory_load_percent": 34,
+            "working_set": 46239744,
+            "peak_working_set": 47890432,
+            "private_bytes": 37216256,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 99852
+        },
+        {
+          "operation": 31,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 27956,
+            "evidence_bytes": 443912,
+            "evidence_references": 408,
+            "work": 135084
+          },
+          "cumulative_work": 2870491,
+          "seconds": 0.17973569999958272,
+          "elapsed_sequence_seconds": 11.069807899999432,
+          "records": 116,
+          "segments": 31,
+          "unique_sources": 1,
+          "references": 408,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22312103936,
+            "memory_load_percent": 34,
+            "working_set": 46845952,
+            "peak_working_set": 47890432,
+            "private_bytes": 38014976,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 102171
+        },
+        {
+          "operation": 32,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 28569,
+            "evidence_bytes": 453383,
+            "evidence_references": 417,
+            "work": 138304
+          },
+          "cumulative_work": 3008795,
+          "seconds": 2.284571799999867,
+          "elapsed_sequence_seconds": 13.360056900000018,
+          "records": 118,
+          "segments": 32,
+          "unique_sources": 1,
+          "references": 417,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22316220416,
+            "memory_load_percent": 34,
+            "working_set": 45154304,
+            "peak_working_set": 47890432,
+            "private_bytes": 36110336,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            77197,
+            1677694
+          ],
+          "retained_python_graph_bytes": 234608,
+          "logical_head_bytes": 104490
+        },
+        {
+          "operation": 33,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 29185,
+            "evidence_bytes": 462854,
+            "evidence_references": 426,
+            "work": 141525
+          },
+          "cumulative_work": 3150320,
+          "seconds": 0.18572360000052868,
+          "elapsed_sequence_seconds": 13.553766099999848,
+          "records": 120,
+          "segments": 33,
+          "unique_sources": 1,
+          "references": 426,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22311870464,
+            "memory_load_percent": 34,
+            "working_set": 45527040,
+            "peak_working_set": 47890432,
+            "private_bytes": 37412864,
+            "peak_pagefile_bytes": 38871040
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 106809
+        },
+        {
+          "operation": 34,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 29798,
+            "evidence_bytes": 472325,
+            "evidence_references": 435,
+            "work": 144745
+          },
+          "cumulative_work": 3295065,
+          "seconds": 0.18900099999973463,
+          "elapsed_sequence_seconds": 13.748324499999399,
+          "records": 122,
+          "segments": 34,
+          "unique_sources": 1,
+          "references": 435,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22308433920,
+            "memory_load_percent": 34,
+            "working_set": 47673344,
+            "peak_working_set": 47890432,
+            "private_bytes": 38731776,
+            "peak_pagefile_bytes": 38871040
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 109128
+        },
+        {
+          "operation": 35,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 30414,
+            "evidence_bytes": 481796,
+            "evidence_references": 444,
+            "work": 147965
+          },
+          "cumulative_work": 3443030,
+          "seconds": 0.1903904999999213,
+          "elapsed_sequence_seconds": 13.94458029999987,
+          "records": 124,
+          "segments": 35,
+          "unique_sources": 1,
+          "references": 444,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22311424000,
+            "memory_load_percent": 34,
+            "working_set": 46542848,
+            "peak_working_set": 47890432,
+            "private_bytes": 37396480,
+            "peak_pagefile_bytes": 38871040
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 111447
+        },
+        {
+          "operation": 36,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 31027,
+            "evidence_bytes": 491267,
+            "evidence_references": 453,
+            "work": 151186
+          },
+          "cumulative_work": 3594216,
+          "seconds": 0.19287640000038664,
+          "elapsed_sequence_seconds": 14.143389099999695,
+          "records": 126,
+          "segments": 36,
+          "unique_sources": 1,
+          "references": 453,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22314713088,
+            "memory_load_percent": 34,
+            "working_set": 45395968,
+            "peak_working_set": 47890432,
+            "private_bytes": 36491264,
+            "peak_pagefile_bytes": 38871040
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 113766
+        },
+        {
+          "operation": 37,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 31643,
+            "evidence_bytes": 500738,
+            "evidence_references": 462,
+            "work": 154405
+          },
+          "cumulative_work": 3748621,
+          "seconds": 0.20389969999996538,
+          "elapsed_sequence_seconds": 14.353426199999376,
+          "records": 128,
+          "segments": 37,
+          "unique_sources": 1,
+          "references": 462,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22316355584,
+            "memory_load_percent": 34,
+            "working_set": 45318144,
+            "peak_working_set": 47890432,
+            "private_bytes": 36352000,
+            "peak_pagefile_bytes": 38871040
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 116085
+        },
+        {
+          "operation": 38,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 32256,
+            "evidence_bytes": 510209,
+            "evidence_references": 471,
+            "work": 157626
+          },
+          "cumulative_work": 3906247,
+          "seconds": 0.1995881000002555,
+          "elapsed_sequence_seconds": 14.559251099999528,
+          "records": 130,
+          "segments": 38,
+          "unique_sources": 1,
+          "references": 471,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22316089344,
+            "memory_load_percent": 34,
+            "working_set": 46526464,
+            "peak_working_set": 47890432,
+            "private_bytes": 37457920,
+            "peak_pagefile_bytes": 38871040
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 118404
+        },
+        {
+          "operation": 39,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 32872,
+            "evidence_bytes": 519680,
+            "evidence_references": 480,
+            "work": 160846
+          },
+          "cumulative_work": 4067093,
+          "seconds": 0.20094139999946492,
+          "elapsed_sequence_seconds": 14.766495099999702,
+          "records": 132,
+          "segments": 39,
+          "unique_sources": 1,
+          "references": 480,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22309650432,
+            "memory_load_percent": 34,
+            "working_set": 46632960,
+            "peak_working_set": 47890432,
+            "private_bytes": 38404096,
+            "peak_pagefile_bytes": 39583744
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 120723
+        },
+        {
+          "operation": 40,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 33485,
+            "evidence_bytes": 529151,
+            "evidence_references": 489,
+            "work": 164066
+          },
+          "cumulative_work": 4231159,
+          "seconds": 0.2040006999995967,
+          "elapsed_sequence_seconds": 14.976953899999899,
+          "records": 134,
+          "segments": 40,
+          "unique_sources": 1,
+          "references": 489,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22311030784,
+            "memory_load_percent": 34,
+            "working_set": 46923776,
+            "peak_working_set": 48152576,
+            "private_bytes": 38404096,
+            "peak_pagefile_bytes": 39624704
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 123042
+        },
+        {
+          "operation": 41,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 34101,
+            "evidence_bytes": 538622,
+            "evidence_references": 498,
+            "work": 167287
+          },
+          "cumulative_work": 4398446,
+          "seconds": 0.20722399999976915,
+          "elapsed_sequence_seconds": 15.191017000000102,
+          "records": 136,
+          "segments": 41,
+          "unique_sources": 1,
+          "references": 498,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22316740608,
+            "memory_load_percent": 34,
+            "working_set": 44687360,
+            "peak_working_set": 48152576,
+            "private_bytes": 35442688,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 125361
+        },
+        {
+          "operation": 42,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 34714,
+            "evidence_bytes": 548093,
+            "evidence_references": 507,
+            "work": 170505
+          },
+          "cumulative_work": 4568951,
+          "seconds": 0.21037739999974292,
+          "elapsed_sequence_seconds": 15.40823619999992,
+          "records": 138,
+          "segments": 42,
+          "unique_sources": 1,
+          "references": 507,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22316732416,
+            "memory_load_percent": 34,
+            "working_set": 45604864,
+            "peak_working_set": 48152576,
+            "private_bytes": 36843520,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 127680
+        },
+        {
+          "operation": 43,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 35328,
+            "evidence_bytes": 557564,
+            "evidence_references": 516,
+            "work": 173723
+          },
+          "cumulative_work": 4742674,
+          "seconds": 0.21189760000015667,
+          "elapsed_sequence_seconds": 15.627009999999245,
+          "records": 140,
+          "segments": 43,
+          "unique_sources": 1,
+          "references": 516,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22316314624,
+            "memory_load_percent": 34,
+            "working_set": 45625344,
+            "peak_working_set": 48152576,
+            "private_bytes": 36843520,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 129999
+        },
+        {
+          "operation": 44,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 35943,
+            "evidence_bytes": 567035,
+            "evidence_references": 525,
+            "work": 176943
+          },
+          "cumulative_work": 4919617,
+          "seconds": 0.21509250000053726,
+          "elapsed_sequence_seconds": 15.849169199999778,
+          "records": 142,
+          "segments": 44,
+          "unique_sources": 1,
+          "references": 525,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22308327424,
+            "memory_load_percent": 34,
+            "working_set": 46313472,
+            "peak_working_set": 48152576,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 132318
+        },
+        {
+          "operation": 45,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 36557,
+            "evidence_bytes": 576506,
+            "evidence_references": 534,
+            "work": 180162
+          },
+          "cumulative_work": 5099779,
+          "seconds": 0.21822740000061458,
+          "elapsed_sequence_seconds": 16.074535699999615,
+          "records": 144,
+          "segments": 45,
+          "unique_sources": 1,
+          "references": 534,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22308888576,
+            "memory_load_percent": 34,
+            "working_set": 46313472,
+            "peak_working_set": 48152576,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 134637
+        },
+        {
+          "operation": 46,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 37172,
+            "evidence_bytes": 585977,
+            "evidence_references": 543,
+            "work": 183383
+          },
+          "cumulative_work": 5283162,
+          "seconds": 0.22070129999974597,
+          "elapsed_sequence_seconds": 16.302641100000073,
+          "records": 146,
+          "segments": 46,
+          "unique_sources": 1,
+          "references": 543,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22309662720,
+            "memory_load_percent": 34,
+            "working_set": 46317568,
+            "peak_working_set": 48152576,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 136956
+        },
+        {
+          "operation": 47,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 37788,
+            "evidence_bytes": 595448,
+            "evidence_references": 552,
+            "work": 186603
+          },
+          "cumulative_work": 5469765,
+          "seconds": 0.22452530000009574,
+          "elapsed_sequence_seconds": 16.534649499999432,
+          "records": 148,
+          "segments": 47,
+          "unique_sources": 1,
+          "references": 552,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22310424576,
+            "memory_load_percent": 34,
+            "working_set": 46317568,
+            "peak_working_set": 48152576,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 139275
+        },
+        {
+          "operation": 48,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 38404,
+            "evidence_bytes": 604919,
+            "evidence_references": 561,
+            "work": 189823
+          },
+          "cumulative_work": 5659588,
+          "seconds": 0.22704559999965568,
+          "elapsed_sequence_seconds": 16.769165699999576,
+          "records": 150,
+          "segments": 48,
+          "unique_sources": 1,
+          "references": 561,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22307639296,
+            "memory_load_percent": 34,
+            "working_set": 46325760,
+            "peak_working_set": 48152576,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 141594
+        },
+        {
+          "operation": 49,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 39017,
+            "evidence_bytes": 614390,
+            "evidence_references": 570,
+            "work": 193044
+          },
+          "cumulative_work": 5852632,
+          "seconds": 0.2297136999995928,
+          "elapsed_sequence_seconds": 17.006578499999705,
+          "records": 152,
+          "segments": 49,
+          "unique_sources": 1,
+          "references": 570,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22307868672,
+            "memory_load_percent": 34,
+            "working_set": 46354432,
+            "peak_working_set": 48152576,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 143913
+        },
+        {
+          "operation": 50,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 39633,
+            "evidence_bytes": 623861,
+            "evidence_references": 579,
+            "work": 196264
+          },
+          "cumulative_work": 6048896,
+          "seconds": 0.23226340000019263,
+          "elapsed_sequence_seconds": 17.24660059999951,
+          "records": 154,
+          "segments": 50,
+          "unique_sources": 1,
+          "references": 579,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22309208064,
+            "memory_load_percent": 34,
+            "working_set": 46383104,
+            "peak_working_set": 48152576,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 146232
+        },
+        {
+          "operation": 51,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 40246,
+            "evidence_bytes": 633332,
+            "evidence_references": 588,
+            "work": 199484
+          },
+          "cumulative_work": 6248380,
+          "seconds": 0.23577280000063183,
+          "elapsed_sequence_seconds": 17.490462599999773,
+          "records": 156,
+          "segments": 51,
+          "unique_sources": 1,
+          "references": 588,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22309076992,
+            "memory_load_percent": 34,
+            "working_set": 46387200,
+            "peak_working_set": 48152576,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 148551
+        },
+        {
+          "operation": 52,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 40862,
+            "evidence_bytes": 642803,
+            "evidence_references": 597,
+            "work": 202705
+          },
+          "cumulative_work": 6451085,
+          "seconds": 0.23818979999941803,
+          "elapsed_sequence_seconds": 17.736613099999886,
+          "records": 158,
+          "segments": 52,
+          "unique_sources": 1,
+          "references": 597,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22306062336,
+            "memory_load_percent": 34,
+            "working_set": 46428160,
+            "peak_working_set": 48152576,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 150870
+        },
+        {
+          "operation": 53,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 41475,
+            "evidence_bytes": 652274,
+            "evidence_references": 606,
+            "work": 205924
+          },
+          "cumulative_work": 6657009,
+          "seconds": 0.24396660000002157,
+          "elapsed_sequence_seconds": 17.98876519999976,
+          "records": 160,
+          "segments": 53,
+          "unique_sources": 1,
+          "references": 606,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22306910208,
+            "memory_load_percent": 34,
+            "working_set": 46456832,
+            "peak_working_set": 48152576,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 153189
+        },
+        {
+          "operation": 54,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 42090,
+            "evidence_bytes": 661745,
+            "evidence_references": 615,
+            "work": 209145
+          },
+          "cumulative_work": 6866154,
+          "seconds": 0.2460454000001846,
+          "elapsed_sequence_seconds": 18.243127299999287,
+          "records": 162,
+          "segments": 54,
+          "unique_sources": 1,
+          "references": 615,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22307557376,
+            "memory_load_percent": 34,
+            "working_set": 46460928,
+            "peak_working_set": 48152576,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 155508
+        },
+        {
+          "operation": 55,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 42704,
+            "evidence_bytes": 671216,
+            "evidence_references": 624,
+            "work": 212365
+          },
+          "cumulative_work": 7078519,
+          "seconds": 0.24965510000038194,
+          "elapsed_sequence_seconds": 18.501362299999528,
+          "records": 164,
+          "segments": 55,
+          "unique_sources": 1,
+          "references": 624,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22308270080,
+            "memory_load_percent": 34,
+            "working_set": 46465024,
+            "peak_working_set": 48152576,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 157827
+        },
+        {
+          "operation": 56,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 43318,
+            "evidence_bytes": 680687,
+            "evidence_references": 633,
+            "work": 215585
+          },
+          "cumulative_work": 7294104,
+          "seconds": 0.2510058999996545,
+          "elapsed_sequence_seconds": 18.76095549999991,
+          "records": 166,
+          "segments": 56,
+          "unique_sources": 1,
+          "references": 633,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22305783808,
+            "memory_load_percent": 34,
+            "working_set": 46465024,
+            "peak_working_set": 48152576,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 160146
+        },
+        {
+          "operation": 57,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 43933,
+            "evidence_bytes": 690158,
+            "evidence_references": 642,
+            "work": 218806
+          },
+          "cumulative_work": 7512910,
+          "seconds": 0.2552633999994214,
+          "elapsed_sequence_seconds": 19.025049099999706,
+          "records": 168,
+          "segments": 57,
+          "unique_sources": 1,
+          "references": 642,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22306885632,
+            "memory_load_percent": 34,
+            "working_set": 46469120,
+            "peak_working_set": 48152576,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 162465
+        },
+        {
+          "operation": 58,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 44547,
+            "evidence_bytes": 699629,
+            "evidence_references": 651,
+            "work": 222024
+          },
+          "cumulative_work": 7734934,
+          "seconds": 0.2581244000002698,
+          "elapsed_sequence_seconds": 19.292191999999886,
+          "records": 170,
+          "segments": 58,
+          "unique_sources": 1,
+          "references": 651,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22307667968,
+            "memory_load_percent": 34,
+            "working_set": 46534656,
+            "peak_working_set": 48152576,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 164784
+        },
+        {
+          "operation": 59,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 45162,
+            "evidence_bytes": 709100,
+            "evidence_references": 660,
+            "work": 225242
+          },
+          "cumulative_work": 7960176,
+          "seconds": 0.25920010000027105,
+          "elapsed_sequence_seconds": 19.560562099999515,
+          "records": 172,
+          "segments": 59,
+          "unique_sources": 1,
+          "references": 660,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22308319232,
+            "memory_load_percent": 34,
+            "working_set": 46538752,
+            "peak_working_set": 48152576,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 167103
+        },
+        {
+          "operation": 60,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 45776,
+            "evidence_bytes": 718571,
+            "evidence_references": 669,
+            "work": 228462
+          },
+          "cumulative_work": 8188638,
+          "seconds": 0.26325309999992896,
+          "elapsed_sequence_seconds": 19.83281629999965,
+          "records": 174,
+          "segments": 60,
+          "unique_sources": 1,
+          "references": 669,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22305792000,
+            "memory_load_percent": 34,
+            "working_set": 46579712,
+            "peak_working_set": 48209920,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 169422
+        },
+        {
+          "operation": 61,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 46391,
+            "evidence_bytes": 728042,
+            "evidence_references": 678,
+            "work": 231681
+          },
+          "cumulative_work": 8420319,
+          "seconds": 0.267886699999508,
+          "elapsed_sequence_seconds": 20.110060899999553,
+          "records": 176,
+          "segments": 61,
+          "unique_sources": 1,
+          "references": 678,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22306877440,
+            "memory_load_percent": 34,
+            "working_set": 46587904,
+            "peak_working_set": 48242688,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 171741
+        },
+        {
+          "operation": 62,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 47005,
+            "evidence_bytes": 737513,
+            "evidence_references": 687,
+            "work": 234902
+          },
+          "cumulative_work": 8655221,
+          "seconds": 0.26806519999990996,
+          "elapsed_sequence_seconds": 20.387615300000107,
+          "records": 178,
+          "segments": 62,
+          "unique_sources": 1,
+          "references": 687,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22307442688,
+            "memory_load_percent": 34,
+            "working_set": 46669824,
+            "peak_working_set": 48349184,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 174060
+        },
+        {
+          "operation": 63,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 47620,
+            "evidence_bytes": 746984,
+            "evidence_references": 696,
+            "work": 238122
+          },
+          "cumulative_work": 8893343,
+          "seconds": 0.27797480000026553,
+          "elapsed_sequence_seconds": 20.675031499999932,
+          "records": 180,
+          "segments": 63,
+          "unique_sources": 1,
+          "references": 696,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22308229120,
+            "memory_load_percent": 34,
+            "working_set": 46669824,
+            "peak_working_set": 48373760,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 176379
+        },
+        {
+          "operation": 64,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 48236,
+            "evidence_bytes": 756455,
+            "evidence_references": 705,
+            "work": 241342
+          },
+          "cumulative_work": 9134685,
+          "seconds": 3.435836000000563,
+          "elapsed_sequence_seconds": 24.121083299999555,
+          "records": 182,
+          "segments": 64,
+          "unique_sources": 1,
+          "references": 705,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22306054144,
+            "memory_load_percent": 34,
+            "working_set": 46669824,
+            "peak_working_set": 48394240,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": [
+            329413,
+            3089814
+          ],
+          "retained_python_graph_bytes": 316144,
+          "logical_head_bytes": 178698
+        },
+        {
+          "operation": 65,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 48852,
+            "evidence_bytes": 765926,
+            "evidence_references": 714,
+            "work": 244563
+          },
+          "cumulative_work": 9379248,
+          "seconds": 0.2759931000000506,
+          "elapsed_sequence_seconds": 24.41057219999948,
+          "records": 184,
+          "segments": 65,
+          "unique_sources": 1,
+          "references": 714,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22307610624,
+            "memory_load_percent": 34,
+            "working_set": 46784512,
+            "peak_working_set": 49295360,
+            "private_bytes": 37752832,
+            "peak_pagefile_bytes": 40640512
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 181017
+        },
+        {
+          "operation": 66,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 49465,
+            "evidence_bytes": 775397,
+            "evidence_references": 723,
+            "work": 247783
+          },
+          "cumulative_work": 9627031,
+          "seconds": 0.2760489000002053,
+          "elapsed_sequence_seconds": 24.696385100000043,
+          "records": 186,
+          "segments": 66,
+          "unique_sources": 1,
+          "references": 723,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22307745792,
+            "memory_load_percent": 34,
+            "working_set": 47497216,
+            "peak_working_set": 49295360,
+            "private_bytes": 38547456,
+            "peak_pagefile_bytes": 40640512
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 183336
+        },
+        {
+          "operation": 67,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 50079,
+            "evidence_bytes": 784868,
+            "evidence_references": 732,
+            "work": 251003
+          },
+          "cumulative_work": 9878034,
+          "seconds": 0.28351130000010016,
+          "elapsed_sequence_seconds": 24.9898534999993,
+          "records": 188,
+          "segments": 67,
+          "unique_sources": 1,
+          "references": 732,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22306369536,
+            "memory_load_percent": 34,
+            "working_set": 47509504,
+            "peak_working_set": 49307648,
+            "private_bytes": 38547456,
+            "peak_pagefile_bytes": 40640512
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 185655
+        },
+        {
+          "operation": 68,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 50694,
+            "evidence_bytes": 794339,
+            "evidence_references": 741,
+            "work": 254224
+          },
+          "cumulative_work": 10132258,
+          "seconds": 0.2861706999992748,
+          "elapsed_sequence_seconds": 25.28712799999994,
+          "records": 190,
+          "segments": 68,
+          "unique_sources": 1,
+          "references": 741,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22306045952,
+            "memory_load_percent": 34,
+            "working_set": 47538176,
+            "peak_working_set": 49356800,
+            "private_bytes": 38547456,
+            "peak_pagefile_bytes": 40640512
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 187974
+        },
+        {
+          "operation": 69,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 51308,
+            "evidence_bytes": 803810,
+            "evidence_references": 750,
+            "work": 257443
+          },
+          "cumulative_work": 10389701,
+          "seconds": 0.28899769999952696,
+          "elapsed_sequence_seconds": 25.58654750000005,
+          "records": 192,
+          "segments": 69,
+          "unique_sources": 1,
+          "references": 750,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22306803712,
+            "memory_load_percent": 34,
+            "working_set": 47542272,
+            "peak_working_set": 49385472,
+            "private_bytes": 38547456,
+            "peak_pagefile_bytes": 40640512
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 190293
+        },
+        {
+          "operation": 70,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 51923,
+            "evidence_bytes": 813281,
+            "evidence_references": 759,
+            "work": 260664
+          },
+          "cumulative_work": 10650365,
+          "seconds": 0.2907688000004782,
+          "elapsed_sequence_seconds": 25.88764099999935,
+          "records": 194,
+          "segments": 70,
+          "unique_sources": 1,
+          "references": 759,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22303805440,
+            "memory_load_percent": 34,
+            "working_set": 47575040,
+            "peak_working_set": 49442816,
+            "private_bytes": 38547456,
+            "peak_pagefile_bytes": 40640512
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 192612
+        },
+        {
+          "operation": 71,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 52537,
+            "evidence_bytes": 822752,
+            "evidence_references": 768,
+            "work": 263884
+          },
+          "cumulative_work": 10914249,
+          "seconds": 0.2937454000002617,
+          "elapsed_sequence_seconds": 26.19204229999923,
+          "records": 196,
+          "segments": 71,
+          "unique_sources": 1,
+          "references": 768,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22304460800,
+            "memory_load_percent": 34,
+            "working_set": 47652864,
+            "peak_working_set": 49545216,
+            "private_bytes": 38547456,
+            "peak_pagefile_bytes": 40640512
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 194931
+        },
+        {
+          "operation": 72,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 53152,
+            "evidence_bytes": 832223,
+            "evidence_references": 777,
+            "work": 267104
+          },
+          "cumulative_work": 11181353,
+          "seconds": 0.29821930000071006,
+          "elapsed_sequence_seconds": 26.500993099999505,
+          "records": 198,
+          "segments": 72,
+          "unique_sources": 1,
+          "references": 777,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22309146624,
+            "memory_load_percent": 34,
+            "working_set": 47652864,
+            "peak_working_set": 49569792,
+            "private_bytes": 38547456,
+            "peak_pagefile_bytes": 40640512
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 197250
+        },
+        {
+          "operation": 73,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 53766,
+            "evidence_bytes": 841694,
+            "evidence_references": 786,
+            "work": 270325
+          },
+          "cumulative_work": 11451678,
+          "seconds": 0.29948960000001534,
+          "elapsed_sequence_seconds": 26.81132499999967,
+          "records": 200,
+          "segments": 73,
+          "unique_sources": 1,
+          "references": 786,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22311034880,
+            "memory_load_percent": 34,
+            "working_set": 47480832,
+            "peak_working_set": 49573888,
+            "private_bytes": 38449152,
+            "peak_pagefile_bytes": 40640512
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 199569
+        },
+        {
+          "operation": 74,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 54381,
+            "evidence_bytes": 851165,
+            "evidence_references": 795,
+            "work": 273543
+          },
+          "cumulative_work": 11725221,
+          "seconds": 0.3034164000000601,
+          "elapsed_sequence_seconds": 27.12565629999972,
+          "records": 202,
+          "segments": 74,
+          "unique_sources": 1,
+          "references": 795,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22308290560,
+            "memory_load_percent": 34,
+            "working_set": 47624192,
+            "peak_working_set": 49586176,
+            "private_bytes": 38506496,
+            "peak_pagefile_bytes": 40640512
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 201888
+        },
+        {
+          "operation": 75,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 54995,
+            "evidence_bytes": 860636,
+            "evidence_references": 804,
+            "work": 276761
+          },
+          "cumulative_work": 12001982,
+          "seconds": 0.31607069999972737,
+          "elapsed_sequence_seconds": 27.453250900000057,
+          "records": 204,
+          "segments": 75,
+          "unique_sources": 1,
+          "references": 804,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22309634048,
+            "memory_load_percent": 34,
+            "working_set": 47661056,
+            "peak_working_set": 49647616,
+            "private_bytes": 38506496,
+            "peak_pagefile_bytes": 40640512
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 204207
+        },
+        {
+          "operation": 76,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 55610,
+            "evidence_bytes": 870107,
+            "evidence_references": 813,
+            "work": 279981
+          },
+          "cumulative_work": 12281963,
+          "seconds": 0.30976079999982176,
+          "elapsed_sequence_seconds": 27.774338899999748,
+          "records": 206,
+          "segments": 76,
+          "unique_sources": 1,
+          "references": 813,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22311010304,
+            "memory_load_percent": 34,
+            "working_set": 47673344,
+            "peak_working_set": 49684480,
+            "private_bytes": 38506496,
+            "peak_pagefile_bytes": 40640512
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 206526
+        },
+        {
+          "operation": 77,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 56224,
+            "evidence_bytes": 879578,
+            "evidence_references": 822,
+            "work": 283200
+          },
+          "cumulative_work": 12565163,
+          "seconds": 0.31134259999998903,
+          "elapsed_sequence_seconds": 28.097072300000036,
+          "records": 208,
+          "segments": 77,
+          "unique_sources": 1,
+          "references": 822,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22305386496,
+            "memory_load_percent": 34,
+            "working_set": 47878144,
+            "peak_working_set": 49909760,
+            "private_bytes": 38764544,
+            "peak_pagefile_bytes": 40833024
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 208845
+        },
+        {
+          "operation": 78,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 56837,
+            "evidence_bytes": 889049,
+            "evidence_references": 831,
+            "work": 286421
+          },
+          "cumulative_work": 12851584,
+          "seconds": 0.3133225000001403,
+          "elapsed_sequence_seconds": 28.42205979999926,
+          "records": 210,
+          "segments": 78,
+          "unique_sources": 1,
+          "references": 831,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22306447360,
+            "memory_load_percent": 34,
+            "working_set": 47886336,
+            "peak_working_set": 49942528,
+            "private_bytes": 38764544,
+            "peak_pagefile_bytes": 40853504
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 211164
+        },
+        {
+          "operation": 79,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 57453,
+            "evidence_bytes": 898520,
+            "evidence_references": 840,
+            "work": 289641
+          },
+          "cumulative_work": 13141225,
+          "seconds": 0.31698880000021745,
+          "elapsed_sequence_seconds": 28.750825299999633,
+          "records": 212,
+          "segments": 79,
+          "unique_sources": 1,
+          "references": 840,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22307483648,
+            "memory_load_percent": 34,
+            "working_set": 47890432,
+            "peak_working_set": 49971200,
+            "private_bytes": 38764544,
+            "peak_pagefile_bytes": 40886272
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 213483
+        },
+        {
+          "operation": 80,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 58066,
+            "evidence_bytes": 907991,
+            "evidence_references": 849,
+            "work": 292861
+          },
+          "cumulative_work": 13434086,
+          "seconds": 0.32059269999990647,
+          "elapsed_sequence_seconds": 29.083202299999357,
+          "records": 214,
+          "segments": 80,
+          "unique_sources": 1,
+          "references": 849,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22305341440,
+            "memory_load_percent": 34,
+            "working_set": 47968256,
+            "peak_working_set": 50073600,
+            "private_bytes": 38764544,
+            "peak_pagefile_bytes": 40910848
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 215802
+        },
+        {
+          "operation": 81,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 58684,
+            "evidence_bytes": 917462,
+            "evidence_references": 858,
+            "work": 296082
+          },
+          "cumulative_work": 13730168,
+          "seconds": 0.32436480000069423,
+          "elapsed_sequence_seconds": 29.41958119999981,
+          "records": 216,
+          "segments": 81,
+          "unique_sources": 1,
+          "references": 858,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22307299328,
+            "memory_load_percent": 34,
+            "working_set": 47968256,
+            "peak_working_set": 50098176,
+            "private_bytes": 38764544,
+            "peak_pagefile_bytes": 40943616
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 218121
+        },
+        {
+          "operation": 82,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 59298,
+            "evidence_bytes": 926933,
+            "evidence_references": 867,
+            "work": 299302
+          },
+          "cumulative_work": 14029470,
+          "seconds": 0.32588790000045265,
+          "elapsed_sequence_seconds": 29.75756469999942,
+          "records": 218,
+          "segments": 82,
+          "unique_sources": 1,
+          "references": 867,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22309683200,
+            "memory_load_percent": 34,
+            "working_set": 47984640,
+            "peak_working_set": 50135040,
+            "private_bytes": 38764544,
+            "peak_pagefile_bytes": 40976384
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 220440
+        },
+        {
+          "operation": 83,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 59913,
+            "evidence_bytes": 936404,
+            "evidence_references": 876,
+            "work": 302522
+          },
+          "cumulative_work": 14331992,
+          "seconds": 0.33468360000006214,
+          "elapsed_sequence_seconds": 30.104404599999725,
+          "records": 220,
+          "segments": 83,
+          "unique_sources": 1,
+          "references": 876,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22306639872,
+            "memory_load_percent": 34,
+            "working_set": 47992832,
+            "peak_working_set": 50167808,
+            "private_bytes": 38764544,
+            "peak_pagefile_bytes": 40996864
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 222759
+        },
+        {
+          "operation": 84,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 60527,
+            "evidence_bytes": 945875,
+            "evidence_references": 885,
+            "work": 305743
+          },
+          "cumulative_work": 14637735,
+          "seconds": 0.3314706999999544,
+          "elapsed_sequence_seconds": 30.44819279999956,
+          "records": 222,
+          "segments": 84,
+          "unique_sources": 1,
+          "references": 885,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22307540992,
+            "memory_load_percent": 34,
+            "working_set": 48107520,
+            "peak_working_set": 50307072,
+            "private_bytes": 38764544,
+            "peak_pagefile_bytes": 41017344
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 225078
+        },
+        {
+          "operation": 85,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 61142,
+            "evidence_bytes": 955346,
+            "evidence_references": 894,
+            "work": 308962
+          },
+          "cumulative_work": 14946697,
+          "seconds": 0.3358832000003531,
+          "elapsed_sequence_seconds": 30.796506099999533,
+          "records": 224,
+          "segments": 85,
+          "unique_sources": 1,
+          "references": 894,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22308687872,
+            "memory_load_percent": 34,
+            "working_set": 48119808,
+            "peak_working_set": 50343936,
+            "private_bytes": 38764544,
+            "peak_pagefile_bytes": 41041920
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 227397
+        },
+        {
+          "operation": 86,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 61756,
+            "evidence_bytes": 964817,
+            "evidence_references": 903,
+            "work": 312183
+          },
+          "cumulative_work": 15258880,
+          "seconds": 0.33803939999961585,
+          "elapsed_sequence_seconds": 31.147100899999714,
+          "records": 226,
+          "segments": 86,
+          "unique_sources": 1,
+          "references": 903,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22305275904,
+            "memory_load_percent": 34,
+            "working_set": 48148480,
+            "peak_working_set": 50393088,
+            "private_bytes": 38764544,
+            "peak_pagefile_bytes": 41054208
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 229716
+        },
+        {
+          "operation": 87,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 62371,
+            "evidence_bytes": 974288,
+            "evidence_references": 912,
+            "work": 315403
+          },
+          "cumulative_work": 15574283,
+          "seconds": 0.3386381000000256,
+          "elapsed_sequence_seconds": 31.498610099999496,
+          "records": 228,
+          "segments": 87,
+          "unique_sources": 1,
+          "references": 912,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22311161856,
+            "memory_load_percent": 34,
+            "working_set": 47394816,
+            "peak_working_set": 50393088,
+            "private_bytes": 37928960,
+            "peak_pagefile_bytes": 41054208
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 232035
+        },
+        {
+          "operation": 88,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 62985,
+            "evidence_bytes": 983759,
+            "evidence_references": 921,
+            "work": 318623
+          },
+          "cumulative_work": 15892906,
+          "seconds": 0.342046400000072,
+          "elapsed_sequence_seconds": 31.85379329999978,
+          "records": 230,
+          "segments": 88,
+          "unique_sources": 1,
+          "references": 921,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22310772736,
+            "memory_load_percent": 34,
+            "working_set": 48148480,
+            "peak_working_set": 50442240,
+            "private_bytes": 38711296,
+            "peak_pagefile_bytes": 41070592
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 234354
+        },
+        {
+          "operation": 89,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 63599,
+            "evidence_bytes": 993230,
+            "evidence_references": 930,
+            "work": 321844
+          },
+          "cumulative_work": 16214750,
+          "seconds": 0.3457360999991579,
+          "elapsed_sequence_seconds": 32.21228059999976,
+          "records": 232,
+          "segments": 89,
+          "unique_sources": 1,
+          "references": 930,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22304227328,
+            "memory_load_percent": 34,
+            "working_set": 48230400,
+            "peak_working_set": 50548736,
+            "private_bytes": 38711296,
+            "peak_pagefile_bytes": 41099264
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 236673
+        },
+        {
+          "operation": 90,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 64214,
+            "evidence_bytes": 1002701,
+            "evidence_references": 939,
+            "work": 325062
+          },
+          "cumulative_work": 16539812,
+          "seconds": 0.346594599999662,
+          "elapsed_sequence_seconds": 32.571971099999246,
+          "records": 234,
+          "segments": 90,
+          "unique_sources": 1,
+          "references": 939,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22308638720,
+            "memory_load_percent": 34,
+            "working_set": 47362048,
+            "peak_working_set": 50548736,
+            "private_bytes": 37797888,
+            "peak_pagefile_bytes": 41099264
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 238992
+        },
+        {
+          "operation": 91,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 64827,
+            "evidence_bytes": 1012172,
+            "evidence_references": 948,
+            "work": 328280
+          },
+          "cumulative_work": 16868092,
+          "seconds": 0.3498410000001968,
+          "elapsed_sequence_seconds": 32.93500409999979,
+          "records": 236,
+          "segments": 91,
+          "unique_sources": 1,
+          "references": 948,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22310694912,
+            "memory_load_percent": 34,
+            "working_set": 48119808,
+            "peak_working_set": 50548736,
+            "private_bytes": 38580224,
+            "peak_pagefile_bytes": 41099264
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 241311
+        },
+        {
+          "operation": 92,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 65443,
+            "evidence_bytes": 1021643,
+            "evidence_references": 957,
+            "work": 331500
+          },
+          "cumulative_work": 17199592,
+          "seconds": 0.36140119999981835,
+          "elapsed_sequence_seconds": 33.309604499999296,
+          "records": 238,
+          "segments": 92,
+          "unique_sources": 1,
+          "references": 957,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22306152448,
+            "memory_load_percent": 34,
+            "working_set": 48140288,
+            "peak_working_set": 50548736,
+            "private_bytes": 38580224,
+            "peak_pagefile_bytes": 41099264
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 243630
+        },
+        {
+          "operation": 93,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 66056,
+            "evidence_bytes": 1031114,
+            "evidence_references": 966,
+            "work": 334719
+          },
+          "cumulative_work": 17534311,
+          "seconds": 0.3675731999992422,
+          "elapsed_sequence_seconds": 33.69097859999965,
+          "records": 240,
+          "segments": 93,
+          "unique_sources": 1,
+          "references": 966,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22309023744,
+            "memory_load_percent": 34,
+            "working_set": 48152576,
+            "peak_working_set": 50565120,
+            "private_bytes": 38580224,
+            "peak_pagefile_bytes": 41099264
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 245949
+        },
+        {
+          "operation": 94,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 66672,
+            "evidence_bytes": 1040585,
+            "evidence_references": 975,
+            "work": 337940
+          },
+          "cumulative_work": 17872251,
+          "seconds": 0.3660310000004756,
+          "elapsed_sequence_seconds": 34.07096199999978,
+          "records": 242,
+          "segments": 94,
+          "unique_sources": 1,
+          "references": 975,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22320074752,
+            "memory_load_percent": 34,
+            "working_set": 47321088,
+            "peak_working_set": 50565120,
+            "private_bytes": 37711872,
+            "peak_pagefile_bytes": 41099264
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 248268
+        },
+        {
+          "operation": 95,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 67285,
+            "evidence_bytes": 1050056,
+            "evidence_references": 984,
+            "work": 341160
+          },
+          "cumulative_work": 18213411,
+          "seconds": 0.3671238999995694,
+          "elapsed_sequence_seconds": 34.45214319999923,
+          "records": 244,
+          "segments": 95,
+          "unique_sources": 1,
+          "references": 984,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22311436288,
+            "memory_load_percent": 34,
+            "working_set": 47472640,
+            "peak_working_set": 50565120,
+            "private_bytes": 38621184,
+            "peak_pagefile_bytes": 41099264
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 250587
+        },
+        {
+          "operation": 96,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 67901,
+            "evidence_bytes": 1059527,
+            "evidence_references": 993,
+            "work": 344380
+          },
+          "cumulative_work": 18557791,
+          "seconds": 0.372196399999666,
+          "elapsed_sequence_seconds": 34.83942200000001,
+          "records": 246,
+          "segments": 96,
+          "unique_sources": 1,
+          "references": 993,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22303219712,
+            "memory_load_percent": 34,
+            "working_set": 47157248,
+            "peak_working_set": 50565120,
+            "private_bytes": 37584896,
+            "peak_pagefile_bytes": 41136128
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 252906
+        },
+        {
+          "operation": 97,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 68514,
+            "evidence_bytes": 1068998,
+            "evidence_references": 1002,
+            "work": 347601
+          },
+          "cumulative_work": 18905392,
+          "seconds": 0.3713359000003038,
+          "elapsed_sequence_seconds": 35.22534519999954,
+          "records": 248,
+          "segments": 97,
+          "unique_sources": 1,
+          "references": 1002,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22292692992,
+            "memory_load_percent": 34,
+            "working_set": 47177728,
+            "peak_working_set": 50565120,
+            "private_bytes": 37584896,
+            "peak_pagefile_bytes": 41136128
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 255225
+        },
+        {
+          "operation": 98,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 69132,
+            "evidence_bytes": 1078469,
+            "evidence_references": 1011,
+            "work": 350821
+          },
+          "cumulative_work": 19256213,
+          "seconds": 0.3713073999997505,
+          "elapsed_sequence_seconds": 35.61141339999995,
+          "records": 250,
+          "segments": 98,
+          "unique_sources": 1,
+          "references": 1011,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22282039296,
+            "memory_load_percent": 34,
+            "working_set": 47202304,
+            "peak_working_set": 50565120,
+            "private_bytes": 37638144,
+            "peak_pagefile_bytes": 41136128
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 257544
+        },
+        {
+          "operation": 99,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 69746,
+            "evidence_bytes": 1087940,
+            "evidence_references": 1020,
+            "work": 354041
+          },
+          "cumulative_work": 19610254,
+          "seconds": 0.37136459999965155,
+          "elapsed_sequence_seconds": 35.997061199999735,
+          "records": 252,
+          "segments": 99,
+          "unique_sources": 1,
+          "references": 1020,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22283763712,
+            "memory_load_percent": 34,
+            "working_set": 48402432,
+            "peak_working_set": 50958336,
+            "private_bytes": 38739968,
+            "peak_pagefile_bytes": 41345024
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 259863
+        },
+        {
+          "operation": 100,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 70361,
+            "evidence_bytes": 1097411,
+            "evidence_references": 1029,
+            "work": 357262
+          },
+          "cumulative_work": 19967516,
+          "seconds": 0.3837529000002178,
+          "elapsed_sequence_seconds": 36.395066699999916,
+          "records": 254,
+          "segments": 100,
+          "unique_sources": 1,
+          "references": 1029,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22277447680,
+            "memory_load_percent": 34,
+            "working_set": 47529984,
+            "peak_working_set": 51023872,
+            "private_bytes": 37638144,
+            "peak_pagefile_bytes": 41357312
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 262182
+        },
+        {
+          "operation": 101,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 70975,
+            "evidence_bytes": 1106904,
+            "evidence_references": 1038,
+            "work": 360484
+          },
+          "cumulative_work": 20328000,
+          "seconds": 0.3809470999995028,
+          "elapsed_sequence_seconds": 36.79047730000002,
+          "records": 256,
+          "segments": 101,
+          "unique_sources": 1,
+          "references": 1038,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22281310208,
+            "memory_load_percent": 34,
+            "working_set": 48058368,
+            "peak_working_set": 51023872,
+            "private_bytes": 38793216,
+            "peak_pagefile_bytes": 41418752
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 264511
+        },
+        {
+          "operation": 102,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 71588,
+            "evidence_bytes": 1116413,
+            "evidence_references": 1047,
+            "work": 363708
+          },
+          "cumulative_work": 20691708,
+          "seconds": 0.3814511999999013,
+          "elapsed_sequence_seconds": 37.186485499999435,
+          "records": 258,
+          "segments": 102,
+          "unique_sources": 1,
+          "references": 1047,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22275448832,
+            "memory_load_percent": 34,
+            "working_set": 48103424,
+            "peak_working_set": 51113984,
+            "private_bytes": 38813696,
+            "peak_pagefile_bytes": 41451520
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 266836
+        },
+        {
+          "operation": 103,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 72204,
+            "evidence_bytes": 1125914,
+            "evidence_references": 1056,
+            "work": 366933
+          },
+          "cumulative_work": 21058641,
+          "seconds": 0.38449409999975614,
+          "elapsed_sequence_seconds": 37.58561269999973,
+          "records": 260,
+          "segments": 103,
+          "unique_sources": 1,
+          "references": 1056,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22279249920,
+            "memory_load_percent": 34,
+            "working_set": 48078848,
+            "peak_working_set": 51167232,
+            "private_bytes": 38551552,
+            "peak_pagefile_bytes": 41508864
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 269161
+        },
+        {
+          "operation": 104,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 72817,
+            "evidence_bytes": 1135415,
+            "evidence_references": 1065,
+            "work": 370156
+          },
+          "cumulative_work": 21428797,
+          "seconds": 0.38943190000009054,
+          "elapsed_sequence_seconds": 37.989995299999464,
+          "records": 262,
+          "segments": 104,
+          "unique_sources": 1,
+          "references": 1065,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22287183872,
+            "memory_load_percent": 34,
+            "working_set": 48951296,
+            "peak_working_set": 51625984,
+            "private_bytes": 39534592,
+            "peak_pagefile_bytes": 42262528
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 271486
+        },
+        {
+          "operation": 105,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 73433,
+            "evidence_bytes": 1144916,
+            "evidence_references": 1074,
+            "work": 373381
+          },
+          "cumulative_work": 21802178,
+          "seconds": 0.393579999999929,
+          "elapsed_sequence_seconds": 38.39843549999932,
+          "records": 264,
+          "segments": 105,
+          "unique_sources": 1,
+          "references": 1074,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22284513280,
+            "memory_load_percent": 34,
+            "working_set": 48087040,
+            "peak_working_set": 51769344,
+            "private_bytes": 38498304,
+            "peak_pagefile_bytes": 42262528
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 273811
+        },
+        {
+          "operation": 106,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 74046,
+            "evidence_bytes": 1154417,
+            "evidence_references": 1083,
+            "work": 376607
+          },
+          "cumulative_work": 22178785,
+          "seconds": 0.3967456000000311,
+          "elapsed_sequence_seconds": 38.8107915999999,
+          "records": 266,
+          "segments": 106,
+          "unique_sources": 1,
+          "references": 1083,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22289076224,
+            "memory_load_percent": 34,
+            "working_set": 47595520,
+            "peak_working_set": 51769344,
+            "private_bytes": 38547456,
+            "peak_pagefile_bytes": 42262528
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 276136
+        },
+        {
+          "operation": 107,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 74662,
+            "evidence_bytes": 1163918,
+            "evidence_references": 1092,
+            "work": 379830
+          },
+          "cumulative_work": 22558615,
+          "seconds": 0.40578330000062124,
+          "elapsed_sequence_seconds": 39.23160039999948,
+          "records": 268,
+          "segments": 107,
+          "unique_sources": 1,
+          "references": 1092,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22282342400,
+            "memory_load_percent": 34,
+            "working_set": 47792128,
+            "peak_working_set": 51769344,
+            "private_bytes": 40583168,
+            "peak_pagefile_bytes": 43339776
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 278461
+        },
+        {
+          "operation": 108,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 75275,
+            "evidence_bytes": 1173419,
+            "evidence_references": 1101,
+            "work": 383055
+          },
+          "cumulative_work": 22941670,
+          "seconds": 0.40226999999958934,
+          "elapsed_sequence_seconds": 39.64933699999983,
+          "records": 270,
+          "segments": 108,
+          "unique_sources": 1,
+          "references": 1101,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22285611008,
+            "memory_load_percent": 34,
+            "working_set": 47796224,
+            "peak_working_set": 51769344,
+            "private_bytes": 40583168,
+            "peak_pagefile_bytes": 43380736
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 280786
+        },
+        {
+          "operation": 109,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 75891,
+            "evidence_bytes": 1182920,
+            "evidence_references": 1110,
+            "work": 386281
+          },
+          "cumulative_work": 23327951,
+          "seconds": 0.4067261000000144,
+          "elapsed_sequence_seconds": 40.0716453999994,
+          "records": 272,
+          "segments": 109,
+          "unique_sources": 1,
+          "references": 1110,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22285971456,
+            "memory_load_percent": 34,
+            "working_set": 49430528,
+            "peak_working_set": 52219904,
+            "private_bytes": 40583168,
+            "peak_pagefile_bytes": 43442176
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 283111
+        },
+        {
+          "operation": 110,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 76504,
+            "evidence_bytes": 1192421,
+            "evidence_references": 1119,
+            "work": 389503
+          },
+          "cumulative_work": 23717454,
+          "seconds": 0.4101762000000235,
+          "elapsed_sequence_seconds": 40.497719199999665,
+          "records": 274,
+          "segments": 110,
+          "unique_sources": 1,
+          "references": 1119,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22281936896,
+            "memory_load_percent": 34,
+            "working_set": 49483776,
+            "peak_working_set": 52297728,
+            "private_bytes": 40583168,
+            "peak_pagefile_bytes": 43462656
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 285436
+        },
+        {
+          "operation": 111,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 77122,
+            "evidence_bytes": 1201922,
+            "evidence_references": 1128,
+            "work": 392727
+          },
+          "cumulative_work": 24110181,
+          "seconds": 0.4047456999996939,
+          "elapsed_sequence_seconds": 40.91833229999975,
+          "records": 276,
+          "segments": 111,
+          "unique_sources": 1,
+          "references": 1128,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22286991360,
+            "memory_load_percent": 34,
+            "working_set": 49369088,
+            "peak_working_set": 52314112,
+            "private_bytes": 40583168,
+            "peak_pagefile_bytes": 43487232
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 287761
+        },
+        {
+          "operation": 112,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 77736,
+            "evidence_bytes": 1211423,
+            "evidence_references": 1137,
+            "work": 395954
+          },
+          "cumulative_work": 24506135,
+          "seconds": 0.4108936000002359,
+          "elapsed_sequence_seconds": 41.34521390000009,
+          "records": 278,
+          "segments": 112,
+          "unique_sources": 1,
+          "references": 1137,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22283841536,
+            "memory_load_percent": 34,
+            "working_set": 49668096,
+            "peak_working_set": 52531200,
+            "private_bytes": 40845312,
+            "peak_pagefile_bytes": 43716608
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 290086
+        },
+        {
+          "operation": 113,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 78351,
+            "evidence_bytes": 1220924,
+            "evidence_references": 1146,
+            "work": 399178
+          },
+          "cumulative_work": 24905313,
+          "seconds": 0.41604779999943275,
+          "elapsed_sequence_seconds": 41.777387799999815,
+          "records": 280,
+          "segments": 113,
+          "unique_sources": 1,
+          "references": 1146,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22288936960,
+            "memory_load_percent": 34,
+            "working_set": 48590848,
+            "peak_working_set": 52703232,
+            "private_bytes": 40845312,
+            "peak_pagefile_bytes": 43794432
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 292411
+        },
+        {
+          "operation": 114,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 78965,
+            "evidence_bytes": 1230425,
+            "evidence_references": 1155,
+            "work": 402401
+          },
+          "cumulative_work": 25307714,
+          "seconds": 0.4292522999994617,
+          "elapsed_sequence_seconds": 42.223097199999756,
+          "records": 282,
+          "segments": 114,
+          "unique_sources": 1,
+          "references": 1155,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22338023424,
+            "memory_load_percent": 34,
+            "working_set": 49324032,
+            "peak_working_set": 52703232,
+            "private_bytes": 40583168,
+            "peak_pagefile_bytes": 43798528
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 294736
+        },
+        {
+          "operation": 115,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 79579,
+            "evidence_bytes": 1239926,
+            "evidence_references": 1164,
+            "work": 405627
+          },
+          "cumulative_work": 25713341,
+          "seconds": 0.416067799999837,
+          "elapsed_sequence_seconds": 42.655574599999454,
+          "records": 284,
+          "segments": 115,
+          "unique_sources": 1,
+          "references": 1164,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22330978304,
+            "memory_load_percent": 34,
+            "working_set": 49479680,
+            "peak_working_set": 52703232,
+            "private_bytes": 40636416,
+            "peak_pagefile_bytes": 43798528
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 297061
+        },
+        {
+          "operation": 116,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 80194,
+            "evidence_bytes": 1249427,
+            "evidence_references": 1173,
+            "work": 408852
+          },
+          "cumulative_work": 26122193,
+          "seconds": 0.42076189999988856,
+          "elapsed_sequence_seconds": 43.09286089999932,
+          "records": 286,
+          "segments": 116,
+          "unique_sources": 1,
+          "references": 1173,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22333206528,
+            "memory_load_percent": 34,
+            "working_set": 49426432,
+            "peak_working_set": 52703232,
+            "private_bytes": 40583168,
+            "peak_pagefile_bytes": 43798528
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 299386
+        },
+        {
+          "operation": 117,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 80807,
+            "evidence_bytes": 1258928,
+            "evidence_references": 1182,
+            "work": 412075
+          },
+          "cumulative_work": 26534268,
+          "seconds": 0.42303739999988466,
+          "elapsed_sequence_seconds": 43.53258679999999,
+          "records": 288,
+          "segments": 117,
+          "unique_sources": 1,
+          "references": 1182,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22332772352,
+            "memory_load_percent": 34,
+            "working_set": 48279552,
+            "peak_working_set": 52703232,
+            "private_bytes": 39600128,
+            "peak_pagefile_bytes": 43798528
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 301711
+        },
+        {
+          "operation": 118,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 81423,
+            "evidence_bytes": 1268429,
+            "evidence_references": 1191,
+            "work": 415299
+          },
+          "cumulative_work": 26949567,
+          "seconds": 0.42779479999990144,
+          "elapsed_sequence_seconds": 43.97706019999987,
+          "records": 290,
+          "segments": 118,
+          "unique_sources": 1,
+          "references": 1191,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22335352832,
+            "memory_load_percent": 34,
+            "working_set": 49324032,
+            "peak_working_set": 52703232,
+            "private_bytes": 40583168,
+            "peak_pagefile_bytes": 43798528
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 304036
+        },
+        {
+          "operation": 119,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 82036,
+            "evidence_bytes": 1277930,
+            "evidence_references": 1200,
+            "work": 418524
+          },
+          "cumulative_work": 27368091,
+          "seconds": 0.4286792000002606,
+          "elapsed_sequence_seconds": 44.42241179999928,
+          "records": 292,
+          "segments": 119,
+          "unique_sources": 1,
+          "references": 1200,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22331764736,
+            "memory_load_percent": 34,
+            "working_set": 48324608,
+            "peak_working_set": 52703232,
+            "private_bytes": 39600128,
+            "peak_pagefile_bytes": 43798528
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 306361
+        },
+        {
+          "operation": 120,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 82652,
+            "evidence_bytes": 1287431,
+            "evidence_references": 1209,
+            "work": 421747
+          },
+          "cumulative_work": 27789838,
+          "seconds": 0.4407188999994105,
+          "elapsed_sequence_seconds": 44.879960299999766,
+          "records": 294,
+          "segments": 120,
+          "unique_sources": 1,
+          "references": 1209,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22333915136,
+            "memory_load_percent": 34,
+            "working_set": 49369088,
+            "peak_working_set": 52703232,
+            "private_bytes": 40583168,
+            "peak_pagefile_bytes": 43798528
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 308686
+        },
+        {
+          "operation": 121,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 83265,
+            "evidence_bytes": 1296932,
+            "evidence_references": 1218,
+            "work": 424972
+          },
+          "cumulative_work": 28214810,
+          "seconds": 0.43139549999978044,
+          "elapsed_sequence_seconds": 45.32886479999979,
+          "records": 296,
+          "segments": 121,
+          "unique_sources": 1,
+          "references": 1218,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22332153856,
+            "memory_load_percent": 34,
+            "working_set": 48521216,
+            "peak_working_set": 52703232,
+            "private_bytes": 39600128,
+            "peak_pagefile_bytes": 43798528
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 311011
+        },
+        {
+          "operation": 122,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 83881,
+            "evidence_bytes": 1306433,
+            "evidence_references": 1227,
+            "work": 428198
+          },
+          "cumulative_work": 28643008,
+          "seconds": 0.43813739999950485,
+          "elapsed_sequence_seconds": 45.78424399999949,
+          "records": 298,
+          "segments": 122,
+          "unique_sources": 1,
+          "references": 1227,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22333882368,
+            "memory_load_percent": 34,
+            "working_set": 49582080,
+            "peak_working_set": 52703232,
+            "private_bytes": 40583168,
+            "peak_pagefile_bytes": 43798528
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 313336
+        },
+        {
+          "operation": 123,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 84495,
+            "evidence_bytes": 1315934,
+            "evidence_references": 1236,
+            "work": 431421
+          },
+          "cumulative_work": 29074429,
+          "seconds": 0.4395931999997629,
+          "elapsed_sequence_seconds": 46.24173079999946,
+          "records": 300,
+          "segments": 123,
+          "unique_sources": 1,
+          "references": 1236,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22338752512,
+            "memory_load_percent": 34,
+            "working_set": 48427008,
+            "peak_working_set": 52740096,
+            "private_bytes": 39600128,
+            "peak_pagefile_bytes": 43798528
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 315661
+        },
+        {
+          "operation": 124,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 85112,
+            "evidence_bytes": 1325435,
+            "evidence_references": 1245,
+            "work": 434646
+          },
+          "cumulative_work": 29509075,
+          "seconds": 0.44497120000050927,
+          "elapsed_sequence_seconds": 46.70436389999941,
+          "records": 302,
+          "segments": 124,
+          "unique_sources": 1,
+          "references": 1245,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22334373888,
+            "memory_load_percent": 34,
+            "working_set": 49549312,
+            "peak_working_set": 52740096,
+            "private_bytes": 40583168,
+            "peak_pagefile_bytes": 43798528
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 317986
+        },
+        {
+          "operation": 125,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 85726,
+            "evidence_bytes": 1334936,
+            "evidence_references": 1254,
+            "work": 437872
+          },
+          "cumulative_work": 29946947,
+          "seconds": 0.4476278000001912,
+          "elapsed_sequence_seconds": 47.169674400000076,
+          "records": 304,
+          "segments": 125,
+          "unique_sources": 1,
+          "references": 1254,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22338482176,
+            "memory_load_percent": 34,
+            "working_set": 48508928,
+            "peak_working_set": 52740096,
+            "private_bytes": 39600128,
+            "peak_pagefile_bytes": 43798528
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 320311
+        },
+        {
+          "operation": 126,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 86341,
+            "evidence_bytes": 1344437,
+            "evidence_references": 1263,
+            "work": 441094
+          },
+          "cumulative_work": 30388041,
+          "seconds": 0.4573641000006319,
+          "elapsed_sequence_seconds": 47.64536189999944,
+          "records": 306,
+          "segments": 126,
+          "unique_sources": 1,
+          "references": 1263,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22335139840,
+            "memory_load_percent": 34,
+            "working_set": 48553984,
+            "peak_working_set": 52740096,
+            "private_bytes": 39600128,
+            "peak_pagefile_bytes": 43798528
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 322636
+        },
+        {
+          "operation": 127,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 86955,
+            "evidence_bytes": 1353938,
+            "evidence_references": 1272,
+            "work": 444318
+          },
+          "cumulative_work": 30832359,
+          "seconds": 0.4656844999999521,
+          "elapsed_sequence_seconds": 48.12984899999992,
+          "records": 308,
+          "segments": 127,
+          "unique_sources": 1,
+          "references": 1272,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22341165056,
+            "memory_load_percent": 34,
+            "working_set": 48705536,
+            "peak_working_set": 52740096,
+            "private_bytes": 39600128,
+            "peak_pagefile_bytes": 43798528
+          },
+          "python_operation_traced_current_peak": null,
+          "retained_python_graph_bytes": null,
+          "logical_head_bytes": 324961
+        },
+        {
+          "operation": 128,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 87570,
+            "evidence_bytes": 1363439,
+            "evidence_references": 1281,
+            "work": 447545
+          },
+          "cumulative_work": 31279904,
+          "seconds": 5.75258440000016,
+          "elapsed_sequence_seconds": 53.90127249999932,
+          "records": 310,
+          "segments": 128,
+          "unique_sources": 1,
+          "references": 1281,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22332579840,
+            "memory_load_percent": 34,
+            "working_set": 48742400,
+            "peak_working_set": 52740096,
+            "private_bytes": 39600128,
+            "peak_pagefile_bytes": 43798528
+          },
+          "python_operation_traced_current_peak": [
+            346806,
+            5595301
+          ],
+          "retained_python_graph_bytes": 479356,
+          "logical_head_bytes": 327286
+        }
+      ],
+      "checkpoints": {
+        "1": {
+          "operation": 1,
+          "status": "admitted",
+          "reason": "synthetic acceptance only; no trigger evaluated",
+          "cost": {
+            "entries": 22680,
+            "evidence_bytes": 190771,
+            "evidence_references": 167,
+            "work": 65450
+          },
+          "cumulative_work": 218671,
+          "seconds": 1.484213799999452,
+          "elapsed_sequence_seconds": 1.5824691999996503,
+          "records": 56,
+          "segments": 1,
+          "unique_sources": 1,
+          "references": 167,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22310928384,
+            "memory_load_percent": 34,
+            "working_set": 45789184,
+            "peak_working_set": 47890432,
+            "private_bytes": 36233216,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            137785,
+            1200149
+          ],
+          "retained_python_graph_bytes": 155471,
+          "logical_head_bytes": 31914
+        },
+        "2": {
+          "operation": 2,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 10130,
+            "evidence_bytes": 168019,
+            "evidence_references": 147,
+            "work": 41588
+          },
+          "cumulative_work": 260259,
+          "seconds": 1.2450010000002294,
+          "elapsed_sequence_seconds": 2.830678999999691,
+          "records": 58,
+          "segments": 2,
+          "unique_sources": 1,
+          "references": 147,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22305419264,
+            "memory_load_percent": 34,
+            "working_set": 45834240,
+            "peak_working_set": 47890432,
+            "private_bytes": 36331520,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            123202,
+            1203997
+          ],
+          "retained_python_graph_bytes": 158208,
+          "logical_head_bytes": 34964
+        },
+        "4": {
+          "operation": 4,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 11362,
+            "evidence_bytes": 188375,
+            "evidence_references": 165,
+            "work": 48160
+          },
+          "cumulative_work": 353363,
+          "seconds": 1.3353274999999485,
+          "elapsed_sequence_seconds": 4.270779299999958,
+          "records": 62,
+          "segments": 4,
+          "unique_sources": 1,
+          "references": 165,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22306385920,
+            "memory_load_percent": 34,
+            "working_set": 46092288,
+            "peak_working_set": 47890432,
+            "private_bytes": 36814848,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            86614,
+            1203651
+          ],
+          "retained_python_graph_bytes": 163294,
+          "logical_head_bytes": 39590
+        },
+        "8": {
+          "operation": 8,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 13818,
+            "evidence_bytes": 226139,
+            "evidence_references": 201,
+            "work": 61032
+          },
+          "cumulative_work": 578182,
+          "seconds": 1.4060324000001856,
+          "elapsed_sequence_seconds": 6.009190299999318,
+          "records": 70,
+          "segments": 8,
+          "unique_sources": 1,
+          "references": 201,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22308663296,
+            "memory_load_percent": 34,
+            "working_set": 45821952,
+            "peak_working_set": 47890432,
+            "private_bytes": 36216832,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            90300,
+            1203405
+          ],
+          "retained_python_graph_bytes": 173466,
+          "logical_head_bytes": 48842
+        },
+        "16": {
+          "operation": 16,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 18737,
+            "evidence_bytes": 301847,
+            "evidence_references": 273,
+            "work": 86785
+          },
+          "cumulative_work": 1182306,
+          "seconds": 1.6862817999999606,
+          "elapsed_sequence_seconds": 8.60100169999987,
+          "records": 86,
+          "segments": 16,
+          "unique_sources": 1,
+          "references": 273,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22308073472,
+            "memory_load_percent": 34,
+            "working_set": 46206976,
+            "peak_working_set": 47890432,
+            "private_bytes": 37646336,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            103725,
+            1198250
+          ],
+          "retained_python_graph_bytes": 193840,
+          "logical_head_bytes": 67386
+        },
+        "32": {
+          "operation": 32,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 28569,
+            "evidence_bytes": 453383,
+            "evidence_references": 417,
+            "work": 138304
+          },
+          "cumulative_work": 3008795,
+          "seconds": 2.284571799999867,
+          "elapsed_sequence_seconds": 13.360056900000018,
+          "records": 118,
+          "segments": 32,
+          "unique_sources": 1,
+          "references": 417,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22316220416,
+            "memory_load_percent": 34,
+            "working_set": 45154304,
+            "peak_working_set": 47890432,
+            "private_bytes": 36110336,
+            "peak_pagefile_bytes": 38830080
+          },
+          "python_operation_traced_current_peak": [
+            77197,
+            1677694
+          ],
+          "retained_python_graph_bytes": 234608,
+          "logical_head_bytes": 104490
+        },
+        "64": {
+          "operation": 64,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 48236,
+            "evidence_bytes": 756455,
+            "evidence_references": 705,
+            "work": 241342
+          },
+          "cumulative_work": 9134685,
+          "seconds": 3.435836000000563,
+          "elapsed_sequence_seconds": 24.121083299999555,
+          "records": 182,
+          "segments": 64,
+          "unique_sources": 1,
+          "references": 705,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22306054144,
+            "memory_load_percent": 34,
+            "working_set": 46669824,
+            "peak_working_set": 48394240,
+            "private_bytes": 37756928,
+            "peak_pagefile_bytes": 39723008
+          },
+          "python_operation_traced_current_peak": [
+            329413,
+            3089814
+          ],
+          "retained_python_graph_bytes": 316144,
+          "logical_head_bytes": 178698
+        },
+        "128": {
+          "operation": 128,
+          "status": "waiting",
+          "reason": "waiting_condition",
+          "cost": {
+            "entries": 87570,
+            "evidence_bytes": 1363439,
+            "evidence_references": 1281,
+            "work": 447545
+          },
+          "cumulative_work": 31279904,
+          "seconds": 5.75258440000016,
+          "elapsed_sequence_seconds": 53.90127249999932,
+          "records": 310,
+          "segments": 128,
+          "unique_sources": 1,
+          "references": 1281,
+          "physical": {
+            "available": true,
+            "total_ram": 34238316544,
+            "available_ram": 22332579840,
+            "memory_load_percent": 34,
+            "working_set": 48742400,
+            "peak_working_set": 52740096,
+            "private_bytes": 39600128,
+            "peak_pagefile_bytes": 43798528
+          },
+          "python_operation_traced_current_peak": [
+            346806,
+            5595301
+          ],
+          "retained_python_graph_bytes": 479356,
+          "logical_head_bytes": 327286
+        }
+      },
+      "first_stop": null,
+      "admitted": 128,
+      "replay": {
+        "verified": true,
+        "work": 31279904,
+        "seconds": 34.75277249999999,
+        "reason": null
+      },
+      "peak_python_is_per_checkpoint_operation": true,
+      "sequence_safety_seconds": 120
+    }
+  ]
+}

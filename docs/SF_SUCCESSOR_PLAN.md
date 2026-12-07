@@ -1262,3 +1262,18 @@ substitui??o completas. [Relat?rio](SF_O12_8E2_REPORT.md).
 Desenvolvimento interrompido para avalia??o humana conforme autoriza??o.
 Manter necessidade futura de checkpoints operacionais e verifica??o incremental;
 n?o implementados. Cotas e runtimes hist?ricos preservados; F?H/O12.9 n?o iniciadas.
+
+
+## SF-O12.8E.3 ? revis?o integrada de capacidade (07/12/2026)
+
+Diagn?stico distingue cotas modeladas, guardas estruturais e mem?ria f?sica.
+Laborat?rio isolado: aumentar s? records desloca o bloqueio para bytes; perfil
+balanceado conclui E.2 em 1.094.232 bytes e observa 128 opera??es/replay integral.
+Checkpoint em mem?ria demonstra continuidade, mas ainda verifica integralmente
+e cobra hist?rico retido. [Relat?rio](SF_O12_8E3_REPORT.md),
+[recomenda??o h?brida e plano](SF_O12_8E3_DECISION.md),
+[perfis propostos](SF_O12_8E3_PROFILES.md). Nenhuma cota de runtime
+aprovado foi alterada; perfis definitivos e verifica??o incremental exigem
+avalia??o humana e autoriza??o pr?pria. E funcional n?o retomada; F?H/O12.9
+n?o iniciadas. Necessidade de checkpoints operacionais/segmenta??o e or?amento
+de hist?rico permanece aberta, sem persist?ncia ou scheduler implementados.

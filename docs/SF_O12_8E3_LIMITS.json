@@ -1,0 +1,531 @@
+{
+  "automated_inventory": [
+    {
+      "path": "strategy_factory/event_consumption_v1.py",
+      "sha256": "c29bb8192c1e68f87bc3b0b5c59e9e909fcf0731c314bab7100868206e67a620",
+      "constants": [
+        {
+          "line": 18,
+          "statement": "MAX_EVENTS = 256"
+        },
+        {
+          "line": 19,
+          "statement": "MAX_RECORDS = 256"
+        },
+        {
+          "line": 20,
+          "statement": "MAX_ID_BYTES = 256"
+        },
+        {
+          "line": 21,
+          "statement": "MAX_EVIDENCE_BYTES = 1048576"
+        },
+        {
+          "line": 22,
+          "statement": "MAX_ENTRIES = 100000"
+        },
+        {
+          "line": 23,
+          "statement": "MAX_WORK = 2000000"
+        }
+      ],
+      "additional_checks": []
+    },
+    {
+      "path": "strategy_factory/operational_memory_v1.py",
+      "sha256": "a667e9e6cdae89f6e6101f301d0fae33c23e98e6a1ff72bef36d5eaea75f517f",
+      "constants": [
+        {
+          "line": 18,
+          "statement": "MAX_RECORDS = 256"
+        },
+        {
+          "line": 19,
+          "statement": "MAX_RECORD_BYTES = 8192"
+        },
+        {
+          "line": 20,
+          "statement": "MAX_SIGNAL_BYTES = 32768"
+        },
+        {
+          "line": 21,
+          "statement": "MAX_OBSERVATIONS = 8"
+        },
+        {
+          "line": 22,
+          "statement": "MAX_QUERY_NODES = 32"
+        },
+        {
+          "line": 23,
+          "statement": "MAX_QUERY_DEPTH = 8"
+        }
+      ],
+      "additional_checks": [
+        {
+          "line": 241,
+          "statement": "if b.references>4096:raise events.EvaluationLimitError('combined memory/evidence reference limit')"
+        }
+      ]
+    },
+    {
+      "path": "strategy_factory/operational_transitions_v1.py",
+      "sha256": "16a993369a1cde9b85dfc9ddd9521c290023360a22116ad1e07c966abfdc5590",
+      "constants": [
+        {
+          "line": 15,
+          "statement": "MAX_STATES = 8"
+        },
+        {
+          "line": 16,
+          "statement": "MAX_RULES = 16"
+        },
+        {
+          "line": 17,
+          "statement": "MAX_INPUTS = 8"
+        },
+        {
+          "line": 18,
+          "statement": "MAX_ALIASES = 8"
+        },
+        {
+          "line": 19,
+          "statement": "MAX_AUDITS = 128"
+        },
+        {
+          "line": 20,
+          "statement": "MAX_AUDIT_BYTES = 32768"
+        },
+        {
+          "line": 21,
+          "statement": "MAX_CHAIN = 1"
+        }
+      ],
+      "additional_checks": [
+        {
+          "line": 293,
+          "statement": "def __init__(self,definition,consumer,*,opt_in=False,max_records=256,max_work=2000000,max_entries=100000,max_evidence_bytes=1048576):"
+        },
+        {
+          "line": 324,
+          "statement": "for value,maximum in zip(self._limits,(256,2000000,100000,1048576)):"
+        },
+        {
+          "line": 345,
+          "statement": "if b.references>4096:raise events.EvaluationLimitError('combined transition references')"
+        },
+        {
+          "line": 526,
+          "statement": "if b.references>4096:raise events.EvaluationLimitError('combined transition references')"
+        }
+      ]
+    },
+    {
+      "path": "strategy_factory/operational_persistence_v1.py",
+      "sha256": "14541b2e8a0661b60a6f367f37b0e409916930afc98d30d185728ecb87b1cab7",
+      "constants": [
+        {
+          "line": 25,
+          "statement": "MAX_DB_BYTES = 4 * 1048576"
+        },
+        {
+          "line": 26,
+          "statement": "MAX_NAMESPACES = 16"
+        },
+        {
+          "line": 27,
+          "statement": "MAX_COMMITS = 128"
+        },
+        {
+          "line": 28,
+          "statement": "MAX_SOURCES = 256"
+        }
+      ],
+      "additional_checks": [
+        {
+          "line": 58,
+          "statement": "if self.references>4096:raise PersistenceError('blocked','combined persistence reference limit')"
+        },
+        {
+          "line": 165,
+          "statement": "if type(value) is str and len(value.encode('utf8'))>8192:raise PersistenceError('blocked','typed string limit')"
+        },
+        {
+          "line": 166,
+          "statement": "if type(value) is int and value.bit_length()>256:raise PersistenceError('blocked','typed integer limit')"
+        },
+        {
+          "line": 186,
+          "statement": "if type(value) is str and len(value.encode('utf8'))>8192:raise PersistenceError('blocked','typed string limit')"
+        },
+        {
+          "line": 187,
+          "statement": "if type(value) is int and value.bit_length()>256:raise PersistenceError('blocked','typed integer limit')"
+        },
+        {
+          "line": 292,
+          "statement": "def __init__(self,path,*,opt_in=False,max_records=256,max_work=2000000,max_entries=100000,max_evidence_bytes=1048576):"
+        },
+        {
+          "line": 353,
+          "statement": "if rows>4096:raise PersistenceError('blocked','database row limit')"
+        },
+        {
+          "line": 466,
+          "statement": "if _hash(_dump(_snapshot(engine),cost))!=view.snapshot_sha256:raise PersistenceError('rejected','semantic head mismatch')"
+        }
+      ]
+    },
+    {
+      "path": "strategy_factory/order_intents_v1.py",
+      "sha256": "fc6f0805b4d58f77a729b7d548ea1c72537c376ea7de59e5f591c30bd472db71",
+      "constants": [],
+      "additional_checks": [
+        {
+          "line": 139,
+          "statement": "if type(self.candles) is not int or not 1 <= self.candles <= 4096: raise ValueError('bounded expected candles required')"
+        },
+        {
+          "line": 270,
+          "statement": "for value, maximum in zip(engine._limits, (256,2000000,100000,1048576)):"
+        },
+        {
+          "line": 297,
+          "statement": "if b.references>4096: raise events.EvaluationLimitError('combined references')"
+        },
+        {
+          "line": 305,
+          "statement": "if b.references>4096: raise events.EvaluationLimitError('combined references')"
+        },
+        {
+          "line": 342,
+          "statement": "if b.references>4096: raise events.EvaluationLimitError('combined intention evidence')"
+        }
+      ]
+    },
+    {
+      "path": "strategy_factory/order_lifecycle_v1.py",
+      "sha256": "4799db00993b8a2cf43acb38d906b4aef17572c2c37cb205f2d0bc8f137c1c8f",
+      "constants": [],
+      "additional_checks": [
+        {
+          "line": 122,
+          "statement": "if type(rows) is not tuple or not 1 <= len(rows) <= 128: raise ValueError('bounded declared rows required')"
+        },
+        {
+          "line": 250,
+          "statement": "def __init__(self, source, fixtures, policy, *, opt_in=False, max_records=256,"
+        },
+        {
+          "line": 251,
+          "statement": "max_work=2000000,max_entries=100000,max_evidence_bytes=1048576):"
+        },
+        {
+          "line": 301,
+          "statement": "for v,maximum in zip(self._limits,(256,2000000,100000,1048576)):"
+        },
+        {
+          "line": 313,
+          "statement": "if b.references>4096: raise events.EvaluationLimitError('combined lifecycle references')"
+        },
+        {
+          "line": 334,
+          "statement": "if b.references>4096: raise events.EvaluationLimitError('combined lifecycle references')"
+        },
+        {
+          "line": 586,
+          "statement": "maximum=limits.get('max_work',2000000)"
+        }
+      ]
+    },
+    {
+      "path": "strategy_factory/market_simulation_v1.py",
+      "sha256": "b1ae9bb036b480b59ea9002c9b63afde3b9af9478ef41c2eca82178419cf6d21",
+      "constants": [],
+      "additional_checks": [
+        {
+          "line": 60,
+          "statement": "if o.sequence is not None and (type(o.sequence) is not int or not 0<=o.sequence<=100000):raise ValueError('bounded observation sequence')"
+        },
+        {
+          "line": 90,
+          "statement": "if self.version!=OBS_VERSION or type(self.rows) is not tuple or len(self.rows)>128:raise ValueError('bounded quote tape required')"
+        },
+        {
+          "line": 234,
+          "statement": "def __init__(self,source,*,opt_in=False,max_records=256,max_work=2000000,max_entries=100000,max_evidence_bytes=1048576):"
+        },
+        {
+          "line": 261,
+          "statement": "for v,m in zip(self._limits,(256,2000000,100000,1048576)):"
+        },
+        {
+          "line": 273,
+          "statement": "if b.references>4096:raise events.EvaluationLimitError('combined simulation references')"
+        },
+        {
+          "line": 303,
+          "statement": "if b.references>4096:raise events.EvaluationLimitError('combined simulation references')"
+        },
+        {
+          "line": 333,
+          "statement": "if r.sequence is not None and (type(r.sequence) is not int or not 0<=r.sequence<=100000):raise ValueError('request sequence')"
+        },
+        {
+          "line": 361,
+          "statement": "if b.references>4096:raise events.EvaluationLimitError('combined quote references')"
+        },
+        {
+          "line": 502,
+          "statement": "if type(tape.rows) is not tuple or len(tape.rows)>128:raise ValueError('bounded quote input required')"
+        },
+        {
+          "line": 504,
+          "statement": "if b.references>4096:raise events.EvaluationLimitError('combined input observation references')"
+        },
+        {
+          "line": 549,
+          "statement": "maximum=limits.get('max_work',2000000);model=None;results=[];used=0"
+        }
+      ]
+    },
+    {
+      "path": "strategy_factory/pending_orders_v1.py",
+      "sha256": "e2dd6df5ce95519f127dd682f35dfff96535f061c338e77df19729a1437bce81",
+      "constants": [],
+      "additional_checks": [
+        {
+          "line": 549,
+          "statement": "maximum = limits.get('max_work', 2000000)"
+        }
+      ]
+    },
+    {
+      "path": "strategy_factory/pending_orders_incremental_v1.py",
+      "sha256": "076ee8691da20d1a4d174834c45e5699d738fb7e8c401d8125faa611933b1bbd",
+      "constants": [],
+      "additional_checks": [
+        {
+          "line": 305,
+          "statement": "maximum = limits.get('max_work',2000000)"
+        }
+      ]
+    },
+    {
+      "path": "strategy_factory/operational_evidence_v1.py",
+      "sha256": "31ce5100d4ae9a246dd9e5459077d64979037ae86b34cfd176ad329177a18d9a",
+      "constants": [
+        {
+          "line": 14,
+          "statement": "CHUNK = 4096"
+        }
+      ],
+      "additional_checks": [
+        {
+          "line": 161,
+          "statement": "maximum = limits.get('max_work', 2000000)"
+        }
+      ]
+    },
+    {
+      "path": "strategy_factory/order_controls_v1.py",
+      "sha256": "dab41268381165253f5810f7f9cfa3c29987e27e37103ad9bb340f1b2f3d431c",
+      "constants": [],
+      "additional_checks": [
+        {
+          "line": 145,
+          "statement": "maximum=limits.get('max_work',2000000)"
+        }
+      ]
+    },
+    {
+      "path": "strategy_factory/admission_budget.py",
+      "sha256": "c3df172b8a13ff352f91dd05bff3cd8660248229eff63e8c1a05c3a307824769",
+      "constants": [
+        {
+          "line": 3,
+          "statement": "MAX_BYTES = 65536"
+        },
+        {
+          "line": 4,
+          "statement": "MAX_INPUT_ITEMS = 4096"
+        },
+        {
+          "line": 5,
+          "statement": "MAX_CONTAINER_DEPTH = 32"
+        },
+        {
+          "line": 6,
+          "statement": "MAX_STRING = 8192"
+        },
+        {
+          "line": 7,
+          "statement": "MAX_EXPANDED = 40"
+        },
+        {
+          "line": 8,
+          "statement": "MAX_DECLARED = 32"
+        },
+        {
+          "line": 9,
+          "statement": "MAX_STRUCTURAL_REFERENCES = 24"
+        },
+        {
+          "line": 10,
+          "statement": "MAX_STRUCTURAL_KERNELS = 28"
+        },
+        {
+          "line": 11,
+          "statement": "MAX_HASH_BYTES = 1048576"
+        },
+        {
+          "line": 12,
+          "statement": "MAX_HASH_VALUE_BYTES = 131072"
+        }
+      ],
+      "additional_checks": [
+        {
+          "line": 41,
+          "statement": "if t is int and v.bit_length()>256:raise ValueError('absolute integer size limit')"
+        }
+      ]
+    },
+    {
+      "path": "strategy_factory/composition_graph.py",
+      "sha256": "5198bc4f13fac9ed3bdd93674cfaf8b5f29f5dd79516e28d703f9f8afdb2d766",
+      "constants": [
+        {
+          "line": 10,
+          "statement": "MAX_GRAPH_NODES, MAX_EDGES, MAX_INDICATORS, MAX_COMPOSITION_DEPTH = (32, 64, 16, 8)"
+        },
+        {
+          "line": 11,
+          "statement": "MAX_VECTOR_CELLS, ESTIMATED_CELL_BYTES = (100000, 512)"
+        }
+      ],
+      "additional_checks": []
+    },
+    {
+      "path": "strategy_factory/expressions_v3.py",
+      "sha256": "6b761d5e916178c8baffa9c93da6a2873b6aa4b54a25dffb7eda26e7ad0b709f",
+      "constants": [
+        {
+          "line": 13,
+          "statement": "MAX_NODES, MAX_DEPTH = (v1.MAX_NODES, v1.MAX_DEPTH)"
+        },
+        {
+          "line": 14,
+          "statement": "MAX_REFERENCES, MAX_LOGICAL_GROUPS, MAX_LOGICAL_ARITY = (16, 32, 8)"
+        },
+        {
+          "line": 15,
+          "statement": "MAX_EVALUATION_WORK = 2000000"
+        }
+      ],
+      "additional_checks": []
+    },
+    {
+      "path": "strategy_factory/evidence_segments_v1.py",
+      "sha256": "986ea551b707feaa01edd0ffa5591dd9a16ee4cc3053f7efc7f28d1679c130c1",
+      "constants": [
+        {
+          "line": 10,
+          "statement": "TOTAL_BYTES = MAX_HASH_BYTES"
+        },
+        {
+          "line": 11,
+          "statement": "SEGMENT_BYTES = MAX_HASH_VALUE_BYTES"
+        },
+        {
+          "line": 12,
+          "statement": "MAX_RECORDS = 32768"
+        },
+        {
+          "line": 13,
+          "statement": "MAX_WORK = 2000000"
+        }
+      ],
+      "additional_checks": [
+        {
+          "line": 96,
+          "statement": "if self.base_entries+projected>100000:raise EvidenceError('archive packing modeled memory limit')"
+        },
+        {
+          "line": 126,
+          "statement": "if value.bit_length()>256:raise EvidenceError('integer limit')"
+        },
+        {
+          "line": 132,
+          "statement": "if len(value)>8192:raise EvidenceError('string limit')"
+        },
+        {
+          "line": 228,
+          "statement": "if len(raw)!=s['bytes'] or hashlib.sha256(raw).hexdigest()!=s['sha256']:raise EvidenceError('segment integrity mismatch')"
+        }
+      ]
+    },
+    {
+      "path": "strategy_factory/evidence_stream_store.py",
+      "sha256": "a4137d9d25ee21cb2d1771dc27bfdd643802420966da09711f2bb896962a54ef",
+      "constants": [],
+      "additional_checks": [
+        {
+          "line": 149,
+          "statement": "if hashlib.sha256(observed).hexdigest()!=expected:raise EvidenceError('progressive seal verification failed')"
+        },
+        {
+          "line": 217,
+          "statement": "if self.base_entries+self.modeled_entries+32>100000:raise EvidenceError('stream cumulative memory limit')"
+        },
+        {
+          "line": 247,
+          "statement": "if len(value)>8192:raise EvidenceError('stream string limit')"
+        },
+        {
+          "line": 287,
+          "statement": "if hashlib.sha256(raw).hexdigest()!=segment['sha256']:raise EvidenceError('sealed segment adulterated before publication')"
+        },
+        {
+          "line": 323,
+          "statement": "if owners[0]+reserve>100000:raise EvidenceError('localized resolution memory limit')"
+        },
+        {
+          "line": 328,
+          "statement": "if type(payload) is not str or len(payload)>8192:raise EvidenceError('localized string limit')"
+        },
+        {
+          "line": 335,
+          "statement": "if len(result)>8192:raise EvidenceError('localized combined string limit')"
+        },
+        {
+          "line": 381,
+          "statement": "if size!=s['bytes'] or hashlib.sha256(raw).hexdigest()!=s['sha256']:raise EvidenceError('stream segment integrity mismatch')"
+        },
+        {
+          "line": 397,
+          "statement": "if validation_peak>100000:raise EvidenceError('progressive verification memory limit')"
+        }
+      ]
+    },
+    {
+      "path": "strategy_factory/research/trading_calendar.py",
+      "sha256": "6c14d37849c6414b31a82ab268b18c0ac272800d1df8c0e42b2f838ef0f99113",
+      "constants": [
+        {
+          "line": 18,
+          "statement": "MAX_DAYS, MAX_INTERVALS = (3660, 50000)"
+        },
+        {
+          "line": 19,
+          "statement": "MAX_PLAN_CACHE = 8"
+        }
+      ],
+      "additional_checks": [
+        {
+          "line": 219,
+          "statement": "raise EvaluationLimitError('calendar aggregation plan exceeds 100000 bars')"
+        }
+      ]
+    }
+  ],
+  "scope": "relevant operational/math/evidence paths; not exhaustive of all repository limits"
+}
