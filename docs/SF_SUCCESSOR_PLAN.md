@@ -1330,3 +1330,16 @@ sem nova correcao arquitetural, para avaliacao humana. [Relatorio F.1](SF_O12_8F
 [contrato](SF_O12_8F1_CONTRACT.md), [validacao](SF_O12_8F1_VALIDATION.json).
 E.6 fisica permanece historicamente intacta; integracao F.2 nao demonstrada.
 F.2/F.3/G/H/O12.9 nao iniciadas. [Preparacao apenas documental](SF_O12_8F1_PREPARATION_FOR_F2.md).
+
+## SF-O12.8F.2 - integracao fisica e auditoria progressiva parcial (08/12/2026)
+
+[F.1 parcialmente aprovada](SF_O12_8F1_PARTIAL_APPROVAL.md), mantidas as ressalvas.
+F.2 integra certificados semanticos com chunks/manifestos fisicos e indices por
+deltas, sem arena historica residente ou replay financeiro anterior por operacao.
+Dez cenarios equivalentes ao replay integral; residencia final observada 79.493
+bytes contra 911.509 da F.1. Curva admite 66, bloqueia 67 por registros acumulados.
+Auditoria progressiva confirma 54/66 e bloqueia no saldo cumulativo 64M, 12 pendentes.
+Entrega parcial para avaliacao humana, sem nova correcao arquitetural automatica.
+[Relatorio](SF_O12_8F2_REPORT.md), [diagnostico de registros](SF_O12_8F2_RECORD_PRESSURE.md),
+[validacao](SF_O12_8F2_VALIDATION.json). Cotas/unidades/runtimes historicos preservados.
+F.3/G/H/O12.9 nao iniciadas; [preparacao F.3 apenas documental](SF_O12_8F2_PREPARATION_FOR_F3.md).

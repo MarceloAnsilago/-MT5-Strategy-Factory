@@ -171,3 +171,14 @@ auditoria integral de 66 bloqueada por trabalho. [Relatorio](../SF_O12_8F1_REPOR
 Preservar resultados validos, nao corrigir arquitetura automaticamente e encerrar
 para avaliacao humana. F.2/F.3/G/H/O12.9 nao iniciadas; sem recuperacao fisica E.6
 ou persistencia duravel declaradas. Cotas e runtimes historicos preservados.
+
+## 08/12/2026 - SF-O12.8F.2 parcial
+
+F.1 parcialmente aprovada. F.2 demonstra continuidade fisica/semantica opt-in,
+indice segmentado verificavel, liberacao de payloads historicos e auditoria
+progressiva independente. Dez cenarios equivalentes ao replay integral.
+Curva preserva 66 admitidas/67 bloqueada por registros. Auditoria de 66 verifica
+54 extensoes e esgota saldo cumulativo: 12 pendentes. [Relatorio](../SF_O12_8F2_REPORT.md).
+Entrega parcial para avaliacao humana. Sem redefinir registros acumulados como
+residentes, baixar reservas/cotas, nova correcao arquitetural ou iniciar F.3/G/H/O12.9.
+[Preparacao F.3 somente documental](../SF_O12_8F2_PREPARATION_FOR_F3.md).

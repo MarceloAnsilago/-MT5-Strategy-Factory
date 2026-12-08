@@ -1,0 +1,156 @@
+{
+  "cases": [
+    {
+      "name": "fill_during_cancel",
+      "checkpoints": [
+        "beed6f4d57b61b3e65137c057340ce87d43cbee6280aab3c460e9409e2df8c69",
+        "8e425cdff315420e9eddca035310b7be3fe91cfbb09634794681e09700bdcfa7",
+        "75124ccde77fc034f8db4fec8991c50ed9c548829c4e306e85c07bcacaacd159",
+        "c68ac679fcff9de75022f1cb81c530ba0dff9844292f162c6c34b482decf8722"
+      ],
+      "cumulative": [
+        449208,
+        713751,
+        995516,
+        1296878
+      ],
+      "no_duplicate_effect": true
+    },
+    {
+      "name": "price_revision",
+      "checkpoints": [
+        "beed6f4d57b61b3e65137c057340ce87d43cbee6280aab3c460e9409e2df8c69",
+        "d28425f1874e0ea0685fd442b00e133fe62918851f9e8c23a9eb7dafd65c9daf",
+        "0632aba7dd50eed3ba2c656af89751e0671377a00cfd7ce92c3735aa6489aac7"
+      ],
+      "cumulative": [
+        449208,
+        686252,
+        961390
+      ],
+      "no_duplicate_effect": true
+    },
+    {
+      "name": "quantity_revision",
+      "checkpoints": [
+        "beed6f4d57b61b3e65137c057340ce87d43cbee6280aab3c460e9409e2df8c69",
+        "536345b6e2cf39f9daa508645de444bb6396d240719029a478c029feb508ef69",
+        "6656dd1e40642c7f73f26bc6d4a9c3423ba244143091c7298214c1008cf3fc74"
+      ],
+      "cumulative": [
+        449208,
+        685784,
+        960669
+      ],
+      "no_duplicate_effect": true
+    },
+    {
+      "name": "candle_expiry",
+      "checkpoints": [
+        "b2f50cf0492dd66316fc04e6fd9c57b65fa96b526221a1fece6412b6ba75a4e6",
+        "41d8b361a7e919b2e50482a2ca939299261ae82f54cb1b7306a6a75fb43c48a0"
+      ],
+      "cumulative": [
+        459493,
+        734131
+      ],
+      "no_duplicate_effect": true
+    },
+    {
+      "name": "replacement",
+      "checkpoints": [
+        "11b67a5eca7c776b7a9616d71b2ed207383db60e5df6b4a9a14c64d3cbb6fede",
+        "7b87cd488a73f1f462f05b0f4a0f63f4c3030878413e059e44dc9ede7341388d",
+        "93d3a7b60eba45da8ff219284903f562792e7d2620e700f4f1a7cad94af3b5d6",
+        "52bd063728859c1b16e77b32bca85021bce536a827099a5a192d07ec87d100b6"
+      ],
+      "cumulative": [
+        487241,
+        771432,
+        1069330,
+        1436830
+      ],
+      "no_duplicate_effect": true
+    },
+    {
+      "name": "two_limit_IOC",
+      "checkpoints": [
+        "3920e0a9fbb943914c42f70963c758d96480b65b38f29178c72bc755ab1c5924",
+        "6136ebaeded8f07387945647462f9596a1c4db7846d8946358f99bbe80a75e3f"
+      ],
+      "cumulative": [
+        650671,
+        1095146
+      ],
+      "no_duplicate_effect": true
+    },
+    {
+      "name": "market_buy_stop",
+      "checkpoints": [
+        "53f0e87960043b885aebb121db8d14487cad441a9777433399557fd9476c0666",
+        "5660d4955481979f415a68bdf67726d2648f109280684787ad5639e200f403cb",
+        "ea98f01a9abe3c899e90d3cef0cd917d737d0e8f9340aa115d66933d0088ddfc"
+      ],
+      "cumulative": [
+        607816,
+        961313,
+        1308330
+      ],
+      "no_duplicate_effect": true
+    },
+    {
+      "name": "two_market_IOC",
+      "checkpoints": [
+        "cd6b41a232427a9a628bcebda24ea793fa076e939762d48b937a5633e9bbb0b5"
+      ],
+      "cumulative": [
+        709487
+      ],
+      "no_duplicate_effect": true
+    },
+    {
+      "name": "E1_joint_cancel",
+      "checkpoints": [
+        "87ce884305682698c5e07eb7ecfb1dcda1e0564a58ed2e976f4af529fea01b99",
+        "f1774f8f8182c430c00933da3271923193c9c46c0a9306999b460e36e95380bc",
+        "b2d02e9ee2776db0598b530af43bb831c5fcd9a51f5d42d8ef4527ef71b4da41",
+        "b0490ec272c85b3e09cc0de59a52c02307ce9efa37c11b9f7e3d854cb60c4a42",
+        "54a6d1f410b3f83e7d46145f1bd0da01c1cfdae8caf1b18dd0b6956b983509f7"
+      ],
+      "cumulative": [
+        660721,
+        1030255,
+        1426880,
+        1855460,
+        2316444
+      ],
+      "no_duplicate_effect": true
+    },
+    {
+      "name": "E2_rejection_retry",
+      "checkpoints": [
+        "87ce884305682698c5e07eb7ecfb1dcda1e0564a58ed2e976f4af529fea01b99",
+        "f1774f8f8182c430c00933da3271923193c9c46c0a9306999b460e36e95380bc",
+        "b2d02e9ee2776db0598b530af43bb831c5fcd9a51f5d42d8ef4527ef71b4da41",
+        "b0490ec272c85b3e09cc0de59a52c02307ce9efa37c11b9f7e3d854cb60c4a42",
+        "afb8ffbacaeae7a3a10f28d3923a668fef2d8aee9b36309e9dbf7cf8a0321ce2",
+        "37aec3c5275c4fa6bad2150a2cbecae6640250de61036f80925ad0ba669b9181",
+        "d0b5626f95e6698db1f6a308fef30f03b1ad10be985cf922c79088609116bb8b",
+        "0cb0cc42da267bcc4369a48718a711d3bdcc59daf3f3df286e1c5d19884a9862"
+      ],
+      "cumulative": [
+        660721,
+        1030255,
+        1426880,
+        1855460,
+        2316478,
+        2810548,
+        3337787,
+        3898398
+      ],
+      "no_duplicate_effect": true
+    }
+  ],
+  "resume_before_every_operation": true,
+  "all_ledgers_shared": true
+}

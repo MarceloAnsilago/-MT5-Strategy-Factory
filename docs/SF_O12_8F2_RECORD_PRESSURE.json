@@ -1,0 +1,57 @@
+{
+  "version": "sf-archived-checkpoint-record-diagnosis-1",
+  "historical_F1": {
+    "operation": 67,
+    "total": 1026,
+    "engine": 188,
+    "index_rows": 140,
+    "index_reservations": 700,
+    "nodes": 70,
+    "issued_certificates": 67,
+    "candidate_certificate": 1,
+    "engine_components": {
+      "source_A_and_intentions": 22,
+      "B_financial": 24,
+      "operational_head": 70,
+      "result_evidence": 72
+    }
+  },
+  "F2": {
+    "engine": 188,
+    "index_reservations": 700,
+    "archived_nodes_and_certificates": 137,
+    "audit_cursors": 0
+  },
+  "F2_attempted_records": 1025,
+  "unit_unchanged": true,
+  "archived_records_still_counted": true,
+  "index_copy_reservations_unchanged": 5,
+  "note": "F2 guard fires before reserving one candidate certificate: 1025 actual reserved; complete proposed candidate would still require 1026.",
+  "physical_index": "new-entry deltas; no complete historical snapshots",
+  "audit": {
+    "completed_extensions": 54,
+    "target_extensions": 66,
+    "pending": 12,
+    "last_valid_cumulative": 63483875,
+    "attempted_total": 64000005,
+    "remaining": 0
+  },
+  "unimplemented_proposals": [
+    {
+      "name": "Separate accumulated logical records and simultaneous reservations in a future versioned contract",
+      "risk": "Changes accounting unit and may conceal archive growth if adopted without an independent cumulative cap",
+      "authorized": false
+    },
+    {
+      "name": "Prove smaller actual index coexistence without reducing historical units",
+      "risk": "Requires proof of complete integrity/reference resolution and a new reviewed resource contract; current five-copy reservation remains",
+      "authorized": false
+    },
+    {
+      "name": "Avoid repeated audit prefix/source validation using stronger independent cursor evidence",
+      "risk": "Must preserve audit independence and full coverage; no new architecture implemented after gate",
+      "authorized": false
+    }
+  ],
+  "conclusion": "partial; human evaluation required; no quota or accounting changes applied"
+}

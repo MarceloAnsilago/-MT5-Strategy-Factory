@@ -1,0 +1,73 @@
+{
+  "version": "sf-archived-checkpoint-closure-1",
+  "date": "2026-12-08",
+  "status": "partial_for_human_evaluation",
+  "tests": 1927,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "consolidations": 1,
+  "consolidation_exit": 0,
+  "preserved_ids": 1910,
+  "historical": 201,
+  "catalog": {
+    "public": 53,
+    "private": 30
+  },
+  "baseline_integrity_rechecked": true,
+  "utf8_strict": true,
+  "growth": {
+    "admitted": 66,
+    "blocked_operation": 67,
+    "record_guard_at": 1025,
+    "complete_candidate_would_require": 1026,
+    "head_preserved": true,
+    "physical_bytes": 933991,
+    "resident_python_bytes": 79493
+  },
+  "audit": {
+    "target": 66,
+    "completed_extensions": 54,
+    "pending": 12,
+    "complete": false,
+    "cursor_preserved": true,
+    "limiting_resource": "original cumulative work",
+    "attempted_cumulative": 64000005
+  },
+  "mandatory_scenarios": 10,
+  "mandatory_progressive_and_full_replays_passed": true,
+  "E6_recovery": "partial_new_facade; historical E6 untouched",
+  "F1_F2_complete": false,
+  "F3_G_H_O12_9_started": false,
+  "known_internal_api_limitation": {
+    "surface": "Archive.open inherited / Archive.prepare_blob",
+    "finding": "prepare_blob does not enforce the read_only flag when invoked directly",
+    "impact": "Direct internal-helper use can create unreferenced evidence; it does not issue a Store certificate or restore operational authority",
+    "supported_path": "Session with new directory; no supported read-only/restart F2 facade",
+    "status": "documented after static final inspection; no runtime change after capacity gate; requires separate review"
+  },
+  "evidence_sha256_lf": {
+    "docs/SF_O12_8F2_ARCHITECTURE.md": "8fa204e760bddb022045d28a0d6e1e847480d3580e0fbc7b393c96a76e008483",
+    "docs/SF_O12_8F2_ATOMICITY.json": "025dc824445ddb978e53ee34e351b6c0a3e17c45d6470eaa3c68c6875b284582",
+    "docs/SF_O12_8F2_AUDIT.json": "5a7f7c18007b0e47cfcfabadb2ecdb15f034fd8267eaca5f7bd351112c45ec7e",
+    "docs/SF_O12_8F2_AUDIT_CONTRACT.md": "76ee281305882f364e7772047e3b75b4b081e4997d6ab2b92d1651a9dfc86729",
+    "docs/SF_O12_8F2_AUTHORIZATION.md": "7db236742dd78c4b57849077bcf3d91a0df21fb7c569ae1cb3009feed7d2ea0e",
+    "docs/SF_O12_8F2_CONSULTED.json": "f2add7687411cbda19dc29da56d95367223115419ea5cbb2902f911871f1729e",
+    "docs/SF_O12_8F2_CONTINUITY.json": "79e959d38674d7619a4d02f47b22fc57a8be0fedfede0b22a945f452ef40b817",
+    "docs/SF_O12_8F2_CONTRACT.md": "43f4b62f4497e1531ec7fa5ab5aa9eb87191de0f93e0cf83e4c4ee29db463679",
+    "docs/SF_O12_8F2_EQUIVALENCE.json": "45e80f5227e7589cad564722e33a6bfaf8553dac8063331943154fd22e98913d",
+    "docs/SF_O12_8F2_GROWTH.json": "49f48a09f19d334d177f2f7597a4d679207e81486a480bdb673a2c6d47b50a92",
+    "docs/SF_O12_8F2_INTEGRITY.json": "7d2de9fd77bb28a2ee1ba451dacb833d1535ae81e0f81648f4ecc17604502690",
+    "docs/SF_O12_8F2_MEASUREMENTS.json": "a3ec051d171d404be06ed9a83bd1b51be555d4425dca23867997a8e0a4b9b652",
+    "docs/SF_O12_8F2_PREPARATION_FOR_F3.md": "f09da207b3a2360a87d7c40027c0fd9cc904035d9cb8539731a2e8402fdaef48",
+    "docs/SF_O12_8F2_RECORD_PRESSURE.json": "f2d020459f7c18987dc4b7ff15f4e53625e92f9d21183e9d2f1714318013e51e",
+    "docs/SF_O12_8F2_RECORD_PRESSURE.md": "cb04cf21bdbcc65951f2a36f6e8b0fd0511a01e050ae315a92b7f1b4a70547a1",
+    "docs/SF_O12_8F2_REPORT.md": "8a07a2e8176c3e50c9abd30575539e04216bb8f90bd31ed66d72961f2091d510",
+    "docs/SF_O12_8F2_VALIDATION.json": "ebf9b383be2aecb3ed5b1e62e4d01c593dcc564078d73752d456bd9d4a121258",
+    "docs/SF_O12_8F1_PARTIAL_APPROVAL.md": "1295bd73d3599fb92f6399a78ed1a89ce54c91ffcd13eed0aa7e9bc8f22a3b63",
+    "strategy_factory/archived_checkpoint_v1.py": "12bb5a721b3fecf3df81f66d40bcc167198ac08e5d4967f35a81f8509389ac6f",
+    "tests/test_archived_checkpoint.py": "590bc5820976d998465f5f51d230a32c32a9b4ce1e190b8dab5abef52e8d70bc",
+    "tests/measure_archived_checkpoint.py": "b676a305b259fda6d192e3d3cab48c8eef4092fcfc00b695b6fe81380faeccf1",
+    "tests/validate_archived_checkpoint.py": "5c840dceaf569580812e4d2222d7d85af2ff667fb95b226d51aba71269ce4d00"
+  }
+}

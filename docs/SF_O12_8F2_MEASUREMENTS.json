@@ -1,0 +1,69 @@
+{
+  "growth": "SF_O12_8F2_GROWTH.json",
+  "record_pressure": "SF_O12_8F2_RECORD_PRESSURE.json",
+  "mandatory": [
+    {
+      "name": "fill_during_cancel",
+      "physical_bytes": 129518,
+      "resident_python_bytes": 21077,
+      "audit_work": 1173548
+    },
+    {
+      "name": "price_revision",
+      "physical_bytes": 101181,
+      "resident_python_bytes": 20117,
+      "audit_work": 875412
+    },
+    {
+      "name": "quantity_revision",
+      "physical_bytes": 100619,
+      "resident_python_bytes": 20045,
+      "audit_work": 874880
+    },
+    {
+      "name": "candle_expiry",
+      "physical_bytes": 85551,
+      "resident_python_bytes": 19114,
+      "audit_work": 659161
+    },
+    {
+      "name": "replacement",
+      "physical_bytes": 155439,
+      "resident_python_bytes": 20692,
+      "audit_work": 1286573
+    },
+    {
+      "name": "two_limit_IOC",
+      "physical_bytes": 145608,
+      "resident_python_bytes": 19199,
+      "audit_work": 873607
+    },
+    {
+      "name": "market_buy_stop",
+      "physical_bytes": 155715,
+      "resident_python_bytes": 20159,
+      "audit_work": 1112926
+    },
+    {
+      "name": "two_market_IOC",
+      "physical_bytes": 116209,
+      "resident_python_bytes": 18275,
+      "audit_work": 534114
+    },
+    {
+      "name": "E1_joint_cancel",
+      "physical_bytes": 231391,
+      "resident_python_bytes": 21596,
+      "audit_work": 1960032
+    },
+    {
+      "name": "E2_rejection_retry",
+      "physical_bytes": 330344,
+      "resident_python_bytes": 24141,
+      "audit_work": 3324480
+    }
+  ],
+  "residency_reduction_vs_F1": 0.9127896707547594,
+  "total_complexity_O_delta": false,
+  "controlled_speed_benchmark": false
+}

@@ -1,0 +1,21 @@
+{
+  "tests": [
+    "test_archived_checkpoint.PhysicalFailures.test_capacity_failure_atomic",
+    "test_archived_checkpoint.PhysicalFailures.test_duplicate_extension_and_effect",
+    "test_archived_checkpoint.PhysicalFailures.test_foreign_checkpoint_profile_source_and_root",
+    "test_archived_checkpoint.PhysicalFailures.test_missing_or_altered_segment",
+    "test_archived_checkpoint.PhysicalFailures.test_missing_reference_and_out_of_order_steps",
+    "test_archived_checkpoint.PhysicalFailures.test_old_and_current_index_tampering",
+    "test_archived_checkpoint.PhysicalFailures.test_publication_failures_preserve_head",
+    "test_archived_checkpoint.PhysicalFailures.test_reduced_ledger_and_stale_index",
+    "test_archived_checkpoint.ProgressiveAudit.test_audit_failure_capacity_and_publication",
+    "test_archived_checkpoint.ProgressiveAudit.test_independent_semantic_mismatch_atomic",
+    "test_archived_checkpoint.ProgressiveAudit.test_pending_and_final_diagnostic",
+    "test_archived_checkpoint.ProgressiveAudit.test_resume_preserves_cursor_and_audit_ledger",
+    "test_archived_checkpoint.ProgressiveAudit.test_tampered_cursor_and_counters"
+  ],
+  "all_passed": true,
+  "anchored_files": 274,
+  "external_trust_required": true,
+  "coordinated_tamper_protection": false
+}
