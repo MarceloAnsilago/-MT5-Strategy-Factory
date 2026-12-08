@@ -1,0 +1,91 @@
+{
+  "source": "single final consolidation",
+  "cases": [
+    {
+      "case": "records",
+      "status": "blocked",
+      "reason": "combined incremental records",
+      "prior_seal": "648ae5730fa4e764df3cee3ef030d67191c8e901d1b9916f506b5b907d9ca463",
+      "after_seal": "648ae5730fa4e764df3cee3ef030d67191c8e901d1b9916f506b5b907d9ca463",
+      "head_identity_preserved": true,
+      "work": 162973
+    },
+    {
+      "case": "entries",
+      "status": "blocked",
+      "reason": "combined modeled memory",
+      "prior_seal": "648ae5730fa4e764df3cee3ef030d67191c8e901d1b9916f506b5b907d9ca463",
+      "after_seal": "648ae5730fa4e764df3cee3ef030d67191c8e901d1b9916f506b5b907d9ca463",
+      "head_identity_preserved": true,
+      "work": 162973
+    },
+    {
+      "case": "bytes",
+      "status": "blocked",
+      "reason": "combined evidence bytes",
+      "prior_seal": "648ae5730fa4e764df3cee3ef030d67191c8e901d1b9916f506b5b907d9ca463",
+      "after_seal": "648ae5730fa4e764df3cee3ef030d67191c8e901d1b9916f506b5b907d9ca463",
+      "head_identity_preserved": true,
+      "work": 162973
+    },
+    {
+      "case": "work",
+      "status": "blocked",
+      "reason": "combined admission work",
+      "prior_seal": "648ae5730fa4e764df3cee3ef030d67191c8e901d1b9916f506b5b907d9ca463",
+      "after_seal": "648ae5730fa4e764df3cee3ef030d67191c8e901d1b9916f506b5b907d9ca463",
+      "head_identity_preserved": true,
+      "work": 162973
+    },
+    {
+      "case": "cumulative",
+      "status": "blocked",
+      "reason": "combined admission work",
+      "prior_seal": "648ae5730fa4e764df3cee3ef030d67191c8e901d1b9916f506b5b907d9ca463",
+      "after_seal": "648ae5730fa4e764df3cee3ef030d67191c8e901d1b9916f506b5b907d9ca463",
+      "head_identity_preserved": true,
+      "work": 64000309
+    },
+    {
+      "case": "substitution:_resource_profile",
+      "rejected": true,
+      "head_identity_preserved": true
+    },
+    {
+      "case": "substitution:_limits",
+      "rejected": true,
+      "head_identity_preserved": true
+    },
+    {
+      "case": "substitution:_profile_hash",
+      "rejected": true,
+      "head_identity_preserved": true
+    },
+    {
+      "case": "substitution:reference",
+      "rejected": true,
+      "head_identity_preserved": true
+    },
+    {
+      "case": "publication_after_internal_commit",
+      "status": "blocked",
+      "prior_seal": "648ae5730fa4e764df3cee3ef030d67191c8e901d1b9916f506b5b907d9ca463",
+      "after_seal": "648ae5730fa4e764df3cee3ef030d67191c8e901d1b9916f506b5b907d9ca463",
+      "head_identity_preserved": true
+    },
+    {
+      "case": "altered_reference",
+      "rejected": true,
+      "prior_seal": "b0fbf4b0b9c29e193b6391809632458e59af77df51b23e3b55b266c77529672c",
+      "after_seal": "b0fbf4b0b9c29e193b6391809632458e59af77df51b23e3b55b266c77529672c",
+      "head_identity_preserved": true
+    },
+    {
+      "case": "divergent_command_identity",
+      "status": "rejected",
+      "prior_seal": "b0fbf4b0b9c29e193b6391809632458e59af77df51b23e3b55b266c77529672c",
+      "after_seal": "b0fbf4b0b9c29e193b6391809632458e59af77df51b23e3b55b266c77529672c",
+      "head_identity_preserved": true
+    }
+  ]
+}

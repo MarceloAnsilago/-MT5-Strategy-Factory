@@ -1,0 +1,131 @@
+[
+  {
+    "name": "two_limit_IOC",
+    "exact_result_identity": true,
+    "states": true,
+    "pools": true,
+    "replay": true,
+    "costs": [
+      {
+        "entries": 62122,
+        "evidence_bytes": 315839,
+        "evidence_references": 253,
+        "work": 147372
+      },
+      {
+        "entries": 53978,
+        "evidence_bytes": 495532,
+        "evidence_references": 413,
+        "work": 137472
+      }
+    ]
+  },
+  {
+    "name": "market_buy_stop",
+    "exact_result_identity": true,
+    "states": true,
+    "pools": true,
+    "replay": true,
+    "costs": [
+      {
+        "entries": 52913,
+        "evidence_bytes": 295568,
+        "evidence_references": 238,
+        "work": 128665
+      },
+      {
+        "entries": 32236,
+        "evidence_bytes": 428620,
+        "evidence_references": 358,
+        "work": 94035
+      },
+      {
+        "entries": 29046,
+        "evidence_bytes": 514848,
+        "evidence_references": 406,
+        "work": 94212
+      }
+    ]
+  },
+  {
+    "name": "two_market_IOC",
+    "exact_result_identity": true,
+    "replay": true,
+    "cost": {
+      "entries": 84809,
+      "evidence_bytes": 366554,
+      "evidence_references": 291,
+      "work": 193888
+    }
+  },
+  {
+    "name": "E1_joint_cancel",
+    "states": [
+      {
+        "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+        "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+        "execution": "cancelled",
+        "submission": "accepted",
+        "cancellation": "confirmed",
+        "reconciliation": "clear",
+        "requested": "10",
+        "authorized": "10",
+        "accepted": null,
+        "executed": "0",
+        "cancelled": "10",
+        "expired": "0",
+        "remaining": "0",
+        "average_price": null,
+        "fills": [],
+        "request": "local:df191597df47f45bf5cbc9246d4c8c7223f078fc7762115486c8d3ee23974790",
+        "attempt": "local:002a08553b669b775b39287a5c6c653c3f3dc521f88f7af92e2e0c76de0f4d72",
+        "cancel_request": "local:3f579ec67b73547409feadde0d2ce6e972fc5ce3727ce2a959b98b327c8f2b59",
+        "cancel_attempt": "local:72c736ae5f4b89426c88320287e0854d70f2de58770e575ff990d934a2113136",
+        "venue_order": "synthetic:9035a6bb0894b5e9d6f712a35305997877c16f6f7bd342322ee34c2f10d006a4",
+        "venue_source": "pending:75ac148abfe9d8974c1588d326a12b67aa8b5a7432cade519816b965332726bc",
+        "last_sequence": 9,
+        "last_occurrence": "2026-01-05T09:20:01+00:00",
+        "last_availability": "2026-01-05T09:20:01+00:00",
+        "last_delivery": "2026-01-05T09:20:01+00:00",
+        "reason": null,
+        "version": "sf-order-lifecycle-1"
+      },
+      {
+        "intent": "c0fc57fa5493c75453377d5724f493bf0e7e58c1d88df84c50e09214e8d3685f",
+        "local_order": "b144655c22963529c6bbba82f61c29b2f8510b6fff3778dadd396d13e92449bb",
+        "execution": "cancelled",
+        "submission": "accepted",
+        "cancellation": "confirmed",
+        "reconciliation": "clear",
+        "requested": "10",
+        "authorized": "10",
+        "accepted": null,
+        "executed": "0",
+        "cancelled": "10",
+        "expired": "0",
+        "remaining": "0",
+        "average_price": null,
+        "fills": [],
+        "request": "local:36a2e38104ceef3ae84d0595d8ce0cf43af1db10439de879707b414854638f52",
+        "attempt": "local:c751969ac7f1508f2650267789f4e3fba786f008bdf9579909e860522c6794f0",
+        "cancel_request": "local:4a8d3a3fa9f32c41c1928b992bbd1e2b53ac4b045bba8d9290a0881794de53d7",
+        "cancel_attempt": "local:8ed4e6fef34ab7946ceffd2d4ebaaf96ddaedb7f7d59d4987e19febba6cef18f",
+        "venue_order": "synthetic:933c77428f5249622ed32cf45b7a21567f404a3be013cceceb41b583c570c997",
+        "venue_source": "pending:75ac148abfe9d8974c1588d326a12b67aa8b5a7432cade519816b965332726bc",
+        "last_sequence": 9,
+        "last_occurrence": "2026-01-05T09:20:01+00:00",
+        "last_availability": "2026-01-05T09:20:01+00:00",
+        "last_delivery": "2026-01-05T09:20:01+00:00",
+        "reason": null,
+        "version": "sf-order-lifecycle-1"
+      }
+    ],
+    "replay": true,
+    "final_cost": {
+      "entries": 49939,
+      "evidence_bytes": 766542,
+      "evidence_references": 544,
+      "work": 147353
+    }
+  }
+]

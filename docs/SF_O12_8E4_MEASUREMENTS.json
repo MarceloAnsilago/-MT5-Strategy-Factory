@@ -1,0 +1,1238 @@
+[
+  {
+    "profile": "historical-reference-1",
+    "admission": {
+      "version": "sf-profiled-operations-1",
+      "profile": {
+        "identity": "historical-reference-1",
+        "limits": [
+          256,
+          2000000,
+          100000,
+          1048576,
+          2000000
+        ],
+        "version": "sf-resource-contract-1",
+        "units": [
+          "modeled_records",
+          "synthetic_work",
+          "modeled_entries",
+          "canonical_reserved_bytes",
+          "cumulative_synthetic_work"
+        ],
+        "origin": "SF-O12.8E.3 + SF-O12.8E.4 authorization",
+        "revision": "1",
+        "facade": "sf-profiled-operations-1",
+        "policies": [
+          "B-only",
+          "full-audit",
+          "conservative-coexistence",
+          "no-budget-reset"
+        ],
+        "guards": [
+          "JSON-1MiB",
+          "Tape-128",
+          "references-4096",
+          "source-historical",
+          "physical-checkpoints"
+        ]
+      },
+      "profile_hash": "3c2b98f691101b7868e30c2badb390e5cbe834f436f74a0ed4b41babecc32aeb",
+      "reference": {
+        "experiment": "b80307d261a5ca1a61f5133781ad694f712d67329f1adef5d8dbec0108e4e41d",
+        "source": "9ffebb7657314f20f806dc47bec6c01a1b12b371422f846701e9b69f8876a5dc",
+        "revision": "r1"
+      },
+      "market": false,
+      "canonical_hash": "2662ffd25d66f02878d1760c57f21f9f40569a004f3f4c3d31192069188d815d"
+    },
+    "creation": {
+      "entries": 11992,
+      "evidence_bytes": 373842,
+      "evidence_references": 208,
+      "work": 176052
+    },
+    "status": "blocked",
+    "reason": "incremental bridge records",
+    "operations": [
+      {
+        "status": "admitted",
+        "limiting_resource": null,
+        "operation_cost": {
+          "work": 147531,
+          "entries": 62128,
+          "evidence_bytes": 316496,
+          "evidence_references": 253
+        },
+        "cumulative_work": 323583,
+        "seconds": 0.23793929999999364,
+        "residency": [
+          [
+            "current",
+            26,
+            [
+              4995,
+              1933,
+              71717,
+              47
+            ]
+          ],
+          [
+            "candidate",
+            85,
+            [
+              4029,
+              5622,
+              60361,
+              86
+            ]
+          ]
+        ],
+        "progressive_scratch": 7172,
+        "B_sequential_peak": 82531,
+        "serialized_traffic": 390424,
+        "retained_operations": 1,
+        "required_records": 85,
+        "current_records": 26,
+        "candidate_records": 85,
+        "evidence_references": 253,
+        "profile_hash": "3c2b98f691101b7868e30c2badb390e5cbe834f436f74a0ed4b41babecc32aeb",
+        "head_preserved": false,
+        "margins": {
+          "records": 171,
+          "references": 3843,
+          "work": 1852469,
+          "entries": 37872,
+          "bytes": 732080,
+          "cumulative_work": 1676417
+        },
+        "physical": {
+          "available": true,
+          "total_ram": 34238316544,
+          "available_ram": 23384920064,
+          "memory_load_percent": 31,
+          "working_set": 41672704,
+          "peak_working_set": 41807872,
+          "private_bytes": 31858688,
+          "peak_pagefile_bytes": 32530432
+        }
+      },
+      {
+        "status": "activated",
+        "limiting_resource": null,
+        "operation_cost": {
+          "work": 98782,
+          "entries": 33963,
+          "evidence_bytes": 455452,
+          "evidence_references": 376
+        },
+        "cumulative_work": 422365,
+        "seconds": 0.1903360999999677,
+        "residency": [
+          [
+            "current",
+            85,
+            [
+              8673,
+              5824,
+              130566,
+              107
+            ]
+          ],
+          [
+            "candidate",
+            100,
+            [
+              5202,
+              6619,
+              79135,
+              101
+            ]
+          ]
+        ],
+        "progressive_scratch": 7172,
+        "B_sequential_peak": 99468,
+        "serialized_traffic": 608753,
+        "retained_operations": 2,
+        "required_records": 138,
+        "current_records": 85,
+        "candidate_records": 100,
+        "evidence_references": 376,
+        "profile_hash": "3c2b98f691101b7868e30c2badb390e5cbe834f436f74a0ed4b41babecc32aeb",
+        "head_preserved": false,
+        "margins": {
+          "records": 118,
+          "references": 3720,
+          "work": 1901218,
+          "entries": 66037,
+          "bytes": 593124,
+          "cumulative_work": 1577635
+        },
+        "physical": {
+          "available": true,
+          "total_ram": 34238316544,
+          "available_ram": 23380115456,
+          "memory_load_percent": 31,
+          "working_set": 41156608,
+          "peak_working_set": 41992192,
+          "private_bytes": 32911360,
+          "peak_pagefile_bytes": 32911360
+        }
+      },
+      {
+        "status": "controlled",
+        "limiting_resource": null,
+        "operation_cost": {
+          "work": 115268,
+          "entries": 39425,
+          "evidence_bytes": 560464,
+          "evidence_references": 434
+        },
+        "cumulative_work": 537633,
+        "seconds": 0.21998709999991206,
+        "residency": [
+          [
+            "current",
+            100,
+            [
+              9846,
+              6821,
+              149340,
+              122
+            ]
+          ],
+          [
+            "candidate",
+            112,
+            [
+              6133,
+              7416,
+              94030,
+              113
+            ]
+          ]
+        ],
+        "progressive_scratch": 7172,
+        "B_sequential_peak": 117230,
+        "serialized_traffic": 690341,
+        "retained_operations": 3,
+        "required_records": 162,
+        "current_records": 100,
+        "candidate_records": 112,
+        "evidence_references": 434,
+        "profile_hash": "3c2b98f691101b7868e30c2badb390e5cbe834f436f74a0ed4b41babecc32aeb",
+        "head_preserved": false,
+        "margins": {
+          "records": 94,
+          "references": 3662,
+          "work": 1884732,
+          "entries": 60575,
+          "bytes": 488112,
+          "cumulative_work": 1462367
+        },
+        "physical": {
+          "available": true,
+          "total_ram": 34238316544,
+          "available_ram": 23378001920,
+          "memory_load_percent": 31,
+          "working_set": 41336832,
+          "peak_working_set": 42110976,
+          "private_bytes": 32911360,
+          "peak_pagefile_bytes": 32911360
+        }
+      },
+      {
+        "status": "controlled",
+        "limiting_resource": null,
+        "operation_cost": {
+          "work": 131230,
+          "entries": 44682,
+          "evidence_bytes": 661359,
+          "evidence_references": 489
+        },
+        "cumulative_work": 668863,
+        "seconds": 0.24682130000007874,
+        "residency": [
+          [
+            "current",
+            112,
+            [
+              10777,
+              7618,
+              164235,
+              134
+            ]
+          ],
+          [
+            "candidate",
+            124,
+            [
+              7047,
+              8213,
+              108653,
+              125
+            ]
+          ]
+        ],
+        "progressive_scratch": 7172,
+        "B_sequential_peak": 134716,
+        "serialized_traffic": 767275,
+        "retained_operations": 4,
+        "required_records": 183,
+        "current_records": 112,
+        "candidate_records": 124,
+        "evidence_references": 489,
+        "profile_hash": "3c2b98f691101b7868e30c2badb390e5cbe834f436f74a0ed4b41babecc32aeb",
+        "head_preserved": false,
+        "margins": {
+          "records": 73,
+          "references": 3607,
+          "work": 1868770,
+          "entries": 55318,
+          "bytes": 387217,
+          "cumulative_work": 1331137
+        },
+        "physical": {
+          "available": true,
+          "total_ram": 34238316544,
+          "available_ram": 23380594688,
+          "memory_load_percent": 31,
+          "working_set": 41656320,
+          "peak_working_set": 42332160,
+          "private_bytes": 32911360,
+          "peak_pagefile_bytes": 32911360
+        }
+      },
+      {
+        "status": "controlled",
+        "limiting_resource": null,
+        "operation_cost": {
+          "work": 147364,
+          "entries": 49939,
+          "evidence_bytes": 766594,
+          "evidence_references": 544
+        },
+        "cumulative_work": 816227,
+        "seconds": 0.2759041999998999,
+        "residency": [
+          [
+            "current",
+            124,
+            [
+              11691,
+              8415,
+              178858,
+              146
+            ]
+          ],
+          [
+            "candidate",
+            136,
+            [
+              7968,
+              9009,
+              123390,
+              137
+            ]
+          ]
+        ],
+        "progressive_scratch": 7172,
+        "B_sequential_peak": 152151,
+        "serialized_traffic": 843349,
+        "retained_operations": 5,
+        "required_records": 204,
+        "current_records": 124,
+        "candidate_records": 136,
+        "evidence_references": 544,
+        "profile_hash": "3c2b98f691101b7868e30c2badb390e5cbe834f436f74a0ed4b41babecc32aeb",
+        "head_preserved": false,
+        "margins": {
+          "records": 52,
+          "references": 3552,
+          "work": 1852636,
+          "entries": 50061,
+          "bytes": 281982,
+          "cumulative_work": 1183773
+        },
+        "physical": {
+          "available": true,
+          "total_ram": 34238316544,
+          "available_ram": 23384690688,
+          "memory_load_percent": 31,
+          "working_set": 41865216,
+          "peak_working_set": 42758144,
+          "private_bytes": 32387072,
+          "peak_pagefile_bytes": 33718272
+        }
+      },
+      {
+        "status": "controlled",
+        "limiting_resource": null,
+        "operation_cost": {
+          "work": 163821,
+          "entries": 55207,
+          "evidence_bytes": 876762,
+          "evidence_references": 599
+        },
+        "cumulative_work": 980048,
+        "seconds": 0.3073801000000458,
+        "residency": [
+          [
+            "current",
+            136,
+            [
+              12612,
+              9211,
+              193595,
+              158
+            ]
+          ],
+          [
+            "candidate",
+            148,
+            [
+              8886,
+              9806,
+              138075,
+              149
+            ]
+          ]
+        ],
+        "progressive_scratch": 7172,
+        "B_sequential_peak": 169533,
+        "serialized_traffic": 919651,
+        "retained_operations": 6,
+        "required_records": 225,
+        "current_records": 136,
+        "candidate_records": 148,
+        "evidence_references": 599,
+        "profile_hash": "3c2b98f691101b7868e30c2badb390e5cbe834f436f74a0ed4b41babecc32aeb",
+        "head_preserved": false,
+        "margins": {
+          "records": 31,
+          "references": 3497,
+          "work": 1836179,
+          "entries": 44793,
+          "bytes": 171814,
+          "cumulative_work": 1019952
+        },
+        "physical": {
+          "available": true,
+          "total_ram": 34238316544,
+          "available_ram": 23388266496,
+          "memory_load_percent": 31,
+          "working_set": 42205184,
+          "peak_working_set": 43171840,
+          "private_bytes": 32518144,
+          "peak_pagefile_bytes": 33775616
+        }
+      },
+      {
+        "status": "controlled",
+        "limiting_resource": null,
+        "operation_cost": {
+          "work": 180550,
+          "entries": 60487,
+          "evidence_bytes": 991626,
+          "evidence_references": 654
+        },
+        "cumulative_work": 1160598,
+        "seconds": 0.33916579999993246,
+        "residency": [
+          [
+            "current",
+            148,
+            [
+              13530,
+              10008,
+              208280,
+              170
+            ]
+          ],
+          [
+            "candidate",
+            160,
+            [
+              9804,
+              10603,
+              152766,
+              161
+            ]
+          ]
+        ],
+        "progressive_scratch": 7172,
+        "B_sequential_peak": 186892,
+        "serialized_traffic": 995757,
+        "retained_operations": 7,
+        "required_records": 246,
+        "current_records": 148,
+        "candidate_records": 160,
+        "evidence_references": 654,
+        "profile_hash": "3c2b98f691101b7868e30c2badb390e5cbe834f436f74a0ed4b41babecc32aeb",
+        "head_preserved": false,
+        "margins": {
+          "records": 10,
+          "references": 3442,
+          "work": 1819450,
+          "entries": 39513,
+          "bytes": 56950,
+          "cumulative_work": 839402
+        },
+        "physical": {
+          "available": true,
+          "total_ram": 34238316544,
+          "available_ram": 23383117824,
+          "memory_load_percent": 31,
+          "working_set": 42205184,
+          "peak_working_set": 43315200,
+          "private_bytes": 33255424,
+          "peak_pagefile_bytes": 34373632
+        }
+      },
+      {
+        "status": "blocked",
+        "limiting_resource": "incremental bridge records",
+        "operation_cost": {
+          "work": 73589,
+          "entries": 14750,
+          "evidence_bytes": 573596,
+          "evidence_references": 200
+        },
+        "cumulative_work": 1234187,
+        "seconds": 0.14601229999993848,
+        "residency": [
+          [
+            "current",
+            160,
+            [
+              14448,
+              10805,
+              222971,
+              182
+            ]
+          ]
+        ],
+        "progressive_scratch": 7172,
+        "B_sequential_peak": 0,
+        "serialized_traffic": 422346,
+        "retained_operations": 7,
+        "required_records": 263,
+        "current_records": 160,
+        "candidate_records": 160,
+        "evidence_references": 200,
+        "profile_hash": "3c2b98f691101b7868e30c2badb390e5cbe834f436f74a0ed4b41babecc32aeb",
+        "head_preserved": true,
+        "margins": {
+          "records": -7,
+          "references": 3896,
+          "work": 1926411,
+          "entries": 85250,
+          "bytes": 474980,
+          "cumulative_work": 765813
+        },
+        "physical": {
+          "available": true,
+          "total_ram": 34238316544,
+          "available_ram": 23384649728,
+          "memory_load_percent": 31,
+          "working_set": 41975808,
+          "peak_working_set": 43466752,
+          "private_bytes": 32088064,
+          "peak_pagefile_bytes": 34430976
+        }
+      }
+    ],
+    "cumulative_work": 1234187,
+    "verification_work": 935795,
+    "replay": {
+      "verified": true,
+      "work": 1160598,
+      "verification_work": 65415
+    },
+    "states": [
+      {
+        "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+        "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+        "execution": "activated",
+        "submission": "accepted",
+        "cancellation": "processing",
+        "reconciliation": "clear",
+        "requested": "10",
+        "authorized": "10",
+        "accepted": null,
+        "executed": "0",
+        "cancelled": "0",
+        "expired": "0",
+        "remaining": "10",
+        "average_price": null,
+        "fills": [],
+        "request": "local:df191597df47f45bf5cbc9246d4c8c7223f078fc7762115486c8d3ee23974790",
+        "attempt": "local:002a08553b669b775b39287a5c6c653c3f3dc521f88f7af92e2e0c76de0f4d72",
+        "cancel_request": "local:669050bead4c7def2254f8e5337305ed25b243668644e6220e1daf89c09321f0",
+        "cancel_attempt": "local:cd5817d88abccbace04fb775300e1680c78950b90adb4b598b923c43ead37fe2",
+        "venue_order": "synthetic:9035a6bb0894b5e9d6f712a35305997877c16f6f7bd342322ee34c2f10d006a4",
+        "venue_source": "pending:75ac148abfe9d8974c1588d326a12b67aa8b5a7432cade519816b965332726bc",
+        "last_sequence": 11,
+        "last_occurrence": "2026-01-05T09:20:01+00:00",
+        "last_availability": "2026-01-05T09:20:01+00:00",
+        "last_delivery": "2026-01-05T09:20:01+00:00",
+        "reason": "explicit synthetic cancellation",
+        "version": "sf-order-lifecycle-1"
+      },
+      {
+        "intent": "c0fc57fa5493c75453377d5724f493bf0e7e58c1d88df84c50e09214e8d3685f",
+        "local_order": "b144655c22963529c6bbba82f61c29b2f8510b6fff3778dadd396d13e92449bb",
+        "execution": "activated",
+        "submission": "accepted",
+        "cancellation": "processing",
+        "reconciliation": "clear",
+        "requested": "10",
+        "authorized": "10",
+        "accepted": null,
+        "executed": "0",
+        "cancelled": "0",
+        "expired": "0",
+        "remaining": "10",
+        "average_price": null,
+        "fills": [],
+        "request": "local:36a2e38104ceef3ae84d0595d8ce0cf43af1db10439de879707b414854638f52",
+        "attempt": "local:c751969ac7f1508f2650267789f4e3fba786f008bdf9579909e860522c6794f0",
+        "cancel_request": "local:5e8842f3e97cfc97a8abc13c4a968f7d6de2e068194494389791573cd5210477",
+        "cancel_attempt": "local:30545aaec792e55202696730c4e7e54cf79a700d1ac09cc43910fdd439cf700e",
+        "venue_order": "synthetic:933c77428f5249622ed32cf45b7a21567f404a3be013cceceb41b583c570c997",
+        "venue_source": "pending:75ac148abfe9d8974c1588d326a12b67aa8b5a7432cade519816b965332726bc",
+        "last_sequence": 11,
+        "last_occurrence": "2026-01-05T09:20:01+00:00",
+        "last_availability": "2026-01-05T09:20:01+00:00",
+        "last_delivery": "2026-01-05T09:20:01+00:00",
+        "reason": "explicit synthetic cancellation",
+        "version": "sf-order-lifecycle-1"
+      }
+    ],
+    "pools": [],
+    "resolved_segments": 7
+  },
+  {
+    "profile": "balanced-experimental-1",
+    "admission": {
+      "version": "sf-profiled-operations-1",
+      "profile": {
+        "identity": "balanced-experimental-1",
+        "limits": [
+          1024,
+          4000000,
+          200000,
+          4194304,
+          64000000
+        ],
+        "version": "sf-resource-contract-1",
+        "units": [
+          "modeled_records",
+          "synthetic_work",
+          "modeled_entries",
+          "canonical_reserved_bytes",
+          "cumulative_synthetic_work"
+        ],
+        "origin": "SF-O12.8E.3 + SF-O12.8E.4 authorization",
+        "revision": "1",
+        "facade": "sf-profiled-operations-1",
+        "policies": [
+          "B-only",
+          "full-audit",
+          "conservative-coexistence",
+          "no-budget-reset"
+        ],
+        "guards": [
+          "JSON-1MiB",
+          "Tape-128",
+          "references-4096",
+          "source-historical",
+          "physical-checkpoints"
+        ]
+      },
+      "profile_hash": "90159663aea0e29938bfc15f39967f50ce24a87c777ee396099416e92a491566",
+      "reference": {
+        "experiment": "b80307d261a5ca1a61f5133781ad694f712d67329f1adef5d8dbec0108e4e41d",
+        "source": "9ffebb7657314f20f806dc47bec6c01a1b12b371422f846701e9b69f8876a5dc",
+        "revision": "r1"
+      },
+      "market": false,
+      "canonical_hash": "c96dff4ff5fb7508f873bd08fd1c462b15f714c441cdd6fa8b478dce0fdf08ea"
+    },
+    "creation": {
+      "entries": 11992,
+      "evidence_bytes": 373848,
+      "evidence_references": 208,
+      "work": 176052
+    },
+    "status": "controlled",
+    "reason": "cancel_confirmed",
+    "operations": [
+      {
+        "status": "admitted",
+        "limiting_resource": null,
+        "operation_cost": {
+          "work": 147531,
+          "entries": 62128,
+          "evidence_bytes": 316499,
+          "evidence_references": 253
+        },
+        "cumulative_work": 323583,
+        "seconds": 0.23983699999996588,
+        "residency": [
+          [
+            "current",
+            26,
+            [
+              4995,
+              1933,
+              71717,
+              47
+            ]
+          ],
+          [
+            "candidate",
+            85,
+            [
+              4029,
+              5622,
+              60361,
+              86
+            ]
+          ]
+        ],
+        "progressive_scratch": 7172,
+        "B_sequential_peak": 82531,
+        "serialized_traffic": 390424,
+        "retained_operations": 1,
+        "required_records": 85,
+        "current_records": 26,
+        "candidate_records": 85,
+        "evidence_references": 253,
+        "profile_hash": "90159663aea0e29938bfc15f39967f50ce24a87c777ee396099416e92a491566",
+        "head_preserved": false,
+        "margins": {
+          "records": 939,
+          "references": 3843,
+          "work": 3852469,
+          "entries": 137872,
+          "bytes": 3877805,
+          "cumulative_work": 63676417
+        },
+        "physical": {
+          "available": true,
+          "total_ram": 34238316544,
+          "available_ram": 23384231936,
+          "memory_load_percent": 31,
+          "working_set": 42991616,
+          "peak_working_set": 44113920,
+          "private_bytes": 34172928,
+          "peak_pagefile_bytes": 35401728
+        }
+      },
+      {
+        "status": "activated",
+        "limiting_resource": null,
+        "operation_cost": {
+          "work": 98782,
+          "entries": 33963,
+          "evidence_bytes": 455455,
+          "evidence_references": 376
+        },
+        "cumulative_work": 422365,
+        "seconds": 0.191908900000044,
+        "residency": [
+          [
+            "current",
+            85,
+            [
+              8673,
+              5824,
+              130566,
+              107
+            ]
+          ],
+          [
+            "candidate",
+            100,
+            [
+              5202,
+              6619,
+              79135,
+              101
+            ]
+          ]
+        ],
+        "progressive_scratch": 7172,
+        "B_sequential_peak": 99468,
+        "serialized_traffic": 608753,
+        "retained_operations": 2,
+        "required_records": 138,
+        "current_records": 85,
+        "candidate_records": 100,
+        "evidence_references": 376,
+        "profile_hash": "90159663aea0e29938bfc15f39967f50ce24a87c777ee396099416e92a491566",
+        "head_preserved": false,
+        "margins": {
+          "records": 886,
+          "references": 3720,
+          "work": 3901218,
+          "entries": 166037,
+          "bytes": 3738849,
+          "cumulative_work": 63577635
+        },
+        "physical": {
+          "available": true,
+          "total_ram": 34238316544,
+          "available_ram": 23387328512,
+          "memory_load_percent": 31,
+          "working_set": 42422272,
+          "peak_working_set": 44113920,
+          "private_bytes": 34082816,
+          "peak_pagefile_bytes": 35401728
+        }
+      },
+      {
+        "status": "controlled",
+        "limiting_resource": null,
+        "operation_cost": {
+          "work": 115268,
+          "entries": 39425,
+          "evidence_bytes": 560467,
+          "evidence_references": 434
+        },
+        "cumulative_work": 537633,
+        "seconds": 0.2206889000000274,
+        "residency": [
+          [
+            "current",
+            100,
+            [
+              9846,
+              6821,
+              149340,
+              122
+            ]
+          ],
+          [
+            "candidate",
+            112,
+            [
+              6133,
+              7416,
+              94030,
+              113
+            ]
+          ]
+        ],
+        "progressive_scratch": 7172,
+        "B_sequential_peak": 117230,
+        "serialized_traffic": 690341,
+        "retained_operations": 3,
+        "required_records": 162,
+        "current_records": 100,
+        "candidate_records": 112,
+        "evidence_references": 434,
+        "profile_hash": "90159663aea0e29938bfc15f39967f50ce24a87c777ee396099416e92a491566",
+        "head_preserved": false,
+        "margins": {
+          "records": 862,
+          "references": 3662,
+          "work": 3884732,
+          "entries": 160575,
+          "bytes": 3633837,
+          "cumulative_work": 63462367
+        },
+        "physical": {
+          "available": true,
+          "total_ram": 34238316544,
+          "available_ram": 23388995584,
+          "memory_load_percent": 31,
+          "working_set": 42438656,
+          "peak_working_set": 44113920,
+          "private_bytes": 34082816,
+          "peak_pagefile_bytes": 35401728
+        }
+      },
+      {
+        "status": "controlled",
+        "limiting_resource": null,
+        "operation_cost": {
+          "work": 131230,
+          "entries": 44682,
+          "evidence_bytes": 661362,
+          "evidence_references": 489
+        },
+        "cumulative_work": 668863,
+        "seconds": 0.24960160000000542,
+        "residency": [
+          [
+            "current",
+            112,
+            [
+              10777,
+              7618,
+              164235,
+              134
+            ]
+          ],
+          [
+            "candidate",
+            124,
+            [
+              7047,
+              8213,
+              108653,
+              125
+            ]
+          ]
+        ],
+        "progressive_scratch": 7172,
+        "B_sequential_peak": 134716,
+        "serialized_traffic": 767275,
+        "retained_operations": 4,
+        "required_records": 183,
+        "current_records": 112,
+        "candidate_records": 124,
+        "evidence_references": 489,
+        "profile_hash": "90159663aea0e29938bfc15f39967f50ce24a87c777ee396099416e92a491566",
+        "head_preserved": false,
+        "margins": {
+          "records": 841,
+          "references": 3607,
+          "work": 3868770,
+          "entries": 155318,
+          "bytes": 3532942,
+          "cumulative_work": 63331137
+        },
+        "physical": {
+          "available": true,
+          "total_ram": 34238316544,
+          "available_ram": 23382069248,
+          "memory_load_percent": 31,
+          "working_set": 42455040,
+          "peak_working_set": 44113920,
+          "private_bytes": 33312768,
+          "peak_pagefile_bytes": 35401728
+        }
+      },
+      {
+        "status": "controlled",
+        "limiting_resource": null,
+        "operation_cost": {
+          "work": 147364,
+          "entries": 49939,
+          "evidence_bytes": 766597,
+          "evidence_references": 544
+        },
+        "cumulative_work": 816227,
+        "seconds": 0.2808267999999998,
+        "residency": [
+          [
+            "current",
+            124,
+            [
+              11691,
+              8415,
+              178858,
+              146
+            ]
+          ],
+          [
+            "candidate",
+            136,
+            [
+              7968,
+              9009,
+              123390,
+              137
+            ]
+          ]
+        ],
+        "progressive_scratch": 7172,
+        "B_sequential_peak": 152151,
+        "serialized_traffic": 843349,
+        "retained_operations": 5,
+        "required_records": 204,
+        "current_records": 124,
+        "candidate_records": 136,
+        "evidence_references": 544,
+        "profile_hash": "90159663aea0e29938bfc15f39967f50ce24a87c777ee396099416e92a491566",
+        "head_preserved": false,
+        "margins": {
+          "records": 820,
+          "references": 3552,
+          "work": 3852636,
+          "entries": 150061,
+          "bytes": 3427707,
+          "cumulative_work": 63183773
+        },
+        "physical": {
+          "available": true,
+          "total_ram": 34238316544,
+          "available_ram": 23382917120,
+          "memory_load_percent": 31,
+          "working_set": 42491904,
+          "peak_working_set": 44113920,
+          "private_bytes": 33341440,
+          "peak_pagefile_bytes": 35401728
+        }
+      },
+      {
+        "status": "controlled",
+        "limiting_resource": null,
+        "operation_cost": {
+          "work": 163821,
+          "entries": 55207,
+          "evidence_bytes": 876765,
+          "evidence_references": 599
+        },
+        "cumulative_work": 980048,
+        "seconds": 0.30977210000003197,
+        "residency": [
+          [
+            "current",
+            136,
+            [
+              12612,
+              9211,
+              193595,
+              158
+            ]
+          ],
+          [
+            "candidate",
+            148,
+            [
+              8886,
+              9806,
+              138075,
+              149
+            ]
+          ]
+        ],
+        "progressive_scratch": 7172,
+        "B_sequential_peak": 169533,
+        "serialized_traffic": 919651,
+        "retained_operations": 6,
+        "required_records": 225,
+        "current_records": 136,
+        "candidate_records": 148,
+        "evidence_references": 599,
+        "profile_hash": "90159663aea0e29938bfc15f39967f50ce24a87c777ee396099416e92a491566",
+        "head_preserved": false,
+        "margins": {
+          "records": 799,
+          "references": 3497,
+          "work": 3836179,
+          "entries": 144793,
+          "bytes": 3317539,
+          "cumulative_work": 63019952
+        },
+        "physical": {
+          "available": true,
+          "total_ram": 34238316544,
+          "available_ram": 23385821184,
+          "memory_load_percent": 31,
+          "working_set": 42602496,
+          "peak_working_set": 44113920,
+          "private_bytes": 33783808,
+          "peak_pagefile_bytes": 35401728
+        }
+      },
+      {
+        "status": "controlled",
+        "limiting_resource": null,
+        "operation_cost": {
+          "work": 180550,
+          "entries": 60487,
+          "evidence_bytes": 991629,
+          "evidence_references": 654
+        },
+        "cumulative_work": 1160598,
+        "seconds": 0.33977549999997336,
+        "residency": [
+          [
+            "current",
+            148,
+            [
+              13530,
+              10008,
+              208280,
+              170
+            ]
+          ],
+          [
+            "candidate",
+            160,
+            [
+              9804,
+              10603,
+              152766,
+              161
+            ]
+          ]
+        ],
+        "progressive_scratch": 7172,
+        "B_sequential_peak": 186892,
+        "serialized_traffic": 995757,
+        "retained_operations": 7,
+        "required_records": 246,
+        "current_records": 148,
+        "candidate_records": 160,
+        "evidence_references": 654,
+        "profile_hash": "90159663aea0e29938bfc15f39967f50ce24a87c777ee396099416e92a491566",
+        "head_preserved": false,
+        "margins": {
+          "records": 778,
+          "references": 3442,
+          "work": 3819450,
+          "entries": 139513,
+          "bytes": 3202675,
+          "cumulative_work": 62839402
+        },
+        "physical": {
+          "available": true,
+          "total_ram": 34238316544,
+          "available_ram": 23381000192,
+          "memory_load_percent": 31,
+          "working_set": 43614208,
+          "peak_working_set": 44732416,
+          "private_bytes": 34484224,
+          "peak_pagefile_bytes": 35639296
+        }
+      },
+      {
+        "status": "controlled",
+        "limiting_resource": null,
+        "operation_cost": {
+          "work": 197608,
+          "entries": 65775,
+          "evidence_bytes": 1111477,
+          "evidence_references": 709
+        },
+        "cumulative_work": 1358206,
+        "seconds": 0.37827489999995123,
+        "residency": [
+          [
+            "current",
+            160,
+            [
+              14448,
+              10805,
+              222971,
+              182
+            ]
+          ],
+          [
+            "candidate",
+            172,
+            [
+              10725,
+              11400,
+              167499,
+              173
+            ]
+          ]
+        ],
+        "progressive_scratch": 7172,
+        "B_sequential_peak": 204315,
+        "serialized_traffic": 1072013,
+        "retained_operations": 8,
+        "required_records": 267,
+        "current_records": 160,
+        "candidate_records": 172,
+        "evidence_references": 709,
+        "profile_hash": "90159663aea0e29938bfc15f39967f50ce24a87c777ee396099416e92a491566",
+        "head_preserved": false,
+        "margins": {
+          "records": 757,
+          "references": 3387,
+          "work": 3802392,
+          "entries": 134225,
+          "bytes": 3082827,
+          "cumulative_work": 62641794
+        },
+        "physical": {
+          "available": true,
+          "total_ram": 34238316544,
+          "available_ram": 23385055232,
+          "memory_load_percent": 31,
+          "working_set": 43024384,
+          "peak_working_set": 44732416,
+          "private_bytes": 33751040,
+          "peak_pagefile_bytes": 35639296
+        }
+      }
+    ],
+    "cumulative_work": 1358206,
+    "verification_work": 1166521,
+    "replay": {
+      "verified": true,
+      "work": 1358206,
+      "verification_work": 71673
+    },
+    "states": [
+      {
+        "intent": "c3b7fee0164b2af72ae127449090e8843a357b96f8ced589ee1f97a1225ad6da",
+        "local_order": "e265c71f543ea3d23b1f711610f29f846ddb8a669c7159a2f312ff16b918d224",
+        "execution": "cancelled",
+        "submission": "accepted",
+        "cancellation": "confirmed",
+        "reconciliation": "clear",
+        "requested": "10",
+        "authorized": "10",
+        "accepted": null,
+        "executed": "0",
+        "cancelled": "10",
+        "expired": "0",
+        "remaining": "0",
+        "average_price": null,
+        "fills": [],
+        "request": "local:df191597df47f45bf5cbc9246d4c8c7223f078fc7762115486c8d3ee23974790",
+        "attempt": "local:002a08553b669b775b39287a5c6c653c3f3dc521f88f7af92e2e0c76de0f4d72",
+        "cancel_request": "local:669050bead4c7def2254f8e5337305ed25b243668644e6220e1daf89c09321f0",
+        "cancel_attempt": "local:cd5817d88abccbace04fb775300e1680c78950b90adb4b598b923c43ead37fe2",
+        "venue_order": "synthetic:9035a6bb0894b5e9d6f712a35305997877c16f6f7bd342322ee34c2f10d006a4",
+        "venue_source": "pending:75ac148abfe9d8974c1588d326a12b67aa8b5a7432cade519816b965332726bc",
+        "last_sequence": 12,
+        "last_occurrence": "2026-01-05T09:20:01+00:00",
+        "last_availability": "2026-01-05T09:20:01+00:00",
+        "last_delivery": "2026-01-05T09:20:01+00:00",
+        "reason": "explicit synthetic cancellation",
+        "version": "sf-order-lifecycle-1"
+      },
+      {
+        "intent": "c0fc57fa5493c75453377d5724f493bf0e7e58c1d88df84c50e09214e8d3685f",
+        "local_order": "b144655c22963529c6bbba82f61c29b2f8510b6fff3778dadd396d13e92449bb",
+        "execution": "cancelled",
+        "submission": "accepted",
+        "cancellation": "confirmed",
+        "reconciliation": "clear",
+        "requested": "10",
+        "authorized": "10",
+        "accepted": null,
+        "executed": "0",
+        "cancelled": "10",
+        "expired": "0",
+        "remaining": "0",
+        "average_price": null,
+        "fills": [],
+        "request": "local:36a2e38104ceef3ae84d0595d8ce0cf43af1db10439de879707b414854638f52",
+        "attempt": "local:c751969ac7f1508f2650267789f4e3fba786f008bdf9579909e860522c6794f0",
+        "cancel_request": "local:5e8842f3e97cfc97a8abc13c4a968f7d6de2e068194494389791573cd5210477",
+        "cancel_attempt": "local:30545aaec792e55202696730c4e7e54cf79a700d1ac09cc43910fdd439cf700e",
+        "venue_order": "synthetic:933c77428f5249622ed32cf45b7a21567f404a3be013cceceb41b583c570c997",
+        "venue_source": "pending:75ac148abfe9d8974c1588d326a12b67aa8b5a7432cade519816b965332726bc",
+        "last_sequence": 12,
+        "last_occurrence": "2026-01-05T09:20:01+00:00",
+        "last_availability": "2026-01-05T09:20:01+00:00",
+        "last_delivery": "2026-01-05T09:20:01+00:00",
+        "reason": "explicit synthetic cancellation",
+        "version": "sf-order-lifecycle-1"
+      }
+    ],
+    "pools": [],
+    "resolved_segments": 8
+  }
+]

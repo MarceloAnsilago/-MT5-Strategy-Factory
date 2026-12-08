@@ -133,3 +133,11 @@ aprovado foi alterada; perfis definitivos e verifica??o incremental exigem
 avalia??o humana e autoriza??o pr?pria. E funcional n?o retomada; F?H/O12.9
 n?o iniciadas. Necessidade de checkpoints operacionais/segmenta??o e or?amento
 de hist?rico permanece aberta, sem persist?ncia ou scheduler implementados.
+
+## 08/12/2026 — SF-O12.8E.4
+
+E.3 aprovada como estudo arquitetural e direção híbrida, preservadas as ressalvas.
+E.4 implementa fachada opt-in de perfis/orçamentos sem alterar runtimes históricos.
+Somente referência histórica e balanceado experimental admitidos; E continua parcial.
+Entrega para avaliação humana em [relatório E.4](../SF_O12_8E4_REPORT.md).
+E.5, F–H/O12.9 não iniciadas; próxima etapa depende de autorização própria.

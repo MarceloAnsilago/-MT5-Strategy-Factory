@@ -1277,3 +1277,17 @@ aprovado foi alterada; perfis definitivos e verifica??o incremental exigem
 avalia??o humana e autoriza??o pr?pria. E funcional n?o retomada; F?H/O12.9
 n?o iniciadas. Necessidade de checkpoints operacionais/segmenta??o e or?amento
 de hist?rico permanece aberta, sem persist?ncia ou scheduler implementados.
+
+## SF-O12.8E.4 — perfis e orçamentos (08/12/2026)
+
+[E.3 aprovada como estudo arquitetural, com ressalvas](SF_O12_8E3_APPROVAL.md).
+Somente E.4 autorizada: fachada opt-in versionada com dois perfis fechados,
+admissão vinculada ao experimento, propagação a E.2/E.1/D.1/B, trabalho por operação
+e cumulativo separados, auditoria/replay contabilizados e guardas físicas amostradas.
+Runtimes/testes históricos e seus bloqueios permanecem intactos. Balanceado exige
+seleção explícita; não há ampliação global nem ampliação de fontes matemáticas.
+[Relatório e evidências](SF_O12_8E4_REPORT.md), [contrato de recursos](SF_O12_8E4_RESOURCES.md),
+[perfis/admissão](SF_O12_8E4_PROFILES.md), [propagação/limites](SF_O12_8E4_PROPAGATION.md).
+E.4 entregue para avaliação humana, sem aprovação automática. E funcional continua
+parcial. Segmentação física, índices autenticados e checkpoints continuam pendentes;
+[próxima etapa apenas proposta](SF_O12_8E4_NEXT.md). E.5/F–H/O12.9 não iniciadas.
