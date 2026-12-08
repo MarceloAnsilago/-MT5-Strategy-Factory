@@ -1,0 +1,11 @@
+{
+  "tests": [
+    "test_semantic_checkpoint.CheckpointIntegrity.test_capacity_failure_atomic",
+    "test_semantic_checkpoint.CheckpointIntegrity.test_causal_rejection_and_failed_work_carried_on_resume",
+    "test_semantic_checkpoint.CheckpointIntegrity.test_publication_failure_atomic",
+    "test_semantic_checkpoint.CheckpointIntegrity.test_stale_checkpoint_and_duplicate_extension"
+  ],
+  "all_passed": true,
+  "publication": "candidate leaf read-back, capacity and physical guard before local receipt/head/index publication",
+  "durable": false
+}

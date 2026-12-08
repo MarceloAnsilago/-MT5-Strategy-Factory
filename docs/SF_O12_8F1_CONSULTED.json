@@ -1,0 +1,106 @@
+{
+  "base": "521aa8a",
+  "documents": [
+    {
+      "path": "docs/SF_O12_8E6_REPORT.md",
+      "sha256": "e67f686b6676c2b9fab192a5b39b44b924cc2395304cb06ff95c80daed8e4cf0",
+      "bytes": 10318
+    },
+    {
+      "path": "docs/SF_O12_8E6_CONTRACT.md",
+      "sha256": "208bf0f0e4e03fb15c2e2d49896c4b4502d3a1d7d79f18edace79dd1b9a344e9",
+      "bytes": 10448
+    },
+    {
+      "path": "docs/SF_O12_8E6_PREPARATION_FOR_F.md",
+      "sha256": "9e5b9c74339da6feb691712065a37ee2e1e3cb2d4df6a2ddb693bb5cc03bfdce",
+      "bytes": 2024
+    },
+    {
+      "path": "docs/SF_O12_8E6_GROWTH.json",
+      "sha256": "2fb097291e43975f4571deda1f6baafa9c77ba225fadd0665e7870209260967b",
+      "bytes": 36207
+    },
+    {
+      "path": "docs/SF_O12_8E6_EQUIVALENCE.json",
+      "sha256": "cdcf5c29e033ebf168bbd3f2a1f771e55767ba848cd14049926bc7d6c6d5eac2",
+      "bytes": 82747
+    },
+    {
+      "path": "docs/SF_O12_8E6_ATOMICITY.json",
+      "sha256": "d17ee7e07ae1defe3e99dece30e3a800616c910065143f6ffbc224011751b712",
+      "bytes": 1333
+    },
+    {
+      "path": "docs/SF_O12_8E6_INTEGRITY.json",
+      "sha256": "7b8b083d2637cb4d8836b35196fda13b72990464b20640dc25da66cf4b9b7667",
+      "bytes": 735
+    },
+    {
+      "path": "docs/SF_O12_8E6_REPLAY.json",
+      "sha256": "ff1096297252ff4c4505c3e187348e7ba39d7beb808d802f849ff89221a2e64c",
+      "bytes": 4804
+    },
+    {
+      "path": "docs/SF_O12_8E1_CONTRACT.md",
+      "sha256": "0106a3b6323189ca0f25cf62c96e53d22b9f080ed3cb430dd979fb84155ea5c7",
+      "bytes": 5916
+    },
+    {
+      "path": "docs/SF_O12_8E2_CONTRACT.md",
+      "sha256": "f609507240be868ac444995a537f5d59b3a418be3d9b7548ca6f486fc682b00e",
+      "bytes": 4824
+    },
+    {
+      "path": "docs/SF_O12_8E5_CONTRACT.md",
+      "sha256": "647fd5c2c9ab661c7e6a8a0cc713819a60566566ab9d351146bb7a42732a16d5",
+      "bytes": 11037
+    },
+    {
+      "path": "docs/SF_O12_6G2_ARCHITECTURE.md",
+      "sha256": "cb74ed977d06b317f4b97e4ddd499e552eea23d026df9cb5af6279393f26bad2",
+      "bytes": 9396
+    },
+    {
+      "path": "docs/SF_O12_6G21_ARCHITECTURE.md",
+      "sha256": "7ac5f03a883dda251638b4e8b6806bd391ebb3580fd600517c96c6fc05e4cfce",
+      "bytes": 10679
+    },
+    {
+      "path": "docs/SF_O12_6G3_ARCHITECTURE.md",
+      "sha256": "293d03955ca078bc5df6992a3bbdce4774462b90e3ebfcb66d52c5a197446bd2",
+      "bytes": 7040
+    },
+    {
+      "path": "docs/SF_O12_7D_CONTRACT.md",
+      "sha256": "4df2944cff1d7b3fd65ce779821c8328685a2d586037ff957d718188765b206f",
+      "bytes": 10200
+    },
+    {
+      "path": "docs/SF_SUCCESSOR_PLAN.md",
+      "sha256": "90485aaadcc4e88d05467c3dae890b50b36de336593923dcd4b87d1a18ba185b",
+      "bytes": 102311
+    },
+    {
+      "path": "docs/SF_O12_8E3_CHECKPOINTS.md",
+      "sha256": "a2dcad11b099558bc1b654fd0dd039a0a3ec3d2b675f8b840f095ffc75b49115",
+      "bytes": 4209
+    },
+    {
+      "path": "docs/SF_O12_8E4_RESOURCES.md",
+      "sha256": "624d0685fd561dda8daec4a83e55e68edcea14ddd656dfaf1ffa26b3e65771ce",
+      "bytes": 6670
+    },
+    {
+      "path": "docs/SF_O12_8E4_PROFILES.md",
+      "sha256": "c4627194ab9a22b9774659fd08ac74353cce520fbfcbdace9ca6655135daddbc",
+      "bytes": 2376
+    }
+  ],
+  "decisions": [
+    "preserve E6 partial and physical archive unchanged",
+    "trusted local semantic certificates; no unknown provenance adoption",
+    "B verifies only new financial delta; legacy whole-prefix scans remain",
+    "no F2 physical integration or F3 durability"
+  ]
+}

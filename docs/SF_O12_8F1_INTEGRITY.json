@@ -1,0 +1,16 @@
+{
+  "tests": [
+    "test_semantic_checkpoint.CheckpointIntegrity.test_capacity_failure_atomic",
+    "test_semantic_checkpoint.CheckpointIntegrity.test_causal_rejection_and_failed_work_carried_on_resume",
+    "test_semantic_checkpoint.CheckpointIntegrity.test_independent_replay_rejects_false_semantic_state",
+    "test_semantic_checkpoint.CheckpointIntegrity.test_missing_or_altered_reference",
+    "test_semantic_checkpoint.CheckpointIntegrity.test_omitted_identities_and_quotes",
+    "test_semantic_checkpoint.CheckpointIntegrity.test_publication_failure_atomic",
+    "test_semantic_checkpoint.CheckpointIntegrity.test_stale_checkpoint_and_duplicate_extension",
+    "test_semantic_checkpoint.CheckpointIntegrity.test_tampered_foreign_profile_source_root_counters",
+    "test_semantic_checkpoint.CheckpointIntegrity.test_unknown_provenance_is_not_hash_authentication"
+  ],
+  "all_passed": true,
+  "trust": "locally validated receipt plus exact current anchor; unknown provenance rejected",
+  "external_anchor_required": true
+}

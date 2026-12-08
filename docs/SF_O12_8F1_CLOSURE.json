@@ -1,0 +1,51 @@
+{
+  "version": "sf-semantic-checkpoint-closure-1",
+  "date": "2026-12-08",
+  "status": "partial_for_human_evaluation",
+  "tests": 1910,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "consolidations": 1,
+  "shell_wrapper_status": 1,
+  "shell_wrapper_reason": "PowerShell NativeCommandError for git LF/CRLF warnings on stderr; unittest log OK and validator passed=true; no second consolidation",
+  "preserved_ids": 1897,
+  "historical": 201,
+  "catalog": {
+    "public": 53,
+    "private": 30
+  },
+  "baseline_integrity_rechecked": true,
+  "utf8_strict": true,
+  "growth": {
+    "admitted": 66,
+    "blocked_operation": 67,
+    "limiting_resource": "combined records 1026 > 1024",
+    "head_preserved": true,
+    "full_audit_prefix_66": "blocked at 4000158 work > 4000000 per call"
+  },
+  "mandatory_scenarios": 10,
+  "mandatory_full_replays_passed": true,
+  "E6_integrated": false,
+  "F2_F3_G_H_O12_9_started": false,
+  "evidence_sha256": {
+    "docs/SF_O12_8F1_ATOMICITY.json": "8fbe678aa852326aa708208a5f91372943ef15a79b1fd6b8f669fde705f748f4",
+    "docs/SF_O12_8F1_AUTHORIZATION.md": "9f9d3668601bb10995bf02d10638bf301304e84954591c50891b2dda6ad93445",
+    "docs/SF_O12_8F1_CONSULTED.json": "550ecb491c59a7c600d820d9d41ba8ee5ca69fe71f208e53900d99f262e85570",
+    "docs/SF_O12_8F1_CONTINUITY.json": "e9084abdcbcad6df8a85db28154d7ff7c632708b626cf842a260aed82f4349a0",
+    "docs/SF_O12_8F1_CONTRACT.md": "33ce61b3897116c3bfd461529c6068a1793ff6f7e0bb9e830bf856a800f29238",
+    "docs/SF_O12_8F1_EQUIVALENCE.json": "f1e8400bdc091edf27f78fec562745cc0b8a1aa1f0098c312a0024dba956c63c",
+    "docs/SF_O12_8F1_GROWTH.json": "135510c98178276a4dd24960b633900fbe132d6f742664da6251a50d0589b9e6",
+    "docs/SF_O12_8F1_INCREMENTAL_ARCHITECTURE.md": "4fd9a57d56e4016abc7534928f24cfa8d1295a3a8fe4020bf2e279516ab86708",
+    "docs/SF_O12_8F1_INTEGRITY.json": "0dd4503037700d449049504fb427eafce061476ad04821f0eb38c28e919ec05b",
+    "docs/SF_O12_8F1_MEASUREMENTS.json": "72b4de01679f7c94a42bbb0d1836b22014e1ffee3a85c605196f4f31baa33d0d",
+    "docs/SF_O12_8F1_PREPARATION_FOR_F2.md": "9f918e1d73f2738dfe9bf2d70318e6c496993bc2db99fa9a6d71366b2d0bc43c",
+    "docs/SF_O12_8F1_REPORT.md": "f9a46cc2e9f1a59260af435b94c61091221b6c1e44dd5c85ceb6dc4eedb84668",
+    "docs/SF_O12_8F1_VALIDATION.json": "40980ac2350673d30e79c910f42d4e680d7e48110d83cca7e9d49ea4dc143ebc",
+    "docs/SF_O12_8E6_ASSESSMENT.md": "dadb220a3e3fddd029896ee1071810684589e1ff01cfa6dbda634a67df425f31",
+    "strategy_factory/semantic_checkpoint_v1.py": "b3cc51601ff7b57065981d0ecdbb6e6919973ca7f59be9b4912a6ebc56a869e1",
+    "tests/test_semantic_checkpoint.py": "571ab6ffac2fade64c8334e220fce670edb80d9f666490af6da22ed8650265a9",
+    "tests/measure_semantic_checkpoint.py": "201cecdd21074b59e78269bd67ddae932de2b183afb207474a4202fea074c13c",
+    "tests/validate_semantic_checkpoint.py": "5f21b2c627e3a66dc600bac04156ba4df07bfdf6bd5cad5555ca9a86d1c80a42"
+  }
+}

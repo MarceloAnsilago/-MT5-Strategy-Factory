@@ -1,0 +1,78 @@
+{
+  "growth": "SF_O12_8F1_GROWTH.json",
+  "mandatory": [
+    {
+      "name": "fill_during_cancel",
+      "work": 1639738,
+      "audit_work": 446675,
+      "arena_bytes": 119662,
+      "resident_python_bytes": 138083
+    },
+    {
+      "name": "price_revision",
+      "work": 1238271,
+      "audit_work": 345490,
+      "arena_bytes": 93529,
+      "resident_python_bytes": 109466
+    },
+    {
+      "name": "quantity_revision",
+      "work": 1237241,
+      "audit_work": 345053,
+      "arena_bytes": 92967,
+      "resident_python_bytes": 108736
+    },
+    {
+      "name": "candle_expiry",
+      "work": 997572,
+      "audit_work": 307906,
+      "arena_bytes": 79335,
+      "resident_python_bytes": 94067
+    },
+    {
+      "name": "replacement",
+      "work": 1824258,
+      "audit_work": 490744,
+      "arena_bytes": 145142,
+      "resident_python_bytes": 163655
+    },
+    {
+      "name": "two_limit_IOC",
+      "work": 1519117,
+      "audit_work": 479284,
+      "arena_bytes": 137175,
+      "resident_python_bytes": 157092
+    },
+    {
+      "name": "market_buy_stop",
+      "work": 1730757,
+      "audit_work": 511074,
+      "arena_bytes": 146343,
+      "resident_python_bytes": 166190
+    },
+    {
+      "name": "two_market_IOC",
+      "work": 1057373,
+      "audit_work": 364541,
+      "arena_bytes": 109614,
+      "resident_python_bytes": 127513
+    },
+    {
+      "name": "E1_joint_cancel",
+      "work": 2989532,
+      "audit_work": 853646,
+      "arena_bytes": 218202,
+      "resident_python_bytes": 240817
+    },
+    {
+      "name": "E2_rejection_retry",
+      "work": 4949765,
+      "audit_work": 1411762,
+      "arena_bytes": 311637,
+      "resident_python_bytes": 338528
+    }
+  ],
+  "no_operational_prefix_replay": true,
+  "total_complexity_O_delta": false,
+  "E6_integrated": false
+}

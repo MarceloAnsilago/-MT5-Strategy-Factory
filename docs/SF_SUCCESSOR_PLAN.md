@@ -1318,3 +1318,15 @@ com replay. Entrega **parcial**, para avaliação humana; não avançar automati
 Tape/Fixture, codecs, fontes e perfis antigos preservados; sem O(delta), checkpoint
 ou persistência operacional pronta. [Preparação F apenas documental](SF_O12_8E6_PREPARATION_FOR_F.md).
 F–H/O12.9 não iniciadas; manter necessidade de verificação incremental e decisão humana.
+
+## SF-O12.8F.1 - checkpoints semanticos, entrega parcial (08/12/2026)
+
+[Avaliacao humana E.6](SF_O12_8E6_ASSESSMENT.md) registrada como parcial.
+F.1 usa certificados locais e estado tipado, sem replay operacional anterior em
+cada chamada. Dez cenarios obrigatorios demonstram continuidade e replay integral.
+Curva Stop admite 66; tentativa 67 bloqueada por 1.026 registros ante teto 1.024.
+Auditoria integral do prefixo 66 bloqueada por trabalho/chamada. Entrega parcial,
+sem nova correcao arquitetural, para avaliacao humana. [Relatorio F.1](SF_O12_8F1_REPORT.md),
+[contrato](SF_O12_8F1_CONTRACT.md), [validacao](SF_O12_8F1_VALIDATION.json).
+E.6 fisica permanece historicamente intacta; integracao F.2 nao demonstrada.
+F.2/F.3/G/H/O12.9 nao iniciadas. [Preparacao apenas documental](SF_O12_8F1_PREPARATION_FOR_F2.md).

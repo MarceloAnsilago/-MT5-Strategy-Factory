@@ -160,3 +160,14 @@ preservando head e replay do prefixo. [Relatório](../SF_O12_8E6_REPORT.md).
 Entregar diagnóstico parcial e encerrar para avaliação humana. Não ampliar perfis,
 Tape/Fixture/fontes ou implementar checkpoints/validação incremental automaticamente.
 F–H/O12.9 não iniciadas; interfaces futuras somente documentadas.
+
+## 08/12/2026 - SF-O12.8F.1 parcial
+
+E.6 reconhecida como entrega parcial. F.1 demonstra checkpoints semanticos locais,
+verificacao B das extensoes novas e dez cenarios com retomada e replay integral.
+Sem replay dos comandos financeiros anteriores antes de cada operacao; montagem
+tipada e scans historicos permanecem. Curva admite 66 e bloqueia 67 por registros;
+auditoria integral de 66 bloqueada por trabalho. [Relatorio](../SF_O12_8F1_REPORT.md).
+Preservar resultados validos, nao corrigir arquitetura automaticamente e encerrar
+para avaliacao humana. F.2/F.3/G/H/O12.9 nao iniciadas; sem recuperacao fisica E.6
+ou persistencia duravel declaradas. Cotas e runtimes historicos preservados.
