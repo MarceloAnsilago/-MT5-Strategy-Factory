@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "fault": "write",
+      "head_preserved": true,
+      "prior_root": "d76f87c9a96e471aca5f2de00ac48f052f6ae2c06a72c6b971c0578199677618",
+      "after_root": "d76f87c9a96e471aca5f2de00ac48f052f6ae2c06a72c6b971c0578199677618",
+      "work": 1539921,
+      "physical": 75086
+    },
+    {
+      "fault": "seal",
+      "head_preserved": true,
+      "prior_root": "d76f87c9a96e471aca5f2de00ac48f052f6ae2c06a72c6b971c0578199677618",
+      "after_root": "d76f87c9a96e471aca5f2de00ac48f052f6ae2c06a72c6b971c0578199677618",
+      "work": 1539921,
+      "physical": 80337
+    },
+    {
+      "fault": "index",
+      "head_preserved": true,
+      "prior_root": "d76f87c9a96e471aca5f2de00ac48f052f6ae2c06a72c6b971c0578199677618",
+      "after_root": "d76f87c9a96e471aca5f2de00ac48f052f6ae2c06a72c6b971c0578199677618",
+      "work": 1540660,
+      "physical": 85066
+    },
+    {
+      "fault": "publish",
+      "head_preserved": true,
+      "prior_root": "d76f87c9a96e471aca5f2de00ac48f052f6ae2c06a72c6b971c0578199677618",
+      "after_root": "d76f87c9a96e471aca5f2de00ac48f052f6ae2c06a72c6b971c0578199677618",
+      "work": 1554579,
+      "physical": 85900
+    }
+  ],
+  "all_prior_heads_preserved": true,
+  "capacity_test": "ArchiveFaultTests.test_capacity_failure_no_publication"
+}

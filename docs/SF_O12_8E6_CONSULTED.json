@@ -1,0 +1,90 @@
+{
+  "base": "aa7b146",
+  "sources": [
+    {
+      "path": "docs/SF_O12_8E5_REPORT.md",
+      "sha256_lf": "9b9311d180d0fa0597a9c9ecf3186b448c50d07bc839aad7b088c6a74a0a5504"
+    },
+    {
+      "path": "docs/SF_O12_8E5_CONTRACT.md",
+      "sha256_lf": "fb4fdc0172a30e389ded07dce2b86e5f0733c6a86e14781cf7a384895d3fd041"
+    },
+    {
+      "path": "docs/SF_O12_8E5_NEXT.md",
+      "sha256_lf": "ca4af09ce2be05f0d5d756f85173fd6861be938bd8b6c8a6977bab1fa1896daa"
+    },
+    {
+      "path": "docs/SF_O12_8E5_CAPACITY.json",
+      "sha256_lf": "def21bb423d5db1df2ff7deb1f586e67a47b1c48c94796fbcc71734b219de1f5"
+    },
+    {
+      "path": "docs/SF_O12_8E5_SUMMARY.json",
+      "sha256_lf": "db269ebc8683dbdc857e5595e8560c120b26a71ff310b714def87119bb7d1961"
+    },
+    {
+      "path": "docs/SF_O12_8E4_NEXT.md",
+      "sha256_lf": "d7bdebbab9162e1ec6b1f76119374aef19b9ae5de39e68127ef28297e1c84128"
+    },
+    {
+      "path": "docs/SF_O12_8E1_CONTRACT.md",
+      "sha256_lf": "0106a3b6323189ca0f25cf62c96e53d22b9f080ed3cb430dd979fb84155ea5c7"
+    },
+    {
+      "path": "docs/SF_O12_8E1_REPORT.md",
+      "sha256_lf": "fdfbb939f3e73c94f7bdd3655e74c21f449f97ae1942c568864308b2750fd752"
+    },
+    {
+      "path": "docs/SF_O12_8E3_REPORT.md",
+      "sha256_lf": "03da04e5019c03e750038c16fc8747ba72dc96ab4276a629aef9a940ad9b0f90"
+    },
+    {
+      "path": "docs/SF_O12_8E3_DECISION.md",
+      "sha256_lf": "86d50f755a869930f7a870898fd58f2b9670a3fa22b031ba1349336893eb1ce5"
+    },
+    {
+      "path": "docs/SF_O12_8E3_PROFILES.md",
+      "sha256_lf": "5936d3959e2623422ba3edd1f2427a8b326b2844bec2cd175718648ac9733287"
+    },
+    {
+      "path": "docs/SF_O12_8E4_REPORT.md",
+      "sha256_lf": "9d29c30bd4304f9638607e0f9f357db050e6a67cd448e82911719906a7a90daf"
+    },
+    {
+      "path": "docs/SF_O12_8E4_RESOURCES.md",
+      "sha256_lf": "4460f749a58c709976f5b8ed53c4e739b37dc23e039cc42ff5dec11e33ff21e5"
+    },
+    {
+      "path": "docs/SF_O12_8E4_PROFILES.md",
+      "sha256_lf": "4f29ebd46aa9389576e347766a2a0fbc38f0c69f85c62130d9b2542a6d5ab243"
+    },
+    {
+      "path": "docs/SF_O12_8E4_PROPAGATION.md",
+      "sha256_lf": "760d099f390d65ecde2f36fd2b112199820d5e991a621ed6fc971dad4bb5fcf4"
+    },
+    {
+      "path": "docs/SF_O12_6G2_ARCHITECTURE.md",
+      "sha256_lf": "cb74ed977d06b317f4b97e4ddd499e552eea23d026df9cb5af6279393f26bad2"
+    },
+    {
+      "path": "docs/SF_O12_6G21_ARCHITECTURE.md",
+      "sha256_lf": "7ac5f03a883dda251638b4e8b6806bd391ebb3580fd600517c96c6fc05e4cfce"
+    },
+    {
+      "path": "docs/SF_O12_6G21_REPORT.md",
+      "sha256_lf": "06777e7f8b27bf32c6a056598f181eab5eefde0a6cc3c7f838367cfeb1f3ac91"
+    },
+    {
+      "path": "docs/SF_O12_7D_CONTRACT.md",
+      "sha256_lf": "4df2944cff1d7b3fd65ce779821c8328685a2d586037ff957d718188765b206f"
+    },
+    {
+      "path": "docs/SF_O12_7D_REPORT.md",
+      "sha256_lf": "05ac0b8e57d1942a5edbd36ee70a327d745468b629d3e246b4db014e9f8174b9"
+    },
+    {
+      "path": "docs/SF_SUCCESSOR_PLAN.md",
+      "sha256_lf": "7a741973e306ab03485552d12fe93b84dac0720a30b3b31a65172f5eb37fa774"
+    }
+  ],
+  "roadmap_includes_E6_append": true
+}

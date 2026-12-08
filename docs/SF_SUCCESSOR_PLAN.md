@@ -1304,3 +1304,17 @@ Entrega para avaliação humana de conclusão funcional delimitada, sem homologa
 de backtests prolongados ou produção. Runtimes/cotas/fontes históricos preservados.
 E.6/F–H/O12.9 não iniciadas; [preparação apenas documental](SF_O12_8E5_NEXT.md).
 Gargalos de histórico/fixtures/JSON/referências e auditoria integral permanecem.
+
+## SF-O12.8E.6 — segmentação física experimental parcial (08/12/2026)
+
+[E.5 aprovada funcionalmente offline, com ressalvas](SF_O12_8E5_APPROVAL.md).
+E.6 autorizada exclusivamente sobre `aa7b146`: arquivo físico opt-in, fontes
+imutáveis, manifestos encadeados e índices verificados por reconstrução integral.
+Há redução medida de residência entre operações e equivalência nos cenários E.4/E.5,
+mas a curva bloqueou na operação 35 por trabalho por operação. Prefixo de 34 íntegro,
+com replay. Entrega **parcial**, para avaliação humana; não avançar automaticamente.
+[Relatório](SF_O12_8E6_REPORT.md), [contrato](SF_O12_8E6_CONTRACT.md),
+[medição/gargalo](SF_O12_8E6_GROWTH.json), [validação](SF_O12_8E6_VALIDATION.json).
+Tape/Fixture, codecs, fontes e perfis antigos preservados; sem O(delta), checkpoint
+ou persistência operacional pronta. [Preparação F apenas documental](SF_O12_8E6_PREPARATION_FOR_F.md).
+F–H/O12.9 não iniciadas; manter necessidade de verificação incremental e decisão humana.

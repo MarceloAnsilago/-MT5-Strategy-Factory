@@ -150,3 +150,13 @@ com validade, expiração, revisões, substituição e conflitos verificáveis.
 [Relatório E.5](../SF_O12_8E5_REPORT.md), [matriz original](../SF_O12_8E5_ACCEPTANCE.md).
 Entrega para avaliação humana; sem homologação de backtests prolongados.
 E.6/F–H/O12.9 não iniciadas. Segmentação/checkpoints/persistência permanecem pendentes.
+
+## 08/12/2026 — SF-O12.8E.6 parcial
+
+E.5 aprovada funcionalmente offline, com todas as ressalvas. E.6 demonstra arquivo
+físico/índices verificáveis e menor residência entre chamadas. Reconstrução integral
+continua necessária: curva admitiu 34 operações, bloqueou a 35 por trabalho individual,
+preservando head e replay do prefixo. [Relatório](../SF_O12_8E6_REPORT.md).
+Entregar diagnóstico parcial e encerrar para avaliação humana. Não ampliar perfis,
+Tape/Fixture/fontes ou implementar checkpoints/validação incremental automaticamente.
+F–H/O12.9 não iniciadas; interfaces futuras somente documentadas.

@@ -1,0 +1,218 @@
+{
+  "cases": [
+    {
+      "name": "two_limit_IOC",
+      "verified": true,
+      "work": 519345,
+      "verification_work": 670692,
+      "categories": [
+        "cancellations",
+        "events",
+        "fills",
+        "liquidity",
+        "orders",
+        "references",
+        "requests",
+        "segments"
+      ]
+    },
+    {
+      "name": "market_buy_stop",
+      "verified": true,
+      "work": 554725,
+      "verification_work": 729297,
+      "categories": [
+        "activations",
+        "events",
+        "fills",
+        "liquidity",
+        "orders",
+        "references",
+        "requests",
+        "segments"
+      ]
+    },
+    {
+      "name": "two_market_IOC",
+      "verified": true,
+      "work": 398635,
+      "verification_work": 525000,
+      "categories": [
+        "cancellations",
+        "events",
+        "fills",
+        "liquidity",
+        "orders",
+        "references",
+        "requests",
+        "segments"
+      ]
+    },
+    {
+      "name": "E1_joint_cancel",
+      "verified": true,
+      "work": 913563,
+      "verification_work": 1142713,
+      "categories": [
+        "activations",
+        "cancellations",
+        "events",
+        "orders",
+        "references",
+        "requests",
+        "segments"
+      ]
+    },
+    {
+      "name": "E2_rejection_retry_confirm",
+      "verified": true,
+      "work": 1494940,
+      "verification_work": 1832800,
+      "categories": [
+        "activations",
+        "cancellations",
+        "events",
+        "orders",
+        "references",
+        "requests",
+        "segments"
+      ]
+    },
+    {
+      "name": "historical_reference_admission",
+      "verified": true,
+      "work": 258615,
+      "verification_work": 306033,
+      "categories": [
+        "events",
+        "orders",
+        "references",
+        "requests",
+        "segments"
+      ]
+    },
+    {
+      "name": "candles_expiry",
+      "verified": true,
+      "work": 338143,
+      "verification_work": 399412,
+      "categories": [
+        "events",
+        "orders",
+        "references",
+        "requests",
+        "segments"
+      ]
+    },
+    {
+      "name": "fill_during_cancel",
+      "verified": true,
+      "work": 484973,
+      "verification_work": 628015,
+      "categories": [
+        "cancellations",
+        "events",
+        "fills",
+        "liquidity",
+        "orders",
+        "references",
+        "requests",
+        "segments"
+      ]
+    },
+    {
+      "name": "price_revision",
+      "verified": true,
+      "work": 377779,
+      "verification_work": 464778,
+      "categories": [
+        "events",
+        "orders",
+        "references",
+        "requests",
+        "revisions",
+        "segments"
+      ]
+    },
+    {
+      "name": "quantity_revision",
+      "verified": true,
+      "work": 377317,
+      "verification_work": 462886,
+      "categories": [
+        "events",
+        "orders",
+        "references",
+        "requests",
+        "revisions",
+        "segments"
+      ]
+    },
+    {
+      "name": "replacement",
+      "verified": true,
+      "work": 531085,
+      "verification_work": 665872,
+      "categories": [
+        "cancellations",
+        "events",
+        "orders",
+        "references",
+        "requests",
+        "segments",
+        "substitutions"
+      ]
+    },
+    {
+      "name": "independent_validities",
+      "verified": true,
+      "work": 455874,
+      "verification_work": 539849,
+      "categories": [
+        "events",
+        "orders",
+        "references",
+        "requests",
+        "segments"
+      ]
+    }
+  ],
+  "growth": {
+    "verified": true,
+    "cost": {
+      "work": 3784070,
+      "entries": 89244,
+      "evidence_bytes": 1905988,
+      "evidence_references": 1001,
+      "operation_limit": 4000000,
+      "experiment_remaining": 64000000,
+      "archive_bytes": 1255349,
+      "hot_bytes": 7315,
+      "scratch": 88074,
+      "engine_bytes": 489570,
+      "engine_entries": 40778,
+      "index_rows": 80,
+      "index_copy_reservations": 5,
+      "index_working_bytes": 65680,
+      "records": 605,
+      "read_bytes": 1830664,
+      "written_bytes": 0,
+      "phase_work": {
+        "residence": 714,
+        "read": 141868,
+        "index": 8091,
+        "resolution": 129962,
+        "codec": 71164,
+        "reconstruction": 3377139,
+        "audit": 55132
+      }
+    },
+    "seconds": 5.422457099999519,
+    "hot_engine_python_graph": 279041,
+    "cold_session_python_graph": 30041,
+    "hot_source_canonical_bytes": 25907,
+    "hot_head_canonical_bytes": 109128,
+    "cold_current_canonical_bytes": 5629
+  },
+  "operational_restore": false
+}

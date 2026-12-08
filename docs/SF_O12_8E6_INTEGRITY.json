@@ -1,0 +1,13 @@
+{
+  "tests": [
+    "test_operational_archive.ArchiveFaultTests.test_codec_not_payload_directed",
+    "test_operational_archive.ArchiveFaultTests.test_incomplete_or_tampered_segment",
+    "test_operational_archive.ArchiveFaultTests.test_incomplete_stale_foreign_indices_even_with_new_local_hash",
+    "test_operational_archive.ArchiveFaultTests.test_missing_reference_and_identity",
+    "test_operational_archive.ArchiveFaultTests.test_prefix_immutable_deterministic_and_counters_cumulative",
+    "test_operational_archive.ArchiveFaultTests.test_tampered_index",
+    "test_operational_archive.ArchiveSemanticTests.test_standalone_audit_is_not_operational_resume"
+  ],
+  "all_passed": true,
+  "anchored_growth_files": 109
+}
