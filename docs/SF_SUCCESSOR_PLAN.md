@@ -1291,3 +1291,16 @@ seleção explícita; não há ampliação global nem ampliação de fontes mate
 E.4 entregue para avaliação humana, sem aprovação automática. E funcional continua
 parcial. Segmentação física, índices autenticados e checkpoints continuam pendentes;
 [próxima etapa apenas proposta](SF_O12_8E4_NEXT.md). E.5/F–H/O12.9 não iniciadas.
+
+## SF-O12.8E.5 — conclusão funcional delimitada (08/12/2026)
+
+[E.4 aprovada experimentalmente offline, com ressalvas](SF_O12_8E4_APPROVAL.md).
+E.5 autorizada exclusivamente sobre `dbd3adc`: camada opt-in de validade,
+expiração, cancelamento, revisões de preço/quantidade, substituição e conflitos,
+utilizando E.4 com perfil balanceado explícito, E.2/E.1/D.1 e B como autoridade.
+[Relatório](SF_O12_8E5_REPORT.md), [contrato](SF_O12_8E5_CONTRACT.md),
+[40 critérios](SF_O12_8E5_ACCEPTANCE.md), [validação](SF_O12_8E5_VALIDATION.json).
+Entrega para avaliação humana de conclusão funcional delimitada, sem homologação
+de backtests prolongados ou produção. Runtimes/cotas/fontes históricos preservados.
+E.6/F–H/O12.9 não iniciadas; [preparação apenas documental](SF_O12_8E5_NEXT.md).
+Gargalos de histórico/fixtures/JSON/referências e auditoria integral permanecem.

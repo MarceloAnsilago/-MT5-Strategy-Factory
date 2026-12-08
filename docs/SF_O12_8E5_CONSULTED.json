@@ -1,0 +1,98 @@
+{
+  "base": "dbd3adc",
+  "sources": [
+    {
+      "path": "docs/SF_O12_8E_AUTHORIZATION.md",
+      "sha256_lf": "16d7444f7235c0f4d4df72c5beccc0612420290460d0d0fc63c71783628082a7"
+    },
+    {
+      "path": "docs/SF_O12_8E_REPORT.md",
+      "sha256_lf": "0b7ee70c0d9c9c218fe2d602b016eafc10282d53c7159df8003060ed2c2ffe7d"
+    },
+    {
+      "path": "docs/SF_O12_8E2_AUTHORIZATION.md",
+      "sha256_lf": "56a501a1fddb842754469a91493e0287ad474dfc9cd405f4d8203c158faa4ad1"
+    },
+    {
+      "path": "docs/SF_O12_8E2_CONTRACT.md",
+      "sha256_lf": "f609507240be868ac444995a537f5d59b3a418be3d9b7548ca6f486fc682b00e"
+    },
+    {
+      "path": "docs/SF_O12_8E2_REPORT.md",
+      "sha256_lf": "5623d23680ed317e0441f76f03f9d856b052dc6f7087524b31bbb9bb26c0d013"
+    },
+    {
+      "path": "docs/SF_O12_8E2_ACCEPTANCE.md",
+      "sha256_lf": "232a4db133d45994a69647ad19210f51e13ec3a749a89fe3aa6f8bd13f9822a2"
+    },
+    {
+      "path": "docs/SF_O12_8E3_AUTHORIZATION.md",
+      "sha256_lf": "b4d7d2d8a7be7a32a0bad407f623726c8c60431f6fbb09513ba512a4deae43c6"
+    },
+    {
+      "path": "docs/SF_O12_8E3_REPORT.md",
+      "sha256_lf": "03da04e5019c03e750038c16fc8747ba72dc96ab4276a629aef9a940ad9b0f90"
+    },
+    {
+      "path": "docs/SF_O12_8E3_DECISION.md",
+      "sha256_lf": "86d50f755a869930f7a870898fd58f2b9670a3fa22b031ba1349336893eb1ce5"
+    },
+    {
+      "path": "docs/SF_O12_8E3_PROFILES.md",
+      "sha256_lf": "5936d3959e2623422ba3edd1f2427a8b326b2844bec2cd175718648ac9733287"
+    },
+    {
+      "path": "docs/SF_O12_8E3_LIMITS.md",
+      "sha256_lf": "73441c8da9f6679a4eebc7cab911ee7873d5dc8e731de07b8216a1ced15a5e45"
+    },
+    {
+      "path": "docs/SF_O12_8E3_CHECKPOINTS.md",
+      "sha256_lf": "a2dcad11b099558bc1b654fd0dd039a0a3ec3d2b675f8b840f095ffc75b49115"
+    },
+    {
+      "path": "docs/SF_O12_8E4_AUTHORIZATION.md",
+      "sha256_lf": "ab903d5f912621558bc5d2b40bca40d25e132dbe8a0c7357197745b9cd8bb470"
+    },
+    {
+      "path": "docs/SF_O12_8E4_REPORT.md",
+      "sha256_lf": "9d29c30bd4304f9638607e0f9f357db050e6a67cd448e82911719906a7a90daf"
+    },
+    {
+      "path": "docs/SF_O12_8E4_RESOURCES.md",
+      "sha256_lf": "4460f749a58c709976f5b8ed53c4e739b37dc23e039cc42ff5dec11e33ff21e5"
+    },
+    {
+      "path": "docs/SF_O12_8E4_PROFILES.md",
+      "sha256_lf": "4f29ebd46aa9389576e347766a2a0fbc38f0c69f85c62130d9b2542a6d5ab243"
+    },
+    {
+      "path": "docs/SF_O12_8E4_PROPAGATION.md",
+      "sha256_lf": "760d099f390d65ecde2f36fd2b112199820d5e991a621ed6fc971dad4bb5fcf4"
+    },
+    {
+      "path": "docs/SF_O12_8E4_NEXT.md",
+      "sha256_lf": "d7bdebbab9162e1ec6b1f76119374aef19b9ae5de39e68127ef28297e1c84128"
+    },
+    {
+      "path": "docs/SF_O12_8E1_CONTRACT.md",
+      "sha256_lf": "0106a3b6323189ca0f25cf62c96e53d22b9f080ed3cb430dd979fb84155ea5c7"
+    },
+    {
+      "path": "docs/SF_O12_8D1_CONTRACT.md",
+      "sha256_lf": "493ee7925bdf9d2ed953c059e80af397b86ef8a9225a8a14db020d30b72c4d4b"
+    },
+    {
+      "path": "docs/SF_O12_8B_CONTRACT.md",
+      "sha256_lf": "5f340d91d90f1cbe07a6af89cf5c876e738a2026adb91e82d871967af8f9ad3a"
+    },
+    {
+      "path": "docs/SF_O12_4_HISTORY.md",
+      "sha256_lf": "3934f6a03ff245b3a4d235c91e5c0084b1b10e246550479141e705c83cdab86f"
+    },
+    {
+      "path": "docs/SF_SUCCESSOR_PLAN.md",
+      "sha256_lf": "96a63c7a304da9f7624746d7cd115a9d9160928b2a5162d4a678e8626daed738"
+    }
+  ],
+  "roadmap_includes_E5_append": true
+}

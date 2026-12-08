@@ -1,0 +1,396 @@
+{
+  "cases": [
+    {
+      "test": "test_order_validity.ValidityAcceptance.test_12_gap",
+      "operation": {
+        "status": "unavailable",
+        "reason": "expected_candle_missing",
+        "cost": {
+          "entries": 12185,
+          "evidence_bytes": 156431,
+          "evidence_references": 82,
+          "work": 27783
+        },
+        "cumulative": 255490,
+        "head_preserved": true,
+        "prior_seal": "e1d1c338509c4b0b0ae45cbc803038c5cdf4d704ba7c0c7b2a65497faaf4857a",
+        "seal": "e1d1c338509c4b0b0ae45cbc803038c5cdf4d704ba7c0c7b2a65497faaf4857a"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityAcceptance.test_21_price_invalid",
+      "operation": {
+        "status": "rejected",
+        "reason": "off grid",
+        "cost": {
+          "entries": 6752,
+          "evidence_bytes": 161869,
+          "evidence_references": 100,
+          "work": 25100
+        },
+        "cumulative": 246132,
+        "head_preserved": true,
+        "prior_seal": "4f3c9c98aba6e8e3ca35dcf9eb0805a3e906900f26c8a39e6c7655778e0f7e40",
+        "seal": "4f3c9c98aba6e8e3ca35dcf9eb0805a3e906900f26c8a39e6c7655778e0f7e40"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityAcceptance.test_23_below_executed",
+      "operation": {
+        "status": "rejected",
+        "reason": "quantity below executed",
+        "cost": {
+          "entries": 6631,
+          "evidence_bytes": 152761,
+          "evidence_references": 95,
+          "work": 29088
+        },
+        "cumulative": 310614,
+        "head_preserved": true,
+        "prior_seal": "16c460304714a0307a2b2fa75a051213446c12b979f4f2bf39feb032e6f94c47",
+        "seal": "16c460304714a0307a2b2fa75a051213446c12b979f4f2bf39feb032e6f94c47"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityAcceptance.test_24_stale_revision",
+      "operation": {
+        "status": "rejected",
+        "reason": "stale E.5 revision",
+        "cost": {
+          "entries": 6570,
+          "evidence_bytes": 151688,
+          "evidence_references": 97,
+          "work": 28461
+        },
+        "cumulative": 357536,
+        "head_preserved": true,
+        "prior_seal": "226e2c0aa633102252fa773fe7824b5c507faf503a140d12955fdcb61a67b4d7",
+        "seal": "226e2c0aa633102252fa773fe7824b5c507faf503a140d12955fdcb61a67b4d7"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityAcceptance.test_26_replacement_rejected",
+      "operation": {
+        "status": "rejected",
+        "reason": "RETURN and unknown fill policies unsupported",
+        "cost": {
+          "entries": 7118,
+          "evidence_bytes": 187041,
+          "evidence_references": 105,
+          "work": 31904
+        },
+        "cumulative": 401084,
+        "head_preserved": true,
+        "prior_seal": "1180c0ff1f8989b50f25dbcc445274bb91ee76e9cea29e621c42a0229cd38be5",
+        "seal": "1180c0ff1f8989b50f25dbcc445274bb91ee76e9cea29e621c42a0229cd38be5"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityAcceptance.test_27_cancel_unconfirmed",
+      "operation": {
+        "status": "rejected",
+        "reason": "replacement requires confirmed cancellation",
+        "cost": {
+          "entries": 6313,
+          "evidence_bytes": 152445,
+          "evidence_references": 96,
+          "work": 27701
+        },
+        "cumulative": 328396,
+        "head_preserved": true,
+        "prior_seal": "9f32f190ed4f3ab6c0610f039260d186809bb3f8ba1883da96cb9528e1ea7b49",
+        "seal": "9f32f190ed4f3ab6c0610f039260d186809bb3f8ba1883da96cb9528e1ea7b49"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityAcceptance.test_27_cancel_unconfirmed",
+      "operation": {
+        "status": "rejected",
+        "reason": "replacement requires confirmed cancellation",
+        "cost": {
+          "entries": 7020,
+          "evidence_bytes": 169681,
+          "evidence_references": 105,
+          "work": 30562
+        },
+        "cumulative": 427431,
+        "head_preserved": true,
+        "prior_seal": "f8d043d3417fa6e3c0300d2b9656659fa91a153a4867bd9e428f32d502c8a5bb",
+        "seal": "f8d043d3417fa6e3c0300d2b9656659fa91a153a4867bd9e428f32d502c8a5bb"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityAcceptance.test_28_expiry_fill",
+      "operation": {
+        "status": "blocked",
+        "reason": "causal expiry must precede activation/fill/revision",
+        "cost": {
+          "entries": 6697,
+          "evidence_bytes": 154390,
+          "evidence_references": 96,
+          "work": 30225
+        },
+        "cumulative": 312140,
+        "head_preserved": true,
+        "prior_seal": "d8768c697cdbeb0c51d6067afe12c3cb48db7edecd34c8156897c283885fb295",
+        "seal": "d8768c697cdbeb0c51d6067afe12c3cb48db7edecd34c8156897c283885fb295"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityAcceptance.test_30_revision_fill",
+      "operation": {
+        "status": "rejected",
+        "reason": "confirmed quantity below executed",
+        "cost": {
+          "entries": 6905,
+          "evidence_bytes": 156242,
+          "evidence_references": 99,
+          "work": 30126
+        },
+        "cumulative": 356948,
+        "head_preserved": true,
+        "prior_seal": "82f940c24a97b390b26a7742fe8ae4c258ca5760a2aaa6b01a7013d4231b514d",
+        "seal": "82f940c24a97b390b26a7742fe8ae4c258ca5760a2aaa6b01a7013d4231b514d"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityAcceptance.test_31_ambiguous",
+      "operation": {
+        "status": "blocked",
+        "reason": "simultaneous E.5 command lacks causal order",
+        "cost": {
+          "entries": 5329,
+          "evidence_bytes": 129767,
+          "evidence_references": 82,
+          "work": 23838
+        },
+        "cumulative": 244969,
+        "head_preserved": true,
+        "prior_seal": "1184a65ec8e78dc0842a6d2e945689fbbde3182e1e8a53c6bd7beb94c468cfa4",
+        "seal": "1184a65ec8e78dc0842a6d2e945689fbbde3182e1e8a53c6bd7beb94c468cfa4"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityAcceptance.test_32_identity",
+      "operation": {
+        "status": "rejected",
+        "reason": "control identity reused with divergent content",
+        "cost": {
+          "entries": 6033,
+          "evidence_bytes": 145928,
+          "evidence_references": 91,
+          "work": 26647
+        },
+        "cumulative": 306698,
+        "head_preserved": true,
+        "prior_seal": "0ac6ec57bda016ea8d36b4b32e41233f712c33f03c3ba2408cfa57617033017b",
+        "seal": "0ac6ec57bda016ea8d36b4b32e41233f712c33f03c3ba2408cfa57617033017b"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityAcceptance.test_35_atomic_publication",
+      "operation": {
+        "status": "blocked",
+        "reason": "injected E.5 publication failure",
+        "cost": {
+          "entries": 10794,
+          "evidence_bytes": 186514,
+          "evidence_references": 148,
+          "work": 43108
+        },
+        "cumulative": 264239,
+        "head_preserved": true,
+        "prior_seal": "1184a65ec8e78dc0842a6d2e945689fbbde3182e1e8a53c6bd7beb94c468cfa4",
+        "seal": "1184a65ec8e78dc0842a6d2e945689fbbde3182e1e8a53c6bd7beb94c468cfa4"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityAcceptance.test_40_capacity",
+      "operation": {
+        "status": "blocked",
+        "reason": "combined evidence bytes",
+        "cost": {
+          "entries": 417,
+          "evidence_bytes": 81837,
+          "evidence_references": 0,
+          "work": 6139
+        },
+        "cumulative": 227270,
+        "head_preserved": true,
+        "prior_seal": "1184a65ec8e78dc0842a6d2e945689fbbde3182e1e8a53c6bd7beb94c468cfa4",
+        "seal": "1184a65ec8e78dc0842a6d2e945689fbbde3182e1e8a53c6bd7beb94c468cfa4"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityIntegration.test_activation_revision_conflict",
+      "operation": {
+        "status": "rejected",
+        "reason": "activation raced with revision",
+        "cost": {
+          "entries": 6841,
+          "evidence_bytes": 156781,
+          "evidence_references": 98,
+          "work": 30174
+        },
+        "cumulative": 359859,
+        "head_preserved": true,
+        "prior_seal": "233c1d047d39d8d3f6a5b65fe62491e9a470e5ecb4f665cb737fd3ed2fb87007",
+        "seal": "233c1d047d39d8d3f6a5b65fe62491e9a470e5ecb4f665cb737fd3ed2fb87007"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityIntegration.test_activation_revision_conflict",
+      "operation": {
+        "status": "blocked",
+        "reason": "causal expiry must precede activation/fill/revision",
+        "cost": {
+          "entries": 5808,
+          "evidence_bytes": 144489,
+          "evidence_references": 83,
+          "work": 26824
+        },
+        "cumulative": 248313,
+        "head_preserved": true,
+        "prior_seal": "95a875d179ff6776f7f3cbc047eb3ae3df0c18017a8b148944c2d8038d9bfddb",
+        "seal": "95a875d179ff6776f7f3cbc047eb3ae3df0c18017a8b148944c2d8038d9bfddb"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityIntegration.test_replacement_preserves_old_fill_and_rejects_late",
+      "operation": {
+        "status": "rejected",
+        "reason": "already marketable at admission; synthetic reject_marketable policy",
+        "cost": {
+          "entries": 8115,
+          "evidence_bytes": 215850,
+          "evidence_references": 118,
+          "work": 36824
+        },
+        "cumulative": 486696,
+        "head_preserved": true,
+        "prior_seal": "c3dda97aef50243d45a0a98750ef2e2a82ff5fb0d7a70dbb32169dbdd916812f",
+        "seal": "c3dda97aef50243d45a0a98750ef2e2a82ff5fb0d7a70dbb32169dbdd916812f"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityIntegration.test_replacement_preserves_old_fill_and_rejects_late",
+      "operation": {
+        "status": "rejected",
+        "reason": "terminal or unresolved order requires B reconciliation",
+        "cost": {
+          "entries": 10702,
+          "evidence_bytes": 232591,
+          "evidence_references": 156,
+          "work": 43606
+        },
+        "cumulative": 636688,
+        "head_preserved": true,
+        "prior_seal": "4bfd32ec1be60d1063b3eb4128a49c07dfd9d3ef360d58c3ca03d6a40d35f043",
+        "seal": "4bfd32ec1be60d1063b3eb4128a49c07dfd9d3ef360d58c3ca03d6a40d35f043"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityIntegration.test_terminal_cancellation_and_late_fill",
+      "operation": {
+        "status": "rejected",
+        "reason": "control targets terminal order",
+        "cost": {
+          "entries": 6465,
+          "evidence_bytes": 166530,
+          "evidence_references": 95,
+          "work": 29689
+        },
+        "cumulative": 311217,
+        "head_preserved": true,
+        "prior_seal": "dd90454853452ffbb7419ca4d975c99bf9aeaf643f6a7ec248b2fd91d7f9416d",
+        "seal": "dd90454853452ffbb7419ca4d975c99bf9aeaf643f6a7ec248b2fd91d7f9416d"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityIntegration.test_terminal_cancellation_and_late_fill",
+      "operation": {
+        "status": "rejected",
+        "reason": "terminal or unresolved order requires B reconciliation",
+        "cost": {
+          "entries": 6371,
+          "evidence_bytes": 151021,
+          "evidence_references": 95,
+          "work": 28463
+        },
+        "cumulative": 339680,
+        "head_preserved": true,
+        "prior_seal": "dd90454853452ffbb7419ca4d975c99bf9aeaf643f6a7ec248b2fd91d7f9416d",
+        "seal": "dd90454853452ffbb7419ca4d975c99bf9aeaf643f6a7ec248b2fd91d7f9416d"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityIntegration.test_terminal_cancellation_and_late_fill",
+      "operation": {
+        "status": "rejected",
+        "reason": "control targets terminal order",
+        "cost": {
+          "entries": 6905,
+          "evidence_bytes": 181808,
+          "evidence_references": 100,
+          "work": 31186
+        },
+        "cumulative": 378088,
+        "head_preserved": true,
+        "prior_seal": "854cc92ee0f302020585c689b5b0243f133f29f168c90dfed6bd9ff46fc4b07e",
+        "seal": "854cc92ee0f302020585c689b5b0243f133f29f168c90dfed6bd9ff46fc4b07e"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityIntegration.test_terminal_cancellation_and_late_fill",
+      "operation": {
+        "status": "rejected",
+        "reason": "terminal or unresolved order requires B reconciliation",
+        "cost": {
+          "entries": 6807,
+          "evidence_bytes": 164555,
+          "evidence_references": 100,
+          "work": 29851
+        },
+        "cumulative": 407939,
+        "head_preserved": true,
+        "prior_seal": "854cc92ee0f302020585c689b5b0243f133f29f168c90dfed6bd9ff46fc4b07e",
+        "seal": "854cc92ee0f302020585c689b5b0243f133f29f168c90dfed6bd9ff46fc4b07e"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityIntegration.test_terminal_cancellation_and_late_fill",
+      "operation": {
+        "status": "rejected",
+        "reason": "control targets terminal order",
+        "cost": {
+          "entries": 6192,
+          "evidence_bytes": 161136,
+          "evidence_references": 91,
+          "work": 28113
+        },
+        "cumulative": 309094,
+        "head_preserved": true,
+        "prior_seal": "9d7ae7202a3e0175cfb157e247f014249ee73cbd26903f2e6be61de98e7d9337",
+        "seal": "9d7ae7202a3e0175cfb157e247f014249ee73cbd26903f2e6be61de98e7d9337"
+      }
+    },
+    {
+      "test": "test_order_validity.ValidityIntegration.test_terminal_cancellation_and_late_fill",
+      "operation": {
+        "status": "rejected",
+        "reason": "terminal or unresolved order requires B reconciliation",
+        "cost": {
+          "entries": 6100,
+          "evidence_bytes": 147384,
+          "evidence_references": 91,
+          "work": 26997
+        },
+        "cumulative": 336091,
+        "head_preserved": true,
+        "prior_seal": "9d7ae7202a3e0175cfb157e247f014249ee73cbd26903f2e6be61de98e7d9337",
+        "seal": "9d7ae7202a3e0175cfb157e247f014249ee73cbd26903f2e6be61de98e7d9337"
+      }
+    }
+  ],
+  "all_prior_heads_preserved": true
+}

@@ -141,3 +141,12 @@ E.4 implementa fachada opt-in de perfis/orçamentos sem alterar runtimes histór
 Somente referência histórica e balanceado experimental admitidos; E continua parcial.
 Entrega para avaliação humana em [relatório E.4](../SF_O12_8E4_REPORT.md).
 E.5, F–H/O12.9 não iniciadas; próxima etapa depende de autorização própria.
+
+## 08/12/2026 — SF-O12.8E.5
+
+E.4 aprovada no escopo experimental offline, mantidas suas ressalvas.
+E.5 entrega funcionalidades delimitadas da E sobre E.4 balanceada e E.2/E.1/D.1/B,
+com validade, expiração, revisões, substituição e conflitos verificáveis.
+[Relatório E.5](../SF_O12_8E5_REPORT.md), [matriz original](../SF_O12_8E5_ACCEPTANCE.md).
+Entrega para avaliação humana; sem homologação de backtests prolongados.
+E.6/F–H/O12.9 não iniciadas. Segmentação/checkpoints/persistência permanecem pendentes.

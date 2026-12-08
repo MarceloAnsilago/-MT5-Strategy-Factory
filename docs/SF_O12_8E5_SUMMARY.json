@@ -1,0 +1,14 @@
+{
+  "measured_experiments": 50,
+  "reference_scenarios": 5,
+  "max_operation": {
+    "work": 197608,
+    "entries": 84809,
+    "evidence_bytes": 1111477,
+    "evidence_references": 709
+  },
+  "max_experiment_work": 1358206,
+  "replayed_cases": 43,
+  "full_scale_benchmark": false,
+  "quotas_enlarged": false
+}

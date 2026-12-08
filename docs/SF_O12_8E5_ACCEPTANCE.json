@@ -1,0 +1,291 @@
+{
+  "criteria": [
+    {
+      "criterion": 1,
+      "original": "GTC sem expiração artificial.",
+      "test": "test_factory_integration.IntegratedCases.test_01_low_and_mean",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 2,
+      "original": "Expiração por sessão.",
+      "test": "test_factory_integration.IntegratedCases.test_02_structural_distance",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 3,
+      "original": "Pausa intrassessão sem expiração indevida.",
+      "test": "test_factory_integration.IntegratedCases.test_03_excluded_current_low",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 4,
+      "original": "Sessão noturna.",
+      "test": "test_factory_integration.IntegratedCases.test_04_selected_projection",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 5,
+      "original": "Encerramento antecipado.",
+      "test": "test_factory_integration.IntegratedCases.test_05_obv_ema_slope",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 6,
+      "original": "Expiração por timestamp.",
+      "test": "test_factory_integration.IntegratedCases.test_06_daily_retracement_filters",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 7,
+      "original": "Fronteira temporal exata.",
+      "test": "test_factory_integration.IntegratedCases.test_07_consecutive_composite",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 8,
+      "original": "Validade de um candle.",
+      "test": "test_factory_integration.IntegratedCases.test_08_reference_half_percent",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 9,
+      "original": "Validade de três candles.",
+      "test": "test_factory_integration.IntegratedCases.test_09_historical_percentage",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 10,
+      "original": "Validade de cinco candles.",
+      "test": "test_factory_integration.IntegratedCases.test_10_session_breakout",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 11,
+      "original": "Validade em múltiplos timeframes.",
+      "test": "test_factory_integration.IntegratedCases.test_11_structural_retest",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 12,
+      "original": "Lacuna de dados.",
+      "test": "test_factory_integration.IntegratedCases.test_12_frozen_support_contacts",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 13,
+      "original": "Cancelamento antes da ativação.",
+      "test": "test_factory_integration.IntegratedCases.test_13_bollinger_rejection",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 14,
+      "original": "Cancelamento após ativação.",
+      "test": "test_factory_integration.IntegratedCases.test_14_cross_adx",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 15,
+      "original": "Cancelamento de fase Limit.",
+      "test": "test_factory_integration.IntegratedCases.test_15_independent_adx_times",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 16,
+      "original": "Cancelamento após fill parcial.",
+      "test": "test_factory_integration.IntegratedCases.test_16_timed_threshold",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 17,
+      "original": "Fill entre solicitação e confirmação.",
+      "test": "test_factory_integration.IntegratedCases.test_17_opening_range_breakout",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 18,
+      "original": "Cancelamento rejeitado.",
+      "test": "test_factory_integration.IntegratedCases.test_18_relative_volume_trend",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 19,
+      "original": "Cancelamento duplicado.",
+      "test": "test_factory_integration.IntegratedCases.test_19_h1_ichimoku_m5",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 20,
+      "original": "Alteração válida de preço.",
+      "test": "test_factory_integration.IntegratedCases.test_20_monthly_m5",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 21,
+      "original": "Alteração inválida de preço.",
+      "test": "test_factory_integration.IntegratedCases.test_21_h1_structure_m5_touch",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 22,
+      "original": "Alteração válida de quantidade.",
+      "test": "test_factory_integration.IntegratedCases.test_22_compound_delta",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 23,
+      "original": "Quantidade inferior ao executado.",
+      "test": "test_factory_integration.IntegratedCases.test_23_strict_rising_falling",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 24,
+      "original": "Revisão obsoleta.",
+      "test": "test_factory_integration.IntegratedCases.test_24_endpoints_ols_distinct",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 25,
+      "original": "Substituição válida.",
+      "test": "test_factory_integration.IntegratedCases.test_25_bars_since_breakout",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 26,
+      "original": "Substituição rejeitada.",
+      "test": "test_factory_integration.IntegratedCases.test_26_count_rejections",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 27,
+      "original": "Cancelamento não confirmado.",
+      "test": "test_factory_integration.IntegratedCases.test_27_multiple_provenances",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 28,
+      "original": "Corrida entre expiração e fill.",
+      "test": "test_factory_integration.IntegratedCases.test_28_calendar_volume_structure_time",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 29,
+      "original": "Corrida entre cancelamento e ativação.",
+      "test": "test_order_validity.ValidityAcceptance.test_29_cancel_activation",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 30,
+      "original": "Corrida entre alteração e fill.",
+      "test": "test_order_validity.ValidityAcceptance.test_30_revision_fill",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 31,
+      "original": "Eventos simultâneos sem ordenação verificável.",
+      "test": "test_order_validity.ValidityAcceptance.test_31_ambiguous",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 32,
+      "original": "Identidade divergente.",
+      "test": "test_order_validity.ValidityAcceptance.test_32_identity",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 33,
+      "original": "Evidência adulterada.",
+      "test": "test_order_validity.ValidityAcceptance.test_33_tampered_evidence",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 34,
+      "original": "Calendário incompatível.",
+      "test": "test_order_validity.ValidityAcceptance.test_34_calendar",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 35,
+      "original": "Falha atômica de publicação.",
+      "test": "test_order_validity.ValidityAcceptance.test_35_atomic_publication",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 36,
+      "original": "Duas ordens com validade independente.",
+      "test": "test_order_validity.ValidityAcceptance.test_36_independent_validity",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 37,
+      "original": "Preservação dos cenários recuperados D.1.",
+      "test": "test_order_validity.ValidityAcceptance.test_37_regressions",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 38,
+      "original": "Replay determinístico.",
+      "test": "test_order_validity.ValidityAcceptance.test_38_replay",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 39,
+      "original": "Invariância de prefixo.",
+      "test": "test_order_validity.ValidityAcceptance.test_39_prefix",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    },
+    {
+      "criterion": 40,
+      "original": "Bloqueio por capacidade sem publicação parcial.",
+      "test": "test_order_validity.ValidityAcceptance.test_40_capacity",
+      "status": "aprovado",
+      "scope": "bounded synthetic offline E.5"
+    }
+  ],
+  "counts": {
+    "aprovado": 40,
+    "parcial": 0,
+    "bloqueado": 0,
+    "nao_executado": 0
+  },
+  "functional_acceptance_human_required": true
+}

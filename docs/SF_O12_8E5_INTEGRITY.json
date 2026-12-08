@@ -1,0 +1,10 @@
+{
+  "assertions": [
+    "test_order_validity.ValidityAcceptance.test_33_tampered_evidence",
+    "test_order_validity.ValidityAcceptance.test_34_calendar",
+    "test_order_validity.ValidityAcceptance.test_38_replay",
+    "test_order_validity.ValidityAcceptance.test_39_prefix",
+    "test_order_validity.ValidityIntegration.test_calendar_unavailable_revision_tamper_and_profile"
+  ],
+  "all_passed": true
+}

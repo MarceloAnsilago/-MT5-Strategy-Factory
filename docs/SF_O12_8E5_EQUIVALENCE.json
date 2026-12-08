@@ -1,0 +1,326 @@
+[
+  {
+    "name": "two_limit_IOC",
+    "exact_results": true,
+    "states": [
+      {
+        "intent": "0741e86a09144e946db9e4e2c74579731c1305998e625455c071b2974a2c29d7",
+        "local_order": "178e24070688edfd4259dc5bd93aaff0ad15d150823c0a42f0fb5fe008f71f7b",
+        "execution": "filled",
+        "submission": "accepted",
+        "cancellation": "none",
+        "reconciliation": "clear",
+        "requested": "10",
+        "authorized": "10",
+        "accepted": null,
+        "executed": "10",
+        "cancelled": "0",
+        "expired": "0",
+        "remaining": "0",
+        "average_price": "9.00",
+        "fills": [
+          {
+            "identity": "synthetic:dd2959ada58959f494ab046c21b63f5efc13337406e17a3c51794694d3fe6d9a",
+            "event_id": "c5a10d0fab69a8cc17176e9637743e02d7e5b72501e51012950859380957fe9a",
+            "quantity": "10",
+            "unit": "shares",
+            "price": "9.00",
+            "occurred_at": "2026-01-05T09:20:01+00:00",
+            "venue_order": "synthetic:af57351fd66416bb1479b3ed98fee58cac611a888239d76a297af7dc99c7386b",
+            "source": "pending:8cc68dd96baab61f19aff895f0b9096e6642e5fe8b2d2bae19e51991fdd8f0f6",
+            "evidence": "e95a3ec3006b5c302b78a6c29fa6604f21422cc21297a647c4fb03f35facdd25"
+          }
+        ],
+        "request": "local:7258c27d7604bf7c7191f786f6af494fc856fb2260609702763823c3b658f160",
+        "attempt": "local:dec1da037c81d49beae28e15390266dbc56b4f5f50d7fbd60d8ce81a0b1e5729",
+        "cancel_request": null,
+        "cancel_attempt": null,
+        "venue_order": "synthetic:af57351fd66416bb1479b3ed98fee58cac611a888239d76a297af7dc99c7386b",
+        "venue_source": "pending:8cc68dd96baab61f19aff895f0b9096e6642e5fe8b2d2bae19e51991fdd8f0f6",
+        "last_sequence": 6,
+        "last_occurrence": "2026-01-05T09:20:01+00:00",
+        "last_availability": "2026-01-05T09:20:01+00:00",
+        "last_delivery": "2026-01-05T09:20:01+00:00",
+        "reason": null,
+        "version": "sf-order-lifecycle-1"
+      },
+      {
+        "intent": "aeb45e9e58aeafce46db830941e7f25beecca7646360493bd3d78f81a53e86fa",
+        "local_order": "17fd86c1d6c5ca0d96df4f7ecacc8a43a7a1aaa1b3f62f2cf48d90381d9214c2",
+        "execution": "cancelled",
+        "submission": "accepted",
+        "cancellation": "confirmed",
+        "reconciliation": "clear",
+        "requested": "10",
+        "authorized": "10",
+        "accepted": null,
+        "executed": "5",
+        "cancelled": "5",
+        "expired": "0",
+        "remaining": "0",
+        "average_price": "9.00",
+        "fills": [
+          {
+            "identity": "synthetic:ead727555c0c5ba065776c251908bb552bee8d056f72111f7ff704e6daec8f6c",
+            "event_id": "71bbc7eb8c2d41f9c58996020724dfd1b2695e2c15fae69ae48b740a54943b9f",
+            "quantity": "5",
+            "unit": "shares",
+            "price": "9.00",
+            "occurred_at": "2026-01-05T09:20:01+00:00",
+            "venue_order": "synthetic:4b776cc8f12fa981647a23e98fb5c63127c5966543ddb0f52184daeaa4c237ed",
+            "source": "pending:8cc68dd96baab61f19aff895f0b9096e6642e5fe8b2d2bae19e51991fdd8f0f6",
+            "evidence": "7454bff8ea97369ab4852da69db8a68a481447e3dfc81e8a82b25aa37e6ae7ec"
+          }
+        ],
+        "request": "local:1ec99c4e4228aa8525d93290a02d77a0b23b8a0c0738ac9f6d6639467146c4c7",
+        "attempt": "local:aee9c67859e79ceb1cbd4ff6a5d74d01efbd0221216d926f76e62643a3b4356d",
+        "cancel_request": "local:d0ce94384f3b315b9b519e42c663d10d7e3079eb5ff1a5e62e2741a0335a0c54",
+        "cancel_attempt": "local:9d544be80f9f132ed6f98e381e70ae2b7d24b8e149a307571a71070b4a7e1db8",
+        "venue_order": "synthetic:4b776cc8f12fa981647a23e98fb5c63127c5966543ddb0f52184daeaa4c237ed",
+        "venue_source": "pending:8cc68dd96baab61f19aff895f0b9096e6642e5fe8b2d2bae19e51991fdd8f0f6",
+        "last_sequence": 8,
+        "last_occurrence": "2026-01-05T09:20:01+00:00",
+        "last_availability": "2026-01-05T09:20:01+00:00",
+        "last_delivery": "2026-01-05T09:20:01+00:00",
+        "reason": null,
+        "version": "sf-order-lifecycle-1"
+      }
+    ],
+    "pools": [
+      {
+        "identity": "1a5b27e37c7315beb1cf0d37986d1fe636c7121cc65c170d45844e54ea25371e",
+        "content": "dcb8f2f0c17f09e34818c5196f391a083531fc2202652f1751d01f34ad8e97c0",
+        "capacity": "15",
+        "consumed": "15"
+      }
+    ],
+    "replay": true,
+    "work": 456026,
+    "costs": [
+      {
+        "entries": 62122,
+        "evidence_bytes": 315839,
+        "evidence_references": 253,
+        "work": 147372
+      },
+      {
+        "entries": 53978,
+        "evidence_bytes": 495532,
+        "evidence_references": 413,
+        "work": 137472
+      }
+    ]
+  },
+  {
+    "name": "market_buy_stop",
+    "exact_results": true,
+    "states": [
+      {
+        "intent": "7aa519157a3b878c60c9e995f719205d02732d0584a2f91dc319d0c8ec8c9d05",
+        "local_order": "14f0718c8c5af7fb8711885789a0faa372b760f93d2623b7a73a17d978f03b35",
+        "execution": "filled",
+        "submission": "accepted",
+        "cancellation": "none",
+        "reconciliation": "clear",
+        "requested": "10",
+        "authorized": "10",
+        "accepted": null,
+        "executed": "10",
+        "cancelled": "0",
+        "expired": "0",
+        "remaining": "0",
+        "average_price": "13.00",
+        "fills": [
+          {
+            "identity": "synthetic:62427e2e617fa7550b2fe6ccb14e291c9b3b96a42d1826a2aa29ac1b34beb653",
+            "event_id": "9f86b80f0b80050d64f3e7a2cb8e7113347430c6e34984fb9d4a14d2d580c1e5",
+            "quantity": "10",
+            "unit": "shares",
+            "price": "13.00",
+            "occurred_at": "2026-01-05T09:20:01+00:00",
+            "venue_order": "synthetic:5286ad2dec98932ea34d8ba93177bed061b04c5569f8744510e59e9ffe72bfcd",
+            "source": "pending:9904314154b12b4a207784041e54687055792626a3198d85ec19b7ac96b0feb0",
+            "evidence": "b369dab35fce9b0ac92c8add152319a988e990e762b0b685616694a881417426"
+          }
+        ],
+        "request": "local:2a2b77ecdcfcf6d8f4048b79313a38234113c9fd614c54c1d6aed7d731c44f27",
+        "attempt": "local:1c763d6eb4bfb85574cb561a8c4c1aa0a527d5c76d5edf219e267c4b9e9b7d22",
+        "cancel_request": null,
+        "cancel_attempt": null,
+        "venue_order": "synthetic:5286ad2dec98932ea34d8ba93177bed061b04c5569f8744510e59e9ffe72bfcd",
+        "venue_source": "pending:9904314154b12b4a207784041e54687055792626a3198d85ec19b7ac96b0feb0",
+        "last_sequence": 5,
+        "last_occurrence": "2026-01-05T09:20:01+00:00",
+        "last_availability": "2026-01-05T09:20:01+00:00",
+        "last_delivery": "2026-01-05T09:20:01+00:00",
+        "reason": null,
+        "version": "sf-order-lifecycle-1"
+      },
+      {
+        "intent": "5af57fdbab9d44e83484cbd3c19e5ea68bf92f15a4cdd00bb9b9dc347e8ad678",
+        "local_order": "09f601ae3d19b4e4d2ae18f3a6a7dd4ce1afb24f79dfe787eaeef98d11acbd85",
+        "execution": "rejected",
+        "submission": "accepted",
+        "cancellation": "none",
+        "reconciliation": "clear",
+        "requested": "10",
+        "authorized": "10",
+        "accepted": null,
+        "executed": "0",
+        "cancelled": "0",
+        "expired": "0",
+        "remaining": "10",
+        "average_price": null,
+        "fills": [],
+        "request": "local:4393ec8144fa2877afa50eb49aa0166ebdb33cc679a2d68936a87f447d2f9faa",
+        "attempt": "local:2890600d235be593a1a79f83a4258448d0dce94971423560858da80f247b6aa9",
+        "cancel_request": null,
+        "cancel_attempt": null,
+        "venue_order": "synthetic:db19c4d0a65fef0b2012c800bf3452ca8c6257badb890b1ca91050ca611c2a84",
+        "venue_source": "pending:9904314154b12b4a207784041e54687055792626a3198d85ec19b7ac96b0feb0",
+        "last_sequence": 7,
+        "last_occurrence": "2026-01-05T09:20:02+00:00",
+        "last_availability": "2026-01-05T09:20:02+00:00",
+        "last_delivery": "2026-01-05T09:20:02+00:00",
+        "reason": "synthetic FOK insufficient liquidity",
+        "version": "sf-order-lifecycle-1"
+      }
+    ],
+    "pools": [
+      {
+        "identity": "1f5840818ef660420da18e5b138d9e4dcd54ae1dc444cb05b3b3c48d6c68d9ad",
+        "content": "2111cce2b7b26ddcafaa0a997cefa941172c26fc134536fcc8f23db36ca2d4a0",
+        "capacity": "10",
+        "consumed": "10"
+      }
+    ],
+    "replay": true,
+    "work": 485863,
+    "costs": [
+      {
+        "entries": 52913,
+        "evidence_bytes": 295568,
+        "evidence_references": 238,
+        "work": 128665
+      },
+      {
+        "entries": 32236,
+        "evidence_bytes": 428620,
+        "evidence_references": 358,
+        "work": 94035
+      },
+      {
+        "entries": 29046,
+        "evidence_bytes": 514848,
+        "evidence_references": 406,
+        "work": 94212
+      }
+    ]
+  },
+  {
+    "name": "two_market_IOC",
+    "exact_results": true,
+    "replay": true,
+    "work": 346125,
+    "cost": {
+      "entries": 84809,
+      "evidence_bytes": 366554,
+      "evidence_references": 291,
+      "work": 193888
+    }
+  },
+  {
+    "name": "E1_joint_cancel",
+    "exact_results": true,
+    "replay": true,
+    "work": 816216,
+    "costs": [
+      {
+        "entries": 62128,
+        "evidence_bytes": 316499,
+        "evidence_references": 253,
+        "work": 147531
+      },
+      {
+        "entries": 33963,
+        "evidence_bytes": 455455,
+        "evidence_references": 376,
+        "work": 98782
+      },
+      {
+        "entries": 39425,
+        "evidence_bytes": 560467,
+        "evidence_references": 434,
+        "work": 115268
+      },
+      {
+        "entries": 44682,
+        "evidence_bytes": 661362,
+        "evidence_references": 489,
+        "work": 131230
+      },
+      {
+        "entries": 49939,
+        "evidence_bytes": 766542,
+        "evidence_references": 544,
+        "work": 147353
+      }
+    ]
+  },
+  {
+    "name": "E2_rejection_retry_confirm",
+    "exact_results": true,
+    "replay": true,
+    "work": 1358206,
+    "costs": [
+      {
+        "entries": 62128,
+        "evidence_bytes": 316499,
+        "evidence_references": 253,
+        "work": 147531
+      },
+      {
+        "entries": 33963,
+        "evidence_bytes": 455455,
+        "evidence_references": 376,
+        "work": 98782
+      },
+      {
+        "entries": 39425,
+        "evidence_bytes": 560467,
+        "evidence_references": 434,
+        "work": 115268
+      },
+      {
+        "entries": 44682,
+        "evidence_bytes": 661362,
+        "evidence_references": 489,
+        "work": 131230
+      },
+      {
+        "entries": 49939,
+        "evidence_bytes": 766597,
+        "evidence_references": 544,
+        "work": 147364
+      },
+      {
+        "entries": 55207,
+        "evidence_bytes": 876765,
+        "evidence_references": 599,
+        "work": 163821
+      },
+      {
+        "entries": 60487,
+        "evidence_bytes": 991629,
+        "evidence_references": 654,
+        "work": 180550
+      },
+      {
+        "entries": 65775,
+        "evidence_bytes": 1111477,
+        "evidence_references": 709,
+        "work": 197608
+      }
+    ]
+  }
+]
