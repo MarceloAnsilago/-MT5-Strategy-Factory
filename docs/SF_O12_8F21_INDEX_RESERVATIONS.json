@@ -1,0 +1,64 @@
+{
+  "tests": [
+    "test_regularized_checkpoint.ResourceAndIndex.test_immutable_sharing_streamed_root_and_coexistence",
+    "test_regularized_checkpoint.ResourceAndIndex.test_logical_floor_cannot_be_reduced_by_old_prefix_audit"
+  ],
+  "historical_67": {
+    "engine": 188,
+    "index": 700,
+    "nodes_certificates": 138,
+    "total": 1026
+  },
+  "successor_67": {
+    "work": 1034569,
+    "operation_limit": 4000000,
+    "experiment_remaining": 11530357,
+    "lane": "operational",
+    "entries": 99981,
+    "evidence_bytes": 2163381,
+    "evidence_references": 1508,
+    "records": 466,
+    "resident_records": 709,
+    "record_composition": {
+      "engine": 188,
+      "logical_engine_floor": 186,
+      "logical_index": 140,
+      "archived_nodes_certificates_orphans": 138,
+      "simultaneous_index_rows": 166,
+      "delta_rows": 8,
+      "index_heap_metadata": 203,
+      "resident_metadata": 152,
+      "audit_cursors": 0
+    },
+    "historical_five_copy_shadow": 700,
+    "index_working_bytes": 30432,
+    "history_bytes": 964340,
+    "hot_bytes": 288844,
+    "scratch": 77652,
+    "engine_bytes": 802113,
+    "engine_entries": 50435,
+    "index_rows": 140,
+    "index_chunks": 67,
+    "read_bytes": 1768765,
+    "written_bytes": 13630,
+    "phase_work": {
+      "read": 216312,
+      "resolution": 154823,
+      "codec": 60126,
+      "identity_verification": 18489,
+      "immutable_index_extend": 5026,
+      "stream_index_root": 50528,
+      "certificate_verify": 22526,
+      "materialization_source": 154375,
+      "stream_materialization": 64195,
+      "retained_materialization": 31102,
+      "forward": 253383,
+      "write": 1879,
+      "index_delta": 269,
+      "checkpoint_seal": 1536
+    },
+    "prefix_financial_replayed": 0
+  },
+  "representation": "shared immutable chunks, delta-only candidate, streamed canonical root",
+  "historical_runtime_modified": false
+}

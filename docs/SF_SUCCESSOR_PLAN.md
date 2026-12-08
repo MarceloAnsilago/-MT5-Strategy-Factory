@@ -1343,3 +1343,16 @@ Entrega parcial para avaliacao humana, sem nova correcao arquitetural automatica
 [Relatorio](SF_O12_8F2_REPORT.md), [diagnostico de registros](SF_O12_8F2_RECORD_PRESSURE.md),
 [validacao](SF_O12_8F2_VALIDATION.json). Cotas/unidades/runtimes historicos preservados.
 F.3/G/H/O12.9 nao iniciadas; [preparacao F.3 apenas documental](SF_O12_8F2_PREPARATION_FOR_F3.md).
+
+## SF-O12.8F.2.1 - recursos e auditabilidade delimitados (08/12/2026)
+
+[F.2 parcialmente aprovada](SF_O12_8F2_PARTIAL_APPROVAL.md). Sucessor opt-in corrige
+read_only inclusive helpers/reinicializacao, usa indice imutavel compartilhado e
+separa registros acumulados/residentes e livros operacional/auditoria/combinado.
+Operacional permanece 64M; auditoria finita 520M e combinado 584M, contrato explicito.
+Curva unica admite 74, recupera 67 e bloqueia retomada 75 por trabalho operacional.
+Auditoria independente integral do alvo 66 concluida, zero pendencias, sem debitar
+execucao. Credito na admissao e conservador, sem garantia universal de viabilidade.
+[Relatorio](SF_O12_8F21_REPORT.md), [recursos](SF_O12_8F21_RESOURCES.md),
+[validacao](SF_O12_8F21_VALIDATION.json). Historicos preservados; F.3/G/H/O12.9 nao iniciadas.
+[Preparacao F.3 somente documental](SF_O12_8F21_PREPARATION_FOR_F3.md). Avaliacao humana requerida.

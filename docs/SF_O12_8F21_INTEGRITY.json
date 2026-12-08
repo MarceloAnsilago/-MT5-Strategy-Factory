@@ -1,0 +1,28 @@
+{
+  "tests": [
+    "test_regularized_checkpoint.PhysicalFailures.test_capacity_failure_atomic",
+    "test_regularized_checkpoint.PhysicalFailures.test_duplicate_extension_and_effect",
+    "test_regularized_checkpoint.PhysicalFailures.test_foreign_checkpoint_profile_source_and_root",
+    "test_regularized_checkpoint.PhysicalFailures.test_missing_or_altered_segment",
+    "test_regularized_checkpoint.PhysicalFailures.test_missing_reference_and_out_of_order_steps",
+    "test_regularized_checkpoint.PhysicalFailures.test_old_and_current_index_tampering",
+    "test_regularized_checkpoint.PhysicalFailures.test_publication_failures_preserve_head",
+    "test_regularized_checkpoint.PhysicalFailures.test_reduced_ledger_and_stale_index",
+    "test_regularized_checkpoint.ProgressiveAudit.test_audit_failure_capacity_and_publication",
+    "test_regularized_checkpoint.ProgressiveAudit.test_independent_semantic_mismatch_atomic",
+    "test_regularized_checkpoint.ProgressiveAudit.test_pending_and_final_diagnostic",
+    "test_regularized_checkpoint.ProgressiveAudit.test_resume_preserves_cursor_and_audit_ledger",
+    "test_regularized_checkpoint.ProgressiveAudit.test_tampered_cursor_and_counters",
+    "test_regularized_checkpoint.ResourceAndIndex.test_audit_failure_does_not_spend_operational_balance",
+    "test_regularized_checkpoint.ResourceAndIndex.test_closed_resources_combined_cap_and_credit_gate",
+    "test_regularized_checkpoint.ResourceAndIndex.test_immutable_sharing_streamed_root_and_coexistence",
+    "test_regularized_checkpoint.ResourceAndIndex.test_internal_helpers_cannot_transfer_budget_lanes",
+    "test_regularized_checkpoint.ResourceAndIndex.test_logical_floor_cannot_be_reduced_by_old_prefix_audit",
+    "test_regularized_checkpoint.ResourceAndIndex.test_old_target_replay_and_ledgers_survive_new_target",
+    "test_regularized_checkpoint.ResourceAndIndex.test_operational_failure_does_not_spend_audit_balance",
+    "test_regularized_checkpoint.ResourceAndIndex.test_public_ledger_and_clock_setters_cannot_reset_state"
+  ],
+  "all_passed": true,
+  "anchored_files": 306,
+  "external_anchor_required": true
+}

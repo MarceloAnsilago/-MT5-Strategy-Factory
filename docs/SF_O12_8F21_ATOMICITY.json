@@ -1,0 +1,51 @@
+{
+  "tests": [
+    "test_regularized_checkpoint.PhysicalFailures.test_capacity_failure_atomic",
+    "test_regularized_checkpoint.PhysicalFailures.test_duplicate_extension_and_effect",
+    "test_regularized_checkpoint.PhysicalFailures.test_publication_failures_preserve_head",
+    "test_regularized_checkpoint.ProgressiveAudit.test_audit_failure_capacity_and_publication",
+    "test_regularized_checkpoint.ProgressiveAudit.test_independent_semantic_mismatch_atomic",
+    "test_regularized_checkpoint.ResourceAndIndex.test_closed_resources_combined_cap_and_credit_gate"
+  ],
+  "cases": [
+    {
+      "fault": "write",
+      "head_preserved": true,
+      "prior": "b0dfd9fd4d2d7248d3a38e1175eadbb621e0607a37d85648282b2a495baca82e",
+      "after": "b0dfd9fd4d2d7248d3a38e1175eadbb621e0607a37d85648282b2a495baca82e",
+      "work": 676632,
+      "physical_bytes": 72481,
+      "orphans": 1
+    },
+    {
+      "fault": "seal",
+      "head_preserved": true,
+      "prior": "b0dfd9fd4d2d7248d3a38e1175eadbb621e0607a37d85648282b2a495baca82e",
+      "after": "b0dfd9fd4d2d7248d3a38e1175eadbb621e0607a37d85648282b2a495baca82e",
+      "work": 904173,
+      "physical_bytes": 83351,
+      "orphans": 2
+    },
+    {
+      "fault": "index",
+      "head_preserved": true,
+      "prior": "b0dfd9fd4d2d7248d3a38e1175eadbb621e0607a37d85648282b2a495baca82e",
+      "after": "b0dfd9fd4d2d7248d3a38e1175eadbb621e0607a37d85648282b2a495baca82e",
+      "work": 1139223,
+      "physical_bytes": 95414,
+      "orphans": 3
+    },
+    {
+      "fault": "publish",
+      "head_preserved": true,
+      "prior": "b0dfd9fd4d2d7248d3a38e1175eadbb621e0607a37d85648282b2a495baca82e",
+      "after": "b0dfd9fd4d2d7248d3a38e1175eadbb621e0607a37d85648282b2a495baca82e",
+      "work": 1375550,
+      "physical_bytes": 108852,
+      "orphans": 4
+    }
+  ],
+  "all_passed": true,
+  "all_prior_heads_preserved": true,
+  "durable": false
+}

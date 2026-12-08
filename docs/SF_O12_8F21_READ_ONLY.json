@@ -1,0 +1,18 @@
+{
+  "tests": [
+    "test_regularized_checkpoint.ResourceAndIndex.test_internal_helpers_cannot_transfer_budget_lanes",
+    "test_regularized_checkpoint.ResourceAndIndex.test_public_ledger_and_clock_setters_cannot_reset_state",
+    "test_regularized_checkpoint.SuccessorReadOnly.test_every_mutation_entrypoint_rejects_before_io",
+    "test_regularized_checkpoint.SuccessorReadOnly.test_read_only_creation_and_open_helpers",
+    "test_regularized_checkpoint.SuccessorReadOnly.test_read_only_queries_do_not_publish_index_or_files"
+  ],
+  "all_passed": true,
+  "assertions": [
+    "byte-exact filesystem snapshots",
+    "no mkdir/open/rename/fsync in mutators",
+    "head/index/attempts/orphans unchanged",
+    "direct helpers and reinitialization rejected",
+    "read queries charged without publication"
+  ],
+  "historical_F2_unchanged": true
+}

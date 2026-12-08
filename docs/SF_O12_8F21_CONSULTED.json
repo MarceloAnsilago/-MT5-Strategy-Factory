@@ -1,0 +1,207 @@
+{
+  "base": "37b1e3a",
+  "documents": [
+    {
+      "path": "docs/SF_O12_8E4_REPORT.md",
+      "bytes": 7333,
+      "sha256": "753842f18139aa7cd4eb71edda4c75822e7dfb9a9f0cdabbba4787113a71a251"
+    },
+    {
+      "path": "docs/SF_O12_8E4_AUTHORIZATION.md",
+      "bytes": 10610,
+      "sha256": "ab903d5f912621558bc5d2b40bca40d25e132dbe8a0c7357197745b9cd8bb470"
+    },
+    {
+      "path": "docs/SF_O12_8E4_EQUIVALENCE.json",
+      "bytes": 4398,
+      "sha256": "eeaab16e3197d1760f3151b1d0153cd8f82d8c04e01894a74547fc683c1997b2"
+    },
+    {
+      "path": "docs/SF_O12_8E4_ATOMICITY.json",
+      "bytes": 3238,
+      "sha256": "41af4c015b735ab7b310663a7035d758f66da6c73dd3bebf2bca57364bacc661"
+    },
+    {
+      "path": "docs/SF_O12_8E4_GROWTH.json",
+      "bytes": 9230,
+      "sha256": "40bda3f0aa5165ff2b61ef3500d1790148d8bcd66c2e23e491cfe9cdb07311aa"
+    },
+    {
+      "path": "docs/SF_O12_8E5_REPORT.md",
+      "bytes": 10302,
+      "sha256": "b60193a3e0ff8c9567cede3d7f90e54c72cb845c718ad35aa44e0be1aa708a16"
+    },
+    {
+      "path": "docs/SF_O12_8E5_CONTRACT.md",
+      "bytes": 11037,
+      "sha256": "647fd5c2c9ab661c7e6a8a0cc713819a60566566ab9d351146bb7a42732a16d5"
+    },
+    {
+      "path": "docs/SF_O12_8E5_AUTHORIZATION.md",
+      "bytes": 5158,
+      "sha256": "c77e77af123b6399f2ef813740aa37d826d5ab383bad90852b4501d6fc82dcff"
+    },
+    {
+      "path": "docs/SF_O12_8E5_EQUIVALENCE.json",
+      "bytes": 11381,
+      "sha256": "eef48e029a852a1035e9203c2c53df363dccaf9e42c12fed9b31b5c84e49e4eb"
+    },
+    {
+      "path": "docs/SF_O12_8E5_ATOMICITY.json",
+      "bytes": 14430,
+      "sha256": "3079abd32dd7fc740b9a1fdb68a49464a57e2f481f89fcc8b6dc60e49e639d91"
+    },
+    {
+      "path": "docs/SF_O12_8E5_INTEGRITY.json",
+      "bytes": 415,
+      "sha256": "87a3278827cf7bdbd9f1b67b98caf6f08780466f7a3fee72880ac832e230903a"
+    },
+    {
+      "path": "docs/SF_O12_8E6_REPORT.md",
+      "bytes": 10318,
+      "sha256": "e67f686b6676c2b9fab192a5b39b44b924cc2395304cb06ff95c80daed8e4cf0"
+    },
+    {
+      "path": "docs/SF_O12_8E6_CONTRACT.md",
+      "bytes": 10448,
+      "sha256": "208bf0f0e4e03fb15c2e2d49896c4b4502d3a1d7d79f18edace79dd1b9a344e9"
+    },
+    {
+      "path": "docs/SF_O12_8E6_AUTHORIZATION.md",
+      "bytes": 9425,
+      "sha256": "6a48b8dda1c0adcf49f44e2c5b83d7fc3c2579042c566aaeda2366c7fe1bba61"
+    },
+    {
+      "path": "docs/SF_O12_8E6_EQUIVALENCE.json",
+      "bytes": 82747,
+      "sha256": "cdcf5c29e033ebf168bbd3f2a1f771e55767ba848cd14049926bc7d6c6d5eac2"
+    },
+    {
+      "path": "docs/SF_O12_8E6_ATOMICITY.json",
+      "bytes": 1333,
+      "sha256": "d17ee7e07ae1defe3e99dece30e3a800616c910065143f6ffbc224011751b712"
+    },
+    {
+      "path": "docs/SF_O12_8E6_INTEGRITY.json",
+      "bytes": 735,
+      "sha256": "7b8b083d2637cb4d8836b35196fda13b72990464b20640dc25da66cf4b9b7667"
+    },
+    {
+      "path": "docs/SF_O12_8E6_GROWTH.json",
+      "bytes": 36207,
+      "sha256": "2fb097291e43975f4571deda1f6baafa9c77ba225fadd0665e7870209260967b"
+    },
+    {
+      "path": "docs/SF_O12_8F1_REPORT.md",
+      "bytes": 7588,
+      "sha256": "f9a46cc2e9f1a59260af435b94c61091221b6c1e44dd5c85ceb6dc4eedb84668"
+    },
+    {
+      "path": "docs/SF_O12_8F1_CONTRACT.md",
+      "bytes": 5216,
+      "sha256": "33ce61b3897116c3bfd461529c6068a1793ff6f7e0bb9e830bf856a800f29238"
+    },
+    {
+      "path": "docs/SF_O12_8F1_AUTHORIZATION.md",
+      "bytes": 9438,
+      "sha256": "9f9d3668601bb10995bf02d10638bf301304e84954591c50891b2dda6ad93445"
+    },
+    {
+      "path": "docs/SF_O12_8F1_EQUIVALENCE.json",
+      "bytes": 76635,
+      "sha256": "f1e8400bdc091edf27f78fec562745cc0b8a1aa1f0098c312a0024dba956c63c"
+    },
+    {
+      "path": "docs/SF_O12_8F1_ATOMICITY.json",
+      "bytes": 562,
+      "sha256": "8fbe678aa852326aa708208a5f91372943ef15a79b1fd6b8f669fde705f748f4"
+    },
+    {
+      "path": "docs/SF_O12_8F1_INTEGRITY.json",
+      "bytes": 1044,
+      "sha256": "0dd4503037700d449049504fb427eafce061476ad04821f0eb38c28e919ec05b"
+    },
+    {
+      "path": "docs/SF_O12_8F1_GROWTH.json",
+      "bytes": 129573,
+      "sha256": "135510c98178276a4dd24960b633900fbe132d6f742664da6251a50d0589b9e6"
+    },
+    {
+      "path": "docs/SF_O12_8F2_REPORT.md",
+      "bytes": 10451,
+      "sha256": "8a07a2e8176c3e50c9abd30575539e04216bb8f90bd31ed66d72961f2091d510"
+    },
+    {
+      "path": "docs/SF_O12_8F2_CONTRACT.md",
+      "bytes": 5807,
+      "sha256": "43f4b62f4497e1531ec7fa5ab5aa9eb87191de0f93e0cf83e4c4ee29db463679"
+    },
+    {
+      "path": "docs/SF_O12_8F2_AUTHORIZATION.md",
+      "bytes": 10583,
+      "sha256": "7db236742dd78c4b57849077bcf3d91a0df21fb7c569ae1cb3009feed7d2ea0e"
+    },
+    {
+      "path": "docs/SF_O12_8F2_EQUIVALENCE.json",
+      "bytes": 134120,
+      "sha256": "e85d61a888aec3038890cd0e096c9abda890dcb757103442d964b490f1e554fa"
+    },
+    {
+      "path": "docs/SF_O12_8F2_ATOMICITY.json",
+      "bytes": 1826,
+      "sha256": "65aaa66f152da4921b85126576b7b5e6150961870c3cf36e74e53eea5d280800"
+    },
+    {
+      "path": "docs/SF_O12_8F2_INTEGRITY.json",
+      "bytes": 1306,
+      "sha256": "a1d0c36c5eecb76d4a9ee57908aad11e78da3ea6be0b650accd86c9f132e663f"
+    },
+    {
+      "path": "docs/SF_O12_8F2_GROWTH.json",
+      "bytes": 308933,
+      "sha256": "28aba6cf81d1c00b5987726324e9c63e08fb12d3459d6e0cf3041febabb0dc96"
+    },
+    {
+      "path": "docs/SF_O12_8E4_RESOURCES.md",
+      "bytes": 6670,
+      "sha256": "624d0685fd561dda8daec4a83e55e68edcea14ddd656dfaf1ffa26b3e65771ce"
+    },
+    {
+      "path": "docs/SF_O12_8F2_CLOSURE.json",
+      "bytes": 4117,
+      "sha256": "8c0e60aa0e38f83d146b2dd95e6378d84b665cc2df4793fca160e860e8fa879e"
+    },
+    {
+      "path": "docs/SF_O12_8F2_RECORD_PRESSURE.md",
+      "bytes": 3555,
+      "sha256": "cb04cf21bdbcc65951f2a36f6e8b0fd0511a01e050ae315a92b7f1b4a70547a1"
+    },
+    {
+      "path": "docs/SF_O12_8F2_RECORD_PRESSURE.json",
+      "bytes": 2116,
+      "sha256": "1a02dfa8415504529dfeb2a3bd01d7e174f82720b36612c8fc3987939834dbc0"
+    },
+    {
+      "path": "docs/SF_O12_8F2_AUDIT_CONTRACT.md",
+      "bytes": 3090,
+      "sha256": "76ee281305882f364e7772047e3b75b4b081e4997d6ab2b92d1651a9dfc86729"
+    },
+    {
+      "path": "docs/SF_O12_8F2_PREPARATION_FOR_F3.md",
+      "bytes": 1499,
+      "sha256": "f09da207b3a2360a87d7c40027c0fd9cc904035d9cb8539731a2e8402fdaef48"
+    },
+    {
+      "path": "docs/SF_SUCCESSOR_PLAN.md",
+      "bytes": 104074,
+      "sha256": "dbb4b2f624f81a9a626f651516b1557fd81b87f5e0d7347f197dcb0d7412de2d"
+    }
+  ],
+  "decisions": [
+    "successor only; freeze historical code and evidence",
+    "read_only guards at all successor mutation entrypoints including reinitialization",
+    "immutable chunked index with streamed canonical roots, no five complete materializations",
+    "independent finite audit and operational ledgers, explicit combined cap",
+    "admission credit is conditional funding, not universal audit feasibility"
+  ]
+}

@@ -182,3 +182,14 @@ Curva preserva 66 admitidas/67 bloqueada por registros. Auditoria de 66 verifica
 Entrega parcial para avaliacao humana. Sem redefinir registros acumulados como
 residentes, baixar reservas/cotas, nova correcao arquitetural ou iniciar F.3/G/H/O12.9.
 [Preparacao F.3 somente documental](../SF_O12_8F2_PREPARATION_FOR_F3.md).
+
+## 08/12/2026 - SF-O12.8F.2.1
+
+F.2 parcialmente aprovada. F.2.1 regulariza recursos em contrato sucessor fechado,
+corrige read_only e implementa compartilhamento imutavel/roots progressivos de indice.
+Livros independentes, nao transferiveis e sem reset: operacional 64M, auditoria 520M,
+combinado 584M; fonte, guardas e limites individuais preservados.
+74 operacoes admitidas; retomada 75 bloqueada no teto operacional. Auditoria integral
+independente do prefixo 66 concluida, sem alterar trabalho operacional.
+[Relatorio](../SF_O12_8F21_REPORT.md). Sem garantia universal ou conclusao retroativa
+E.6/F.1/F.2. Encerrar para avaliacao humana; F.3/G/H/O12.9 nao iniciadas.

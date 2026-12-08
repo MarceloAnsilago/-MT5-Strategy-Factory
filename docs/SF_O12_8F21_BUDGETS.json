@@ -1,0 +1,32 @@
+{
+  "tests": [
+    "test_regularized_checkpoint.ResourceAndIndex.test_audit_failure_does_not_spend_operational_balance",
+    "test_regularized_checkpoint.ResourceAndIndex.test_closed_resources_combined_cap_and_credit_gate",
+    "test_regularized_checkpoint.ResourceAndIndex.test_immutable_sharing_streamed_root_and_coexistence",
+    "test_regularized_checkpoint.ResourceAndIndex.test_internal_helpers_cannot_transfer_budget_lanes",
+    "test_regularized_checkpoint.ResourceAndIndex.test_logical_floor_cannot_be_reduced_by_old_prefix_audit",
+    "test_regularized_checkpoint.ResourceAndIndex.test_old_target_replay_and_ledgers_survive_new_target",
+    "test_regularized_checkpoint.ResourceAndIndex.test_operational_failure_does_not_spend_audit_balance",
+    "test_regularized_checkpoint.ResourceAndIndex.test_public_ledger_and_clock_setters_cannot_reset_state"
+  ],
+  "all_passed": true,
+  "resources": {
+    "version": "sf-operational-audit-resources-2",
+    "logical_records": 1024,
+    "resident_records": 1024,
+    "entries": 200000,
+    "combined_bytes": 4194304,
+    "individual_work": 4000000,
+    "operational_work": 64000000,
+    "audit_work": 520000000,
+    "combined_work": 584000000,
+    "max_extensions": 128,
+    "audit_control_calls": 2
+  },
+  "operational_work": 64000040,
+  "audit_work": 40699129,
+  "combined_work": 104699169,
+  "no_transfer": true,
+  "no_resets": true,
+  "first_excess_recorded": 40
+}
