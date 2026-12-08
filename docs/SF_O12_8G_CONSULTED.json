@@ -1,0 +1,292 @@
+[
+  {
+    "path": "docs/SF_O12_8A_CONTRACT.md",
+    "bytes": 11603,
+    "sha256": "fceeb9aaacd23566541c2ed31e0e7b8de8b8b237621cadfdb34e0ee11765e241"
+  },
+  {
+    "path": "docs/SF_O12_8A_PREPARATION_FOR_B.md",
+    "bytes": 2054,
+    "sha256": "a4cbdc623a0ced09c2e2ed0d8957576e87e2ab4a89cc65f0592e091770ea0b62"
+  },
+  {
+    "path": "docs/SF_O12_8A_REPORT.md",
+    "bytes": 4660,
+    "sha256": "9f74d01704bc6258a69509345010f3b2644e0e42b083dfd65b82aba101c449fb"
+  },
+  {
+    "path": "docs/SF_O12_8B_CONTRACT.md",
+    "bytes": 15729,
+    "sha256": "5f340d91d90f1cbe07a6af89cf5c876e738a2026adb91e82d871967af8f9ad3a"
+  },
+  {
+    "path": "docs/SF_O12_8B_PREPARATION_FOR_C.md",
+    "bytes": 2068,
+    "sha256": "f25ac47fa2707d55b421510717cb454109a6cb7f4f9a797fa4a966c30c901c62"
+  },
+  {
+    "path": "docs/SF_O12_8B_REPORT.md",
+    "bytes": 4981,
+    "sha256": "e96cfdc5c275a0f8e2a0352fcf3246b963072b98a9d28a2a6045a0f049b05c51"
+  },
+  {
+    "path": "docs/SF_O12_8C_CONTRACT.md",
+    "bytes": 16706,
+    "sha256": "3211c896947c0c51e7a08621aa01eda2449bb1d5aafd3411aea0ab93edf52f63"
+  },
+  {
+    "path": "docs/SF_O12_8C_PREPARATION_FOR_D.md",
+    "bytes": 1711,
+    "sha256": "f81af3fcf88693049ddc8f747db12921954f14b1222c8b1c7869847f5e235313"
+  },
+  {
+    "path": "docs/SF_O12_8C_REPORT.md",
+    "bytes": 6473,
+    "sha256": "2cb094c5a33c2b8d767fced26ca52beb90397d106e2d3da3e96329c0a8ec8da2"
+  },
+  {
+    "path": "docs/SF_O12_8D1_CONTRACT.md",
+    "bytes": 5055,
+    "sha256": "493ee7925bdf9d2ed953c059e80af397b86ef8a9225a8a14db020d30b72c4d4b"
+  },
+  {
+    "path": "docs/SF_O12_8D1_EQUIVALENCE.json",
+    "bytes": 14806,
+    "sha256": "69e00e35352f8abe90fe467cc2c1fb19a26db13155b335a52b529869c7d22cde"
+  },
+  {
+    "path": "docs/SF_O12_8D1_REPORT.md",
+    "bytes": 6690,
+    "sha256": "b05c675e2ee712247543fda8b66b59893639e7aec0ea6efbc3253dc224ddee01"
+  },
+  {
+    "path": "docs/SF_O12_8D_CONTRACT.md",
+    "bytes": 10704,
+    "sha256": "852c69147497fc3867874c599e4d344b21057313df508f858d595062589b7e92"
+  },
+  {
+    "path": "docs/SF_O12_8D_PREPARATION_FOR_E.md",
+    "bytes": 1804,
+    "sha256": "34f4ce99e07cd87be621ac1fa224ecfc0b296a8b70ab72b000e9c5b553b2f9b2"
+  },
+  {
+    "path": "docs/SF_O12_8D_REPORT.md",
+    "bytes": 6142,
+    "sha256": "7b1782d98c158db2b4b4aa1ea9c4f0a9b52af2d84f1175921b515e363b606b50"
+  },
+  {
+    "path": "docs/SF_O12_8E1_CONTRACT.md",
+    "bytes": 5916,
+    "sha256": "0106a3b6323189ca0f25cf62c96e53d22b9f080ed3cb430dd979fb84155ea5c7"
+  },
+  {
+    "path": "docs/SF_O12_8E1_EQUIVALENCE.json",
+    "bytes": 166819,
+    "sha256": "330324dcd3add926994b14da4eb4cb469c5e349c60dda539033fa73934588f36"
+  },
+  {
+    "path": "docs/SF_O12_8E1_REPORT.md",
+    "bytes": 10101,
+    "sha256": "fdfbb939f3e73c94f7bdd3655e74c21f449f97ae1942c568864308b2750fd752"
+  },
+  {
+    "path": "docs/SF_O12_8E2_CONTRACT.md",
+    "bytes": 4824,
+    "sha256": "f609507240be868ac444995a537f5d59b3a418be3d9b7548ca6f486fc682b00e"
+  },
+  {
+    "path": "docs/SF_O12_8E2_REPORT.md",
+    "bytes": 8547,
+    "sha256": "5623d23680ed317e0441f76f03f9d856b052dc6f7087524b31bbb9bb26c0d013"
+  },
+  {
+    "path": "docs/SF_O12_8E3_REPORT.md",
+    "bytes": 11833,
+    "sha256": "03da04e5019c03e750038c16fc8747ba72dc96ab4276a629aef9a940ad9b0f90"
+  },
+  {
+    "path": "docs/SF_O12_8E4_EQUIVALENCE.json",
+    "bytes": 4398,
+    "sha256": "eeaab16e3197d1760f3151b1d0153cd8f82d8c04e01894a74547fc683c1997b2"
+  },
+  {
+    "path": "docs/SF_O12_8E4_REPORT.md",
+    "bytes": 7333,
+    "sha256": "753842f18139aa7cd4eb71edda4c75822e7dfb9a9f0cdabbba4787113a71a251"
+  },
+  {
+    "path": "docs/SF_O12_8E4_RESOURCES.md",
+    "bytes": 6670,
+    "sha256": "624d0685fd561dda8daec4a83e55e68edcea14ddd656dfaf1ffa26b3e65771ce"
+  },
+  {
+    "path": "docs/SF_O12_8E5_CONTRACT.md",
+    "bytes": 11037,
+    "sha256": "647fd5c2c9ab661c7e6a8a0cc713819a60566566ab9d351146bb7a42732a16d5"
+  },
+  {
+    "path": "docs/SF_O12_8E5_DIRECTED_EQUIVALENCE.json",
+    "bytes": 11381,
+    "sha256": "eef48e029a852a1035e9203c2c53df363dccaf9e42c12fed9b31b5c84e49e4eb"
+  },
+  {
+    "path": "docs/SF_O12_8E5_EQUIVALENCE.json",
+    "bytes": 11381,
+    "sha256": "eef48e029a852a1035e9203c2c53df363dccaf9e42c12fed9b31b5c84e49e4eb"
+  },
+  {
+    "path": "docs/SF_O12_8E5_REPORT.md",
+    "bytes": 10302,
+    "sha256": "b60193a3e0ff8c9567cede3d7f90e54c72cb845c718ad35aa44e0be1aa708a16"
+  },
+  {
+    "path": "docs/SF_O12_8E6_CONTRACT.md",
+    "bytes": 10448,
+    "sha256": "208bf0f0e4e03fb15c2e2d49896c4b4502d3a1d7d79f18edace79dd1b9a344e9"
+  },
+  {
+    "path": "docs/SF_O12_8E6_EQUIVALENCE.json",
+    "bytes": 82747,
+    "sha256": "cdcf5c29e033ebf168bbd3f2a1f771e55767ba848cd14049926bc7d6c6d5eac2"
+  },
+  {
+    "path": "docs/SF_O12_8E6_PREPARATION_FOR_F.md",
+    "bytes": 2024,
+    "sha256": "9e5b9c74339da6feb691712065a37ee2e1e3cb2d4df6a2ddb693bb5cc03bfdce"
+  },
+  {
+    "path": "docs/SF_O12_8E6_REPORT.md",
+    "bytes": 10318,
+    "sha256": "e67f686b6676c2b9fab192a5b39b44b924cc2395304cb06ff95c80daed8e4cf0"
+  },
+  {
+    "path": "docs/SF_O12_8E_REPORT.md",
+    "bytes": 5418,
+    "sha256": "0b7ee70c0d9c9c218fe2d602b016eafc10282d53c7159df8003060ed2c2ffe7d"
+  },
+  {
+    "path": "docs/SF_O12_8F1_CONTRACT.md",
+    "bytes": 5216,
+    "sha256": "33ce61b3897116c3bfd461529c6068a1793ff6f7e0bb9e830bf856a800f29238"
+  },
+  {
+    "path": "docs/SF_O12_8F1_EQUIVALENCE.json",
+    "bytes": 76635,
+    "sha256": "f1e8400bdc091edf27f78fec562745cc0b8a1aa1f0098c312a0024dba956c63c"
+  },
+  {
+    "path": "docs/SF_O12_8F1_PREPARATION_FOR_F2.md",
+    "bytes": 1443,
+    "sha256": "9f918e1d73f2738dfe9bf2d70318e6c496993bc2db99fa9a6d71366b2d0bc43c"
+  },
+  {
+    "path": "docs/SF_O12_8F1_REPORT.md",
+    "bytes": 7588,
+    "sha256": "f9a46cc2e9f1a59260af435b94c61091221b6c1e44dd5c85ceb6dc4eedb84668"
+  },
+  {
+    "path": "docs/SF_O12_8F21_AUDITABILITY.json",
+    "bytes": 125549,
+    "sha256": "5ba65140cbb2fca59016db41d2006f71d1e444182b4134250b9a1cbd29645e1a"
+  },
+  {
+    "path": "docs/SF_O12_8F21_AUDITABILITY.md",
+    "bytes": 2880,
+    "sha256": "86da8cc6cb92e67a8db2fd2fff5ecc4079ff4f90ac0d624b947392e7b14726f1"
+  },
+  {
+    "path": "docs/SF_O12_8F21_EQUIVALENCE.json",
+    "bytes": 161550,
+    "sha256": "102f504fd3896ff008376878026bae95e6c8dbf8dcbf6456ec09d6c73f146de6"
+  },
+  {
+    "path": "docs/SF_O12_8F21_PREPARATION_FOR_F3.md",
+    "bytes": 1366,
+    "sha256": "9dd3d1256b3513da99c4d229128997afcb2ce7954ed86c94ee57fac01b89c5f4"
+  },
+  {
+    "path": "docs/SF_O12_8F21_REPORT.md",
+    "bytes": 10511,
+    "sha256": "ba549fbf7ccc126200bf6ba49592f2b9a9a0fb6a662330dacc64534c2a923f7b"
+  },
+  {
+    "path": "docs/SF_O12_8F21_RESOURCES.md",
+    "bytes": 5197,
+    "sha256": "f17054323cedd524c0c9b16942116b0911412b833a7f2a94cbc26a88bd47ac58"
+  },
+  {
+    "path": "docs/SF_O12_8F2_AUDIT_CONTRACT.md",
+    "bytes": 3090,
+    "sha256": "76ee281305882f364e7772047e3b75b4b081e4997d6ab2b92d1651a9dfc86729"
+  },
+  {
+    "path": "docs/SF_O12_8F2_CONTRACT.md",
+    "bytes": 5807,
+    "sha256": "43f4b62f4497e1531ec7fa5ab5aa9eb87191de0f93e0cf83e4c4ee29db463679"
+  },
+  {
+    "path": "docs/SF_O12_8F2_EQUIVALENCE.json",
+    "bytes": 134120,
+    "sha256": "e85d61a888aec3038890cd0e096c9abda890dcb757103442d964b490f1e554fa"
+  },
+  {
+    "path": "docs/SF_O12_8F2_PREPARATION_FOR_F3.md",
+    "bytes": 1499,
+    "sha256": "f09da207b3a2360a87d7c40027c0fd9cc904035d9cb8539731a2e8402fdaef48"
+  },
+  {
+    "path": "docs/SF_O12_8F2_REPORT.md",
+    "bytes": 10451,
+    "sha256": "8a07a2e8176c3e50c9abd30575539e04216bb8f90bd31ed66d72961f2091d510"
+  },
+  {
+    "path": "docs/SF_O12_8F3_AUDITABILITY.json",
+    "bytes": 531,
+    "sha256": "55b8a9d6aad004c975c40e606c3809b6a223b9574f01e1d6988573ad8eeb74d3"
+  },
+  {
+    "path": "docs/SF_O12_8F3_CONTRACT.md",
+    "bytes": 2561,
+    "sha256": "1482724a9b0a2e9f3d81e062f765d3b55eb07d57b5ab8667ffa61f15c80d78bc"
+  },
+  {
+    "path": "docs/SF_O12_8F3_EQUIVALENCE.json",
+    "bytes": 93288,
+    "sha256": "a8e6492dce38620b2580f388ce05c428b0fa8ce8f791b98884e88eee41cef6d1"
+  },
+  {
+    "path": "docs/SF_O12_8F3_LIMITATIONS.md",
+    "bytes": 1437,
+    "sha256": "d6c25dab54362c767aeb0fbe7f20a52bd9d4d2b62e92922d7c920071efde61e4"
+  },
+  {
+    "path": "docs/SF_O12_8F3_PREPARATION_FOR_G.md",
+    "bytes": 570,
+    "sha256": "cde3710679edced32b9955f800b871a4674b01b778236bae0bf2dbb416e098ea"
+  },
+  {
+    "path": "docs/SF_O12_8F3_PROTOCOL.md",
+    "bytes": 1962,
+    "sha256": "f6126a9f6185c64c6a95ed3e7ef1859fb58f7eb2a04182bd21aa301332a39d90"
+  },
+  {
+    "path": "docs/SF_O12_8F3_RECOVERY.md",
+    "bytes": 1945,
+    "sha256": "455a9bd21224db3e87c2cdc286a7ec4d7fe52a911982cbc2652094286469d7f3"
+  },
+  {
+    "path": "docs/SF_O12_8F3_REPORT.md",
+    "bytes": 5611,
+    "sha256": "67570b6b892cc6b88bdaacb40874a9a0ebc267465069075fe74c1085b3814b30"
+  },
+  {
+    "path": "docs/SF_O12_8F3_RESOURCES.md",
+    "bytes": 3193,
+    "sha256": "f8c238a44166ff26086d259bbae1f4a5ecbd4f7fbb7ff6aeafe11c5da4a6cf24"
+  },
+  {
+    "path": "docs/SF_SUCCESSOR_PLAN.md",
+    "bytes": 105794,
+    "sha256": "99c51bcc4f58cc84a080f995753aec840f39a1e0bf60cdb9e0a9d20cf1a687e0"
+  }
+]

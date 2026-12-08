@@ -1,0 +1,1350 @@
+{
+  "cases": [
+    {
+      "name": "07_hedge_two_long",
+      "orders": [
+        {
+          "identity": "b038e2b46736e3a9536a4e971d3a4720dc629e0ef299e414dbb601aeff378f42",
+          "cap": "10",
+          "executed": "10",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "10",
+          "fills": "10",
+          "conserved": true
+        },
+        {
+          "identity": "b37cbe49bb6c95fe830587c48b7e95f7ed486d4a2b7200369ed707ec927b87c5",
+          "cap": "5",
+          "executed": "5",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "5",
+          "fills": "5",
+          "conserved": true
+        }
+      ],
+      "positions": [
+        {
+          "identity": "0fbe6c15ceb1d3ffc25904d9e006f68e62dc4897a8cdf11a4d83372845ffe856",
+          "quantity": "10",
+          "sum_legs": "10",
+          "average": {
+            "numerator": 10,
+            "denominator": 1
+          },
+          "unit": "shares",
+          "conserved": true
+        },
+        {
+          "identity": "1da4405d7b5d6d41e23cdc1258912f3dfbf203c5232d7197eeb11279452cf00e",
+          "quantity": "5",
+          "sum_legs": "5",
+          "average": {
+            "numerator": 12,
+            "denominator": 1
+          },
+          "unit": "shares",
+          "conserved": true
+        }
+      ],
+      "deals": [
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-0-5",
+          "quantity": "10",
+          "closed": "0",
+          "opened": "10",
+          "conserved": true
+        },
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-1-5",
+          "quantity": "5",
+          "closed": "0",
+          "opened": "5",
+          "conserved": true
+        }
+      ],
+      "legs": [
+        {
+          "identity": "558ca1fa1335884a339bf2e5f9d9bb7e1adff67dfd3de422b9449e99275221bc",
+          "quantity": "10",
+          "opened": "10",
+          "closed": "0",
+          "conserved": true
+        },
+        {
+          "identity": "d50ac8867fbce669480b851a4d3792f773bfdb6a3ab2e3fe06eb382a13b19fe7",
+          "quantity": "5",
+          "opened": "5",
+          "closed": "0",
+          "conserved": true
+        }
+      ]
+    },
+    {
+      "name": "08_hedge_both_sides",
+      "orders": [
+        {
+          "identity": "b038e2b46736e3a9536a4e971d3a4720dc629e0ef299e414dbb601aeff378f42",
+          "cap": "10",
+          "executed": "10",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "10",
+          "fills": "10",
+          "conserved": true
+        },
+        {
+          "identity": "b133523e113452e4f050a14f6d3c5569692077f29b4ab4a21268492517a7b830",
+          "cap": "10",
+          "executed": "10",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "10",
+          "fills": "10",
+          "conserved": true
+        }
+      ],
+      "positions": [
+        {
+          "identity": "1491afe93c2face7fca57d20eb7e7e18c2496f71e665f3c78cb11348a954a06b",
+          "quantity": "10",
+          "sum_legs": "10",
+          "average": {
+            "numerator": 10,
+            "denominator": 1
+          },
+          "unit": "shares",
+          "conserved": true
+        },
+        {
+          "identity": "b1b88ffe8aee853774ee104fdfc4559f99a42f6b1509aab0bef4a6f40809b773",
+          "quantity": "-10",
+          "sum_legs": "-10",
+          "average": {
+            "numerator": 12,
+            "denominator": 1
+          },
+          "unit": "shares",
+          "conserved": true
+        }
+      ],
+      "deals": [
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-0-5",
+          "quantity": "10",
+          "closed": "0",
+          "opened": "10",
+          "conserved": true
+        },
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-1-5",
+          "quantity": "10",
+          "closed": "0",
+          "opened": "10",
+          "conserved": true
+        }
+      ],
+      "legs": [
+        {
+          "identity": "ef2566f0a5ae255bcc9ef0bfd4004511dbbe68c412ad28bad9e47c1ef08df590",
+          "quantity": "10",
+          "opened": "10",
+          "closed": "0",
+          "conserved": true
+        },
+        {
+          "identity": "0448364ad81654a614990131e8285913e85921970a79dcd913a29068f00f5ab9",
+          "quantity": "-10",
+          "opened": "10",
+          "closed": "0",
+          "conserved": true
+        }
+      ]
+    },
+    {
+      "name": "09_hedge_partial_close",
+      "orders": [
+        {
+          "identity": "b038e2b46736e3a9536a4e971d3a4720dc629e0ef299e414dbb601aeff378f42",
+          "cap": "10",
+          "executed": "10",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "10",
+          "fills": "10",
+          "conserved": true
+        },
+        {
+          "identity": "b37cbe49bb6c95fe830587c48b7e95f7ed486d4a2b7200369ed707ec927b87c5",
+          "cap": "5",
+          "executed": "5",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "5",
+          "fills": "5",
+          "conserved": true
+        },
+        {
+          "identity": "4dba7737f200c950be52a69af2a04825b9080f95cdebd397abe474407ec5c53a",
+          "cap": "4",
+          "executed": "4",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "4",
+          "fills": "4",
+          "conserved": true
+        }
+      ],
+      "positions": [
+        {
+          "identity": "0fbe6c15ceb1d3ffc25904d9e006f68e62dc4897a8cdf11a4d83372845ffe856",
+          "quantity": "6",
+          "sum_legs": "6",
+          "average": {
+            "numerator": 10,
+            "denominator": 1
+          },
+          "unit": "shares",
+          "conserved": true
+        },
+        {
+          "identity": "1da4405d7b5d6d41e23cdc1258912f3dfbf203c5232d7197eeb11279452cf00e",
+          "quantity": "5",
+          "sum_legs": "5",
+          "average": {
+            "numerator": 12,
+            "denominator": 1
+          },
+          "unit": "shares",
+          "conserved": true
+        }
+      ],
+      "deals": [
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-0-5",
+          "quantity": "10",
+          "closed": "0",
+          "opened": "10",
+          "conserved": true
+        },
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-1-5",
+          "quantity": "5",
+          "closed": "0",
+          "opened": "5",
+          "conserved": true
+        },
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-2-5",
+          "quantity": "4",
+          "closed": "4",
+          "opened": "0",
+          "conserved": true
+        }
+      ],
+      "legs": [
+        {
+          "identity": "558ca1fa1335884a339bf2e5f9d9bb7e1adff67dfd3de422b9449e99275221bc",
+          "quantity": "6",
+          "opened": "10",
+          "closed": "4",
+          "conserved": true
+        },
+        {
+          "identity": "d50ac8867fbce669480b851a4d3792f773bfdb6a3ab2e3fe06eb382a13b19fe7",
+          "quantity": "5",
+          "opened": "5",
+          "closed": "0",
+          "conserved": true
+        }
+      ]
+    },
+    {
+      "name": "10_hedge_integral_close",
+      "orders": [
+        {
+          "identity": "b038e2b46736e3a9536a4e971d3a4720dc629e0ef299e414dbb601aeff378f42",
+          "cap": "10",
+          "executed": "10",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "10",
+          "fills": "10",
+          "conserved": true
+        },
+        {
+          "identity": "b37cbe49bb6c95fe830587c48b7e95f7ed486d4a2b7200369ed707ec927b87c5",
+          "cap": "5",
+          "executed": "5",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "5",
+          "fills": "5",
+          "conserved": true
+        },
+        {
+          "identity": "5aeb824e1d122720623d9b13a42df08500f3fa7659a11e5d4410292b447b4769",
+          "cap": "10",
+          "executed": "10",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "10",
+          "fills": "10",
+          "conserved": true
+        }
+      ],
+      "positions": [
+        {
+          "identity": "0fbe6c15ceb1d3ffc25904d9e006f68e62dc4897a8cdf11a4d83372845ffe856",
+          "quantity": "0",
+          "sum_legs": "0",
+          "average": null,
+          "unit": "shares",
+          "conserved": true
+        },
+        {
+          "identity": "1da4405d7b5d6d41e23cdc1258912f3dfbf203c5232d7197eeb11279452cf00e",
+          "quantity": "5",
+          "sum_legs": "5",
+          "average": {
+            "numerator": 12,
+            "denominator": 1
+          },
+          "unit": "shares",
+          "conserved": true
+        }
+      ],
+      "deals": [
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-0-5",
+          "quantity": "10",
+          "closed": "0",
+          "opened": "10",
+          "conserved": true
+        },
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-1-5",
+          "quantity": "5",
+          "closed": "0",
+          "opened": "5",
+          "conserved": true
+        },
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-2-5",
+          "quantity": "10",
+          "closed": "10",
+          "opened": "0",
+          "conserved": true
+        }
+      ],
+      "legs": [
+        {
+          "identity": "558ca1fa1335884a339bf2e5f9d9bb7e1adff67dfd3de422b9449e99275221bc",
+          "quantity": "0",
+          "opened": "10",
+          "closed": "10",
+          "conserved": true
+        },
+        {
+          "identity": "d50ac8867fbce669480b851a4d3792f773bfdb6a3ab2e3fe06eb382a13b19fe7",
+          "quantity": "5",
+          "opened": "5",
+          "closed": "0",
+          "conserved": true
+        }
+      ]
+    },
+    {
+      "name": "hedge_multiple_fills",
+      "orders": [
+        {
+          "identity": "b038e2b46736e3a9536a4e971d3a4720dc629e0ef299e414dbb601aeff378f42",
+          "cap": "10",
+          "executed": "10",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "10",
+          "fills": "10",
+          "conserved": true
+        }
+      ],
+      "positions": [
+        {
+          "identity": "0fbe6c15ceb1d3ffc25904d9e006f68e62dc4897a8cdf11a4d83372845ffe856",
+          "quantity": "10",
+          "sum_legs": "10",
+          "average": {
+            "numerator": 56,
+            "denominator": 5
+          },
+          "unit": "shares",
+          "conserved": true
+        }
+      ],
+      "deals": [
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-0-5",
+          "quantity": "4",
+          "closed": "0",
+          "opened": "4",
+          "conserved": true
+        },
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-0-6",
+          "quantity": "6",
+          "closed": "0",
+          "opened": "6",
+          "conserved": true
+        }
+      ],
+      "legs": [
+        {
+          "identity": "558ca1fa1335884a339bf2e5f9d9bb7e1adff67dfd3de422b9449e99275221bc",
+          "quantity": "10",
+          "opened": "10",
+          "closed": "0",
+          "conserved": true
+        }
+      ]
+    },
+    {
+      "name": "hedge_two_short",
+      "orders": [
+        {
+          "identity": "2f0db701e4895dcf4cd82402825b94ad36da5d4ef1f120fea94ce94165722691",
+          "cap": "10",
+          "executed": "10",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "10",
+          "fills": "10",
+          "conserved": true
+        },
+        {
+          "identity": "4c9bf6af8c480cd7f7849fa00de4384f140701494880fa1714789bd61a883f8f",
+          "cap": "5",
+          "executed": "5",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "5",
+          "fills": "5",
+          "conserved": true
+        }
+      ],
+      "positions": [
+        {
+          "identity": "0fbe6c15ceb1d3ffc25904d9e006f68e62dc4897a8cdf11a4d83372845ffe856",
+          "quantity": "-10",
+          "sum_legs": "-10",
+          "average": {
+            "numerator": 10,
+            "denominator": 1
+          },
+          "unit": "shares",
+          "conserved": true
+        },
+        {
+          "identity": "1da4405d7b5d6d41e23cdc1258912f3dfbf203c5232d7197eeb11279452cf00e",
+          "quantity": "-5",
+          "sum_legs": "-5",
+          "average": {
+            "numerator": 12,
+            "denominator": 1
+          },
+          "unit": "shares",
+          "conserved": true
+        }
+      ],
+      "deals": [
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-0-5",
+          "quantity": "10",
+          "closed": "0",
+          "opened": "10",
+          "conserved": true
+        },
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-1-5",
+          "quantity": "5",
+          "closed": "0",
+          "opened": "5",
+          "conserved": true
+        }
+      ],
+      "legs": [
+        {
+          "identity": "558ca1fa1335884a339bf2e5f9d9bb7e1adff67dfd3de422b9449e99275221bc",
+          "quantity": "-10",
+          "opened": "10",
+          "closed": "0",
+          "conserved": true
+        },
+        {
+          "identity": "d50ac8867fbce669480b851a4d3792f773bfdb6a3ab2e3fe06eb382a13b19fe7",
+          "quantity": "-5",
+          "opened": "5",
+          "closed": "0",
+          "conserved": true
+        }
+      ]
+    },
+    {
+      "name": "01_net_buy10",
+      "orders": [
+        {
+          "identity": "b038e2b46736e3a9536a4e971d3a4720dc629e0ef299e414dbb601aeff378f42",
+          "cap": "10",
+          "executed": "10",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "10",
+          "fills": "10",
+          "conserved": true
+        }
+      ],
+      "positions": [
+        {
+          "identity": "32fea54fb37dfee98d8417b7dae76ce24b9ec6c2d858b5c9accb3d3778b7bbba",
+          "quantity": "10",
+          "sum_legs": "10",
+          "average": {
+            "numerator": 10,
+            "denominator": 1
+          },
+          "unit": "shares",
+          "conserved": true
+        }
+      ],
+      "deals": [
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-0-5",
+          "quantity": "10",
+          "closed": "0",
+          "opened": "10",
+          "conserved": true
+        }
+      ],
+      "legs": [
+        {
+          "identity": "494f8f8dec6ef7c2e6f4e358eca8c802b626161ac36e3a7dfb9259ab12264b7a",
+          "quantity": "10",
+          "opened": "10",
+          "closed": "0",
+          "conserved": true
+        }
+      ]
+    },
+    {
+      "name": "02_net_increase",
+      "orders": [
+        {
+          "identity": "b038e2b46736e3a9536a4e971d3a4720dc629e0ef299e414dbb601aeff378f42",
+          "cap": "10",
+          "executed": "10",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "10",
+          "fills": "10",
+          "conserved": true
+        },
+        {
+          "identity": "b37cbe49bb6c95fe830587c48b7e95f7ed486d4a2b7200369ed707ec927b87c5",
+          "cap": "5",
+          "executed": "5",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "5",
+          "fills": "5",
+          "conserved": true
+        }
+      ],
+      "positions": [
+        {
+          "identity": "32fea54fb37dfee98d8417b7dae76ce24b9ec6c2d858b5c9accb3d3778b7bbba",
+          "quantity": "15",
+          "sum_legs": "15",
+          "average": {
+            "numerator": 34,
+            "denominator": 3
+          },
+          "unit": "shares",
+          "conserved": true
+        }
+      ],
+      "deals": [
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-0-5",
+          "quantity": "10",
+          "closed": "0",
+          "opened": "10",
+          "conserved": true
+        },
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-1-5",
+          "quantity": "5",
+          "closed": "0",
+          "opened": "5",
+          "conserved": true
+        }
+      ],
+      "legs": [
+        {
+          "identity": "494f8f8dec6ef7c2e6f4e358eca8c802b626161ac36e3a7dfb9259ab12264b7a",
+          "quantity": "10",
+          "opened": "10",
+          "closed": "0",
+          "conserved": true
+        },
+        {
+          "identity": "71f9bcb7ae079f6ccd0160f2273d73cf4e9180808d50e03ca4b97d66206ed3d2",
+          "quantity": "5",
+          "opened": "5",
+          "closed": "0",
+          "conserved": true
+        }
+      ]
+    },
+    {
+      "name": "03_net_reduce",
+      "orders": [
+        {
+          "identity": "b038e2b46736e3a9536a4e971d3a4720dc629e0ef299e414dbb601aeff378f42",
+          "cap": "10",
+          "executed": "10",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "10",
+          "fills": "10",
+          "conserved": true
+        },
+        {
+          "identity": "b37cbe49bb6c95fe830587c48b7e95f7ed486d4a2b7200369ed707ec927b87c5",
+          "cap": "5",
+          "executed": "5",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "5",
+          "fills": "5",
+          "conserved": true
+        },
+        {
+          "identity": "4dba7737f200c950be52a69af2a04825b9080f95cdebd397abe474407ec5c53a",
+          "cap": "4",
+          "executed": "4",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "4",
+          "fills": "4",
+          "conserved": true
+        }
+      ],
+      "positions": [
+        {
+          "identity": "32fea54fb37dfee98d8417b7dae76ce24b9ec6c2d858b5c9accb3d3778b7bbba",
+          "quantity": "11",
+          "sum_legs": "11",
+          "average": {
+            "numerator": 34,
+            "denominator": 3
+          },
+          "unit": "shares",
+          "conserved": true
+        }
+      ],
+      "deals": [
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-0-5",
+          "quantity": "10",
+          "closed": "0",
+          "opened": "10",
+          "conserved": true
+        },
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-1-5",
+          "quantity": "5",
+          "closed": "0",
+          "opened": "5",
+          "conserved": true
+        },
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-2-5",
+          "quantity": "4",
+          "closed": "4",
+          "opened": "0",
+          "conserved": true
+        }
+      ],
+      "legs": [
+        {
+          "identity": "494f8f8dec6ef7c2e6f4e358eca8c802b626161ac36e3a7dfb9259ab12264b7a",
+          "quantity": "6",
+          "opened": "10",
+          "closed": "4",
+          "conserved": true
+        },
+        {
+          "identity": "71f9bcb7ae079f6ccd0160f2273d73cf4e9180808d50e03ca4b97d66206ed3d2",
+          "quantity": "5",
+          "opened": "5",
+          "closed": "0",
+          "conserved": true
+        }
+      ]
+    },
+    {
+      "name": "04_net_close",
+      "orders": [
+        {
+          "identity": "b038e2b46736e3a9536a4e971d3a4720dc629e0ef299e414dbb601aeff378f42",
+          "cap": "10",
+          "executed": "10",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "10",
+          "fills": "10",
+          "conserved": true
+        },
+        {
+          "identity": "b37cbe49bb6c95fe830587c48b7e95f7ed486d4a2b7200369ed707ec927b87c5",
+          "cap": "5",
+          "executed": "5",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "5",
+          "fills": "5",
+          "conserved": true
+        },
+        {
+          "identity": "4dba7737f200c950be52a69af2a04825b9080f95cdebd397abe474407ec5c53a",
+          "cap": "4",
+          "executed": "4",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "4",
+          "fills": "4",
+          "conserved": true
+        },
+        {
+          "identity": "70f4b1fcd9bcf38e45da754f3e9553a9d4227c37c8b811d467bf9446e0259dd5",
+          "cap": "11",
+          "executed": "11",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "11",
+          "fills": "11",
+          "conserved": true
+        }
+      ],
+      "positions": [
+        {
+          "identity": "32fea54fb37dfee98d8417b7dae76ce24b9ec6c2d858b5c9accb3d3778b7bbba",
+          "quantity": "0",
+          "sum_legs": "0",
+          "average": null,
+          "unit": "shares",
+          "conserved": true
+        }
+      ],
+      "deals": [
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-0-5",
+          "quantity": "10",
+          "closed": "0",
+          "opened": "10",
+          "conserved": true
+        },
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-1-5",
+          "quantity": "5",
+          "closed": "0",
+          "opened": "5",
+          "conserved": true
+        },
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-2-5",
+          "quantity": "4",
+          "closed": "4",
+          "opened": "0",
+          "conserved": true
+        },
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-3-5",
+          "quantity": "11",
+          "closed": "11",
+          "opened": "0",
+          "conserved": true
+        }
+      ],
+      "legs": [
+        {
+          "identity": "494f8f8dec6ef7c2e6f4e358eca8c802b626161ac36e3a7dfb9259ab12264b7a",
+          "quantity": "0",
+          "opened": "10",
+          "closed": "10",
+          "conserved": true
+        },
+        {
+          "identity": "71f9bcb7ae079f6ccd0160f2273d73cf4e9180808d50e03ca4b97d66206ed3d2",
+          "quantity": "0",
+          "opened": "5",
+          "closed": "5",
+          "conserved": true
+        }
+      ]
+    },
+    {
+      "name": "05_net_reverse_short",
+      "orders": [
+        {
+          "identity": "b038e2b46736e3a9536a4e971d3a4720dc629e0ef299e414dbb601aeff378f42",
+          "cap": "10",
+          "executed": "10",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "10",
+          "fills": "10",
+          "conserved": true
+        },
+        {
+          "identity": "b0a00c292f8236f6d9fe0984524a22f9aad0cabab51184ba310f56dbd09172c9",
+          "cap": "15",
+          "executed": "15",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "15",
+          "fills": "15",
+          "conserved": true
+        }
+      ],
+      "positions": [
+        {
+          "identity": "32fea54fb37dfee98d8417b7dae76ce24b9ec6c2d858b5c9accb3d3778b7bbba",
+          "quantity": "-5",
+          "sum_legs": "-5",
+          "average": {
+            "numerator": 9,
+            "denominator": 1
+          },
+          "unit": "shares",
+          "conserved": true
+        }
+      ],
+      "deals": [
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-0-5",
+          "quantity": "10",
+          "closed": "0",
+          "opened": "10",
+          "conserved": true
+        },
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-1-5",
+          "quantity": "15",
+          "closed": "10",
+          "opened": "5",
+          "conserved": true
+        }
+      ],
+      "legs": [
+        {
+          "identity": "494f8f8dec6ef7c2e6f4e358eca8c802b626161ac36e3a7dfb9259ab12264b7a",
+          "quantity": "0",
+          "opened": "10",
+          "closed": "10",
+          "conserved": true
+        },
+        {
+          "identity": "ab9a83777de648fcc61b127602319dab324b964d993b8ffff6bc7e28af31ed7a",
+          "quantity": "-5",
+          "opened": "5",
+          "closed": "0",
+          "conserved": true
+        }
+      ]
+    },
+    {
+      "name": "06_net_reverse_long",
+      "orders": [
+        {
+          "identity": "2f0db701e4895dcf4cd82402825b94ad36da5d4ef1f120fea94ce94165722691",
+          "cap": "10",
+          "executed": "10",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "10",
+          "fills": "10",
+          "conserved": true
+        },
+        {
+          "identity": "eeaa53a9017c59562a0cbe96ba893bf23020f2120419eef066f1fc4b1ef15566",
+          "cap": "15",
+          "executed": "15",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "15",
+          "fills": "15",
+          "conserved": true
+        }
+      ],
+      "positions": [
+        {
+          "identity": "32fea54fb37dfee98d8417b7dae76ce24b9ec6c2d858b5c9accb3d3778b7bbba",
+          "quantity": "5",
+          "sum_legs": "5",
+          "average": {
+            "numerator": 12,
+            "denominator": 1
+          },
+          "unit": "shares",
+          "conserved": true
+        }
+      ],
+      "deals": [
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-0-5",
+          "quantity": "10",
+          "closed": "0",
+          "opened": "10",
+          "conserved": true
+        },
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-1-5",
+          "quantity": "15",
+          "closed": "10",
+          "opened": "5",
+          "conserved": true
+        }
+      ],
+      "legs": [
+        {
+          "identity": "ab9a83777de648fcc61b127602319dab324b964d993b8ffff6bc7e28af31ed7a",
+          "quantity": "0",
+          "opened": "10",
+          "closed": "10",
+          "conserved": true
+        },
+        {
+          "identity": "c745f78ecb92eb30c97fdc879700b8d17c8f73e0d5b9f9072a88ce4425d574dd",
+          "quantity": "5",
+          "opened": "5",
+          "closed": "0",
+          "conserved": true
+        }
+      ]
+    },
+    {
+      "name": "11_partial_fills_cancel",
+      "orders": [
+        {
+          "identity": "b038e2b46736e3a9536a4e971d3a4720dc629e0ef299e414dbb601aeff378f42",
+          "cap": "10",
+          "executed": "7",
+          "cancelled": "3",
+          "expired": "0",
+          "pending": "0",
+          "sum": "10",
+          "fills": "7",
+          "conserved": true
+        }
+      ],
+      "positions": [
+        {
+          "identity": "32fea54fb37dfee98d8417b7dae76ce24b9ec6c2d858b5c9accb3d3778b7bbba",
+          "quantity": "7",
+          "sum_legs": "7",
+          "average": {
+            "numerator": 76,
+            "denominator": 7
+          },
+          "unit": "shares",
+          "conserved": true
+        }
+      ],
+      "deals": [
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-0-5",
+          "quantity": "4",
+          "closed": "0",
+          "opened": "4",
+          "conserved": true
+        },
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-0-6",
+          "quantity": "3",
+          "closed": "0",
+          "opened": "3",
+          "conserved": true
+        }
+      ],
+      "legs": [
+        {
+          "identity": "494f8f8dec6ef7c2e6f4e358eca8c802b626161ac36e3a7dfb9259ab12264b7a",
+          "quantity": "7",
+          "opened": "7",
+          "closed": "0",
+          "conserved": true
+        }
+      ]
+    },
+    {
+      "name": "16_logical_entries",
+      "orders": [
+        {
+          "identity": "b038e2b46736e3a9536a4e971d3a4720dc629e0ef299e414dbb601aeff378f42",
+          "cap": "10",
+          "executed": "10",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "10",
+          "fills": "10",
+          "conserved": true
+        },
+        {
+          "identity": "b37cbe49bb6c95fe830587c48b7e95f7ed486d4a2b7200369ed707ec927b87c5",
+          "cap": "5",
+          "executed": "5",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "5",
+          "fills": "5",
+          "conserved": true
+        },
+        {
+          "identity": "7d17ca286b73e077f67477d522a9c6cbcfef40e88469e9e3710f4519ddfda1b0",
+          "cap": "5",
+          "executed": "5",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "5",
+          "fills": "5",
+          "conserved": true
+        }
+      ],
+      "positions": [
+        {
+          "identity": "32fea54fb37dfee98d8417b7dae76ce24b9ec6c2d858b5c9accb3d3778b7bbba",
+          "quantity": "10",
+          "sum_legs": "10",
+          "average": {
+            "numerator": 34,
+            "denominator": 3
+          },
+          "unit": "shares",
+          "conserved": true
+        }
+      ],
+      "deals": [
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-0-5",
+          "quantity": "10",
+          "closed": "0",
+          "opened": "10",
+          "conserved": true
+        },
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-1-5",
+          "quantity": "5",
+          "closed": "0",
+          "opened": "5",
+          "conserved": true
+        },
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-2-5",
+          "quantity": "5",
+          "closed": "5",
+          "opened": "0",
+          "conserved": true
+        }
+      ],
+      "legs": [
+        {
+          "identity": "fb9021cd8c213af4fd17da206920954c2c2a209efa9eb31007d70de6542aa54d",
+          "quantity": "10",
+          "opened": "10",
+          "closed": "0",
+          "conserved": true
+        },
+        {
+          "identity": "f10f78ac20f8c33194050a87e4a59dcf7aeb0f0c3a36fc601a0d4cca1369a352",
+          "quantity": "0",
+          "opened": "5",
+          "closed": "5",
+          "conserved": true
+        }
+      ]
+    },
+    {
+      "name": "exact_rational",
+      "orders": [
+        {
+          "identity": "b038e2b46736e3a9536a4e971d3a4720dc629e0ef299e414dbb601aeff378f42",
+          "cap": "10",
+          "executed": "10",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "10",
+          "fills": "10",
+          "conserved": true
+        },
+        {
+          "identity": "b37cbe49bb6c95fe830587c48b7e95f7ed486d4a2b7200369ed707ec927b87c5",
+          "cap": "5",
+          "executed": "5",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "5",
+          "fills": "5",
+          "conserved": true
+        }
+      ],
+      "positions": [
+        {
+          "identity": "32fea54fb37dfee98d8417b7dae76ce24b9ec6c2d858b5c9accb3d3778b7bbba",
+          "quantity": "15",
+          "sum_legs": "15",
+          "average": {
+            "numerator": 34,
+            "denominator": 3
+          },
+          "unit": "shares",
+          "conserved": true
+        }
+      ],
+      "deals": [
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-0-5",
+          "quantity": "10",
+          "closed": "0",
+          "opened": "10",
+          "conserved": true
+        },
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-1-5",
+          "quantity": "5",
+          "closed": "0",
+          "opened": "5",
+          "conserved": true
+        }
+      ],
+      "legs": [
+        {
+          "identity": "494f8f8dec6ef7c2e6f4e358eca8c802b626161ac36e3a7dfb9259ab12264b7a",
+          "quantity": "10",
+          "opened": "10",
+          "closed": "0",
+          "conserved": true
+        },
+        {
+          "identity": "71f9bcb7ae079f6ccd0160f2273d73cf4e9180808d50e03ca4b97d66206ed3d2",
+          "quantity": "5",
+          "opened": "5",
+          "closed": "0",
+          "conserved": true
+        }
+      ]
+    },
+    {
+      "name": "diagnostic_reference",
+      "orders": [
+        {
+          "identity": "b038e2b46736e3a9536a4e971d3a4720dc629e0ef299e414dbb601aeff378f42",
+          "cap": "10",
+          "executed": "10",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "10",
+          "fills": "10",
+          "conserved": true
+        }
+      ],
+      "positions": [
+        {
+          "identity": "32fea54fb37dfee98d8417b7dae76ce24b9ec6c2d858b5c9accb3d3778b7bbba",
+          "quantity": "10",
+          "sum_legs": "10",
+          "average": {
+            "numerator": 10,
+            "denominator": 1
+          },
+          "unit": "shares",
+          "conserved": true
+        }
+      ],
+      "deals": [
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-0-5",
+          "quantity": "10",
+          "closed": "0",
+          "opened": "10",
+          "conserved": true
+        }
+      ],
+      "legs": [
+        {
+          "identity": "494f8f8dec6ef7c2e6f4e358eca8c802b626161ac36e3a7dfb9259ab12264b7a",
+          "quantity": "10",
+          "opened": "10",
+          "closed": "0",
+          "conserved": true
+        }
+      ]
+    },
+    {
+      "name": "12_duplicate_deal",
+      "orders": [
+        {
+          "identity": "b038e2b46736e3a9536a4e971d3a4720dc629e0ef299e414dbb601aeff378f42",
+          "cap": "10",
+          "executed": "10",
+          "cancelled": "0",
+          "expired": "0",
+          "pending": "0",
+          "sum": "10",
+          "fills": "10",
+          "conserved": true
+        }
+      ],
+      "positions": [
+        {
+          "identity": "32fea54fb37dfee98d8417b7dae76ce24b9ec6c2d858b5c9accb3d3778b7bbba",
+          "quantity": "10",
+          "sum_legs": "10",
+          "average": {
+            "numerator": 10,
+            "denominator": 1
+          },
+          "unit": "shares",
+          "conserved": true
+        }
+      ],
+      "deals": [
+        {
+          "source": "G-declarations",
+          "identity": "synthetic:fill-g-order-0-5",
+          "quantity": "10",
+          "closed": "0",
+          "opened": "10",
+          "conserved": true
+        }
+      ],
+      "legs": [
+        {
+          "identity": "494f8f8dec6ef7c2e6f4e358eca8c802b626161ac36e3a7dfb9259ab12264b7a",
+          "quantity": "10",
+          "opened": "10",
+          "closed": "0",
+          "conserved": true
+        }
+      ]
+    }
+  ],
+  "required_scenarios": [
+    "01_net_buy10",
+    "02_net_increase",
+    "03_net_reduce",
+    "04_net_close",
+    "05_net_reverse_short",
+    "06_net_reverse_long",
+    "07_hedge_two_long",
+    "08_hedge_both_sides",
+    "09_hedge_partial_close",
+    "10_hedge_integral_close",
+    "11_partial_fills_cancel",
+    "12_duplicate_deal",
+    "13_incompatible_ordering",
+    "14_restart_reconcile",
+    "15_separation",
+    "16_logical_entries"
+  ],
+  "covered_scenarios": [
+    "01_net_buy10",
+    "02_net_increase",
+    "03_net_reduce",
+    "04_net_close",
+    "05_net_reverse_short",
+    "06_net_reverse_long",
+    "07_hedge_two_long",
+    "08_hedge_both_sides",
+    "09_hedge_partial_close",
+    "10_hedge_integral_close",
+    "11_partial_fills_cancel",
+    "12_duplicate_deal",
+    "13_incompatible_ordering",
+    "14_restart_reconcile",
+    "15_separation",
+    "16_logical_entries"
+  ],
+  "all_required_covered": true,
+  "per_instrument_account": true,
+  "net_and_gross_distinct": true
+}

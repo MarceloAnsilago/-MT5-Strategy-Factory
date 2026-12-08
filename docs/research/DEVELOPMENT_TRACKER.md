@@ -203,3 +203,15 @@ de solicita??es incertas, ?rf?os preservados e isolamento de escritores.
 Hist?ricos E.6/F.1/F.2 e prefixo 74 n?o auditado permanecem intactos; nenhuma cota ampliada.
 Prazo original 120 s inclusive desligamento; sem garantia de perda f?sica de energia
 ou autentica??o externa. Encerrar para avalia??o humana; G/H/O12.9 n?o iniciadas.
+
+## 08/12/2026 — SF-O12.8G
+
+F.3 formalmente aprovada no escopo delimitado; encerramento técnico da F registrado.
+G deriva posições/pernas de negócios B, com netting, hedging explícito, médias exatas,
+conservação e reconciliação tipada. Divergência permanece inconclusiva e bloqueia
+novas publicações após restart. Estado G e financeiro compartilham commit F.3.
+[Relatório](../SF_O12_8G_REPORT.md), [validação final](../SF_O12_8G_VALIDATION.json).
+Sem autoridade financeira paralela, ampliação de cotas ou alteração histórica.
+Fonte PETR4 e Consumer único; sem gestão completa de posições/risco/portfólio.
+Prazo absoluto 120 s e prefixo 74 não auditado preservados. Avaliação humana requerida.
+H e O12.9 não iniciadas; preparação H exclusivamente documental.

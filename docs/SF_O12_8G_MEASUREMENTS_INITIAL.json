@@ -1,0 +1,938 @@
+{
+  "version": "sf-account-reconciliation-1",
+  "fixtures": [
+    {
+      "model": "netting",
+      "directory": "artifacts/sf_o12_8g_reference/netting",
+      "creation_seconds": 0.2882303999999749,
+      "publication": {
+        "seconds": 0.8640070000001288,
+        "work": 804930,
+        "G_cost": {
+          "work": 241999,
+          "operation_limit": 3446227,
+          "experiment_remaining": 63290157,
+          "lane": "operational",
+          "entries": 49514,
+          "evidence_bytes": 782658,
+          "evidence_references": 251,
+          "records": 127,
+          "resident_records": 217,
+          "record_composition": {
+            "engine": 26,
+            "logical_engine_floor": 98,
+            "logical_index": 21,
+            "archived_nodes_certificates_orphans": 8,
+            "simultaneous_index_rows": 86,
+            "delta_rows": 21,
+            "index_heap_metadata": 5,
+            "resident_metadata": 100,
+            "audit_cursors": 0
+          },
+          "historical_five_copy_shadow": 105,
+          "index_working_bytes": 12476,
+          "history_bytes": 169678,
+          "hot_bytes": 249232,
+          "scratch": 176658,
+          "engine_bytes": 174614,
+          "engine_entries": 4968,
+          "index_rows": 21,
+          "index_chunks": 1,
+          "read_bytes": 336684,
+          "written_bytes": 9163,
+          "phase_work": {
+            "G_projection_and_relationships": 829,
+            "read": 28225,
+            "resolution": 24074,
+            "codec": 12690,
+            "identity_verification": 743,
+            "immutable_index_extend": 23,
+            "stream_index_root": 703,
+            "certificate_verify": 830,
+            "materialization_source": 152237,
+            "stream_materialization": 12152,
+            "retained_materialization": 4144,
+            "G_causal_audit_and_identity": 4264,
+            "write": 1085
+          },
+          "prefix_financial_replayed": 0
+        },
+        "persistence": {
+          "work": 9158,
+          "operation_limit": 3204228,
+          "experiment_remaining": 63290157,
+          "lane": "operational",
+          "entries": 9732,
+          "evidence_bytes": 513349,
+          "evidence_references": 100,
+          "records": 146,
+          "resident_records": 110,
+          "record_composition": {
+            "engine": 0,
+            "logical_engine_floor": 98,
+            "logical_index": 21,
+            "archived_nodes_certificates_orphans": 27,
+            "simultaneous_index_rows": 23,
+            "delta_rows": 0,
+            "index_heap_metadata": 2,
+            "resident_metadata": 85,
+            "audit_cursors": 0
+          },
+          "historical_five_copy_shadow": 105,
+          "index_working_bytes": 3167,
+          "history_bytes": 169678,
+          "hot_bytes": 161702,
+          "scratch": 178802,
+          "engine_bytes": 0,
+          "engine_entries": 0,
+          "index_rows": 21,
+          "index_chunks": 0,
+          "read_bytes": 0,
+          "written_bytes": 0,
+          "phase_work": {
+            "G_projection_and_relationships": 551,
+            "request_ledger_read": 2203,
+            "request_root": 274,
+            "codec": 286,
+            "transaction_publication": 5844
+          },
+          "prefix_financial_replayed": 0,
+          "sqlite_synchronous": "FULL",
+          "sqlite_journal": "DELETE",
+          "sqlite_cache_bytes": 65536,
+          "physical_bytes": 177886
+        }
+      },
+      "resume": {
+        "seconds": 0.2900285000000622,
+        "work": 470480,
+        "G_load": {
+          "work": 3775,
+          "operation_limit": 4000000,
+          "experiment_remaining": 63290157,
+          "lane": "operational",
+          "entries": 20032,
+          "evidence_bytes": 369719,
+          "evidence_references": 103,
+          "records": 147,
+          "resident_records": 111,
+          "record_composition": {
+            "engine": 0,
+            "logical_engine_floor": 98,
+            "logical_index": 21,
+            "archived_nodes_certificates_orphans": 28,
+            "simultaneous_index_rows": 23,
+            "delta_rows": 0,
+            "index_heap_metadata": 2,
+            "resident_metadata": 86,
+            "audit_cursors": 0
+          },
+          "historical_five_copy_shadow": 105,
+          "index_working_bytes": 3167,
+          "history_bytes": 189622,
+          "hot_bytes": 145792,
+          "scratch": 31138,
+          "engine_bytes": 0,
+          "engine_entries": 0,
+          "index_rows": 21,
+          "index_chunks": 0,
+          "read_bytes": 9163,
+          "written_bytes": 0,
+          "phase_work": {
+            "read": 1085,
+            "resolution": 788,
+            "codec": 1351,
+            "G_projection_and_relationships": 551
+          },
+          "prefix_financial_replayed": 0
+        },
+        "G_verification": {
+          "work": 236841,
+          "operation_limit": 3775519,
+          "experiment_remaining": 63085076,
+          "lane": "operational",
+          "entries": 52010,
+          "evidence_bytes": 802849,
+          "evidence_references": 301,
+          "records": 166,
+          "resident_records": 256,
+          "record_composition": {
+            "engine": 26,
+            "logical_engine_floor": 98,
+            "logical_index": 21,
+            "archived_nodes_certificates_orphans": 47,
+            "simultaneous_index_rows": 86,
+            "delta_rows": 21,
+            "index_heap_metadata": 5,
+            "resident_metadata": 139,
+            "audit_cursors": 0
+          },
+          "historical_five_copy_shadow": 105,
+          "index_working_bytes": 12476,
+          "history_bytes": 189622,
+          "hot_bytes": 249479,
+          "scratch": 176658,
+          "engine_bytes": 174614,
+          "engine_entries": 4968,
+          "index_rows": 21,
+          "index_chunks": 1,
+          "read_bytes": 318358,
+          "written_bytes": 0,
+          "phase_work": {
+            "G_projection_and_relationships": 1102,
+            "read": 26055,
+            "resolution": 22498,
+            "codec": 12090,
+            "identity_verification": 743,
+            "immutable_index_extend": 23,
+            "stream_index_root": 703,
+            "certificate_verify": 830,
+            "materialization_source": 152237,
+            "stream_materialization": 12152,
+            "retained_materialization": 4144,
+            "G_causal_audit_and_identity": 4264
+          },
+          "prefix_financial_replayed": 0
+        }
+      },
+      "audit": {
+        "seconds": 0.45797989999982747,
+        "work": 409128,
+        "verified": true
+      },
+      "operational_work": 1617770,
+      "audit_work": 1097505,
+      "combined_work": 2715275,
+      "projection": {
+        "version": "sf-account-reconciliation-1",
+        "account": {
+          "name": "acct",
+          "model": "netting",
+          "attribution": "explicit_targets",
+          "revision": "r1",
+          "version": "sf-account-reconciliation-1"
+        },
+        "positions": [
+          {
+            "identity": "32fea54fb37dfee98d8417b7dae76ce24b9ec6c2d858b5c9accb3d3778b7bbba",
+            "account": "7bb12d52831fdfa9eed6c4eaab70ec634bc76ef15c8ec1bd403ed94f6fe1cb74",
+            "instrument": "PETR4",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "unit": "shares",
+            "quantity": "15",
+            "average": {
+              "numerator": 101,
+              "denominator": 10
+            },
+            "revision": 2
+          }
+        ],
+        "legs": [
+          {
+            "identity": "d3568279d47dafef7d79ef91992a537c1c800e0d40ffdd55713a8d33d8168ed0",
+            "position": "32fea54fb37dfee98d8417b7dae76ce24b9ec6c2d858b5c9accb3d3778b7bbba",
+            "instrument": "PETR4",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "strategy": "strategy",
+            "instance": "instance",
+            "quantity": "10",
+            "average": {
+              "numerator": 101,
+              "denominator": 10
+            },
+            "opened": "10",
+            "closed": "0",
+            "orders": [
+              "03921ddd5ee761c768a66cd42885af733bbe103d2c08b0fd21bac0f2d97a9915"
+            ]
+          },
+          {
+            "identity": "b7b38e184f9ec68f83c83d7db54f533d221bcc8e107a8b4d2e6d8586e1b4c1c8",
+            "position": "32fea54fb37dfee98d8417b7dae76ce24b9ec6c2d858b5c9accb3d3778b7bbba",
+            "instrument": "PETR4",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "strategy": "strategy",
+            "instance": "instance",
+            "quantity": "5",
+            "average": {
+              "numerator": 101,
+              "denominator": 10
+            },
+            "opened": "5",
+            "closed": "0",
+            "orders": [
+              "f6d810c916d821b35f0a2cb4896047ff8b41fcf445b4da9314c8a0704860249f"
+            ]
+          }
+        ],
+        "deals": [
+          {
+            "source": "model:ef9d53a2254af32c8a09b8a54c79ebeb205d7bf1f7e1ab948ec1ecfd92f0ec1e",
+            "identity": "synthetic:e4cf1dbf123487561c79210efabdcda18168af129252825ea8ad78e122e07542",
+            "intent": "652b7032e10a2d93311a8b1a98cce2b80ae09d0e868182e800fde232f57e6a14",
+            "order": "03921ddd5ee761c768a66cd42885af733bbe103d2c08b0fd21bac0f2d97a9915",
+            "strategy": "strategy",
+            "instance": "instance",
+            "instrument": "PETR4",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "position": "32fea54fb37dfee98d8417b7dae76ce24b9ec6c2d858b5c9accb3d3778b7bbba",
+            "leg": "d3568279d47dafef7d79ef91992a537c1c800e0d40ffdd55713a8d33d8168ed0",
+            "side": "buy",
+            "quantity": "10",
+            "price": "10.10",
+            "closed": "0",
+            "opened": "10",
+            "allocations": [],
+            "event": "152675b947ef7ee50a84dc6628d5bd506308350ca7fd70b4d6bc3463cdf24bb3",
+            "occurrence": "2026-01-05T09:20:01+00:00",
+            "sequence": 5,
+            "ordinal": 4,
+            "evidence": "000853962763760e9485c6c20ea5e637e6ba54957d087930735d30f5dc467036"
+          },
+          {
+            "source": "model:ef9d53a2254af32c8a09b8a54c79ebeb205d7bf1f7e1ab948ec1ecfd92f0ec1e",
+            "identity": "synthetic:df63787c1ac613d951102630581ad2df5eff935f94ec6ea00964b04023ccf172",
+            "intent": "e8692fccdd38950072374acfcb2924f80c73a330cc18c09bd0d2787292412243",
+            "order": "f6d810c916d821b35f0a2cb4896047ff8b41fcf445b4da9314c8a0704860249f",
+            "strategy": "strategy",
+            "instance": "instance",
+            "instrument": "PETR4",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "position": "32fea54fb37dfee98d8417b7dae76ce24b9ec6c2d858b5c9accb3d3778b7bbba",
+            "leg": "b7b38e184f9ec68f83c83d7db54f533d221bcc8e107a8b4d2e6d8586e1b4c1c8",
+            "side": "buy",
+            "quantity": "5",
+            "price": "10.10",
+            "closed": "0",
+            "opened": "5",
+            "allocations": [],
+            "event": "8545baa98d8c8d57d5d6ef847492320d482b0e2dd67ed1c723ece71e3efb27e6",
+            "occurrence": "2026-01-05T09:20:01+00:00",
+            "sequence": 5,
+            "ordinal": 9,
+            "evidence": "7563c497fada6665362a4a9d2f66d0dd4dbb5ecf923353e3d1b58cacf34baa0f"
+          }
+        ],
+        "orders": [
+          {
+            "identity": "03921ddd5ee761c768a66cd42885af733bbe103d2c08b0fd21bac0f2d97a9915",
+            "intent": "652b7032e10a2d93311a8b1a98cce2b80ae09d0e868182e800fde232f57e6a14",
+            "instrument": "PETR4",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "strategy": "strategy",
+            "requested": "10",
+            "authorized": "10",
+            "accepted": null,
+            "executed": "10",
+            "cancelled": "0",
+            "expired": "0",
+            "pending": "0",
+            "unit": "shares"
+          },
+          {
+            "identity": "f6d810c916d821b35f0a2cb4896047ff8b41fcf445b4da9314c8a0704860249f",
+            "intent": "e8692fccdd38950072374acfcb2924f80c73a330cc18c09bd0d2787292412243",
+            "instrument": "PETR4",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "strategy": "strategy",
+            "requested": "10",
+            "authorized": "10",
+            "accepted": null,
+            "executed": "5",
+            "cancelled": "5",
+            "expired": "0",
+            "pending": "0",
+            "unit": "shares"
+          }
+        ],
+        "consumed": [
+          [
+            [
+              "model:ef9d53a2254af32c8a09b8a54c79ebeb205d7bf1f7e1ab948ec1ecfd92f0ec1e",
+              "synthetic:e4cf1dbf123487561c79210efabdcda18168af129252825ea8ad78e122e07542"
+            ],
+            "3852e76c3ec9db08155e005da9280b5b04c14aa70fe7a9672e785e4fa058c76a"
+          ],
+          [
+            [
+              "model:ef9d53a2254af32c8a09b8a54c79ebeb205d7bf1f7e1ab948ec1ecfd92f0ec1e",
+              "synthetic:df63787c1ac613d951102630581ad2df5eff935f94ec6ea00964b04023ccf172"
+            ],
+            "101acb389cb2b011b058d38f070cf43e39b4831a6ad16b9f9db3b543c77c7696"
+          ]
+        ],
+        "diagnostics": [],
+        "evidence_root": "3ccaef913d4a7f0ff1036ca694f425737f4bd0271f6bae62519658cb5969ccf1",
+        "revision": 12
+      },
+      "exposure": {
+        "account": "7bb12d52831fdfa9eed6c4eaab70ec634bc76ef15c8ec1bd403ed94f6fe1cb74",
+        "instrument": "PETR4",
+        "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+        "unit": "shares",
+        "net": "15",
+        "gross": "15"
+      },
+      "physical_bytes": 211694,
+      "resident_python_bytes": 54199,
+      "files": {
+        ".writer.lock": {
+          "bytes": 1,
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "authority.sqlite": {
+          "bytes": 81920,
+          "sha256": "6699b16dc7b9cd9025797766f76a12d343200be94a5707f4171576f8536e9028"
+        },
+        "evidence/0000-0118b1e57f0415678f95223ea96757c2a7e1c92dab79d14927fb34e642446cc1/manifest.json": {
+          "bytes": 674,
+          "sha256": "0118b1e57f0415678f95223ea96757c2a7e1c92dab79d14927fb34e642446cc1"
+        },
+        "evidence/0000-0118b1e57f0415678f95223ea96757c2a7e1c92dab79d14927fb34e642446cc1/payload-0000.seg": {
+          "bytes": 976,
+          "sha256": "9796f7eac397fd95f9edbf45af9c06d540adc8cb99d1306756511074857f7c07"
+        },
+        "evidence/0000-24761c678689d5be99046d99a3210a69f8d3e27674cf49572836de6dafc9c505/manifest.json": {
+          "bytes": 591,
+          "sha256": "24761c678689d5be99046d99a3210a69f8d3e27674cf49572836de6dafc9c505"
+        },
+        "evidence/0000-24761c678689d5be99046d99a3210a69f8d3e27674cf49572836de6dafc9c505/payload-0000.seg": {
+          "bytes": 683,
+          "sha256": "468010a05c27b113fcab94420604bc7f6adb4362102fcbdbcc0d01e7f40baf68"
+        },
+        "evidence/0000-6f95be389b9fa58ce3be28837e8386802da13cfeb8d53c30c6629bed7a2b0a93/manifest.json": {
+          "bytes": 594,
+          "sha256": "6f95be389b9fa58ce3be28837e8386802da13cfeb8d53c30c6629bed7a2b0a93"
+        },
+        "evidence/0000-6f95be389b9fa58ce3be28837e8386802da13cfeb8d53c30c6629bed7a2b0a93/payload-0000.seg": {
+          "bytes": 14081,
+          "sha256": "27d734b415c90d3d378ed56feb7a83f86adc9a3ebcd390631a335eac601ecf33"
+        },
+        "evidence/0000-94d317d3e41277bb092615b43d53ae0cb5a2e5f8d30aaa35a05fc27a52167534/manifest.json": {
+          "bytes": 593,
+          "sha256": "94d317d3e41277bb092615b43d53ae0cb5a2e5f8d30aaa35a05fc27a52167534"
+        },
+        "evidence/0000-94d317d3e41277bb092615b43d53ae0cb5a2e5f8d30aaa35a05fc27a52167534/payload-0000.seg": {
+          "bytes": 5226,
+          "sha256": "2df4cbb93cbda37707e77c0cf2f2c9a9d696086b43e25dec70a0ae5bbb09fd1e"
+        },
+        "evidence/0001-2a64fcbcede3c01e6ddb0b4e95091d9363034678f60d70a2866c7e921abeef3a/manifest.json": {
+          "bytes": 659,
+          "sha256": "2a64fcbcede3c01e6ddb0b4e95091d9363034678f60d70a2866c7e921abeef3a"
+        },
+        "evidence/0001-2a64fcbcede3c01e6ddb0b4e95091d9363034678f60d70a2866c7e921abeef3a/payload-0000.seg": {
+          "bytes": 88329,
+          "sha256": "0d5489564de95834128bce174a655b53bc5b6c5a950f6b7f64f10ed7e5d0bc94"
+        },
+        "evidence/0001-68c9a0e044bfe91f9c4a5c19a00ab00d700115155d1fbda29cc5ede4be9cb531/manifest.json": {
+          "bytes": 835,
+          "sha256": "68c9a0e044bfe91f9c4a5c19a00ab00d700115155d1fbda29cc5ede4be9cb531"
+        },
+        "evidence/0001-68c9a0e044bfe91f9c4a5c19a00ab00d700115155d1fbda29cc5ede4be9cb531/payload-0000.seg": {
+          "bytes": 4099,
+          "sha256": "1f0e748f6281deb54facafb0c8b790ef0c1c415e054955c989c3ca2c25f5bbd4"
+        },
+        "evidence/0001-a6d3bb06c43bcc4854b2c89063a7e75a29470c82b44892743227ddf3b4c8540b/manifest.json": {
+          "bytes": 599,
+          "sha256": "a6d3bb06c43bcc4854b2c89063a7e75a29470c82b44892743227ddf3b4c8540b"
+        },
+        "evidence/0001-a6d3bb06c43bcc4854b2c89063a7e75a29470c82b44892743227ddf3b4c8540b/payload-0000.seg": {
+          "bytes": 993,
+          "sha256": "2ab5b9bd46f1ed098e367c79be4249b74dd514be08d9f4b2ad152195a983d944"
+        },
+        "evidence/0001-f6f3c1b1b87325ae2279625dc9f911720e9b78f490725ed728c0df30e439c9b3/manifest.json": {
+          "bytes": 654,
+          "sha256": "f6f3c1b1b87325ae2279625dc9f911720e9b78f490725ed728c0df30e439c9b3"
+        },
+        "evidence/0001-f6f3c1b1b87325ae2279625dc9f911720e9b78f490725ed728c0df30e439c9b3/payload-0000.seg": {
+          "bytes": 1024,
+          "sha256": "6f4c6ad39b9f9f5d06360f6dcae0b7191373be6bdf632b11b9dfa9532245f8c5"
+        },
+        "evidence/0002-e66c9d6c2dd3100a02b979a957a6acbd0210a93aaa723f45ec2449149ca22933/manifest.json": {
+          "bytes": 654,
+          "sha256": "e66c9d6c2dd3100a02b979a957a6acbd0210a93aaa723f45ec2449149ca22933"
+        },
+        "evidence/0002-e66c9d6c2dd3100a02b979a957a6acbd0210a93aaa723f45ec2449149ca22933/payload-0000.seg": {
+          "bytes": 8509,
+          "sha256": "1618b2f1c506b0fc681f2bcb548e1423959b0cd58a61ef3790c698229ac8546b"
+        }
+      },
+      "source_sha256": "5c1a69b3696e518a06bcafe64ccc1fb6596be5704f00959be90fcceb7189acb3"
+    },
+    {
+      "model": "hedging",
+      "directory": "artifacts/sf_o12_8g_reference/hedging",
+      "creation_seconds": 0.2782451999996738,
+      "publication": {
+        "seconds": 0.8642090999996981,
+        "work": 805194,
+        "G_cost": {
+          "work": 242241,
+          "operation_limit": 3446227,
+          "experiment_remaining": 63290157,
+          "lane": "operational",
+          "entries": 49706,
+          "evidence_bytes": 783988,
+          "evidence_references": 254,
+          "records": 127,
+          "resident_records": 220,
+          "record_composition": {
+            "engine": 26,
+            "logical_engine_floor": 98,
+            "logical_index": 21,
+            "archived_nodes_certificates_orphans": 8,
+            "simultaneous_index_rows": 86,
+            "delta_rows": 21,
+            "index_heap_metadata": 5,
+            "resident_metadata": 103,
+            "audit_cursors": 0
+          },
+          "historical_five_copy_shadow": 105,
+          "index_working_bytes": 12476,
+          "history_bytes": 170254,
+          "hot_bytes": 249986,
+          "scratch": 176658,
+          "engine_bytes": 174614,
+          "engine_entries": 4968,
+          "index_rows": 21,
+          "index_chunks": 1,
+          "read_bytes": 337836,
+          "written_bytes": 9739,
+          "phase_work": {
+            "G_projection_and_relationships": 851,
+            "read": 28297,
+            "resolution": 24146,
+            "codec": 12730,
+            "identity_verification": 743,
+            "immutable_index_extend": 23,
+            "stream_index_root": 703,
+            "certificate_verify": 830,
+            "materialization_source": 152237,
+            "stream_materialization": 12152,
+            "retained_materialization": 4144,
+            "G_causal_audit_and_identity": 4264,
+            "write": 1121
+          },
+          "prefix_financial_replayed": 0
+        },
+        "persistence": {
+          "work": 9180,
+          "operation_limit": 3203986,
+          "experiment_remaining": 63290157,
+          "lane": "operational",
+          "entries": 9924,
+          "evidence_bytes": 514679,
+          "evidence_references": 103,
+          "records": 147,
+          "resident_records": 113,
+          "record_composition": {
+            "engine": 0,
+            "logical_engine_floor": 98,
+            "logical_index": 21,
+            "archived_nodes_certificates_orphans": 28,
+            "simultaneous_index_rows": 23,
+            "delta_rows": 0,
+            "index_heap_metadata": 2,
+            "resident_metadata": 88,
+            "audit_cursors": 0
+          },
+          "historical_five_copy_shadow": 105,
+          "index_working_bytes": 3167,
+          "history_bytes": 170254,
+          "hot_bytes": 162456,
+          "scratch": 178802,
+          "engine_bytes": 0,
+          "engine_entries": 0,
+          "index_rows": 21,
+          "index_chunks": 0,
+          "read_bytes": 0,
+          "written_bytes": 0,
+          "phase_work": {
+            "G_projection_and_relationships": 573,
+            "request_ledger_read": 2203,
+            "request_root": 274,
+            "codec": 286,
+            "transaction_publication": 5844
+          },
+          "prefix_financial_replayed": 0,
+          "sqlite_synchronous": "FULL",
+          "sqlite_journal": "DELETE",
+          "sqlite_cache_bytes": 65536,
+          "physical_bytes": 178462
+        }
+      },
+      "resume": {
+        "seconds": 0.2966321000003518,
+        "work": 470718,
+        "G_load": {
+          "work": 3889,
+          "operation_limit": 4000000,
+          "experiment_remaining": 63290157,
+          "lane": "operational",
+          "entries": 20224,
+          "evidence_bytes": 371049,
+          "evidence_references": 106,
+          "records": 148,
+          "resident_records": 114,
+          "record_composition": {
+            "engine": 0,
+            "logical_engine_floor": 98,
+            "logical_index": 21,
+            "archived_nodes_certificates_orphans": 29,
+            "simultaneous_index_rows": 23,
+            "delta_rows": 0,
+            "index_heap_metadata": 2,
+            "resident_metadata": 89,
+            "audit_cursors": 0
+          },
+          "historical_five_copy_shadow": 105,
+          "index_working_bytes": 3167,
+          "history_bytes": 190198,
+          "hot_bytes": 146546,
+          "scratch": 31138,
+          "engine_bytes": 0,
+          "engine_entries": 0,
+          "index_rows": 21,
+          "index_chunks": 0,
+          "read_bytes": 9739,
+          "written_bytes": 0,
+          "phase_work": {
+            "read": 1121,
+            "resolution": 824,
+            "codec": 1371,
+            "G_projection_and_relationships": 573
+          },
+          "prefix_financial_replayed": 0
+        },
+        "G_verification": {
+          "work": 236885,
+          "operation_limit": 3775347,
+          "experiment_remaining": 63085054,
+          "lane": "operational",
+          "entries": 52394,
+          "evidence_bytes": 804179,
+          "evidence_references": 307,
+          "records": 168,
+          "resident_records": 262,
+          "record_composition": {
+            "engine": 26,
+            "logical_engine_floor": 98,
+            "logical_index": 21,
+            "archived_nodes_certificates_orphans": 49,
+            "simultaneous_index_rows": 86,
+            "delta_rows": 21,
+            "index_heap_metadata": 5,
+            "resident_metadata": 145,
+            "audit_cursors": 0
+          },
+          "historical_five_copy_shadow": 105,
+          "index_working_bytes": 12476,
+          "history_bytes": 190198,
+          "hot_bytes": 250233,
+          "scratch": 176658,
+          "engine_bytes": 174614,
+          "engine_entries": 4968,
+          "index_rows": 21,
+          "index_chunks": 1,
+          "read_bytes": 318358,
+          "written_bytes": 0,
+          "phase_work": {
+            "G_projection_and_relationships": 1146,
+            "read": 26055,
+            "resolution": 22498,
+            "codec": 12090,
+            "identity_verification": 743,
+            "immutable_index_extend": 23,
+            "stream_index_root": 703,
+            "certificate_verify": 830,
+            "materialization_source": 152237,
+            "stream_materialization": 12152,
+            "retained_materialization": 4144,
+            "G_causal_audit_and_identity": 4264
+          },
+          "prefix_financial_replayed": 0
+        }
+      },
+      "audit": {
+        "seconds": 0.445059399999991,
+        "work": 409388,
+        "verified": true
+      },
+      "operational_work": 1618272,
+      "audit_work": 1098742,
+      "combined_work": 2717014,
+      "projection": {
+        "version": "sf-account-reconciliation-1",
+        "account": {
+          "name": "acct",
+          "model": "hedging",
+          "attribution": "explicit_targets",
+          "revision": "r1",
+          "version": "sf-account-reconciliation-1"
+        },
+        "positions": [
+          {
+            "identity": "c8624a97a60f1eb7ed7a168cb95a328898012faf5420f6a986f56931c134387c",
+            "account": "41f03fa5663721ada02f544ae3f6e9928104ed05efd38ebe8351e2045cb79807",
+            "instrument": "PETR4",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "unit": "shares",
+            "quantity": "10",
+            "average": {
+              "numerator": 101,
+              "denominator": 10
+            },
+            "revision": 1
+          },
+          {
+            "identity": "689c817977a70dbadf8292c86ef3ed4b01bdab10390c7aa82fccff45bce0ac86",
+            "account": "41f03fa5663721ada02f544ae3f6e9928104ed05efd38ebe8351e2045cb79807",
+            "instrument": "PETR4",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "unit": "shares",
+            "quantity": "5",
+            "average": {
+              "numerator": 101,
+              "denominator": 10
+            },
+            "revision": 1
+          }
+        ],
+        "legs": [
+          {
+            "identity": "659aba09a97f6f93b59c81372dcce4acd661ae0e2e98e2ff5930ad3f4e6ccfe6",
+            "position": "c8624a97a60f1eb7ed7a168cb95a328898012faf5420f6a986f56931c134387c",
+            "instrument": "PETR4",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "strategy": "strategy",
+            "instance": "instance",
+            "quantity": "10",
+            "average": {
+              "numerator": 101,
+              "denominator": 10
+            },
+            "opened": "10",
+            "closed": "0",
+            "orders": [
+              "03921ddd5ee761c768a66cd42885af733bbe103d2c08b0fd21bac0f2d97a9915"
+            ]
+          },
+          {
+            "identity": "3a40b4dfe6a9249198a2a380110890d1b3224334af999efbaf45614482d2a02e",
+            "position": "689c817977a70dbadf8292c86ef3ed4b01bdab10390c7aa82fccff45bce0ac86",
+            "instrument": "PETR4",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "strategy": "strategy",
+            "instance": "instance",
+            "quantity": "5",
+            "average": {
+              "numerator": 101,
+              "denominator": 10
+            },
+            "opened": "5",
+            "closed": "0",
+            "orders": [
+              "f6d810c916d821b35f0a2cb4896047ff8b41fcf445b4da9314c8a0704860249f"
+            ]
+          }
+        ],
+        "deals": [
+          {
+            "source": "model:ef9d53a2254af32c8a09b8a54c79ebeb205d7bf1f7e1ab948ec1ecfd92f0ec1e",
+            "identity": "synthetic:e4cf1dbf123487561c79210efabdcda18168af129252825ea8ad78e122e07542",
+            "intent": "652b7032e10a2d93311a8b1a98cce2b80ae09d0e868182e800fde232f57e6a14",
+            "order": "03921ddd5ee761c768a66cd42885af733bbe103d2c08b0fd21bac0f2d97a9915",
+            "strategy": "strategy",
+            "instance": "instance",
+            "instrument": "PETR4",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "position": "c8624a97a60f1eb7ed7a168cb95a328898012faf5420f6a986f56931c134387c",
+            "leg": "659aba09a97f6f93b59c81372dcce4acd661ae0e2e98e2ff5930ad3f4e6ccfe6",
+            "side": "buy",
+            "quantity": "10",
+            "price": "10.10",
+            "closed": "0",
+            "opened": "10",
+            "allocations": [],
+            "event": "152675b947ef7ee50a84dc6628d5bd506308350ca7fd70b4d6bc3463cdf24bb3",
+            "occurrence": "2026-01-05T09:20:01+00:00",
+            "sequence": 5,
+            "ordinal": 4,
+            "evidence": "000853962763760e9485c6c20ea5e637e6ba54957d087930735d30f5dc467036"
+          },
+          {
+            "source": "model:ef9d53a2254af32c8a09b8a54c79ebeb205d7bf1f7e1ab948ec1ecfd92f0ec1e",
+            "identity": "synthetic:df63787c1ac613d951102630581ad2df5eff935f94ec6ea00964b04023ccf172",
+            "intent": "e8692fccdd38950072374acfcb2924f80c73a330cc18c09bd0d2787292412243",
+            "order": "f6d810c916d821b35f0a2cb4896047ff8b41fcf445b4da9314c8a0704860249f",
+            "strategy": "strategy",
+            "instance": "instance",
+            "instrument": "PETR4",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "position": "689c817977a70dbadf8292c86ef3ed4b01bdab10390c7aa82fccff45bce0ac86",
+            "leg": "3a40b4dfe6a9249198a2a380110890d1b3224334af999efbaf45614482d2a02e",
+            "side": "buy",
+            "quantity": "5",
+            "price": "10.10",
+            "closed": "0",
+            "opened": "5",
+            "allocations": [],
+            "event": "8545baa98d8c8d57d5d6ef847492320d482b0e2dd67ed1c723ece71e3efb27e6",
+            "occurrence": "2026-01-05T09:20:01+00:00",
+            "sequence": 5,
+            "ordinal": 9,
+            "evidence": "7563c497fada6665362a4a9d2f66d0dd4dbb5ecf923353e3d1b58cacf34baa0f"
+          }
+        ],
+        "orders": [
+          {
+            "identity": "03921ddd5ee761c768a66cd42885af733bbe103d2c08b0fd21bac0f2d97a9915",
+            "intent": "652b7032e10a2d93311a8b1a98cce2b80ae09d0e868182e800fde232f57e6a14",
+            "instrument": "PETR4",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "strategy": "strategy",
+            "requested": "10",
+            "authorized": "10",
+            "accepted": null,
+            "executed": "10",
+            "cancelled": "0",
+            "expired": "0",
+            "pending": "0",
+            "unit": "shares"
+          },
+          {
+            "identity": "f6d810c916d821b35f0a2cb4896047ff8b41fcf445b4da9314c8a0704860249f",
+            "intent": "e8692fccdd38950072374acfcb2924f80c73a330cc18c09bd0d2787292412243",
+            "instrument": "PETR4",
+            "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+            "strategy": "strategy",
+            "requested": "10",
+            "authorized": "10",
+            "accepted": null,
+            "executed": "5",
+            "cancelled": "5",
+            "expired": "0",
+            "pending": "0",
+            "unit": "shares"
+          }
+        ],
+        "consumed": [
+          [
+            [
+              "model:ef9d53a2254af32c8a09b8a54c79ebeb205d7bf1f7e1ab948ec1ecfd92f0ec1e",
+              "synthetic:e4cf1dbf123487561c79210efabdcda18168af129252825ea8ad78e122e07542"
+            ],
+            "3852e76c3ec9db08155e005da9280b5b04c14aa70fe7a9672e785e4fa058c76a"
+          ],
+          [
+            [
+              "model:ef9d53a2254af32c8a09b8a54c79ebeb205d7bf1f7e1ab948ec1ecfd92f0ec1e",
+              "synthetic:df63787c1ac613d951102630581ad2df5eff935f94ec6ea00964b04023ccf172"
+            ],
+            "101acb389cb2b011b058d38f070cf43e39b4831a6ad16b9f9db3b543c77c7696"
+          ]
+        ],
+        "diagnostics": [],
+        "evidence_root": "3ccaef913d4a7f0ff1036ca694f425737f4bd0271f6bae62519658cb5969ccf1",
+        "revision": 12
+      },
+      "exposure": {
+        "account": "41f03fa5663721ada02f544ae3f6e9928104ed05efd38ebe8351e2045cb79807",
+        "instrument": "PETR4",
+        "metadata": "ddb18431f843932c994964291e26f9bb058fec46db716b7c63fdb6d0a290a84f",
+        "unit": "shares",
+        "net": "15",
+        "gross": "15"
+      },
+      "physical_bytes": 212270,
+      "resident_python_bytes": 54440,
+      "files": {
+        ".writer.lock": {
+          "bytes": 1,
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "authority.sqlite": {
+          "bytes": 81920,
+          "sha256": "ac8be51b371f48907aa436f47042eba6d1597725c5ee22975f1a9893e19d51bb"
+        },
+        "evidence/0000-3936688a5de37f466150e6593a3796f3e08c4949e07371444425bce6f3b5855d/manifest.json": {
+          "bytes": 593,
+          "sha256": "3936688a5de37f466150e6593a3796f3e08c4949e07371444425bce6f3b5855d"
+        },
+        "evidence/0000-3936688a5de37f466150e6593a3796f3e08c4949e07371444425bce6f3b5855d/payload-0000.seg": {
+          "bytes": 5226,
+          "sha256": "2df4cbb93cbda37707e77c0cf2f2c9a9d696086b43e25dec70a0ae5bbb09fd1e"
+        },
+        "evidence/0000-a5c099a6f09c86109b13ba4be742a0469e0978e7c195d57310b0ae750187158a/manifest.json": {
+          "bytes": 594,
+          "sha256": "a5c099a6f09c86109b13ba4be742a0469e0978e7c195d57310b0ae750187158a"
+        },
+        "evidence/0000-a5c099a6f09c86109b13ba4be742a0469e0978e7c195d57310b0ae750187158a/payload-0000.seg": {
+          "bytes": 14081,
+          "sha256": "27d734b415c90d3d378ed56feb7a83f86adc9a3ebcd390631a335eac601ecf33"
+        },
+        "evidence/0000-aa2017544b122205d67a77eaabd9d5f8b4356554a668627df66150f903045837/manifest.json": {
+          "bytes": 591,
+          "sha256": "aa2017544b122205d67a77eaabd9d5f8b4356554a668627df66150f903045837"
+        },
+        "evidence/0000-aa2017544b122205d67a77eaabd9d5f8b4356554a668627df66150f903045837/payload-0000.seg": {
+          "bytes": 683,
+          "sha256": "468010a05c27b113fcab94420604bc7f6adb4362102fcbdbcc0d01e7f40baf68"
+        },
+        "evidence/0000-bcd89bca55eff90a4924efede33cc04bc68c1f1ae8d6483265b7affb10d8dac5/manifest.json": {
+          "bytes": 674,
+          "sha256": "bcd89bca55eff90a4924efede33cc04bc68c1f1ae8d6483265b7affb10d8dac5"
+        },
+        "evidence/0000-bcd89bca55eff90a4924efede33cc04bc68c1f1ae8d6483265b7affb10d8dac5/payload-0000.seg": {
+          "bytes": 976,
+          "sha256": "9796f7eac397fd95f9edbf45af9c06d540adc8cb99d1306756511074857f7c07"
+        },
+        "evidence/0001-251c8143091201a280578e97e5f8cfca18f24699a54ddc7324ed66f009d7e086/manifest.json": {
+          "bytes": 659,
+          "sha256": "251c8143091201a280578e97e5f8cfca18f24699a54ddc7324ed66f009d7e086"
+        },
+        "evidence/0001-251c8143091201a280578e97e5f8cfca18f24699a54ddc7324ed66f009d7e086/payload-0000.seg": {
+          "bytes": 88329,
+          "sha256": "0d5489564de95834128bce174a655b53bc5b6c5a950f6b7f64f10ed7e5d0bc94"
+        },
+        "evidence/0001-48760bbb9430decb62d2815472b5b3d236b62cb3e608ea4afdcad5fbe0b6c8aa/manifest.json": {
+          "bytes": 835,
+          "sha256": "48760bbb9430decb62d2815472b5b3d236b62cb3e608ea4afdcad5fbe0b6c8aa"
+        },
+        "evidence/0001-48760bbb9430decb62d2815472b5b3d236b62cb3e608ea4afdcad5fbe0b6c8aa/payload-0000.seg": {
+          "bytes": 4099,
+          "sha256": "1f0e748f6281deb54facafb0c8b790ef0c1c415e054955c989c3ca2c25f5bbd4"
+        },
+        "evidence/0001-7a585686e353f940a529f98f0b9334fe56f180d8ddc9d19bfb77ee3645221a92/manifest.json": {
+          "bytes": 654,
+          "sha256": "7a585686e353f940a529f98f0b9334fe56f180d8ddc9d19bfb77ee3645221a92"
+        },
+        "evidence/0001-7a585686e353f940a529f98f0b9334fe56f180d8ddc9d19bfb77ee3645221a92/payload-0000.seg": {
+          "bytes": 1024,
+          "sha256": "992ff7668bad650f837635f1fd60ea4c61cf0f56725af936a69358d66291eaea"
+        },
+        "evidence/0001-e5c0b649c0b1fdced30f66332ff87c7e960aea87b08d129f45468df0714b44b4/manifest.json": {
+          "bytes": 599,
+          "sha256": "e5c0b649c0b1fdced30f66332ff87c7e960aea87b08d129f45468df0714b44b4"
+        },
+        "evidence/0001-e5c0b649c0b1fdced30f66332ff87c7e960aea87b08d129f45468df0714b44b4/payload-0000.seg": {
+          "bytes": 993,
+          "sha256": "a5b91729648cd1fbc7c45843c6dd2cca610410d125312f4df307b0146357192b"
+        },
+        "evidence/0002-c79d11a8a94323181e3952a171c8e613c2e27afe3730d698b50e6fab82acd559/manifest.json": {
+          "bytes": 654,
+          "sha256": "c79d11a8a94323181e3952a171c8e613c2e27afe3730d698b50e6fab82acd559"
+        },
+        "evidence/0002-c79d11a8a94323181e3952a171c8e613c2e27afe3730d698b50e6fab82acd559/payload-0000.seg": {
+          "bytes": 9085,
+          "sha256": "ba494f3666fa10de5db2246fff7e51b2229df324af6f2b60b21f3e80acd97fd8"
+        }
+      },
+      "source_sha256": "5c1a69b3696e518a06bcafe64ccc1fb6596be5704f00959be90fcceb7189acb3"
+    }
+  ],
+  "scope": "one financial operation per model, restart, G independent audit and F progressive audit; no extensive curve",
+  "synchronous": "FULL",
+  "journal": "DELETE",
+  "power_loss_tested": false
+}

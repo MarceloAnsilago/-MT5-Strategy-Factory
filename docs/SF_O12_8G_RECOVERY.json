@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "14_restart_reconcile",
+      "projection": "c45cce49fa0c153f2231e6dfa300a9411bcb330e961499e1147e31d20ba2e268",
+      "identities_preserved": true,
+      "work_before": 1147290,
+      "work_after": 2059455,
+      "independently_audited": true
+    },
+    {
+      "name": "after_prepare",
+      "exit_code": 93,
+      "committed": false,
+      "net": "15",
+      "no_duplicate": true,
+      "projection": "c45cce49fa0c153f2231e6dfa300a9411bcb330e961499e1147e31d20ba2e268"
+    },
+    {
+      "name": "before_response",
+      "exit_code": 93,
+      "committed": true,
+      "net": "15",
+      "no_duplicate": true,
+      "projection": "c45cce49fa0c153f2231e6dfa300a9411bcb330e961499e1147e31d20ba2e268"
+    }
+  ],
+  "tests": [
+    "test_reconciled_session.Persistence.test_14_reconciliation_after_restart",
+    "test_reconciled_session.Persistence.test_hedging_persisted_specific_position",
+    "test_reconciled_session.Persistence.test_persisted_hedge_specific_partial_close",
+    "test_reconciled_session.Persistence.test_persisted_netting_reversal",
+    "test_reconciled_session.Persistence.test_real_process_before_and_after_commit"
+  ],
+  "process_interruption": true,
+  "power_loss_tested": false,
+  "full_F3_matrix_repeated": false,
+  "absolute_deadline_seconds": 120
+}

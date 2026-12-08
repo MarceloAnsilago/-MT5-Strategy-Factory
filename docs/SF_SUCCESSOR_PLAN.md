@@ -1368,3 +1368,16 @@ Garantia delimitada: Windows offline, prazo original 120 s incluindo desligament
 sem teste de perda de energia, sem autentica??o externa ou auditabilidade universal.
 Prefixo 74 permanece n?o auditado. Encerramento da F sujeito ? avalia??o humana.
 G/H/O12.9 n?o iniciadas; prepara??o G apenas documental.
+
+## SF-O12.8G — reconciliação, netting e hedging (08/12/2026)
+
+F.3 aprovada no escopo delimitado e F tecnicamente encerrada, preservando ressalvas.
+G entrega contrato opt-in, posições derivadas de fills B, médias racionais exatas,
+netting, hedging com alvo explícito e atribuição lógica sem FIFO/LIFO implícito.
+Reconciliação detecta divergências e persiste estado inconclusivo, bloqueando novas
+publicações sem corrigir fatos. Integração transacional F.3 com versão G própria,
+recuperação representativa e auditoria independente. Dez cenários F preservados.
+[Relatório](SF_O12_8G_REPORT.md), [validação final](SF_O12_8G_VALIDATION.json).
+PETR4 offline, um Consumer por experimento; sem gestão completa/portfólio, corretora
+ou equivalência MT5. Cotas e prazo absoluto 120 s preservados; prefixo 74 não auditado.
+Encerrar para avaliação humana. H/O12.9 não iniciadas; H apenas preparada documentalmente.

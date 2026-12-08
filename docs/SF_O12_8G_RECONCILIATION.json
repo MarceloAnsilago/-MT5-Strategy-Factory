@@ -1,0 +1,97 @@
+{
+  "B_quarantine_cases": [
+    {
+      "kind": "gapped",
+      "B_status": "quarantined",
+      "G_diagnostics": [
+        {
+          "code": "B_reconciliation_required",
+          "identity": "03921ddd5ee761c768a66cd42885af733bbe103d2c08b0fd21bac0f2d97a9915",
+          "detail": "missing, repeated, gapped or out-of-order causal sequence",
+          "severity": "inconclusive"
+        },
+        {
+          "code": "B_quarantine",
+          "identity": "event-entry-0-5",
+          "detail": "missing, repeated, gapped or out-of-order causal sequence",
+          "severity": "inconclusive"
+        }
+      ],
+      "no_effect": true
+    },
+    {
+      "kind": "ambiguous",
+      "B_status": "quarantined",
+      "G_diagnostics": [
+        {
+          "code": "B_reconciliation_required",
+          "identity": "03921ddd5ee761c768a66cd42885af733bbe103d2c08b0fd21bac0f2d97a9915",
+          "detail": "missing, repeated, gapped or out-of-order causal sequence",
+          "severity": "inconclusive"
+        },
+        {
+          "code": "B_quarantine",
+          "identity": "event-entry-0-5",
+          "detail": "missing, repeated, gapped or out-of-order causal sequence",
+          "severity": "inconclusive"
+        }
+      ],
+      "no_effect": true
+    },
+    {
+      "kind": "late",
+      "B_status": "quarantined",
+      "G_diagnostics": [
+        {
+          "code": "B_reconciliation_required",
+          "identity": "03921ddd5ee761c768a66cd42885af733bbe103d2c08b0fd21bac0f2d97a9915",
+          "detail": "late occurrence without sufficient causal order",
+          "severity": "inconclusive"
+        },
+        {
+          "code": "B_quarantine",
+          "identity": "event-entry-0-5",
+          "detail": "late occurrence without sufficient causal order",
+          "severity": "inconclusive"
+        }
+      ],
+      "no_effect": true
+    },
+    {
+      "kind": "after_cancel",
+      "B_status": "quarantined",
+      "G_diagnostics": [
+        {
+          "code": "B_reconciliation_required",
+          "identity": "03921ddd5ee761c768a66cd42885af733bbe103d2c08b0fd21bac0f2d97a9915",
+          "detail": "new fact after apparently terminal state",
+          "severity": "inconclusive"
+        },
+        {
+          "code": "B_quarantine",
+          "identity": "event-entry-0-7",
+          "detail": "new fact after apparently terminal state",
+          "severity": "inconclusive"
+        }
+      ],
+      "no_effect": true
+    }
+  ],
+  "tests": [
+    "test_account_reconciliation.Reconciliation.test_12_duplicate_deal",
+    "test_account_reconciliation.Reconciliation.test_13_quarantine_out_of_order_and_late_terminal",
+    "test_account_reconciliation.Reconciliation.test_15_account_and_instrument_separation",
+    "test_account_reconciliation.Reconciliation.test_after_filled_preserves_confirmed_facts",
+    "test_account_reconciliation.Reconciliation.test_duplicate_fill_new_envelope_is_not_a_new_deal",
+    "test_account_reconciliation.Reconciliation.test_explicit_target_and_close_by_rejected",
+    "test_account_reconciliation.Reconciliation.test_hedge_unknown_position_and_overclose_are_not_inferred",
+    "test_account_reconciliation.Reconciliation.test_missing_duplicate_excess_and_divergent_reports",
+    "test_account_reconciliation.Reconciliation.test_native_B_incompatible_excess_missing_reference",
+    "test_account_reconciliation.Reconciliation.test_report_rejects_implicit_float_or_quantity_conversion",
+    "test_account_reconciliation.Reconciliation.test_uncertain_B_submission_is_inconclusive_without_invented_fills",
+    "test_reconciled_session.Persistence.test_typed_report_divergence_is_inconclusive_without_correction"
+  ],
+  "all_new_passed": true,
+  "persistent_inconclusive_fence": true,
+  "automatic_external_resolution": false
+}

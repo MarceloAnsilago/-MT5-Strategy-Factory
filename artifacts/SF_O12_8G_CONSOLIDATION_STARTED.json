@@ -1,0 +1,38 @@
+{
+  "base": "73200f4b634bb8fe31763d7b7c581cc1dbab2ed2",
+  "tests": 2017,
+  "integrity": {
+    "base": "73200f4b634bb8fe31763d7b7c581cc1dbab2ed2",
+    "frozen_files": 954,
+    "frozen_sha256": "ebe57ff38dfaaca915862c70e4b6a86e273e7ac8d80dbf230892c4506b398152",
+    "append_only": {
+      "docs/SF_SUCCESSOR_PLAN.md": "470f3d1494f626a29e07bbb14ecd5ca2cb93a04ace75df799bd9ebdbda7d2cb4",
+      "docs/research/DEVELOPMENT_TRACKER.md": "76d979c460e2a20d40262cda2a1dc1f8f9ee1c3500ff42faa00d60691da00348"
+    },
+    "sources_sha256_lf": {
+      "docs/SF_O12_8G_ATTRIBUTION.md": "120e1bd67a665abae1793282bd56edbe63c2bcad1a805a451a4ad37a35aa7f41",
+      "docs/SF_O12_8G_AUTHORIZATION.md": "37e1bc5d99065705fa975eedbfeec136a8b74c946fd2fff1294e6ed684d29a4f",
+      "docs/SF_O12_8G_CONTRACT.md": "a77d836ce1a8f9dc6abc9986067c1a7c358e6e47d21b83fc824f778a7bae2b11",
+      "docs/SF_O12_8G_DOCUMENTATION_INTEGRITY.md": "7a10518a18104409c4c463b0ceec916249c59216217f30c8326ded42463c924c",
+      "docs/SF_O12_8G_HEDGING.md": "c5506afb19e93d426af7104ad1afac55e32a268c7e2df35d629d9924abe32f75",
+      "docs/SF_O12_8G_LIMITATIONS.md": "031d86e94ceb1f6fe6615766ee5688db3e32ab715b406f276dcfa685778aeb47",
+      "docs/SF_O12_8G_NETTING.md": "26904678d4de8a605c9cd33fc8a15f0d4553da3eb883b25955b1773a6a1306d1",
+      "docs/SF_O12_8G_PERSISTENCE.md": "f88b76d927c0e0dcb9835cb400de4a83ed8fd21d0ae766888802e3a76ccd0a9c",
+      "docs/SF_O12_8G_PREPARATION_FOR_H.md": "5e9f27a71b9c0aa57a67dbd0b38855fcfb975fbcf83b09e7691f0c8a2826ffb2",
+      "docs/SF_O12_8G_REPORT.md": "a22e876913e6c995d1422d08ecba2b816f57bd5a40cce85a8716e053759d57eb",
+      "docs/SF_O12_8G_RESOURCES.md": "7a967bab0bbc0e07457ef4b962a4a8a96914f570cb1b4c93aacfa3422f672ca1",
+      "docs/SF_O12_8F3_APPROVAL.md": "e606fc6004ddb681d52c7e6169957d95e54aee8439cae99b617fa9e9218e1c03",
+      "strategy_factory/account_reconciliation_v1.py": "07c25d092705118a2153076a0a14a7aeab272e5fd02f921e0bab6fc80b84d92c",
+      "strategy_factory/reconciled_session_v1.py": "44015bffdf4e4babd17e9dd858ddd4d0fa95f04f40ba6f9856e0b532adf52cd8",
+      "tests/test_account_reconciliation.py": "1ea1d049aa183d8e5e54e38f4713fe86114f774cf68a3e43d97866cc5063275d",
+      "tests/test_reconciled_session.py": "a6c8a46579331a7bec2b9b95180392a20a206287cec81af53187289b0019db0a",
+      "tests/reconciled_worker.py": "7c80f4703d0676abe29f576f1bbba9b1dd9463125da95da8e1f60b68736ad069",
+      "tests/measure_account_reconciliation.py": "80993090d54aff409762158b2a90d53b2e0653a856b87eeb4dbaaf7ef457f1b2",
+      "tests/validate_account_reconciliation.py": "23300c65955e85febacc81fc10c4436e6ae202dbd97d7df3817d15a884ebf98a"
+    },
+    "authorization_byte_exact": true,
+    "utf8_strict": true,
+    "accented_content_verified": true,
+    "historical_accent_substitutions_preserved": true
+  }
+}

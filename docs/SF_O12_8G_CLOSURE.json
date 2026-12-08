@@ -1,0 +1,32 @@
+{
+  "base": "73200f4b634bb8fe31763d7b7c581cc1dbab2ed2",
+  "date": "2026-12-08",
+  "validation_passed": true,
+  "consolidated_runs": 1,
+  "tests": 2017,
+  "previous_ids": 1977,
+  "new_ids": 40,
+  "required_scenarios": 16,
+  "financial_equivalence_scenarios": 10,
+  "histories": 201,
+  "catalog": {
+    "public": 53,
+    "private": 30
+  },
+  "frozen_base_files": 954,
+  "experimental_offline": true,
+  "B_only_financial_authority": true,
+  "quotas_increased": false,
+  "subagents": 0,
+  "H_O12_9_started": false,
+  "human_evaluation_required": true,
+  "assessment": "favorable to bounded G for human evaluation",
+  "limitations": [
+    "PETR4 source; one Consumer per experiment",
+    "explicit per-fill routing; no multi-strategy portfolio aggregator",
+    "inconclusive reconciliation remains blocked without external resolution protocol",
+    "absolute 120-second deadline includes downtime",
+    "no broker/MT5 homologation or physical power-loss guarantee",
+    "historical accent substitutions documented and preserved"
+  ]
+}
