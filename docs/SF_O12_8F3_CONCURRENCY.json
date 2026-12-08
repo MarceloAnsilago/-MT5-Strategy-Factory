@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "real_processes": true,
+      "second_writer_rejected": true,
+      "ordinal": 1
+    }
+  ],
+  "tests": [
+    "test_transactional_checkpoint.Durable.test_foreign_experiment_profile_and_format",
+    "test_transactional_checkpoint.Durable.test_namespace_cannot_be_reused",
+    "test_transactional_checkpoint.Durable.test_stale_session",
+    "test_transactional_checkpoint.Durable.test_two_process_writers"
+  ],
+  "writer_lock": "Windows msvcrt plus SQLite BEGIN IMMEDIATE; reservation gap covered"
+}

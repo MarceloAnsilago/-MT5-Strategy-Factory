@@ -1356,3 +1356,15 @@ execucao. Credito na admissao e conservador, sem garantia universal de viabilida
 [Relatorio](SF_O12_8F21_REPORT.md), [recursos](SF_O12_8F21_RESOURCES.md),
 [validacao](SF_O12_8F21_VALIDATION.json). Historicos preservados; F.3/G/H/O12.9 nao iniciadas.
 [Preparacao F.3 somente documental](SF_O12_8F21_PREPARATION_FOR_F3.md). Avaliacao humana requerida.
+
+## SF-O12.8F.3 ? persist?ncia transacional delimitada (08/12/2026)
+
+F.2.1 aprovada no escopo delimitado. F.3 implementa sucessor opt-in SQLite FULL/DELETE,
+reserva dur?vel, recupera??o real de processo, resultados incertos/idempot?ncia,
+?rf?os retidos, exclus?o de escritores e ?ncora independente contra rollback.
+Dez cen?rios com continuidade/replay independente; cotas e runtimes hist?ricos intactos.
+[Relat?rio](SF_O12_8F3_REPORT.md) e [valida??o final](SF_O12_8F3_VALIDATION.json).
+Garantia delimitada: Windows offline, prazo original 120 s incluindo desligamento,
+sem teste de perda de energia, sem autentica??o externa ou auditabilidade universal.
+Prefixo 74 permanece n?o auditado. Encerramento da F sujeito ? avalia??o humana.
+G/H/O12.9 n?o iniciadas; prepara??o G apenas documental.

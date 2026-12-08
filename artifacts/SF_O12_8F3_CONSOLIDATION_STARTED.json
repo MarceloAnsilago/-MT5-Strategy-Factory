@@ -1,0 +1,33 @@
+{
+  "base": "183d5c068ff377dae1c654bad5d4387acf1f7d7d",
+  "tests": 1977,
+  "integrity": {
+    "base": "183d5c068ff377dae1c654bad5d4387acf1f7d7d",
+    "frozen_files": 901,
+    "frozen_sha256": "22d8f3d5f704361436119a8b2249f5e0187d5315f8cad491b4fd58e79b29949c",
+    "append_only": {
+      "docs/SF_SUCCESSOR_PLAN.md": "e8718572dee4ce220507a89e5647a20ca61b01680715d09a045f964626610cc1",
+      "docs/research/DEVELOPMENT_TRACKER.md": "1de422dde00c0e981afe1c42a9211a82a55aa5d8f0af92715ead8252480feb27"
+    },
+    "sources_sha256_lf": {
+      "docs/SF_O12_8F3_ANCHORS.md": "64aba1c67cb84088ec76945115e24148d521c5010b16aae34cec2319d2a70d46",
+      "docs/SF_O12_8F3_AUTHORIZATION.md": "4815b3eb87a472df8fe344a1cbdba9a962a6aa49532b9df2a124112f65270460",
+      "docs/SF_O12_8F3_CONTRACT.md": "fced5e1de4c4222aa6b5d452d016ccca479d0f69491461a3a3512776b755615f",
+      "docs/SF_O12_8F3_LIMITATIONS.md": "44e85d1f9050312aa1d03050b7d06440d4b187472ae2ae875dd9b288d9341c01",
+      "docs/SF_O12_8F3_ORPHANS.md": "af31b4365f80eb8240ebb756f0a7472d8280cb81a7cd0e07621f3979f968b6e3",
+      "docs/SF_O12_8F3_PREPARATION_FOR_G.md": "245720a6d5e9366eae03278c1685b022ca5364e67ddcf999eeea58c40737e864",
+      "docs/SF_O12_8F3_PROTOCOL.md": "af3b4576087a29bd02b1a3a4fedbf92240f568d7d49aeba1d9698ba21190500a",
+      "docs/SF_O12_8F3_RECOVERY.md": "12148c43f40ede86dea37f15f6a39581bbe186d68dc94e1ddedd49d63264f651",
+      "docs/SF_O12_8F3_REPORT.md": "e3ca299d291694f1e399a7324c63d3f6193b6421c4be896ad946df31fce41407",
+      "docs/SF_O12_8F3_RESOURCES.md": "3377effecfee1ad9c8d3df88fcb4b53ab3f3719c5cfe374c086612162509a748",
+      "docs/SF_O12_8F21_APPROVAL.md": "547af23c33d84118379ff2cfbc3d75079312206b000ce377c8bce20a57af8675",
+      "strategy_factory/transactional_checkpoint_v1.py": "58ed124e0c7ac8d32928f5e5170b3531ea1d30a23ad1edd49baed197461c1ce8",
+      "tests/test_transactional_checkpoint.py": "c4d54b3feb8d81c582a5f3e73706a28cd0f698e1d542ccc0f07af196d38bb4aa",
+      "tests/transactional_worker.py": "c98e1823fca65ac406dfd41cbe566a20c0a9055bcc81aab74fb306ca9eaac51f",
+      "tests/measure_transactional_checkpoint.py": "1ef60323744188d94eff70e78eba803c8e9a87aa784a2635722f823909f731ee",
+      "tests/validate_transactional_checkpoint.py": "31064e7ab8c835d9909aa318b62aa8e1e58e33eea28c16b722a25a74ca47836d"
+    },
+    "authorization_byte_exact": true,
+    "utf8_strict": true
+  }
+}

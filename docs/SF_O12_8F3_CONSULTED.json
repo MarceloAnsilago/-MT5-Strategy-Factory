@@ -1,0 +1,67 @@
+[
+  {
+    "path": "docs/SF_O12_8F21_REPORT.md",
+    "bytes": 10511,
+    "sha256": "ba549fbf7ccc126200bf6ba49592f2b9a9a0fb6a662330dacc64534c2a923f7b"
+  },
+  {
+    "path": "docs/SF_O12_8F21_PREPARATION_FOR_F3.md",
+    "bytes": 1366,
+    "sha256": "9dd3d1256b3513da99c4d229128997afcb2ce7954ed86c94ee57fac01b89c5f4"
+  },
+  {
+    "path": "docs/SF_O12_8F21_RESOURCES.md",
+    "bytes": 5197,
+    "sha256": "f17054323cedd524c0c9b16942116b0911412b833a7f2a94cbc26a88bd47ac58"
+  },
+  {
+    "path": "docs/SF_O12_8F21_BUDGETS.md",
+    "bytes": 3047,
+    "sha256": "5fcd9bc731606b4e47a402fb9b239c535f75caf604de7c5c042564cd5a0a6038"
+  },
+  {
+    "path": "docs/SF_O12_8F21_AUDITABILITY.md",
+    "bytes": 2880,
+    "sha256": "86da8cc6cb92e67a8db2fd2fff5ecc4079ff4f90ac0d624b947392e7b14726f1"
+  },
+  {
+    "path": "docs/SF_O12_8F21_INDEX_RESERVATIONS.md",
+    "bytes": 3287,
+    "sha256": "b9f75e81f3f549cd9578774a50ea8cb4bc42d5ae0bc584e7675ab230f59cbcbb"
+  },
+  {
+    "path": "docs/SF_O12_8F21_READ_ONLY.md",
+    "bytes": 2088,
+    "sha256": "84495b593a53036861eb0a7bcc76cb7c5d369d383fe28c2db41beaf87ae87998"
+  },
+  {
+    "path": "docs/SF_O12_8E6_CONTRACT.md",
+    "bytes": 10448,
+    "sha256": "208bf0f0e4e03fb15c2e2d49896c4b4502d3a1d7d79f18edace79dd1b9a344e9"
+  },
+  {
+    "path": "docs/SF_O12_8F1_CONTRACT.md",
+    "bytes": 5216,
+    "sha256": "33ce61b3897116c3bfd461529c6068a1793ff6f7e0bb9e830bf856a800f29238"
+  },
+  {
+    "path": "docs/SF_O12_8F2_CONTRACT.md",
+    "bytes": 5807,
+    "sha256": "43f4b62f4497e1531ec7fa5ab5aa9eb87191de0f93e0cf83e4c4ee29db463679"
+  },
+  {
+    "path": "docs/SF_O12_7D_CONTRACT.md",
+    "bytes": 10200,
+    "sha256": "4df2944cff1d7b3fd65ce779821c8328685a2d586037ff957d718188765b206f"
+  },
+  {
+    "path": "docs/SF_O12_7D_REPORT.md",
+    "bytes": 7346,
+    "sha256": "d859e0346b0528d309f1527149da14b0828382cedc14b4bdda329177f8051fc2"
+  },
+  {
+    "path": "docs/SF_SUCCESSOR_PLAN.md",
+    "bytes": 105000,
+    "sha256": "c4a52d48ca451dc9ce58367558fc76cad7362e4aa5bbd98edd12249e070a415d"
+  }
+]

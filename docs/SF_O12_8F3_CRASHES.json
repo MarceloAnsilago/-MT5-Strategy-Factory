@@ -1,0 +1,162 @@
+{
+  "cases": [
+    {
+      "point": "before_prepare",
+      "exit_code": 93,
+      "committed": false,
+      "recovery_seconds": 0.13472929999988992,
+      "work_before": 342571,
+      "work_recovered": 687355,
+      "ordinal": 1,
+      "no_duplicate": true,
+      "orphans": {
+        "orphans": [],
+        "physical_bytes": 108299,
+        "policy": "retain; never adopt or delete automatically"
+      }
+    },
+    {
+      "point": "during_write",
+      "exit_code": 93,
+      "committed": false,
+      "recovery_seconds": 0.1386136000000988,
+      "work_before": 342571,
+      "work_recovered": 4688632,
+      "ordinal": 1,
+      "no_duplicate": true,
+      "orphans": {
+        "orphans": [
+          {
+            "path": "pending-1-11134685836059560454951082425478531107",
+            "bytes": 20436,
+            "adopted": false
+          }
+        ],
+        "physical_bytes": 128735,
+        "policy": "retain; never adopt or delete automatically"
+      }
+    },
+    {
+      "point": "after_seal",
+      "exit_code": 93,
+      "committed": false,
+      "recovery_seconds": 0.1439393000000564,
+      "work_before": 342571,
+      "work_recovered": 4689950,
+      "ordinal": 1,
+      "no_duplicate": true,
+      "orphans": {
+        "orphans": [
+          {
+            "path": "0001-0dc40cd4e0923ce6ec0c366cbe0d46c433caf7a671394e039199cc2dd6ddae26",
+            "bytes": 41531,
+            "adopted": false
+          }
+        ],
+        "physical_bytes": 149830,
+        "policy": "retain; never adopt or delete automatically"
+      }
+    },
+    {
+      "point": "before_commit",
+      "exit_code": 93,
+      "committed": false,
+      "recovery_seconds": 0.151243999999906,
+      "work_before": 342571,
+      "work_recovered": 4690136,
+      "ordinal": 1,
+      "no_duplicate": true,
+      "orphans": {
+        "orphans": [
+          {
+            "path": "0001-0b2d1d94389d862e5e1e00a461ab2c410221ee0b17444e1ea42f1ec8c6447fc3",
+            "bytes": 2972,
+            "adopted": false
+          },
+          {
+            "path": "0001-eb01d24654144b8dad61369a5c7689d51935d054f2aff6a3953dea4bc1bb38e2",
+            "bytes": 41531,
+            "adopted": false
+          }
+        ],
+        "physical_bytes": 152802,
+        "policy": "retain; never adopt or delete automatically"
+      }
+    },
+    {
+      "point": "after_prepare",
+      "exit_code": 93,
+      "committed": false,
+      "recovery_seconds": 0.1512399999999161,
+      "work_before": 342571,
+      "work_recovered": 4690136,
+      "ordinal": 1,
+      "no_duplicate": true,
+      "orphans": {
+        "orphans": [
+          {
+            "path": "0001-ada0f9926edddf2102766a61118b2437d6eeb2bc5f0924768d22622d7c818d59",
+            "bytes": 41531,
+            "adopted": false
+          },
+          {
+            "path": "0001-d67bbad68c4c3578f5ed6f5863ed4da317e2292ae77170b0b91460a517cc972b",
+            "bytes": 2972,
+            "adopted": false
+          }
+        ],
+        "physical_bytes": 152802,
+        "policy": "retain; never adopt or delete automatically"
+      }
+    },
+    {
+      "point": "after_commit",
+      "exit_code": 93,
+      "committed": true,
+      "recovery_seconds": 0.1630316999999195,
+      "work_before": 342571,
+      "work_recovered": 1012052,
+      "ordinal": 1,
+      "no_duplicate": true,
+      "orphans": {
+        "orphans": [],
+        "physical_bytes": 108299,
+        "policy": "retain; never adopt or delete automatically"
+      }
+    },
+    {
+      "point": "before_response",
+      "exit_code": 93,
+      "committed": true,
+      "recovery_seconds": 0.16448700000000827,
+      "work_before": 342571,
+      "work_recovered": 1012052,
+      "ordinal": 1,
+      "no_duplicate": true,
+      "orphans": {
+        "orphans": [],
+        "physical_bytes": 108299,
+        "policy": "retain; never adopt or delete automatically"
+      }
+    },
+    {
+      "point": "market_before_response",
+      "exit_code": 93,
+      "committed": true,
+      "no_duplicate": true,
+      "fill_count": 2,
+      "pools": [
+        {
+          "identity": "7d809660473b4e10617f832133f4a5c84745279d25d33986a3549e435cb2a0c3",
+          "content": "c6a93e246220c68cdc50fbf163cfd3cd7f7f016a2d51cd0a7311c245c736d47c",
+          "capacity": "15",
+          "consumed": "15"
+        }
+      ]
+    }
+  ],
+  "recovery_interruption_test": "test_transactional_checkpoint.Durable.test_interruption_during_recovery",
+  "repeated_recovery_test": "test_transactional_checkpoint.Durable.test_repeated_recovery_interruptions_remain_charged",
+  "process_interruption": true,
+  "power_loss_tested": false
+}

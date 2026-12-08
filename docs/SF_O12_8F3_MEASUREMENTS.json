@@ -1,0 +1,267 @@
+{
+  "directory": "artifacts/sf_o12_8f3_reference",
+  "creation_seconds": 0.23280319999992116,
+  "points": [
+    {
+      "operation": 1,
+      "seconds": 0.38369590000002063,
+      "transaction_work": 297425,
+      "persistence": {
+        "work": 7134,
+        "operation_limit": 3709709,
+        "experiment_remaining": 63550852,
+        "lane": "operational",
+        "entries": 5320,
+        "evidence_bytes": 432325,
+        "evidence_references": 37,
+        "records": 71,
+        "resident_records": 42,
+        "record_composition": {
+          "engine": 0,
+          "logical_engine_floor": 57,
+          "logical_index": 8,
+          "archived_nodes_certificates_orphans": 6,
+          "simultaneous_index_rows": 10,
+          "delta_rows": 0,
+          "index_heap_metadata": 2,
+          "resident_metadata": 30,
+          "audit_cursors": 0
+        },
+        "historical_five_copy_shadow": 40,
+        "index_working_bytes": 1205,
+        "history_bytes": 108835,
+        "hot_bytes": 148901,
+        "scratch": 173384,
+        "engine_bytes": 0,
+        "engine_entries": 0,
+        "index_rows": 8,
+        "index_chunks": 0,
+        "read_bytes": 0,
+        "written_bytes": 0,
+        "phase_work": {
+          "request_ledger_read": 928,
+          "request_root": 274,
+          "codec": 257,
+          "transaction_publication": 5675
+        },
+        "prefix_financial_replayed": 0,
+        "sqlite_synchronous": "FULL",
+        "sqlite_journal": "DELETE",
+        "sqlite_cache_bytes": 65536,
+        "physical_bytes": 117043
+      }
+    },
+    {
+      "operation": 2,
+      "seconds": 0.3547376000000213,
+      "transaction_work": 253839,
+      "persistence": {
+        "work": 7716,
+        "operation_limit": 3753877,
+        "experiment_remaining": 63314504,
+        "lane": "operational",
+        "entries": 5628,
+        "evidence_bytes": 469163,
+        "evidence_references": 47,
+        "records": 77,
+        "resident_records": 46,
+        "record_composition": {
+          "engine": 0,
+          "logical_engine_floor": 59,
+          "logical_index": 9,
+          "archived_nodes_certificates_orphans": 9,
+          "simultaneous_index_rows": 11,
+          "delta_rows": 0,
+          "index_heap_metadata": 2,
+          "resident_metadata": 33,
+          "audit_cursors": 0
+        },
+        "historical_five_copy_shadow": 45,
+        "index_working_bytes": 1295,
+        "history_bytes": 138722,
+        "hot_bytes": 151028,
+        "scratch": 178118,
+        "engine_bytes": 0,
+        "engine_entries": 0,
+        "index_rows": 9,
+        "index_chunks": 0,
+        "read_bytes": 0,
+        "written_bytes": 0,
+        "phase_work": {
+          "request_ledger_read": 1320,
+          "request_root": 291,
+          "codec": 282,
+          "transaction_publication": 5823
+        },
+        "prefix_financial_replayed": 0,
+        "sqlite_synchronous": "FULL",
+        "sqlite_journal": "DELETE",
+        "sqlite_cache_bytes": 65536,
+        "physical_bytes": 146930
+      }
+    },
+    {
+      "operation": 3,
+      "seconds": 0.42120060000002013,
+      "transaction_work": 301595,
+      "persistence": {
+        "work": 8414,
+        "operation_limit": 3706819,
+        "experiment_remaining": 63033002,
+        "lane": "operational",
+        "entries": 6000,
+        "evidence_bytes": 506432,
+        "evidence_references": 58,
+        "records": 91,
+        "resident_records": 51,
+        "record_composition": {
+          "engine": 0,
+          "logical_engine_floor": 68,
+          "logical_index": 11,
+          "archived_nodes_certificates_orphans": 12,
+          "simultaneous_index_rows": 13,
+          "delta_rows": 0,
+          "index_heap_metadata": 2,
+          "resident_metadata": 36,
+          "audit_cursors": 0
+        },
+        "historical_five_copy_shadow": 55,
+        "index_working_bytes": 1532,
+        "history_bytes": 168869,
+        "hot_bytes": 153161,
+        "scratch": 182870,
+        "engine_bytes": 0,
+        "engine_entries": 0,
+        "index_rows": 11,
+        "index_chunks": 0,
+        "read_bytes": 0,
+        "written_bytes": 0,
+        "phase_work": {
+          "request_ledger_read": 1827,
+          "request_root": 309,
+          "codec": 307,
+          "transaction_publication": 5971
+        },
+        "prefix_financial_replayed": 0,
+        "sqlite_synchronous": "FULL",
+        "sqlite_journal": "DELETE",
+        "sqlite_cache_bytes": 65536,
+        "physical_bytes": 177077
+      }
+    }
+  ],
+  "resume": {
+    "seconds": 0.1933265999999776,
+    "work": 225397
+  },
+  "operational_work": 1476580,
+  "audit_work": 1026350,
+  "combined_work": 2502930,
+  "physical_bytes": 174149,
+  "resident_python_bytes": 32314,
+  "files": {
+    ".writer.lock": {
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    "authority.sqlite": {
+      "bytes": 69632,
+      "sha256": "03ada12232384c8f1ccf149d4805f29b2fc02d9ff90382276eea30dcebdfe233"
+    },
+    "evidence/0000-04ce0fad4c5b2e95a038ce715d312941077f502b3113f92984a04327625fd38e/manifest.json": {
+      "bytes": 594,
+      "sha256": "04ce0fad4c5b2e95a038ce715d312941077f502b3113f92984a04327625fd38e"
+    },
+    "evidence/0000-04ce0fad4c5b2e95a038ce715d312941077f502b3113f92984a04327625fd38e/payload-0000.seg": {
+      "bytes": 13507,
+      "sha256": "507022ce5b66c2ecce6a2ec539aed13789e37099f6a5fdf5206c343b75a39896"
+    },
+    "evidence/0000-2cbc14575d0699a958cb7e0a2312bdb0d7394d9896ff73da66d154e37f4384a8/manifest.json": {
+      "bytes": 591,
+      "sha256": "2cbc14575d0699a958cb7e0a2312bdb0d7394d9896ff73da66d154e37f4384a8"
+    },
+    "evidence/0000-2cbc14575d0699a958cb7e0a2312bdb0d7394d9896ff73da66d154e37f4384a8/payload-0000.seg": {
+      "bytes": 683,
+      "sha256": "5b15d6de0279167585f6362337fcd976e7fbb9a2a6cc6215a0ef0748fe96d410"
+    },
+    "evidence/0000-36440c57f0e39bfe151a2f4422dca770e996fae7752237f660ae6685d1e5835f/manifest.json": {
+      "bytes": 674,
+      "sha256": "36440c57f0e39bfe151a2f4422dca770e996fae7752237f660ae6685d1e5835f"
+    },
+    "evidence/0000-36440c57f0e39bfe151a2f4422dca770e996fae7752237f660ae6685d1e5835f/payload-0000.seg": {
+      "bytes": 976,
+      "sha256": "e39a436c16da9dbe423805215b939ec51b79e8ad7fc1eb2b1253683bc1509364"
+    },
+    "evidence/0000-b17436c1f27579f9fbc8b0868baeb6550357291c48c6168103ecea93ff018d9f/manifest.json": {
+      "bytes": 593,
+      "sha256": "b17436c1f27579f9fbc8b0868baeb6550357291c48c6168103ecea93ff018d9f"
+    },
+    "evidence/0000-b17436c1f27579f9fbc8b0868baeb6550357291c48c6168103ecea93ff018d9f/payload-0000.seg": {
+      "bytes": 5217,
+      "sha256": "01c9a7d33f99945e16f1b8b1e23d22eecf62f887d603e92ef83309bab610d7c2"
+    },
+    "evidence/0001-08e26148fe99f3484fe74ff2cdb801d97f9cf1cf6ffc8c8add410c5512148cb8/manifest.json": {
+      "bytes": 659,
+      "sha256": "08e26148fe99f3484fe74ff2cdb801d97f9cf1cf6ffc8c8add410c5512148cb8"
+    },
+    "evidence/0001-08e26148fe99f3484fe74ff2cdb801d97f9cf1cf6ffc8c8add410c5512148cb8/payload-0000.seg": {
+      "bytes": 40872,
+      "sha256": "c889743760350d1c20692ed1e06e83710b81cb27f0b912fda9f40aeec42b638a"
+    },
+    "evidence/0001-7bb9d16e87540f300921186ced3b6db3ac9009a686f80b69b4bbc60fac8f7c8a/manifest.json": {
+      "bytes": 835,
+      "sha256": "7bb9d16e87540f300921186ced3b6db3ac9009a686f80b69b4bbc60fac8f7c8a"
+    },
+    "evidence/0001-7bb9d16e87540f300921186ced3b6db3ac9009a686f80b69b4bbc60fac8f7c8a/payload-0000.seg": {
+      "bytes": 2137,
+      "sha256": "850441c26ae6d287ff4b59242342e235eafa7a25400fd5ceb1859e51097c08b6"
+    },
+    "evidence/0002-931e9ccc907d382c2c818de6bdb97aae2504e37b5bdde010a74f156e93265943/manifest.json": {
+      "bytes": 835,
+      "sha256": "931e9ccc907d382c2c818de6bdb97aae2504e37b5bdde010a74f156e93265943"
+    },
+    "evidence/0002-931e9ccc907d382c2c818de6bdb97aae2504e37b5bdde010a74f156e93265943/payload-0000.seg": {
+      "bytes": 1151,
+      "sha256": "8d03ebea1569872a60703acd3b2aa40d41d417e4b731e7d1b1c173a660b73847"
+    },
+    "evidence/0002-ab9a9db9fcffa48572ff2842388e8e66c4a9eef11c81bfd41c3876c6603f77e7/manifest.json": {
+      "bytes": 659,
+      "sha256": "ab9a9db9fcffa48572ff2842388e8e66c4a9eef11c81bfd41c3876c6603f77e7"
+    },
+    "evidence/0002-ab9a9db9fcffa48572ff2842388e8e66c4a9eef11c81bfd41c3876c6603f77e7/payload-0000.seg": {
+      "bytes": 10850,
+      "sha256": "2a551e916ccdb43e8b1fc89386caab14c58f8a64e55e8584f04ce1ff47909429"
+    },
+    "evidence/0003-1ef547a3d5bac1e9d5bb0e43ed6330a2954accfeac06b24bef3e6b99cd51638b/manifest.json": {
+      "bytes": 835,
+      "sha256": "1ef547a3d5bac1e9d5bb0e43ed6330a2954accfeac06b24bef3e6b99cd51638b"
+    },
+    "evidence/0003-1ef547a3d5bac1e9d5bb0e43ed6330a2954accfeac06b24bef3e6b99cd51638b/payload-0000.seg": {
+      "bytes": 1298,
+      "sha256": "ba25f4244f0cb1927a9cab121a15140340cd6ce43a4a4444f22ab18801be2b1a"
+    },
+    "evidence/0003-66178ae34884a5013f448bfa0894b5adc89cf9cac9c1c789791093599d4aa22d/manifest.json": {
+      "bytes": 659,
+      "sha256": "66178ae34884a5013f448bfa0894b5adc89cf9cac9c1c789791093599d4aa22d"
+    },
+    "evidence/0003-66178ae34884a5013f448bfa0894b5adc89cf9cac9c1c789791093599d4aa22d/payload-0000.seg": {
+      "bytes": 19163,
+      "sha256": "71e2a7df70c4dcf2f8d50d3ff896749817203963ff733e6b1db855768723df98"
+    },
+    "evidence/0003-7e6edf8eaa2587e660df1fb0e8c294c61ca46c3e1a1cff42ef6b6875c52353d6/manifest.json": {
+      "bytes": 601,
+      "sha256": "7e6edf8eaa2587e660df1fb0e8c294c61ca46c3e1a1cff42ef6b6875c52353d6"
+    },
+    "evidence/0003-7e6edf8eaa2587e660df1fb0e8c294c61ca46c3e1a1cff42ef6b6875c52353d6/payload-0000.seg": {
+      "bytes": 1127,
+      "sha256": "aa9244576f48d9cc5e615654f410d868491f2560ea85312e512bb96e9ef40ebe"
+    }
+  },
+  "cursor_restart_verified": true,
+  "independent_audit_verified": true,
+  "pending": 0,
+  "synchronous": "FULL",
+  "journal": "DELETE",
+  "power_loss_tested": false,
+  "scope": "three operations; full publication duration includes engine, fsync and SQL commits; no controlled speed comparison"
+}

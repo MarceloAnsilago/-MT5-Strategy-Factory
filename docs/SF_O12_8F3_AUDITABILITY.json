@@ -1,0 +1,14 @@
+{
+  "all_passed": true,
+  "tests": [
+    "test_transactional_checkpoint.Durable.test_audit_lane_and_credit_include_durable_costs",
+    "test_transactional_checkpoint.Equivalence.test_functional_five",
+    "test_transactional_checkpoint.Equivalence.test_reference_five"
+  ],
+  "ten_small_scenarios_independently_verified": true,
+  "cursor_restart": true,
+  "operational_authority_separate": true,
+  "reference": "SF_O12_8F3_MEASUREMENTS.json",
+  "universal_guarantee": false,
+  "historical_prefix_74_audited": false
+}

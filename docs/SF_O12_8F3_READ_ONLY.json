@@ -1,0 +1,12 @@
+{
+  "all_passed": true,
+  "tests": [
+    "test_transactional_checkpoint.Durable.test_read_only_and_internal_guards"
+  ],
+  "assertions": [
+    "byte-exact filesystem snapshots",
+    "public and internal mutators reject before effects",
+    "archive write spies never reached"
+  ],
+  "scope": "structural inspection; semantic continuation requires writable recovery"
+}

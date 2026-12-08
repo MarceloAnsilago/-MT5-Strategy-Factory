@@ -193,3 +193,13 @@ combinado 584M; fonte, guardas e limites individuais preservados.
 independente do prefixo 66 concluida, sem alterar trabalho operacional.
 [Relatorio](../SF_O12_8F21_REPORT.md). Sem garantia universal ou conclusao retroativa
 E.6/F.1/F.2. Encerrar para avaliacao humana; F.3/G/H/O12.9 nao iniciadas.
+
+## 08/12/2026 ? SF-O12.8F.3
+
+F.2.1 formalmente aprovada no escopo delimitado. F.3 entrega persist?ncia transacional
+experimental SQLite, recupera??o com subprocessos reais, reservas dur?veis, resolu??o
+de solicita??es incertas, ?rf?os preservados e isolamento de escritores.
+[Relat?rio](../SF_O12_8F3_REPORT.md), [valida??o final](../SF_O12_8F3_VALIDATION.json).
+Hist?ricos E.6/F.1/F.2 e prefixo 74 n?o auditado permanecem intactos; nenhuma cota ampliada.
+Prazo original 120 s inclusive desligamento; sem garantia de perda f?sica de energia
+ou autentica??o externa. Encerrar para avalia??o humana; G/H/O12.9 n?o iniciadas.

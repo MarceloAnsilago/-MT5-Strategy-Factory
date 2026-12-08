@@ -1,0 +1,24 @@
+{
+  "all_passed": true,
+  "tests": [
+    "test_transactional_checkpoint.Durable.test_normal_restart_and_exact_request",
+    "test_transactional_checkpoint.Durable.test_real_crash_matrix",
+    "test_transactional_checkpoint.Durable.test_request_divergence_stale_and_head_conflict",
+    "test_transactional_checkpoint.Durable.test_uncertain_market_fills_do_not_consume_twice",
+    "test_transactional_checkpoint.Equivalence.test_functional_five",
+    "test_transactional_checkpoint.Equivalence.test_reference_five"
+  ],
+  "evidence": [
+    "SF_O12_8F3_CRASHES.json",
+    "SF_O12_8F3_EQUIVALENCE.json"
+  ],
+  "assertions": [
+    "same request returns retained typed result",
+    "divergent content/previous state rejected",
+    "precommit effects not published",
+    "committed without response recovered",
+    "market fills and liquidity unchanged on retry",
+    "last request repeated after restart in all ten scenarios"
+  ],
+  "external_broker_exactly_once": false
+}
